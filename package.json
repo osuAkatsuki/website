@@ -1,0 +1,56 @@
+{
+  "name": "website",
+  "description": "The akatsuki.gg website",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "api": "node tests/api/serve.ts",
+    "start": "node .output/server/index.mjs",
+    "format": "prettier --write .",
+    "translations": "node scripts/translations/update.ts",
+    "check": "prettier --check . && tsc && eslint . && knip && depcruise src && vitest run --project code && vite build --logLevel error && node scripts/check-bundle-size.ts && vitest run --project pages",
+    "check:browser": "vite build --logLevel error && vitest run --project browser"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.108.7",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-router-ssr-query": "1.167.3",
+    "@tanstack/react-start": "1.170.1",
+    "nitro": "3.0.261211-rc",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@tanstack/eslint-plugin-query": "5.108.7",
+    "@tanstack/eslint-plugin-router": "1.163.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "axe-core": "4.14.1",
+    "dependency-cruiser": "18.9.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "knip": "6.56.0",
+    "marked": "18.4.2",
+    "playwright": "1.66.0",
+    "prettier": "3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  },
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "packageManager": "pnpm@12.18.0"
+}

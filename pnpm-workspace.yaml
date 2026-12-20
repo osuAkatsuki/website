@@ -1,0 +1,4 @@
+# New versions of packages can be malicious, and that's usually found out within days.
+minimumReleaseAge: 7200 # minutes, so 5 days
+savePrefix: ""
+engineStrict: true

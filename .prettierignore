@@ -1,0 +1,8 @@
+.output
+pnpm-lock.yaml
+src/routeTree.gen.ts
+src/i18n/translations
+src/i18n/medals
+src/styles/semantic.css
+public
+docs
