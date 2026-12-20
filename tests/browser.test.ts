@@ -108,7 +108,12 @@ const openTab = async (screen: keyof typeof screens, options: VisitorOptions = {
   tab.on("console", (message) => {
     if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
   });
-  return { tab, errors, asked, close: () => context.close() };
+  const close = async () => {
+    // Answers can still be on their way.
+    await context.unrouteAll({ behavior: "ignoreErrors" });
+    await context.close();
+  };
+  return { tab, errors, asked, close };
 };
 
 /** Waits until everything is there. */
@@ -305,4 +310,111 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     expect(errors).toEqual([]);
     await close();
   });
+});
+
+describe("somebody who logs out", () => {
+  test.each(["/settings/password", "/irc"])("isn't on %s anymore, also on a phone", async (address) => {
+    const { tab, close } = await openTab("phone", { player: mika });
+    await tab.goto(address);
+    await settle(tab);
+    await tab.click("#mobile-menu-toggle");
+    await tab.getByRole("button", { name: "Log out" }).click();
+    await tab.getByText("Successfully logged out.").waitFor();
+    expect(new URL(tab.url()).pathname).toBe("/");
+    await close();
+  });
+
+  test("isn't there in other tabs either", async () => {
+    const { tab, close } = await openTab("computer", { player: mika });
+    await tab.goto("/settings/password");
+    await settle(tab);
+    const other = await tab.context().newPage();
+    await other.goto("/logout");
+    await settle(other);
+    await other.locator("main").getByRole("button", { name: "Log out" }).click();
+    // Nobody has to come back to the first tab for that.
+    await tab.waitForURL("**/login?**");
+    await close();
+  });
+});
+
+test("the email is only sent if it was changed since it was saved", async () => {
+  const { tab, close } = await openTab("computer", { player: mika });
+  await tab.goto("/settings/password");
+  await settle(tab);
+  const email = await tab.inputValue("[name=email]");
+  const save = async () => {
+    await tab.fill("[name=current_password]", "12345678");
+    const request = tab.waitForRequest("**/users/self/credentials");
+    await tab.locator("main form").getByRole("button", { name: "Save" }).click();
+    const sent = (await request).postDataJSON() as { email: string };
+    // It's empty again once everything is saved.
+    await tab.waitForFunction(
+      () => !document.querySelector<HTMLInputElement>("[name=current_password]")?.value,
+    );
+    return sent.email;
+  };
+  // Changing only the password can't undo what was changed on another device.
+  await tab.fill("[name=new_password]", "a-new-password");
+  expect(await save()).toBe("");
+  await tab.fill("[name=email]", "another@example.com");
+  expect(await save()).toBe("another@example.com");
+  expect(await save()).toBe("");
+  await tab.fill("[name=email]", email);
+  expect(await save()).toBe(email);
+  await close();
+});
+
+test("a form that's submitted before our scripts are there is sent once they are", async () => {
+  const { tab, close } = await openTab("computer");
+  const { promise: canLoad, resolve: letLoad } = Promise.withResolvers<undefined>();
+  await tab.route("**/assets/*.js", async (route) => {
+    await canLoad;
+    await route.continue();
+  });
+  const logins: unknown[] = [];
+  tab.on("request", (request) => {
+    if (request.method() === "POST") logins.push(request.postDataJSON());
+  });
+  await tab.goto("/login", { waitUntil: "commit" });
+  await tab.fill("[name=username]", "Mika");
+  await tab.fill("[name=password]", "12345678");
+  await tab.press("[name=password]", "Enter");
+  await tab.locator("form.loading").waitFor();
+  expect(await tab.inputValue("[name=username]")).toBe("Mika");
+  letLoad(undefined);
+  await tab.getByText("Hey Mika! You are now logged in.").waitFor();
+  expect(logins).toMatchObject([{ username: "Mika", password: "12345678" }]);
+  await close();
+});
+
+test("data that was asked for is saved, also from another page", async () => {
+  const { promise: canAnswer, resolve: letAnswer } = Promise.withResolvers<undefined>();
+  const before = (path: string) => (path === "/users/self/data" ? canAnswer : undefined);
+  const { tab, close } = await openTab("computer", { player: mika, before });
+  await tab.goto("/settings/data");
+  await settle(tab);
+  await tab.fill("[name=password]", "12345678");
+  await tab.locator("main form").getByRole("button", { name: "Download" }).click();
+  await tab.getByRole("link", { name: "Avatar" }).click();
+  // The address changes before the page does.
+  await tab.locator("[name=password]").waitFor({ state: "detached" });
+  const download = tab.waitForEvent("download");
+  letAnswer(undefined);
+  expect((await download).suggestedFilename()).toBe(`akatsuki-data-${mika}.zip`);
+  await close();
+});
+
+test("the homepage only has plays of the chosen mode", async () => {
+  const { tab, close } = await openTab("computer");
+  await tab.goto("/?rx=2");
+  await settle(tab);
+  const plays = tab.locator(".activity-item");
+  const before = await plays.allInnerTexts();
+  await tab.getByRole("link", { name: "Relax", exact: true }).click();
+  await settle(tab);
+  const after = await plays.allInnerTexts();
+  expect(after).toHaveLength(before.length);
+  expect(after.filter((play) => before.includes(play))).toEqual([]);
+  await close();
 });

@@ -45,9 +45,10 @@ const NewPasswordForm = ({ recoveryKey, username }: FinishRecoveryProps & { user
         finish.mutate(
           { key: recoveryKey, password },
           {
-            onSuccess: () => {
+            onSuccess: (player) => {
               showAfter(
-                navigate({ to: "/login" }),
+                // Somebody can recover another account than the one that they're logged in to.
+                navigate({ to: player ? "/" : "/login" }),
                 "success",
                 t("Your password is changed. You can log in with it now!"),
               );

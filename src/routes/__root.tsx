@@ -1,6 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
+import { earlySubmitsScript } from "#/components/earlySubmits";
 import { ForbiddenPage } from "#/components/ForbiddenPage";
 import { MessagesProvider } from "#/components/Messages";
 import { NotFoundPage } from "#/components/NotFoundPage";
@@ -77,6 +78,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         { name: "description", content: t("The home of relaxed osu! gameplay") },
         nothingToShow ? pageTitle(problem) : { title: "Akatsuki" },
       ],
+      scripts: [{ children: earlySubmitsScript }],
       links: [
         { rel: "icon", href: "/favicon.ico" },
         ...(font ? googleFont(font) : []),

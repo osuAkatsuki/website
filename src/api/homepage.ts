@@ -32,8 +32,8 @@ const play = {
   mods: z.number(),
   accuracy: z.number(),
 };
-const firstPlace = z.object({ ...play, scoreid: z.number(), score_time: z.string() });
-const highPpPlay = z.object({ ...play, id: z.number(), time: z.string() });
+const firstPlace = z.object({ ...play, score_time: z.string() });
+const highPpPlay = z.object({ ...play, time: z.string() });
 
 export type ActivityPlay = z.infer<typeof highPpPlay>;
 
@@ -45,9 +45,8 @@ export const fetchActivity = async ({ mode, variant }: ModeChoice) => {
     z.object({ first_places: z.array(firstPlace), high_pp: z.array(highPpPlay) }),
   );
   return {
-    firstPlaces: first_places.map(({ scoreid, score_time, ...rest }): ActivityPlay => ({
+    firstPlaces: first_places.map(({ score_time, ...rest }): ActivityPlay => ({
       ...rest,
-      id: scoreid,
       time: score_time,
     })),
     highPp: high_pp,

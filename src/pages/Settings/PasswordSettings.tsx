@@ -14,7 +14,9 @@ export const PasswordSettings = () => {
   const { t } = useI18n();
   const { show } = useMessages();
   const save = useSaveCredentials();
-  const { email } = useSettings();
+  const settings = useSettings();
+  // What's in the field if nobody changes it. The settings can be loaded again meanwhile, with another one.
+  const [email, setEmail] = useState(settings.email);
   const [newPassword, setNewPassword] = useState("");
   const [currentPassword, setCurrentPassword] = useState("");
   const showFailure = useFailureMessage<CredentialsRefusal>({
@@ -33,9 +35,14 @@ export const PasswordSettings = () => {
           busy={save.isPending}
           onSubmit={(values) => {
             save.mutate(
-              { email: values.email, new_password: newPassword, current_password: currentPassword },
+              {
+                email: values.email === email ? "" : values.email,
+                new_password: newPassword,
+                current_password: currentPassword,
+              },
               {
                 onSuccess: () => {
+                  setEmail(values.email);
                   setNewPassword("");
                   setCurrentPassword("");
                   show("success", t("Your settings have been saved."));

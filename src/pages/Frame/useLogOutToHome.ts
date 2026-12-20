@@ -9,14 +9,12 @@ export const useLogOutToHome = () => {
   const { showAfter } = useMessages();
   const navigate = useNavigate();
   const showFailure = useFailureMessage({});
-  const { mutate, isPending, isSuccess } = useLogOut();
+  const { mutateAsync, isPending, isSuccess } = useLogOut();
   const logOut = () => {
-    mutate(undefined, {
-      onSuccess: () => {
-        showAfter(navigate({ to: "/" }), "success", t("Successfully logged out."));
-      },
-      onError: showFailure,
-    });
+    // The menu with the button closes meanwhile. `mutate` would forget what comes afterwards.
+    mutateAsync().then(() => {
+      showAfter(navigate({ to: "/" }), "success", t("Successfully logged out."));
+    }, showFailure);
   };
   return { logOut, isLoggingOut: isPending || isSuccess };
 };
