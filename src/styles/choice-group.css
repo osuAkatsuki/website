@@ -1,0 +1,32 @@
+/* A few choices side by side, of which one is chosen, such as the modes in the mode bar */
+
+.choice-group {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: var(--home-bg);
+  border: 1px solid var(--home-border);
+  border-radius: 10px;
+}
+
+.choice-group > .choice {
+  padding: 8px 18px;
+  background: transparent;
+  border: none;
+  color: var(--home-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.choice-group > .choice:hover {
+  color: var(--home-text-secondary);
+}
+
+.choice-group > .choice.active {
+  background: var(--home-gradient);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(56, 126, 252, 0.3);
+}

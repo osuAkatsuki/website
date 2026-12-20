@@ -1,5 +1,8 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { formatNumber } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
+import "./Pagination.css";
 
 interface PaginationProps {
   page: number;
@@ -8,36 +11,35 @@ interface PaginationProps {
   linkTo: (page: number) => LinkProps;
 }
 
-/** The arrows to the previous and the next page of a table. */
+/** The links to the previous and the next page of a table, with the number of the page between them. */
 export const Pagination = ({ page, hasNext, linkTo }: PaginationProps) => {
   const { t } = useI18n();
   return (
-    <div className="simplepag">
-      <div className="ui left floated pagination menu">
-        <Arrow name={t("Previous page")} icon="left" link={linkTo(page - 1)} available={page > 1} />
-      </div>
-      <div className="ui right floated pagination menu">
-        <Arrow name={t("Next page")} icon="right" link={linkTo(page + 1)} available={hasNext} />
-      </div>
+    <div className="pagination">
+      <Arrow link={linkTo(page - 1)} available={page > 1}>
+        <i className="fa-solid fa-arrow-left" aria-hidden="true" /> {t("Previous page")}
+      </Arrow>
+      <span className="pagination-page">{t("Page {{ page }}", { page: formatNumber(page) })}</span>
+      <Arrow link={linkTo(page + 1)} available={hasNext}>
+        {t("Next page")} <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+      </Arrow>
     </div>
   );
 };
 
 interface ArrowProps {
-  name: string;
-  icon: "left" | "right";
   link: LinkProps;
   available: boolean;
+  children: ReactNode;
 }
 
-const Arrow = ({ name, icon, link, available }: ArrowProps) => (
+const Arrow = ({ link, available, children }: ArrowProps) => (
   <Link
     {...link}
     disabled={!available}
     activeProps={{}}
-    className={`icon item${available ? "" : " disabled"}`}
-    aria-label={name}
+    className={`pagination-arrow${available ? "" : " disabled"}`}
   >
-    <i className={`${icon} chevron icon`} />
+    {children}
   </Link>
 );

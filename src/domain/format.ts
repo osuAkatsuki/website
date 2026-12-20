@@ -1,6 +1,11 @@
 /** Returns a number as the website always shows it, such as "31,572". */
 export const formatNumber = (value: number): string => value.toLocaleString("en-US");
 
+const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+
+/** Returns a big number in short, such as "120.9B" for 120,884,100,442. */
+export const formatCompact = (value: number): string => compact.format(value);
+
 /** Returns an accuracy such as "97.08%". */
 export const formatPercent = (value: number): string => `${value.toFixed(2)}%`;
 

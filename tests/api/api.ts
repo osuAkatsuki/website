@@ -215,7 +215,7 @@ export const createApi = (loggedInAs?: number): Api => {
       return { clans: pageOf(listed, query) };
     },
     "/clans/stats/all": (query) => {
-      const listed = clans.map(({ id, name }) => ({ id, name, chosen_mode: statistics(id) }));
+      const listed = clans.map(({ id, name, tag }) => ({ id, name, tag, chosen_mode: statistics(id) }));
       return { clans: pageOf(listed, query) };
     },
     "/clans/stats": (query) => {

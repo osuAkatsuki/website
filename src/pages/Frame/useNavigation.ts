@@ -18,16 +18,18 @@ interface Navigation {
 export const useNavigation = (): Navigation => {
   const { t } = useI18n();
   const user = useSession();
-  const isByScore = useRouterState({ select: ({ location }) => location.search.sort === "score" });
+  const isOtherLeaderboard = useRouterState({
+    select: ({ location: { search } }) => search.sort === "score" || search.of === "clans",
+  });
   return {
     menus: [
       {
         title: t("Leaderboard"),
         links: [
-          // Its address is the beginning of the next one's, so it would be marked as the current page with it.
-          { name: t("Performance"), to: "/leaderboard", activeOptions: { exact: isByScore } },
+          // Its address is the beginning of the others', so it would be marked as the current page with them.
+          { name: t("Performance"), to: "/leaderboard", activeOptions: { exact: isOtherLeaderboard } },
           { name: t("Score"), to: "/leaderboard", search: { sort: "score" } },
-          { name: t("Clans"), to: "/clans" },
+          { name: t("Clans"), to: "/leaderboard", search: { of: "clans" } },
         ],
       },
       {
