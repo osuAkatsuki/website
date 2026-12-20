@@ -1,6 +1,6 @@
 ---
 title: "FAQ"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **Non ho ricevuto l'email di verifica, non riesco a verificare il mio account!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Quando provo a connettermi ad Akatsuki mi esce "Connection failed"**  
-- Controlla di aver seguito correttamente tutti i passaggi della nostra [guida alla connessione](https://akatsuki.gg/doc/connection_guide). Se non riesci ancora a risolvere il problema, vieni sul nostro [Discord](https://akatsuki.gg/discord) e ti aiuteremo.
+- Controlla di aver seguito correttamente tutti i passaggi della nostra [guida alla connessione](/doc/connection_guide). Se non riesci ancora a risolvere il problema, vieni sul nostro [Discord](/discord) e ti aiuteremo.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **C'è un modo per visualizzare i miss con Relax?**
-- Sì! Puoi attivare la visualizzazione dei miss con Relax usando il nostro [patcher](https://akatsuki.gg/patcher).
+- Sì! Puoi attivare la visualizzazione dei miss con Relax usando il nostro [patcher](/patcher).
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Il mio problema non è in questa lista**
-- Entra nel nostro [Discord](https://akatsuki.gg/discord) e fai la tua domanda nel canale `#support` del server.
+- Entra nel nostro [Discord](/discord) e fai la tua domanda nel canale `#support` del server.

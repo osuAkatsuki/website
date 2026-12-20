@@ -1,10 +1,10 @@
 ---
 title: "비트맵 노미네이션"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # 노미네이션 절차
-현재 [공식 서버](https://osu.ppy.sh)에 올라와 있지만 노미네이션 상태가 없는 맵은 Akatsuki에서 자체 상태를 받을 수 있어요. 맵의 심사를 받고 싶은 플레이어는 [Discord](https://akatsuki.gg/discord)의 Nomination Request 카테고리에서 해당 모드 채널에 맵을 보내야 해요.
+현재 [공식 서버](https://osu.ppy.sh)에 올라와 있지만 노미네이션 상태가 없는 맵은 Akatsuki에서 자체 상태를 받을 수 있어요. 맵의 심사를 받고 싶은 플레이어는 [Discord](/discord)의 Nomination Request 카테고리에서 해당 모드 채널에 맵을 보내야 해요.
 
 - `#nomination-std`: osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!) 맵을 보낼 수 있어요.
 - `#nomination-taiko`: osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko) 맵을 보낼 수 있어요.

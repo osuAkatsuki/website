@@ -1,6 +1,6 @@
 ---
 title: "Restrizioni e ricorsi"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Cos'è una restrizione?
@@ -21,7 +21,7 @@ Prima di tutto: niente panico! Alcune restrizioni possono essere dovute a un err
 
 Tutte le richieste sulle restrizioni vengono gestite tramite la nostra email di supporto (`support@akatsuki.gg`). Qualsiasi email sullo stato della tua restrizione, così come i ricorsi, va inviata qui. **È vietato contattare i membri dello staff in qualsiasi modo, così come creare ticket nel server Discord, riguardo alla tua restrizione o al tuo ricorso: se insisti, questo può influire sull'esito del ricorso**.
 
-Che tu stia inviando un ricorso o chiedendo chiarimenti sulla tua restrizione, includi nell'email il tuo username di Akatsuki, così sappiamo chi sei. Inoltre, devi inviare tutte le email dall'indirizzo associato al tuo account Akatsuki. Se hai perso l'accesso a quell'indirizzo o al tuo account Akatsuki, risolvi prima questo problema creando un ticket su [Discord](https://akatsuki.gg/discord).
+Che tu stia inviando un ricorso o chiedendo chiarimenti sulla tua restrizione, includi nell'email il tuo username di Akatsuki, così sappiamo chi sei. Inoltre, devi inviare tutte le email dall'indirizzo associato al tuo account Akatsuki. Se hai perso l'accesso a quell'indirizzo o al tuo account Akatsuki, risolvi prima questo problema creando un ticket su [Discord](/discord).
 
 Se non sai perché hai ricevuto la restrizione, non c'è problema: spesso significa che è dovuta a un processo automatico. In questo caso, invia un'email come descritto sopra e chiedi maggiori informazioni sulla tua restrizione: se è stata applicata per errore, il problema verrà risolto il prima possibile. In caso contrario, leggi le informazioni seguenti su come vengono gestite le restrizioni non dovute a un errore.
 
@@ -43,7 +43,7 @@ Se invii un ricorso prima che il periodo di attesa sia finito, verrà sempliceme
 
 # Come faccio ricorso?
 
-Se sei qui, credi di aver ricevuto una restrizione per errore oppure il tuo periodo di attesa per il ricorso è finito. Come detto sopra, tutti i ricorsi vengono gestiti via email (`support@akatsuki.gg`). Quando invii un ricorso, la risposta può richiedere fino a una settimana. Se dopo questo tempo non hai ancora ricevuto una risposta, puoi rispondere alla tua email di ricorso e chiedere un aggiornamento. Se anche dopo ci sono altri problemi, come ultima risorsa puoi creare un ticket su [Discord](https://akatsuki.gg/discord) per sapere se il tuo ricorso è stato ricevuto, **ma non gestiremo il tuo caso nel ticket**.
+Se sei qui, credi di aver ricevuto una restrizione per errore oppure il tuo periodo di attesa per il ricorso è finito. Come detto sopra, tutti i ricorsi vengono gestiti via email (`support@akatsuki.gg`). Quando invii un ricorso, la risposta può richiedere fino a una settimana. Se dopo questo tempo non hai ancora ricevuto una risposta, puoi rispondere alla tua email di ricorso e chiedere un aggiornamento. Se anche dopo ci sono altri problemi, come ultima risorsa puoi creare un ticket su [Discord](/discord) per sapere se il tuo ricorso è stato ricevuto, **ma non gestiremo il tuo caso nel ticket**.
 
 I ricorsi esistono per farti riflettere sulle tue azioni e per convincerci che hai imparato dagli errori passati e che meriti un'altra possibilità. Per questo, ci aspettiamo che nel tuo ricorso vengano trattati i seguenti punti:
 

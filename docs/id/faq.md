@@ -1,6 +1,6 @@
 ---
 title: "FAQ"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **Aku tidak menerima email verifikasi, jadi aku tidak bisa memverifikasi akunku!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Muncul "Connection failed" saat aku mencoba connect ke Akatsuki**  
-- Pastikan kamu sudah mengikuti semua langkah di [panduan koneksi](https://akatsuki.gg/doc/connection_guide) kami dengan benar. Kalau masalahnya masih belum teratasi, datang saja ke [Discord](https://akatsuki.gg/discord) kami dan kami akan membantumu.
+- Pastikan kamu sudah mengikuti semua langkah di [panduan koneksi](/doc/connection_guide) kami dengan benar. Kalau masalahnya masih belum teratasi, datang saja ke [Discord](/discord) kami dan kami akan membantumu.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Apakah ada cara untuk menampilkan miss saat memakai Relax?**
-- Ada! Kamu bisa mengaktifkan tampilan miss di Relax dengan [patcher](https://akatsuki.gg/patcher) kami.
+- Ada! Kamu bisa mengaktifkan tampilan miss di Relax dengan [patcher](/patcher) kami.
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Masalahku tidak ada di daftar ini**
-- Gabung ke [Discord](https://akatsuki.gg/discord) kami dan ajukan pertanyaanmu di channel `#support` di server tersebut.
+- Gabung ke [Discord](/discord) kami dan ajukan pertanyaanmu di channel `#support` di server tersebut.

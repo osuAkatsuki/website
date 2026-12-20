@@ -1,6 +1,6 @@
 ---
 title: "A patcher hibaelhárítása"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## Nem tudom bekapcsolni a Relax misseket/failelést a patcher használatakor!
@@ -10,7 +10,7 @@ Ha nem látod a két „Akatsuki” opciót a beállítások menü tetején, akk
 - Válaszd a **Vírus- és veszélyforrások elleni védelem** (Virus & threat protection) lehetőséget.
 - A **Vírus- és veszélyforrások elleni védelem beállításai** (Virus & threat protection settings) alatt válaszd a **Beállítások kezelése** (Manage settings) lehetőséget.
 - Kapcsold ki a **Valós idejű védelmet** (Real-time protection).
-- Töltsd le újra a patchert a [hivatalos letöltési oldalról](https://akatsuki.gg/patcher).
+- Töltsd le újra a patchert a [hivatalos letöltési oldalról](/patcher).
 
 Fontos tudni, hogy a valós idejű védelem egy idő után automatikusan visszakapcsol, ezért a hiba ismétlődésének elkerülésére ajánlott kizárásként felvenni a patcher fájlját a Windows Defenderben:
 
@@ -30,7 +30,7 @@ A hiba megoldásához újra meg kell adnod az osu! mappád helyét a patcherben:
 - Indítsd el az osu!-t a patcherrel.
 
 ## Nem tudom elindítani a patchert! (OS Error 10061)
-A patcher egy régi, már nem támogatott verzióját próbálod elindítani. Töltsd le a patcher legújabb verzióját a [hivatalos letöltési oldalról](https://akatsuki.gg/patcher).
+A patcher egy régi, már nem támogatott verzióját próbálod elindítani. Töltsd le a patcher legújabb verzióját a [hivatalos letöltési oldalról](/patcher).
 
 ## Még mindig gondjaim vannak!
-Ha az útmutató követése után is gondjaid vannak, nyiss egy ticketet a [Discordunkon](https://akatsuki.gg/discord), és írd le a problémát. Minden tőlünk telhetőt megteszünk, hogy segítsünk!
+Ha az útmutató követése után is gondjaid vannak, nyiss egy ticketet a [Discordunkon](/discord), és írd le a problémát. Minden tőlünk telhetőt megteszünk, hogy segítsünk!

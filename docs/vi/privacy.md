@@ -1,13 +1,13 @@
 ---
 title: "Chính sách quyền riêng tư"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Cập nhật lần cuối: 19 tháng 12, 2026_
 
 Trang này giải thích Akatsuki thu thập những thông tin gì, chúng mình dùng chúng vào việc gì và còn ai khác nhận được chúng. Nội dung ở đây áp dụng cho trang web, máy chủ game, các máy chủ Discord và những phần mềm mà chúng mình cung cấp.
 
-Nếu bạn có câu hỏi hoặc yêu cầu, hãy viết thư đến support@akatsuki.gg hoặc mở ticket trên [máy chủ Discord](https://akatsuki.gg/discord) của chúng mình.
+Nếu bạn có câu hỏi hoặc yêu cầu, hãy viết thư đến support@akatsuki.gg hoặc mở ticket trên [máy chủ Discord](/discord) của chúng mình.
 
 # Chúng mình thu thập những gì
 
@@ -26,7 +26,7 @@ Nếu bạn có câu hỏi hoặc yêu cầu, hãy viết thư đến support@ak
 # Chúng mình dùng thông tin vào việc gì
 
 - Để vận hành game, trang web, bảng xếp hạng và hồ sơ.
-- Để phát hiện gian lận, việc dùng nhiều tài khoản và các hành vi vi phạm luật khác. Chúng mình không giải thích cách làm, vì như vậy sẽ giúp người ta lách qua. Một số lệnh hạn chế được áp dụng tự động, và bạn có thể [kháng cáo](https://akatsuki.gg/doc/restrictions_appeals).
+- Để phát hiện gian lận, việc dùng nhiều tài khoản và các hành vi vi phạm luật khác. Chúng mình không giải thích cách làm, vì như vậy sẽ giúp người ta lách qua. Một số lệnh hạn chế được áp dụng tự động, và bạn có thể [kháng cáo](/doc/restrictions_appeals).
 - Để trả lời bạn và gửi những email bạn cần, chẳng hạn như email đặt lại mật khẩu.
 - Để giữ an toàn cho các dịch vụ của chúng mình, khắc phục sự cố và giúp Akatsuki tốt hơn.
 
@@ -64,7 +64,7 @@ Chúng mình lưu giữ hầu hết thông tin cho đến khi bạn yêu cầu x
 
 # Lựa chọn của bạn
 
-Bạn có thể thay đổi phần lớn thông tin của mình trong phần cài đặt và [tải về một bản sao](https://akatsuki.gg/settings/data). Bản tải về cũng cho biết những gì không có trong đó. Bạn cũng có thể yêu cầu chúng mình cung cấp phần còn lại, hoặc chỉnh sửa hay xóa thông tin của bạn. Chúng mình có thể yêu cầu bạn chứng minh rằng tài khoản đó là của bạn.
+Bạn có thể thay đổi phần lớn thông tin của mình trong phần cài đặt và [tải về một bản sao](/settings/data). Bản tải về cũng cho biết những gì không có trong đó. Bạn cũng có thể yêu cầu chúng mình cung cấp phần còn lại, hoặc chỉnh sửa hay xóa thông tin của bạn. Chúng mình có thể yêu cầu bạn chứng minh rằng tài khoản đó là của bạn.
 
 Khi xóa một tài khoản, chúng mình gỡ khỏi đó những gì giúp nhận dạng bạn, chẳng hạn như tên người dùng, địa chỉ email, địa chỉ IP, avatar và các tài khoản đã liên kết. Chúng mình cũng xóa những tin nhắn chat bạn đã gửi. Điểm số và số liệu thống kê vẫn được giữ lại, nhưng không kèm tên bạn. Một số thứ không được xóa tự động, chẳng hạn như replay, bình luận, ảnh chụp màn hình và nhật ký kỹ thuật về điểm số của bạn, nên hãy cho chúng mình biết nếu bạn muốn xóa cả những thứ đó.
 

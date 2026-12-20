@@ -1,10 +1,10 @@
 ---
 title: "Đề cử beatmap"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # Quy trình đề cử
-Những map đã được đăng trên [máy chủ chính thức](https://osu.ppy.sh) nhưng chưa có trạng thái đề cử nào có thể được nhận trạng thái riêng trên Akatsuki. Nếu muốn một map được đưa vào quy trình đánh giá, người chơi phải gửi map đó vào kênh của chế độ chơi tương ứng, trong danh mục Nomination Request trên [Discord](https://akatsuki.gg/discord):
+Những map đã được đăng trên [máy chủ chính thức](https://osu.ppy.sh) nhưng chưa có trạng thái đề cử nào có thể được nhận trạng thái riêng trên Akatsuki. Nếu muốn một map được đưa vào quy trình đánh giá, người chơi phải gửi map đó vào kênh của chế độ chơi tương ứng, trong danh mục Nomination Request trên [Discord](/discord):
 
 - `#nomination-std`: Dành cho map osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!);
 - `#nomination-taiko`: Dành cho map osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko);

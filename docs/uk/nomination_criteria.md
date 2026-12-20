@@ -1,10 +1,10 @@
 ---
 title: "Номінація мап"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # Процес номінації
-Мапи, які зараз завантажено на [офіційний сервер](https://osu.ppy.sh), але які не мають жодного статусу номінації, можуть отримати власний статус на Akatsuki. Якщо гравець хоче, щоб мапу оцінили, він має надіслати її в канал відповідного режиму в категорії Nomination Request на [Discord](https://akatsuki.gg/discord):
+Мапи, які зараз завантажено на [офіційний сервер](https://osu.ppy.sh), але які не мають жодного статусу номінації, можуть отримати власний статус на Akatsuki. Якщо гравець хоче, щоб мапу оцінили, він має надіслати її в канал відповідного режиму в категорії Nomination Request на [Discord](/discord):
 
 - `#nomination-std`: для мап osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!);
 - `#nomination-taiko`: для мап osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko);

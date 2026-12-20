@@ -1,6 +1,6 @@
 ---
 title: "Solución de problemas del patcher"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## ¡No puedo activar los misses ni los fallos con Relax al usar el patcher!
@@ -10,7 +10,7 @@ Si no ves las dos opciones de "Akatsuki" en la parte superior del menú de opcio
 - Selecciona **Protección contra virus y amenazas**.
 - En **Configuración de protección contra virus y amenazas**, selecciona **Administrar la configuración**.
 - Desactiva la **Protección en tiempo real**.
-- Vuelve a descargar el patcher desde la [página de descarga oficial](https://akatsuki.gg/patcher).
+- Vuelve a descargar el patcher desde la [página de descarga oficial](/patcher).
 
 Ten en cuenta que la protección en tiempo real se volverá a activar automáticamente al cabo de un tiempo, así que, para evitar que el problema se repita, te recomendamos excluir el archivo del patcher de Windows Defender:
 
@@ -30,7 +30,7 @@ Para solucionar este problema, tienes que volver a indicar la ubicación de tu c
 - Inicia osu! con el patcher.
 
 ## ¡No puedo iniciar el patcher! (OS Error 10061)
-Estás intentando iniciar una versión antigua del patcher que ya no es compatible. Descarga la última versión del patcher desde la [página de descarga oficial](https://akatsuki.gg/patcher).
+Estás intentando iniciar una versión antigua del patcher que ya no es compatible. Descarga la última versión del patcher desde la [página de descarga oficial](/patcher).
 
 ## ¡Sigo teniendo problemas!
-Si sigues teniendo problemas después de seguir esta guía, abre un ticket en nuestro [Discord](https://akatsuki.gg/discord) y describe el problema. ¡Haremos todo lo posible por ayudarte!
+Si sigues teniendo problemas después de seguir esta guía, abre un ticket en nuestro [Discord](/discord) y describe el problema. ¡Haremos todo lo posible por ayudarte!

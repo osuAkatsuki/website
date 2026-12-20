@@ -1,6 +1,6 @@
 ---
 title: "よくある質問"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **認証メールが届かなくて、アカウントを認証できない！**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Akatsukiに接続しようとすると「Connection failed」と表示される**  
-- [接続ガイド](https://akatsuki.gg/doc/connection_guide)の手順をすべて正しく行ったか確認してください。それでも解決しないときは、[Discord](https://akatsuki.gg/discord)に来てくれればお手伝いします。
+- [接続ガイド](/doc/connection_guide)の手順をすべて正しく行ったか確認してください。それでも解決しないときは、[Discord](/discord)に来てくれればお手伝いします。
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Relaxでミスを表示する方法はある？**
-- あります！Akatsukiの[patcher](https://akatsuki.gg/patcher)を使えば、Relaxでもミスを表示できます。
+- あります！Akatsukiの[patcher](/patcher)を使えば、Relaxでもミスを表示できます。
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **自分の問題がここに載っていない**
-- Akatsukiの[Discord](https://akatsuki.gg/discord)に参加して、サーバーの`#support`チャンネルで質問してください。
+- Akatsukiの[Discord](/discord)に参加して、サーバーの`#support`チャンネルで質問してください。

@@ -1,6 +1,6 @@
 ---
 title: "Soalan Lazim"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **Saya tak terima e-mel pengesahan, jadi saya tak boleh sahkan akaun saya!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Saya dapat mesej "Connection failed" apabila cuba menyambung ke Akatsuki**  
-- Pastikan anda telah mengikut semua langkah dalam [panduan sambungan](https://akatsuki.gg/doc/connection_guide) kami dengan betul. Kalau masalah ini masih tak dapat diselesaikan, datanglah ke [Discord](https://akatsuki.gg/discord) kami dan kami akan bantu anda.
+- Pastikan anda telah mengikut semua langkah dalam [panduan sambungan](/doc/connection_guide) kami dengan betul. Kalau masalah ini masih tak dapat diselesaikan, datanglah ke [Discord](/discord) kami dan kami akan bantu anda.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Ada cara untuk memaparkan miss pada Relax?**
-- Ada! Anda boleh menghidupkan paparan miss pada Relax dengan [patcher](https://akatsuki.gg/patcher) kami.
+- Ada! Anda boleh menghidupkan paparan miss pada Relax dengan [patcher](/patcher) kami.
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Masalah saya tiada dalam senarai ini**
-- Sertai [Discord](https://akatsuki.gg/discord) kami dan tanya soalan anda di channel `#support` dalam server tersebut.
+- Sertai [Discord](/discord) kami dan tanya soalan anda di channel `#support` dalam server tersebut.

@@ -1,6 +1,6 @@
 ---
 title: "Penyelesaian Masalah Patcher"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## Saya tak boleh hidupkan miss/fail untuk Relax semasa menggunakan patcher!
@@ -10,7 +10,7 @@ Kalau anda tak nampak dua pilihan "Akatsuki" di bahagian atas menu pilihan, maks
 - Pilih **Perlindungan virus & ancaman (Virus & threat protection)**.
 - Di bawah **Tetapan perlindungan virus & ancaman (Virus & threat protection settings)**, pilih **Urus tetapan (Manage settings)**.
 - Matikan **Perlindungan masa nyata (Real-time protection)**.
-- Muat turun semula patcher dari [halaman muat turun rasmi](https://akatsuki.gg/patcher).
+- Muat turun semula patcher dari [halaman muat turun rasmi](/patcher).
 
 Perlu diingat bahawa perlindungan masa nyata akan dihidupkan semula secara automatik selepas beberapa lama. Jadi, untuk mengelakkan masalah ini berulang, anda disyorkan supaya mengecualikan fail patcher daripada Windows Defender:
 
@@ -30,7 +30,7 @@ Untuk menyelesaikan masalah ini, anda mesti menetapkan semula lokasi folder osu!
 - Lancarkan osu! menggunakan patcher.
 
 ## Saya tak boleh lancarkan patcher! (OS Error 10061)
-Anda cuba melancarkan versi lama patcher yang tidak lagi disokong. Sila muat turun versi terkini patcher dari [halaman muat turun rasmi](https://akatsuki.gg/patcher).
+Anda cuba melancarkan versi lama patcher yang tidak lagi disokong. Sila muat turun versi terkini patcher dari [halaman muat turun rasmi](/patcher).
 
 ## Saya masih menghadapi masalah!
-Kalau anda masih menghadapi masalah selepas mengikuti panduan ini, sila buka tiket di [Discord](https://akatsuki.gg/discord) kami dan terangkan masalah itu. Kami akan cuba sedaya upaya untuk membantu!
+Kalau anda masih menghadapi masalah selepas mengikuti panduan ini, sila buka tiket di [Discord](/discord) kami dan terangkan masalah itu. Kami akan cuba sedaya upaya untuk membantu!

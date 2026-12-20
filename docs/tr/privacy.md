@@ -1,13 +1,13 @@
 ---
 title: "Gizlilik Politikası"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Son güncelleme: 19 Aralık 2026_
 
 Bu sayfa, Akatsuki'nin hangi bilgileri topladığını, bunları ne için kullandığımızı ve başka kimlerle paylaşıldığını açıklar. Web sitemizi, oyun sunucumuzu, Discord sunucularımızı ve sunduğumuz yazılımları kapsar.
 
-Bir sorun veya talebin varsa support@akatsuki.gg adresine yaz ya da [Discord sunucumuzda](https://akatsuki.gg/discord) bir ticket aç.
+Bir sorun veya talebin varsa support@akatsuki.gg adresine yaz ya da [Discord sunucumuzda](/discord) bir ticket aç.
 
 # Topladığımız bilgiler
 
@@ -26,7 +26,7 @@ Bir sorun veya talebin varsa support@akatsuki.gg adresine yaz ya da [Discord sun
 # Bunları ne için kullanıyoruz
 
 - Oyunu, web sitesini, sıralamaları ve profilleri çalıştırmak için.
-- Hileleri, birden fazla hesap açanları ve diğer kural ihlallerini bulmak için. Bunu nasıl yaptığımızı açıklamıyoruz, çünkü bu, insanların önlemlerimizi aşmasına yardımcı olur. Bazı kısıtlamalar otomatiktir ve [bunlara itiraz edebilirsin](https://akatsuki.gg/doc/restrictions_appeals).
+- Hileleri, birden fazla hesap açanları ve diğer kural ihlallerini bulmak için. Bunu nasıl yaptığımızı açıklamıyoruz, çünkü bu, insanların önlemlerimizi aşmasına yardımcı olur. Bazı kısıtlamalar otomatiktir ve [bunlara itiraz edebilirsin](/doc/restrictions_appeals).
 - Sana cevap vermek ve şifre sıfırlama gibi ihtiyaç duyduğun e-postaları göndermek için.
 - Hizmetlerimizi güvende tutmak, sorunları gidermek ve Akatsuki'yi daha iyi hâle getirmek için.
 
@@ -64,7 +64,7 @@ Bu araçların arkasındaki şirketlerin, modellerini senin bilgilerinle eğitme
 
 # Seçeneklerin
 
-Bilgilerinin çoğunu ayarlarından değiştirebilir ve [bir kopyasını indirebilirsin](https://akatsuki.gg/settings/data). İndirdiğin kopyada nelerin yer almadığı da yazar. Ayrıca bizden geri kalanını isteyebilir ya da bilgilerini düzeltmemizi veya silmemizi talep edebilirsin. Hesabın sana ait olduğunu göstermeni isteyebiliriz.
+Bilgilerinin çoğunu ayarlarından değiştirebilir ve [bir kopyasını indirebilirsin](/settings/data). İndirdiğin kopyada nelerin yer almadığı da yazar. Ayrıca bizden geri kalanını isteyebilir ya da bilgilerini düzeltmemizi veya silmemizi talep edebilirsin. Hesabın sana ait olduğunu göstermeni isteyebiliriz.
 
 Bir hesabı sildiğimizde kullanıcı adın, e-posta adresin, IP adreslerin, avatarın ve bağlı hesapların gibi seni tanımlayan bilgileri hesaptan kaldırırız. Gönderdiğin sohbet mesajlarını da sileriz. Skorlar ve istatistikler, adın olmadan kalır. Replay'ler, yorumlar, ekran görüntüleri ve skorlarının teknik kayıtları gibi bazı şeyler otomatik olarak kaldırılmaz; bunların da silinmesini istiyorsan bize söyle.
 

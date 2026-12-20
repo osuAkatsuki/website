@@ -1,10 +1,10 @@
 ---
 title: "Beatmapnominatie"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # Nominatieproces
-Maps die op de [officiële server](https://osu.ppy.sh) staan maar nog geen nominatiestatus hebben, kunnen op Akatsuki een eigen status krijgen. Wil je als speler een map laten beoordelen, dan moet je die insturen in het kanaal van de juiste modus, in de categorie Nomination Request op [Discord](https://akatsuki.gg/discord):
+Maps die op de [officiële server](https://osu.ppy.sh) staan maar nog geen nominatiestatus hebben, kunnen op Akatsuki een eigen status krijgen. Wil je als speler een map laten beoordelen, dan moet je die insturen in het kanaal van de juiste modus, in de categorie Nomination Request op [Discord](/discord):
 
 - `#nomination-std`: beschikbaar voor osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!)-maps;
 - `#nomination-taiko`: beschikbaar voor osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko)-maps;

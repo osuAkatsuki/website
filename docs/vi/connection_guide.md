@@ -1,15 +1,15 @@
 ---
 title: "Cách kết nối"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Cách kết nối tới Akatsuki: Patcher
 
-- Tải Akatsuki Patcher [tại đây](https://akatsuki.gg/patcher).
+- Tải Akatsuki Patcher [tại đây](/patcher).
 - Chạy Akatsuki Patcher.
 - Chúc bạn chơi osu! vui vẻ trên Akatsuki!
 
-Patcher sẽ gửi cho chúng mình một số thông tin kỹ thuật, như được mô tả trong [chính sách quyền riêng tư](https://akatsuki.gg/doc/privacy).
+Patcher sẽ gửi cho chúng mình một số thông tin kỹ thuật, như được mô tả trong [chính sách quyền riêng tư](/doc/privacy).
 
 ## Cách kết nối tới Akatsuki: Shortcut trên Windows
 
@@ -54,4 +54,4 @@ Bạn nên có ít nhất 2 shortcut: một cho [máy chủ chính thức](https
 
 ## Khắc phục sự cố:
 
-- Nếu gặp vấn đề gì, bạn cứ thoải mái liên hệ với chúng mình qua [Discord](https://akatsuki.gg/discord) nhé!
+- Nếu gặp vấn đề gì, bạn cứ thoải mái liên hệ với chúng mình qua [Discord](/discord) nhé!

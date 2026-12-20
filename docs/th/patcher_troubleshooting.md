@@ -1,6 +1,6 @@
 ---
 title: "แก้ปัญหา Patcher"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## เปิด relax misses/relax failing ตอนใช้ patcher ไม่ได้!
@@ -10,7 +10,7 @@ reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
 - เลือก **การป้องกันไวรัสและภัยคุกคาม (Virus & threat protection)**
 - ที่หัวข้อ **การตั้งค่าการป้องกันไวรัสและภัยคุกคาม (Virus & threat protection settings)** ให้เลือก **จัดการการตั้งค่า (Manage settings)**
 - ปิด **การป้องกันแบบเรียลไทม์ (Real-time protection)**
-- ดาวน์โหลด patcher ใหม่อีกครั้งจาก[หน้าดาวน์โหลดทางการ](https://akatsuki.gg/patcher)
+- ดาวน์โหลด patcher ใหม่อีกครั้งจาก[หน้าดาวน์โหลดทางการ](/patcher)
 
 การป้องกันแบบเรียลไทม์จะกลับมาเปิดเองเมื่อผ่านไปสักพัก เพื่อไม่ให้เกิดปัญหานี้ซ้ำอีก เราแนะนำให้ตั้งค่า Windows Defender ให้ยกเว้นไฟล์ patcher ไว้ด้วย:
 
@@ -30,7 +30,7 @@ reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
 - เปิด osu! ผ่าน patcher
 
 ## เปิด patcher ไม่ได้! (OS Error 10061)
-คุณกำลังเปิด patcher เวอร์ชันเก่าที่ไม่รองรับแล้ว ให้ดาวน์โหลด patcher เวอร์ชันล่าสุดจาก[หน้าดาวน์โหลดทางการ](https://akatsuki.gg/patcher)
+คุณกำลังเปิด patcher เวอร์ชันเก่าที่ไม่รองรับแล้ว ให้ดาวน์โหลด patcher เวอร์ชันล่าสุดจาก[หน้าดาวน์โหลดทางการ](/patcher)
 
 ## ยังมีปัญหาอยู่!
-ถ้าทำตามคู่มือนี้แล้วยังมีปัญหาอยู่ เปิด ticket ใน [Discord](https://akatsuki.gg/discord) ของเราแล้วอธิบายปัญหามาได้เลย เราจะช่วยอย่างเต็มที่!
+ถ้าทำตามคู่มือนี้แล้วยังมีปัญหาอยู่ เปิด ticket ใน [Discord](/discord) ของเราแล้วอธิบายปัญหามาได้เลย เราจะช่วยอย่างเต็มที่!

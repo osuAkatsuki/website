@@ -1,15 +1,15 @@
 ---
 title: "Så ansluter du"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Så ansluter du till Akatsuki: Patcher
 
-- Ladda ner Akatsuki Patcher, som du hittar [här](https://akatsuki.gg/patcher).
+- Ladda ner Akatsuki Patcher, som du hittar [här](/patcher).
 - Kör Akatsuki Patcher.
 - Ha så kul med osu! på Akatsuki!
 
-Patchern skickar teknisk information till oss, enligt beskrivningen i vår [integritetspolicy](https://akatsuki.gg/doc/privacy).
+Patchern skickar teknisk information till oss, enligt beskrivningen i vår [integritetspolicy](/doc/privacy).
 
 ## Så ansluter du till Akatsuki: Genväg i Windows
 
@@ -54,4 +54,4 @@ Vi rekommenderar att du har minst två genvägar: en för den [officiella server
 
 ## Felsökning:
 
-- Om du får problem är du välkommen att kontakta oss på vår [Discord](https://akatsuki.gg/discord)!
+- Om du får problem är du välkommen att kontakta oss på vår [Discord](/discord)!

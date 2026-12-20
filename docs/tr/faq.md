@@ -1,6 +1,6 @@
 ---
 title: "SSS"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **Doğrulama e-postası gelmedi, hesabımı doğrulayamıyorum!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Akatsuki'ye bağlanmaya çalışınca "Connection failed" hatası alıyorum**  
-- [Bağlantı rehberimizdeki](https://akatsuki.gg/doc/connection_guide) tüm adımları doğru uyguladığından emin ol. Sorunu hâlâ çözemediysen [Discord](https://akatsuki.gg/discord) sunucumuza gel, sana yardımcı olalım.
+- [Bağlantı rehberimizdeki](/doc/connection_guide) tüm adımları doğru uyguladığından emin ol. Sorunu hâlâ çözemediysen [Discord](/discord) sunucumuza gel, sana yardımcı olalım.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Relax'ta miss'leri görmenin bir yolu var mı?**
-- Evet! [Patcher'ımızı](https://akatsuki.gg/patcher) kullanarak Relax'ta miss'lerin gösterilmesini sağlayabilirsin.
+- Evet! [Patcher'ımızı](/patcher) kullanarak Relax'ta miss'lerin gösterilmesini sağlayabilirsin.
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Benim sorunum burada yok**
-- [Discord](https://akatsuki.gg/discord) sunucumuza katıl ve sorunu `#support` kanalında sor.
+- [Discord](/discord) sunucumuza katıl ve sorunu `#support` kanalında sor.

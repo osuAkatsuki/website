@@ -1,10 +1,10 @@
 ---
 title: "Номинация карт"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # Процесс номинации
-Карты, которые загружены на [официальный сервер](https://osu.ppy.sh), но не имеют там статуса номинации, могут получить отдельный статус на Akatsuki. Если игрок хочет, чтобы карту оценили, он должен отправить её в канал соответствующего режима в категории Nomination Request в [Discord](https://akatsuki.gg/discord):
+Карты, которые загружены на [официальный сервер](https://osu.ppy.sh), но не имеют там статуса номинации, могут получить отдельный статус на Akatsuki. Если игрок хочет, чтобы карту оценили, он должен отправить её в канал соответствующего режима в категории Nomination Request в [Discord](/discord):
 
 - `#nomination-std`: для карт osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!);
 - `#nomination-taiko`: для карт osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko);

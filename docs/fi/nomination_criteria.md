@@ -1,10 +1,10 @@
 ---
 title: "Beatmapien nominointi"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # Nominointiprosessi
-Mapit, jotka on lähetetty [viralliselle palvelimelle](https://osu.ppy.sh) mutta joilla ei ole siellä mitään nominointitilaa, voivat saada Akatsukissa oman tilan. Jos pelaaja haluaa, että mappi arvioidaan, hänen täytyy lähettää se oman pelimuotonsa kanavalle [Discordin](https://akatsuki.gg/discord) Nomination Request -kategoriassa:
+Mapit, jotka on lähetetty [viralliselle palvelimelle](https://osu.ppy.sh) mutta joilla ei ole siellä mitään nominointitilaa, voivat saada Akatsukissa oman tilan. Jos pelaaja haluaa, että mappi arvioidaan, hänen täytyy lähettää se oman pelimuotonsa kanavalle [Discordin](/discord) Nomination Request -kategoriassa:
 
 - `#nomination-std`: osu!-pelimuodon ([standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!)) mapeille;
 - `#nomination-taiko`: osu!-pelin [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko)-mapeille;

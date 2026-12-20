@@ -1,13 +1,13 @@
 ---
 title: "Adatvédelmi szabályzat"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Utoljára frissítve: 2026. december 19._
 
 Ez az oldal elmagyarázza, milyen adatokat gyűjt az Akatsuki, mire használjuk őket, és ki más kapja meg őket. A weboldalunkra, a játékszerverünkre, a Discord-szervereinkre és az általunk kínált szoftverekre vonatkozik.
 
-Ha kérdésed vagy kérésed van, írj a support@akatsuki.gg címre, vagy nyiss egy ticketet a [Discord-szerverünkön](https://akatsuki.gg/discord).
+Ha kérdésed vagy kérésed van, írj a support@akatsuki.gg címre, vagy nyiss egy ticketet a [Discord-szerverünkön](/discord).
 
 # Milyen adatokat gyűjtünk
 
@@ -26,7 +26,7 @@ Ha kérdésed vagy kérésed van, írj a support@akatsuki.gg címre, vagy nyiss 
 # Mire használjuk őket
 
 - A játék, a weboldal, a ranglisták és a profilok működtetésére.
-- A csalások, a multiaccountok és más szabályszegések felderítésére. Azt nem magyarázzuk el, hogyan, mert az segítene kijátszani. Egyes korlátozások automatikusak, és [fellebbezhetsz ellenük](https://akatsuki.gg/doc/restrictions_appeals).
+- A csalások, a multiaccountok és más szabályszegések felderítésére. Azt nem magyarázzuk el, hogyan, mert az segítene kijátszani. Egyes korlátozások automatikusak, és [fellebbezhetsz ellenük](/doc/restrictions_appeals).
 - Arra, hogy válaszoljunk neked, és elküldjük a számodra szükséges e-maileket, például új jelszó beállításához.
 - Arra, hogy biztonságban tartsuk a szolgáltatásainkat, kijavítsuk a hibákat, és jobbá tegyük az Akatsukit.
 
@@ -64,7 +64,7 @@ A legtöbb adatot addig őrizzük meg, amíg nem kéred a törlésüket, akkor i
 
 # A lehetőségeid
 
-Az adataid nagy részét módosíthatod a beállításaidban, és [letöltheted a másolatukat](https://akatsuki.gg/settings/data). A letöltésben az is szerepel, hogy mi nincs benne. A többit is elkérheted tőlünk, illetve kérheted az adataid javítását vagy törlését. Előfordulhat, hogy megkérünk, igazold, hogy a fiók a tiéd.
+Az adataid nagy részét módosíthatod a beállításaidban, és [letöltheted a másolatukat](/settings/data). A letöltésben az is szerepel, hogy mi nincs benne. A többit is elkérheted tőlünk, illetve kérheted az adataid javítását vagy törlését. Előfordulhat, hogy megkérünk, igazold, hogy a fiók a tiéd.
 
 Amikor törlünk egy fiókot, eltávolítjuk belőle mindazt, ami azonosít téged, például a felhasználónevedet, az e-mail-címedet, az IP-címeidet, az avatarodat és az összekapcsolt fiókjaidat. Az általad küldött chatüzeneteket is töröljük. A pontszámok és a statisztikák megmaradnak, a neved nélkül. Néhány dolog nem törlődik automatikusan, például a replayek, a hozzászólások, a képernyőképek és a pontszámaid technikai naplói, ezért szólj, ha ezeket is töröltetni szeretnéd.
 

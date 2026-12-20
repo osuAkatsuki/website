@@ -1,15 +1,15 @@
 ---
 title: "如何连接"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## 如何连接到 Akatsuki:补丁程序
 
-- 下载 Akatsuki 补丁程序,可以在[这里](https://akatsuki.gg/patcher)找到。
+- 下载 Akatsuki 补丁程序,可以在[这里](/patcher)找到。
 - 运行 Akatsuki 补丁程序。
 - 尽情在 Akatsuki 上玩 osu! 吧!
 
-补丁程序会向我们发送技术信息,详见我们的[隐私政策](https://akatsuki.gg/doc/privacy)。
+补丁程序会向我们发送技术信息,详见我们的[隐私政策](/doc/privacy)。
 
 ## 如何连接到 Akatsuki:Windows 快捷方式
 
@@ -54,4 +54,4 @@ reference_version: 97d1b88975a17b794a7e547469227598
 
 ## 疑难解答:
 
-- 如果遇到任何问题,欢迎通过我们的 [Discord](https://akatsuki.gg/discord) 联系我们!
+- 如果遇到任何问题,欢迎通过我们的 [Discord](/discord) 联系我们!

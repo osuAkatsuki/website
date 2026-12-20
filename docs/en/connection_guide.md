@@ -5,11 +5,11 @@ old_id: 1
 
 ## How to Connect to Akatsuki: Patcher
 
-- Download the Akatsuki Patcher, it can be found [here](https://akatsuki.gg/patcher).
+- Download the Akatsuki Patcher, it can be found [here](/patcher).
 - Run the Akatsuki Patcher.
 - Enjoy playing osu! on Akatsuki!
 
-The patcher sends us technical information, as described in our [privacy policy](https://akatsuki.gg/doc/privacy).
+The patcher sends us technical information, as described in our [privacy policy](/doc/privacy).
 
 ## How to Connect to Akatsuki: Windows Shortcut
 
@@ -54,4 +54,4 @@ It is recommended to maintain at least two shortcuts: one for the [official serv
 
 ## Troubleshooting:
 
-- If you have any issues, feel free to contact us through our [Discord](https://akatsuki.gg/discord)!
+- If you have any issues, feel free to contact us through our [Discord](/discord)!

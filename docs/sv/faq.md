@@ -1,6 +1,6 @@
 ---
 title: "Vanliga frågor"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **Jag har inte fått verifieringsmejlet, så jag kan inte verifiera mitt konto!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Jag får "Connection failed" när jag försöker ansluta till Akatsuki**  
-- Kontrollera att du har följt alla steg i vår [anslutningsguide](https://akatsuki.gg/doc/connection_guide) rätt. Om du ändå inte lyckas lösa problemet kan du komma till vår [Discord](https://akatsuki.gg/discord), så hjälper vi dig.
+- Kontrollera att du har följt alla steg i vår [anslutningsguide](/doc/connection_guide) rätt. Om du ändå inte lyckas lösa problemet kan du komma till vår [Discord](/discord), så hjälper vi dig.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Går det att visa missar på Relax?**
-- Ja! Du kan aktivera visning av missar på Relax med vår [patcher](https://akatsuki.gg/patcher).
+- Ja! Du kan aktivera visning av missar på Relax med vår [patcher](/patcher).
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Mitt problem finns inte med här**
-- Gå med i vår [Discord](https://akatsuki.gg/discord) och ställ din fråga i serverns kanal `#support`.
+- Gå med i vår [Discord](/discord) och ställ din fråga i serverns kanal `#support`.

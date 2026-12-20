@@ -1,10 +1,10 @@
 ---
 title: "谱面提名"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # 提名流程
-已经提交到[官方服务器](https://osu.ppy.sh)但还没有任何提名状态的谱面,可以在 Akatsuki 上获得自定义状态。如果玩家想让某张谱面进入评审流程,必须在 [Discord](https://akatsuki.gg/discord) 的提名申请(Nomination Request)类别中,把谱面发送到对应模式的频道:
+已经提交到[官方服务器](https://osu.ppy.sh)但还没有任何提名状态的谱面,可以在 Akatsuki 上获得自定义状态。如果玩家想让某张谱面进入评审流程,必须在 [Discord](/discord) 的提名申请(Nomination Request)类别中,把谱面发送到对应模式的频道:
 
 - `#nomination-std`:用于 osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!) 谱面;
 - `#nomination-taiko`:用于 osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko) 谱面;

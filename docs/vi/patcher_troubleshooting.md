@@ -1,6 +1,6 @@
 ---
 title: "Khắc phục sự cố patcher"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## Mình không bật được miss/fail cho Relax khi dùng patcher!
@@ -10,7 +10,7 @@ Nếu bạn không thấy hai mục "Akatsuki" ở đầu menu tùy chọn, ngh�
 - Chọn **Bảo vệ khỏi vi-rút và mối đe dọa (Virus & threat protection)**.
 - Trong phần **Cài đặt bảo vệ khỏi vi-rút và mối đe dọa (Virus & threat protection settings)**, chọn **Quản lý cài đặt (Manage settings)**.
 - Tắt **Bảo vệ theo thời gian thực (Real-time protection)**.
-- Tải lại patcher từ [trang tải chính thức](https://akatsuki.gg/patcher).
+- Tải lại patcher từ [trang tải chính thức](/patcher).
 
 Lưu ý là tính năng bảo vệ theo thời gian thực sẽ tự động bật lại sau một thời gian. Vì vậy, để lỗi này không tái diễn, bạn nên thêm tệp patcher vào danh sách loại trừ của Windows Defender:
 
@@ -30,7 +30,7 @@ Lưu ý là tính năng bảo vệ theo thời gian thực sẽ tự động b�
 - Khởi chạy osu! bằng patcher.
 
 ## Mình không mở được patcher! (OS Error 10061)
-Bạn đang mở một phiên bản patcher cũ không còn được hỗ trợ. Hãy tải phiên bản patcher mới nhất từ [trang tải chính thức](https://akatsuki.gg/patcher).
+Bạn đang mở một phiên bản patcher cũ không còn được hỗ trợ. Hãy tải phiên bản patcher mới nhất từ [trang tải chính thức](/patcher).
 
 ## Mình vẫn gặp lỗi!
-Nếu đã làm theo hướng dẫn này mà vẫn gặp lỗi, bạn hãy mở ticket trong [Discord](https://akatsuki.gg/discord) của chúng mình và mô tả lỗi đang gặp. Chúng mình sẽ cố gắng hết sức để giúp bạn!
+Nếu đã làm theo hướng dẫn này mà vẫn gặp lỗi, bạn hãy mở ticket trong [Discord](/discord) của chúng mình và mô tả lỗi đang gặp. Chúng mình sẽ cố gắng hết sức để giúp bạn!

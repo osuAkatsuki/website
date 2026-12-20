@@ -1,6 +1,6 @@
 ---
 title: "补丁程序疑难解答"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## 使用补丁程序时,无法启用 Relax 的 Miss 显示/失败功能!
@@ -10,7 +10,7 @@ reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
 - 选择**病毒和威胁防护**。
 - 在**“病毒和威胁防护”设置**下,选择**管理设置**。
 - 关闭**实时保护**。
-- 从[官方下载页面](https://akatsuki.gg/patcher)重新下载补丁程序。
+- 从[官方下载页面](/patcher)重新下载补丁程序。
 
 请注意,实时保护会在一段时间后自动重新开启。为了避免问题再次出现,建议在 Windows Defender 中将补丁程序文件添加为排除项:
 
@@ -30,7 +30,7 @@ reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
 - 使用补丁程序启动 osu!。
 
 ## 补丁程序无法启动!(OS Error 10061)
-你正在尝试启动的是旧版补丁程序,该版本已不再受支持。请从[官方下载页面](https://akatsuki.gg/patcher)下载最新版本的补丁程序。
+你正在尝试启动的是旧版补丁程序,该版本已不再受支持。请从[官方下载页面](/patcher)下载最新版本的补丁程序。
 
 ## 我还是有问题!
-如果按照本指南操作后仍有问题,请在我们的 [Discord](https://akatsuki.gg/discord) 中开一个工单(ticket)并描述你遇到的问题。我们会尽力帮助你!
+如果按照本指南操作后仍有问题,请在我们的 [Discord](/discord) 中开一个工单(ticket)并描述你遇到的问题。我们会尽力帮助你!

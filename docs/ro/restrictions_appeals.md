@@ -1,6 +1,6 @@
 ---
 title: "Restricții și contestații"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Ce este o restricție?
@@ -21,7 +21,7 @@ Când contul tău este restricționat, următoarele funcții sunt dezactivate sa
 
 Toate întrebările legate de restricții sunt tratate prin adresa noastră de email pentru suport (`support@akatsuki.gg`). Orice email despre starea restricției tale, precum și contestațiile, trebuie trimise aici. **Este interzis să contactezi membri ai echipei, sub orice formă, sau să creezi tichete pe serverul de Discord în legătură cu restricția/contestația ta, iar dacă insiști, asta îți poate afecta contestația**.
 
-Indiferent dacă trimiți o contestație sau ceri lămuriri despre restricția ta, te rugăm să incluzi în email numele tău de utilizator de pe Akatsuki, ca să știm cine ești. În plus, va trebui să trimiți toate emailurile de pe adresa de email asociată contului tău Akatsuki. Dacă ai pierdut accesul la acea adresă sau la contul tău Akatsuki, te rugăm să rezolvi mai întâi problema asta creând un tichet pe [Discord](https://akatsuki.gg/discord).
+Indiferent dacă trimiți o contestație sau ceri lămuriri despre restricția ta, te rugăm să incluzi în email numele tău de utilizator de pe Akatsuki, ca să știm cine ești. În plus, va trebui să trimiți toate emailurile de pe adresa de email asociată contului tău Akatsuki. Dacă ai pierdut accesul la acea adresă sau la contul tău Akatsuki, te rugăm să rezolvi mai întâi problema asta creând un tichet pe [Discord](/discord).
 
 Dacă nu știi sigur de ce ai fost restricționat, nu-i nimic: de multe ori înseamnă că a fost vorba de un proces automat. În acest caz, trimite un email așa cum este descris mai sus și cere mai multe informații despre restricția ta. Dacă a fost aplicată din greșeală, se va rezolva cât mai curând posibil. Dacă nu, ar trebui să citești informațiile de mai jos despre cum sunt tratate restricțiile care nu au fost aplicate din greșeală.
 
@@ -43,7 +43,7 @@ Dacă trimiți o contestație înainte să se termine cooldownul, aceasta va fi 
 
 # Cum trimit o contestație?
 
-Dacă ai ajuns aici, atunci fie crezi că ai fost restricționat din greșeală, fie ți-a expirat cooldownul pentru contestație. După cum am spus mai sus, toate contestațiile sunt tratate prin email (`support@akatsuki.gg`). Când trimiți o contestație, răspunsul poate dura până la o săptămână. Dacă după acest timp tot nu ai primit un răspuns, poți răspunde la emailul cu contestația ta și poți întreba în ce stadiu este. Dacă și după aceea apar probleme, poți, ca ultimă soluție, să creezi un tichet pe [Discord](https://akatsuki.gg/discord) ca să afli dacă a fost primită contestația ta, **dar nu ne vom ocupa de cazul tău în tichet**.
+Dacă ai ajuns aici, atunci fie crezi că ai fost restricționat din greșeală, fie ți-a expirat cooldownul pentru contestație. După cum am spus mai sus, toate contestațiile sunt tratate prin email (`support@akatsuki.gg`). Când trimiți o contestație, răspunsul poate dura până la o săptămână. Dacă după acest timp tot nu ai primit un răspuns, poți răspunde la emailul cu contestația ta și poți întreba în ce stadiu este. Dacă și după aceea apar probleme, poți, ca ultimă soluție, să creezi un tichet pe [Discord](/discord) ca să afli dacă a fost primită contestația ta, **dar nu ne vom ocupa de cazul tău în tichet**.
 
 Contestațiile există ca să reflectezi la acțiunile tale și ca să ne convingi că ai învățat din greșelile trecute și că meriți încă o șansă. De aceea, ne așteptăm ca în contestația ta să acoperi următoarele puncte:
 

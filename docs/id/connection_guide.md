@@ -1,15 +1,15 @@
 ---
 title: "Cara Connect"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Cara Connect ke Akatsuki: Patcher
 
-- Download Akatsuki Patcher [di sini](https://akatsuki.gg/patcher).
+- Download Akatsuki Patcher [di sini](/patcher).
 - Jalankan Akatsuki Patcher.
 - Selamat bermain osu! di Akatsuki!
 
-Patcher mengirimkan informasi teknis kepada kami, seperti yang dijelaskan dalam [kebijakan privasi](https://akatsuki.gg/doc/privacy) kami.
+Patcher mengirimkan informasi teknis kepada kami, seperti yang dijelaskan dalam [kebijakan privasi](/doc/privacy) kami.
 
 ## Cara Connect ke Akatsuki: Shortcut Windows
 
@@ -54,4 +54,4 @@ Sebaiknya kamu punya minimal dua shortcut: satu untuk [server resmi](https://osu
 
 ## Mengatasi Masalah:
 
-- Kalau ada masalah, jangan ragu untuk menghubungi kami lewat [Discord](https://akatsuki.gg/discord) kami!
+- Kalau ada masalah, jangan ragu untuk menghubungi kami lewat [Discord](/discord) kami!

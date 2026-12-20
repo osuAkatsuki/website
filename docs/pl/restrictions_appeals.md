@@ -1,6 +1,6 @@
 ---
 title: "Ograniczenia konta i odwołania"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Czym jest ograniczenie konta?
@@ -21,7 +21,7 @@ Przede wszystkim – bez paniki! Niektóre ograniczenia mogą być nałożone pr
 
 Wszystkie pytania dotyczące ograniczeń obsługujemy przez nasz e-mail wsparcia (`support@akatsuki.gg`). To tam należy wysyłać wszelkie wiadomości o statusie ograniczenia, a także odwołania. **Kontaktowanie się z członkami ekipy w jakikolwiek sposób, a także tworzenie ticketów na serwerze Discord w sprawie Twojego ograniczenia lub odwołania jest zabronione i, jeśli będziesz to robić uporczywie, może wpłynąć na status Twojego odwołania**.
 
-Niezależnie od tego, czy wysyłasz odwołanie, czy prosisz o wyjaśnienie w sprawie ograniczenia, podaj w e-mailu swoją nazwę użytkownika na Akatsuki, abyśmy wiedzieli, kim jesteś. Poza tym wszystkie e-maile musisz wysyłać z adresu przypisanego do Twojego konta Akatsuki. Jeśli nie masz już dostępu do tego adresu lub do swojego konta Akatsuki, najpierw rozwiąż ten problem, tworząc ticket na [Discordzie](https://akatsuki.gg/discord).
+Niezależnie od tego, czy wysyłasz odwołanie, czy prosisz o wyjaśnienie w sprawie ograniczenia, podaj w e-mailu swoją nazwę użytkownika na Akatsuki, abyśmy wiedzieli, kim jesteś. Poza tym wszystkie e-maile musisz wysyłać z adresu przypisanego do Twojego konta Akatsuki. Jeśli nie masz już dostępu do tego adresu lub do swojego konta Akatsuki, najpierw rozwiąż ten problem, tworząc ticket na [Discordzie](/discord).
 
 Jeśli nie wiesz, skąd wzięło się Twoje ograniczenie, nic nie szkodzi – często oznacza to, że nałożył je automatyczny proces. W takim przypadku wyślij e-mail zgodnie z powyższym opisem i poproś o więcej informacji o swoim ograniczeniu – jeśli nałożono je przez pomyłkę, sprawa zostanie rozwiązana tak szybko, jak to możliwe. Jeśli nie, przeczytaj poniższe informacje o tym, jak postępujemy z ograniczeniami, które nie są pomyłką.
 
@@ -43,7 +43,7 @@ Jeśli wyślesz odwołanie przed końcem okresu karencji, zostanie ono po prostu
 
 # Jak się odwołać?
 
-Jeśli tu jesteś, to albo uważasz, że Twoje konto ograniczono przez pomyłkę, albo Twój okres karencji już minął. Jak wspomniano wyżej, wszystkie odwołania rozpatrujemy przez e-mail (`support@akatsuki.gg`). Na odpowiedź na odwołanie możesz czekać do tygodnia. Jeśli po tym czasie nadal jej nie masz, możesz odpowiedzieć na swoje odwołanie i zapytać, co się z nim dzieje. Jeśli później nadal będą problemy, w ostateczności możesz utworzyć ticket na [Discordzie](https://akatsuki.gg/discord), aby dowiedzieć się, czy Twoje odwołanie dotarło, **ale nie będziemy rozpatrywać Twojej sprawy w tickecie**.
+Jeśli tu jesteś, to albo uważasz, że Twoje konto ograniczono przez pomyłkę, albo Twój okres karencji już minął. Jak wspomniano wyżej, wszystkie odwołania rozpatrujemy przez e-mail (`support@akatsuki.gg`). Na odpowiedź na odwołanie możesz czekać do tygodnia. Jeśli po tym czasie nadal jej nie masz, możesz odpowiedzieć na swoje odwołanie i zapytać, co się z nim dzieje. Jeśli później nadal będą problemy, w ostateczności możesz utworzyć ticket na [Discordzie](/discord), aby dowiedzieć się, czy Twoje odwołanie dotarło, **ale nie będziemy rozpatrywać Twojej sprawy w tickecie**.
 
 Odwołania są po to, aby dać Ci okazję do przemyślenia swoich działań i przekonania nas, że wyciągasz wnioski z dawnych błędów i zasługujesz na kolejną szansę. Dlatego oczekujemy, że w odwołaniu poruszysz następujące kwestie:
 

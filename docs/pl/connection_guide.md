@@ -1,15 +1,15 @@
 ---
 title: "Jak się połączyć"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Jak połączyć się z Akatsuki: Patcher
 
-- Pobierz Akatsuki Patcher, znajdziesz go [tutaj](https://akatsuki.gg/patcher).
+- Pobierz Akatsuki Patcher, znajdziesz go [tutaj](/patcher).
 - Uruchom Akatsuki Patcher.
 - Miłej gry w osu! na Akatsuki!
 
-Patcher wysyła nam informacje techniczne, co opisujemy w naszej [polityce prywatności](https://akatsuki.gg/doc/privacy).
+Patcher wysyła nam informacje techniczne, co opisujemy w naszej [polityce prywatności](/doc/privacy).
 
 ## Jak połączyć się z Akatsuki: skrót w Windowsie
 
@@ -54,4 +54,4 @@ Zalecamy mieć co najmniej dwa skróty: jeden do [oficjalnego serwera](https://o
 
 ## Rozwiązywanie problemów:
 
-- Jeśli masz jakiś problem, śmiało napisz do nas na naszym [Discordzie](https://akatsuki.gg/discord)!
+- Jeśli masz jakiś problem, śmiało napisz do nas na naszym [Discordzie](/discord)!

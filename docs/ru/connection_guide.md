@@ -1,15 +1,15 @@
 ---
 title: "Как подключиться"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Как подключиться к Akatsuki: патчер
 
-- Скачай Akatsuki Patcher [здесь](https://akatsuki.gg/patcher).
+- Скачай Akatsuki Patcher [здесь](/patcher).
 - Запусти Akatsuki Patcher.
 - Приятной игры в osu! на Akatsuki!
 
-Патчер отправляет нам техническую информацию, как описано в нашей [политике конфиденциальности](https://akatsuki.gg/doc/privacy).
+Патчер отправляет нам техническую информацию, как описано в нашей [политике конфиденциальности](/doc/privacy).
 
 ## Как подключиться к Akatsuki: ярлык Windows
 
@@ -54,4 +54,4 @@ reference_version: 97d1b88975a17b794a7e547469227598
 
 ## Решение проблем:
 
-- Если возникнут какие-либо проблемы, смело пиши нам в [Discord](https://akatsuki.gg/discord)!
+- Если возникнут какие-либо проблемы, смело пиши нам в [Discord](/discord)!

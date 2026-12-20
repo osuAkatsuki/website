@@ -1,10 +1,10 @@
 ---
 title: "Beatmap-Nominierung"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # Ablauf der Nominierung
-Maps, die derzeit auf dem [offiziellen Server](https://osu.ppy.sh) hochgeladen sind, dort aber keinen Nominierungsstatus haben, können auf Akatsuki einen eigenen bekommen. Wenn ein Spieler eine Map prüfen lassen möchte, muss er sie auf [Discord](https://akatsuki.gg/discord) in der Kategorie „Nomination Request“ in den Channel des jeweiligen Modus schicken:
+Maps, die derzeit auf dem [offiziellen Server](https://osu.ppy.sh) hochgeladen sind, dort aber keinen Nominierungsstatus haben, können auf Akatsuki einen eigenen bekommen. Wenn ein Spieler eine Map prüfen lassen möchte, muss er sie auf [Discord](/discord) in der Kategorie „Nomination Request“ in den Channel des jeweiligen Modus schicken:
 
 - `#nomination-std`: Verfügbar für Maps in osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!);
 - `#nomination-taiko`: Verfügbar für Maps in osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko);

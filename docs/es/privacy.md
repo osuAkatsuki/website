@@ -1,13 +1,13 @@
 ---
 title: "Política de privacidad"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Última actualización: 19 de diciembre de 2026_
 
 Esta página explica qué información recopila Akatsuki, para qué la usamos y quién más la recibe. Se aplica a nuestro sitio web, nuestro servidor de juego, nuestros servidores de Discord y el software que ofrecemos.
 
-Si tienes una pregunta o una solicitud, escribe a support@akatsuki.gg o abre un ticket en nuestro [servidor de Discord](https://akatsuki.gg/discord).
+Si tienes una pregunta o una solicitud, escribe a support@akatsuki.gg o abre un ticket en nuestro [servidor de Discord](/discord).
 
 # Qué recopilamos
 
@@ -26,7 +26,7 @@ Si tienes una pregunta o una solicitud, escribe a support@akatsuki.gg o abre un 
 # Para qué la usamos
 
 - Para hacer funcionar el juego, el sitio web, las clasificaciones y los perfiles.
-- Para detectar trampas, multicuentas y otras infracciones de las reglas. No explicamos cómo lo hacemos, porque eso ayudaría a la gente a evitarlo. Algunas restricciones son automáticas, y puedes [apelarlas](https://akatsuki.gg/doc/restrictions_appeals).
+- Para detectar trampas, multicuentas y otras infracciones de las reglas. No explicamos cómo lo hacemos, porque eso ayudaría a la gente a evitarlo. Algunas restricciones son automáticas, y puedes [apelarlas](/doc/restrictions_appeals).
 - Para responderte y enviarte los emails que necesitas, como el de restablecer la contraseña.
 - Para mantener seguros nuestros servicios, solucionar problemas y mejorar Akatsuki.
 
@@ -64,7 +64,7 @@ Conservamos la mayor parte de la información hasta que nos pides que la elimine
 
 # Tus opciones
 
-Puedes cambiar gran parte de tu información en tus ajustes y [descargar una copia de ella](https://akatsuki.gg/settings/data). La descarga también indica qué es lo que no incluye. Además, puedes pedirnos el resto, o que corrijamos o eliminemos tu información. Es posible que te pidamos que demuestres que la cuenta es tuya.
+Puedes cambiar gran parte de tu información en tus ajustes y [descargar una copia de ella](/settings/data). La descarga también indica qué es lo que no incluye. Además, puedes pedirnos el resto, o que corrijamos o eliminemos tu información. Es posible que te pidamos que demuestres que la cuenta es tuya.
 
 Cuando eliminamos una cuenta, quitamos de ella lo que te identifica, como tu nombre de usuario, tu email, tus direcciones IP, tu avatar y tus cuentas vinculadas. También eliminamos los mensajes del chat que enviaste. Las puntuaciones y las estadísticas se quedan, sin tu nombre. Algunas cosas no se eliminan automáticamente, como los replays, los comentarios, las capturas de pantalla y los registros técnicos de tus puntuaciones, así que dinos si quieres que las eliminemos también.
 

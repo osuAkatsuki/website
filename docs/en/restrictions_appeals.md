@@ -21,7 +21,7 @@ First of all - don't fret! Some restrictions can be erroneous and in these cases
 
 All queries regarding restrictions are handled through our support email (`support@akatsuki.gg`). Any emails regarding your restriction status as well as appeals should be sent here. **Contacting staff members in any capacity alongside creating tickets in the Discord server regarding your restriction/appeal is prohibited and may affect your appeal status if you are persistent with this**.
 
-Regardless of whether you are sending an appeal or asking for clarification regarding your restriction, please include your Akatsuki username in the email so we know who you are. Furthermore, you will need to send any emails from the email listed on your Akatsuki account. If you have lost access to that email or your Akatsuki account, please get this resolved by creating a ticket on the [Discord](https://akatsuki.gg/discord) first.
+Regardless of whether you are sending an appeal or asking for clarification regarding your restriction, please include your Akatsuki username in the email so we know who you are. Furthermore, you will need to send any emails from the email listed on your Akatsuki account. If you have lost access to that email or your Akatsuki account, please get this resolved by creating a ticket on the [Discord](/discord) first.
 
 If you are unsure why your restriction happened, this is fine and often means that it was due to an automated process. In this case, send an email as described above and ask for more information regarding your restriction - if it was made in error, it will be resolved as soon as possible. If not, you should read the following information on how non-erroneous restrictions will be handled.
 
@@ -43,7 +43,7 @@ If you send an appeal before your appeal cooldown is up, the appeal will be simp
 
 # How do I appeal?
 
-If you are here, then you either believe you were restricted in error or your appeal cooldown has expired. As stated above, all appeals are handled via email (`support@akatsuki.gg`). When you send an appeal, you can expect responses to take up to a week. If after this time you still haven't received a response, you are free to reply to your appeal and ask for an update. If there are further issues beyond that point, then you may as a last resort create a ticket in the [Discord](https://akatsuki.gg/discord) to find out if your appeal was received, **but we will not handle your case in the ticket**.
+If you are here, then you either believe you were restricted in error or your appeal cooldown has expired. As stated above, all appeals are handled via email (`support@akatsuki.gg`). When you send an appeal, you can expect responses to take up to a week. If after this time you still haven't received a response, you are free to reply to your appeal and ask for an update. If there are further issues beyond that point, then you may as a last resort create a ticket in the [Discord](/discord) to find out if your appeal was received, **but we will not handle your case in the ticket**.
 
 Appeals exist in order for you to reflect on your actions aswell as convince us that you have improved from your past mistakes and deserve another chance. Due to this, when appealing we expect the following points to be covered in your appeal:
 

@@ -1,13 +1,13 @@
 ---
 title: "Datenschutzerklärung"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Zuletzt aktualisiert: 19. Dezember 2026_
 
 Auf dieser Seite erklären wir, welche Daten Akatsuki erhebt, wofür wir sie verwenden und wer sie sonst noch bekommt. Das gilt für unsere Website, unseren Spielserver, unsere Discord-Server und die Software, die wir anbieten.
 
-Wenn du eine Frage oder ein Anliegen hast, schreib an support@akatsuki.gg oder öffne ein Ticket auf unserem [Discord-Server](https://akatsuki.gg/discord).
+Wenn du eine Frage oder ein Anliegen hast, schreib an support@akatsuki.gg oder öffne ein Ticket auf unserem [Discord-Server](/discord).
 
 # Was wir erheben
 
@@ -26,7 +26,7 @@ Wenn du eine Frage oder ein Anliegen hast, schreib an support@akatsuki.gg oder �
 # Wofür wir sie verwenden
 
 - Um das Spiel, die Website, die Ranglisten und die Profile zu betreiben.
-- Um Cheating, Multiaccounts und andere Regelverstöße aufzuspüren. Wie wir das machen, erklären wir nicht, weil das dabei helfen würde, es zu umgehen. Manche Restrictions erfolgen automatisch, und du kannst [Einspruch dagegen einlegen](https://akatsuki.gg/doc/restrictions_appeals).
+- Um Cheating, Multiaccounts und andere Regelverstöße aufzuspüren. Wie wir das machen, erklären wir nicht, weil das dabei helfen würde, es zu umgehen. Manche Restrictions erfolgen automatisch, und du kannst [Einspruch dagegen einlegen](/doc/restrictions_appeals).
 - Um dir zu antworten und dir E-Mails zu schicken, die du brauchst, zum Beispiel zum Zurücksetzen deines Passworts.
 - Um unsere Dienste sicher zu halten, Probleme zu beheben und Akatsuki besser zu machen.
 
@@ -64,7 +64,7 @@ Die meisten Daten bewahren wir auf, bis du uns bittest, sie zu löschen, auch we
 
 # Deine Möglichkeiten
 
-Viele deiner Daten kannst du in deinen Einstellungen ändern, und du kannst [eine Kopie davon herunterladen](https://akatsuki.gg/settings/data). Im Download steht auch, was nicht darin enthalten ist. Du kannst uns auch nach den übrigen Daten fragen oder uns bitten, deine Daten zu berichtigen oder zu löschen. Möglicherweise bitten wir dich um einen Nachweis, dass der Account dir gehört.
+Viele deiner Daten kannst du in deinen Einstellungen ändern, und du kannst [eine Kopie davon herunterladen](/settings/data). Im Download steht auch, was nicht darin enthalten ist. Du kannst uns auch nach den übrigen Daten fragen oder uns bitten, deine Daten zu berichtigen oder zu löschen. Möglicherweise bitten wir dich um einen Nachweis, dass der Account dir gehört.
 
 Wenn wir einen Account löschen, entfernen wir daraus alles, was dich identifiziert, zum Beispiel deinen Benutzernamen, deine E-Mail-Adresse, IP-Adressen, deinen Avatar und verknüpfte Accounts. Wir löschen auch die Chatnachrichten, die du gesendet hast. Scores und Statistiken bleiben ohne deinen Namen erhalten. Manches wird nicht automatisch entfernt, zum Beispiel Replays, Kommentare, Screenshots und technische Protokolle zu deinen Scores. Sag uns also Bescheid, wenn du das auch gelöscht haben möchtest.
 

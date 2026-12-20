@@ -1,6 +1,6 @@
 ---
 title: "Restricciones y apelaciones"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # ¿Qué es una restricción?
@@ -21,7 +21,7 @@ Antes que nada, ¡no te preocupes! Algunas restricciones pueden ser erróneas y,
 
 Todas las consultas sobre restricciones se gestionan a través de nuestro email de soporte (`support@akatsuki.gg`). Cualquier email sobre el estado de tu restricción, así como las apelaciones, debe enviarse ahí. **Está prohibido contactar con miembros del staff por cualquier vía, así como crear tickets en el servidor de Discord, en relación con tu restricción o apelación, y si insistes en ello puede afectar al estado de tu apelación**.
 
-Tanto si envías una apelación como si pides aclaraciones sobre tu restricción, incluye tu nombre de usuario de Akatsuki en el email para que sepamos quién eres. Además, tendrás que enviar todos los emails desde la dirección que figura en tu cuenta de Akatsuki. Si has perdido el acceso a ese email o a tu cuenta de Akatsuki, resuélvelo primero creando un ticket en [Discord](https://akatsuki.gg/discord).
+Tanto si envías una apelación como si pides aclaraciones sobre tu restricción, incluye tu nombre de usuario de Akatsuki en el email para que sepamos quién eres. Además, tendrás que enviar todos los emails desde la dirección que figura en tu cuenta de Akatsuki. Si has perdido el acceso a ese email o a tu cuenta de Akatsuki, resuélvelo primero creando un ticket en [Discord](/discord).
 
 Si no sabes por qué te han restringido, no pasa nada: a menudo significa que se debió a un proceso automático. En ese caso, envía un email como se describe arriba y pide más información sobre tu restricción; si fue un error, se resolverá lo antes posible. Si no lo fue, lee la siguiente información sobre cómo se gestionan las restricciones que no son erróneas.
 
@@ -43,7 +43,7 @@ Si envías una apelación antes de que termine tu periodo de espera, simplemente
 
 # ¿Cómo apelo?
 
-Si has llegado hasta aquí, es que crees que te restringieron por error o que tu periodo de espera para apelar ha terminado. Como se indica arriba, todas las apelaciones se gestionan por email (`support@akatsuki.gg`). Cuando envíes una apelación, la respuesta puede tardar hasta una semana. Si pasado ese tiempo sigues sin recibir respuesta, puedes responder a tu apelación y preguntar si hay novedades. Si a partir de ahí sigue habiendo problemas, como último recurso puedes crear un ticket en [Discord](https://akatsuki.gg/discord) para saber si se recibió tu apelación, **pero no gestionaremos tu caso en el ticket**.
+Si has llegado hasta aquí, es que crees que te restringieron por error o que tu periodo de espera para apelar ha terminado. Como se indica arriba, todas las apelaciones se gestionan por email (`support@akatsuki.gg`). Cuando envíes una apelación, la respuesta puede tardar hasta una semana. Si pasado ese tiempo sigues sin recibir respuesta, puedes responder a tu apelación y preguntar si hay novedades. Si a partir de ahí sigue habiendo problemas, como último recurso puedes crear un ticket en [Discord](/discord) para saber si se recibió tu apelación, **pero no gestionaremos tu caso en el ticket**.
 
 Las apelaciones existen para que reflexiones sobre tus acciones y nos convenzas de que has mejorado respecto a tus errores del pasado y mereces otra oportunidad. Por eso, esperamos que tu apelación trate los siguientes puntos:
 

@@ -3,9 +3,15 @@
 /** The address of the website itself, for links that are followed from elsewhere. */
 export const websiteUrl = "https://akatsuki.gg";
 
-/** Returns whether a link in a text leads to one of our pages, not to another website or to what other programs answer. */
-export const isOwnPage = (address: string): boolean =>
-  /^(\/(?!\/)|\?)/.test(address) && !/^\/(discord$|api\/|static\/|web\/replays\/)/.test(address);
+/**
+ * Returns where a link in a text leads on this website, such as "/doc/tos" for "https://akatsuki.gg/doc/tos". It's
+ * undefined for other websites, and for what other programs answer here, such as replays.
+ */
+export const ownPage = (address: string): string | undefined => {
+  const path = address.replace(/^https:\/\/(www\.)?akatsuki\.gg(?=[/?]|$)/i, "") || "/";
+  const isPage = /^(\/(?!\/)|\?)/.test(path) && !/^\/(discord$|api\/|static\/|web\/replays\/|d\/)/.test(path);
+  return isPage ? path : undefined;
+};
 
 /** Returns the address of a player's avatar. */
 export const avatarUrl = (playerId: number): string => `https://a.akatsuki.gg/${playerId}`;

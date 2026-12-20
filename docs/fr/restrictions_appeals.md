@@ -1,6 +1,6 @@
 ---
 title: "Restrictions et appels"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Qu'est-ce qu'une restriction ?
@@ -21,7 +21,7 @@ Avant tout, pas de panique ! Certaines restrictions peuvent être des erreurs et
 
 Toutes les demandes concernant les restrictions sont traitées via notre adresse e-mail de support (`support@akatsuki.gg`). C'est là que tu dois envoyer tout e-mail concernant l'état de ta restriction, ainsi que tes appels. **Il est interdit de contacter des membres du staff, par quelque moyen que ce soit, ou de créer des tickets sur le serveur Discord au sujet de ta restriction ou de ton appel. Si tu insistes, cela peut avoir des conséquences sur ton appel**.
 
-Que tu fasses appel ou que tu demandes des précisions sur ta restriction, indique ton nom d'utilisateur Akatsuki dans l'e-mail pour que nous sachions qui tu es. De plus, tu dois envoyer tes e-mails depuis l'adresse associée à ton compte Akatsuki. Si tu n'as plus accès à cette adresse ou à ton compte Akatsuki, règle d'abord ce problème en créant un ticket sur le [Discord](https://akatsuki.gg/discord).
+Que tu fasses appel ou que tu demandes des précisions sur ta restriction, indique ton nom d'utilisateur Akatsuki dans l'e-mail pour que nous sachions qui tu es. De plus, tu dois envoyer tes e-mails depuis l'adresse associée à ton compte Akatsuki. Si tu n'as plus accès à cette adresse ou à ton compte Akatsuki, règle d'abord ce problème en créant un ticket sur le [Discord](/discord).
 
 Si tu ne sais pas pourquoi ton compte a été restreint, ce n'est pas grave : cela veut souvent dire que la restriction vient d'un processus automatisé. Dans ce cas, envoie un e-mail comme indiqué ci-dessus et demande plus d'informations sur ta restriction. S'il s'agit d'une erreur, elle sera corrigée dès que possible. Sinon, lis les informations suivantes sur la façon dont les restrictions justifiées sont traitées.
 
@@ -43,7 +43,7 @@ Si tu fais appel avant la fin de ton délai, ton appel sera simplement ignoré. 
 
 # Comment faire appel ?
 
-Si tu en es là, c'est que tu penses que ton compte a été restreint par erreur ou que ton délai d'attente avant de pouvoir faire appel est terminé. Comme indiqué plus haut, tous les appels sont traités par e-mail (`support@akatsuki.gg`). Une fois ton appel envoyé, la réponse peut prendre jusqu'à une semaine. Si tu n'as toujours rien reçu après ce délai, tu peux répondre à ton propre e-mail d'appel pour demander où en est ton dossier. Si le problème persiste ensuite, tu peux, en dernier recours, créer un ticket sur le [Discord](https://akatsuki.gg/discord) pour savoir si ton appel a bien été reçu, **mais nous ne traiterons pas ton dossier dans le ticket**.
+Si tu en es là, c'est que tu penses que ton compte a été restreint par erreur ou que ton délai d'attente avant de pouvoir faire appel est terminé. Comme indiqué plus haut, tous les appels sont traités par e-mail (`support@akatsuki.gg`). Une fois ton appel envoyé, la réponse peut prendre jusqu'à une semaine. Si tu n'as toujours rien reçu après ce délai, tu peux répondre à ton propre e-mail d'appel pour demander où en est ton dossier. Si le problème persiste ensuite, tu peux, en dernier recours, créer un ticket sur le [Discord](/discord) pour savoir si ton appel a bien été reçu, **mais nous ne traiterons pas ton dossier dans le ticket**.
 
 L'appel est là pour que tu réfléchisses à tes actes et que tu nous convainques que tu as appris de tes erreurs et que tu mérites une nouvelle chance. C'est pourquoi nous attendons que ton appel aborde les points suivants :
 

@@ -1,15 +1,15 @@
 ---
 title: "如何連線"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## 如何連線到 Akatsuki:Patcher
 
-- 下載 Akatsuki Patcher,可以在[這裡](https://akatsuki.gg/patcher)取得。
+- 下載 Akatsuki Patcher,可以在[這裡](/patcher)取得。
 - 執行 Akatsuki Patcher。
 - 盡情在 Akatsuki 玩 osu! 吧!
 
-Patcher 會傳送技術資訊給我們,詳情請見我們的[隱私權政策](https://akatsuki.gg/doc/privacy)。
+Patcher 會傳送技術資訊給我們,詳情請見我們的[隱私權政策](/doc/privacy)。
 
 ## 如何連線到 Akatsuki:Windows 捷徑
 
@@ -54,4 +54,4 @@ Patcher 會傳送技術資訊給我們,詳情請見我們的[隱私權政策](ht
 
 ## 疑難排解:
 
-- 如果遇到任何問題,歡迎透過我們的 [Discord](https://akatsuki.gg/discord) 聯絡我們!
+- 如果遇到任何問題,歡迎透過我們的 [Discord](/discord) 聯絡我們!

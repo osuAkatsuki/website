@@ -1,10 +1,10 @@
 ---
 title: "圖譜提名"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # 提名流程
-已上傳到[官方伺服器](https://osu.ppy.sh)但沒有任何提名狀態的圖譜,可以在 Akatsuki 上獲得自訂狀態。如果玩家想讓某張圖譜接受評估,必須到 [Discord](https://akatsuki.gg/discord) 的 Nomination Request(提名申請)類別,把圖譜傳到對應模式的頻道:
+已上傳到[官方伺服器](https://osu.ppy.sh)但沒有任何提名狀態的圖譜,可以在 Akatsuki 上獲得自訂狀態。如果玩家想讓某張圖譜接受評估,必須到 [Discord](/discord) 的 Nomination Request(提名申請)類別,把圖譜傳到對應模式的頻道:
 
 - `#nomination-std`:適用於 osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!) 圖譜;
 - `#nomination-taiko`:適用於 osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko) 圖譜;

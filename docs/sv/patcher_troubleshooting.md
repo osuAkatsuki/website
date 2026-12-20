@@ -1,6 +1,6 @@
 ---
 title: "Felsökning av patchern"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## Jag kan inte aktivera missar/fail med Relax när jag använder patchern!
@@ -10,7 +10,7 @@ Om du inte ser de två "Akatsuki"-alternativen högst upp i inställningsmenyn b
 - Välj **Virus- och hotskydd**.
 - Under **Inställningar för virus- och hotskydd** väljer du **Hantera inställningar**.
 - Stäng av **Realtidsskydd**.
-- Ladda ner patchern igen från den [officiella nedladdningssidan](https://akatsuki.gg/patcher).
+- Ladda ner patchern igen från den [officiella nedladdningssidan](/patcher).
 
 Tänk på att realtidsskyddet slås på igen automatiskt efter ett tag. För att problemet inte ska komma tillbaka rekommenderar vi därför att du undantar patcherfilen från Windows Defender:
 
@@ -30,7 +30,7 @@ För att lösa problemet måste du ange var din osu!-mapp finns på nytt med hj�
 - Starta osu! med patchern.
 
 ## Jag kan inte starta patchern! (OS Error 10061)
-Du försöker starta en gammal version av patchern som inte längre stöds. Ladda ner den senaste versionen av patchern från den [officiella nedladdningssidan](https://akatsuki.gg/patcher).
+Du försöker starta en gammal version av patchern som inte längre stöds. Ladda ner den senaste versionen av patchern från den [officiella nedladdningssidan](/patcher).
 
 ## Jag har fortfarande problem!
-Om du fortfarande har problem efter att ha följt den här guiden kan du öppna ett ärende på vår [Discord](https://akatsuki.gg/discord) och beskriva problemet. Vi gör vårt bästa för att hjälpa dig!
+Om du fortfarande har problem efter att ha följt den här guiden kan du öppna ett ärende på vår [Discord](/discord) och beskriva problemet. Vi gör vårt bästa för att hjälpa dig!

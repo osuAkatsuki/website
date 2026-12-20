@@ -1,6 +1,6 @@
 ---
 title: "Kısıtlamalar ve İtirazlar"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Kısıtlama nedir?
@@ -21,7 +21,7 @@ Hesabın kısıtlandığında aşağıdaki özellikler devre dışı kalır veya
 
 Kısıtlamalarla ilgili tüm sorular destek e-postamız (`support@akatsuki.gg`) üzerinden ele alınır. Kısıtlama durumunla ilgili tüm e-postaları ve itirazlarını buraya göndermelisin. **Kısıtlaman/itirazın hakkında ekip üyeleriyle herhangi bir şekilde iletişime geçmek ve Discord sunucusunda ticket açmak yasaktır; bunda ısrar edersen itirazının durumu etkilenebilir**.
 
-İster itiraz gönderiyor ol ister kısıtlaman hakkında açıklama istiyor ol, kim olduğunu bilebilmemiz için lütfen e-postada Akatsuki kullanıcı adını belirt. Ayrıca tüm e-postaları Akatsuki hesabında kayıtlı olan e-posta adresinden göndermen gerekir. Bu e-postaya veya Akatsuki hesabına erişimini kaybettiysen, lütfen önce [Discord](https://akatsuki.gg/discord) üzerinden ticket açarak bu sorunu çözdür.
+İster itiraz gönderiyor ol ister kısıtlaman hakkında açıklama istiyor ol, kim olduğunu bilebilmemiz için lütfen e-postada Akatsuki kullanıcı adını belirt. Ayrıca tüm e-postaları Akatsuki hesabında kayıtlı olan e-posta adresinden göndermen gerekir. Bu e-postaya veya Akatsuki hesabına erişimini kaybettiysen, lütfen önce [Discord](/discord) üzerinden ticket açarak bu sorunu çözdür.
 
 Neden kısıtlandığından emin değilsen sorun yok; bu çoğu zaman kısıtlamanın otomatik bir işlemden kaynaklandığı anlamına gelir. Bu durumda yukarıda anlatıldığı gibi bir e-posta gönder ve kısıtlaman hakkında daha fazla bilgi iste. Kısıtlama hatalıysa en kısa sürede çözülür. Değilse, hatalı olmayan kısıtlamaların nasıl ele alındığına dair aşağıdaki bilgileri okumalısın.
 
@@ -43,7 +43,7 @@ Bununla birlikte, bu süre içinde başka soruların olursa (örneğin itiraz i�
 
 # Nasıl itiraz ederim?
 
-Buradaysan ya hatalı olarak kısıtlandığını düşünüyorsun ya da itiraz için bekleme süren doldu. Yukarıda belirtildiği gibi tüm itirazlar e-posta (`support@akatsuki.gg`) üzerinden ele alınır. İtiraz gönderdiğinde yanıt gelmesi bir haftayı bulabilir. Bu süreden sonra hâlâ yanıt almadıysan, itirazına yanıt yazıp son durumu sorabilirsin. Bundan sonra da sorun devam ederse, son çare olarak itirazının ulaşıp ulaşmadığını öğrenmek için [Discord](https://akatsuki.gg/discord) üzerinden ticket açabilirsin, **ancak durumunu ticket üzerinden ele almayız**.
+Buradaysan ya hatalı olarak kısıtlandığını düşünüyorsun ya da itiraz için bekleme süren doldu. Yukarıda belirtildiği gibi tüm itirazlar e-posta (`support@akatsuki.gg`) üzerinden ele alınır. İtiraz gönderdiğinde yanıt gelmesi bir haftayı bulabilir. Bu süreden sonra hâlâ yanıt almadıysan, itirazına yanıt yazıp son durumu sorabilirsin. Bundan sonra da sorun devam ederse, son çare olarak itirazının ulaşıp ulaşmadığını öğrenmek için [Discord](/discord) üzerinden ticket açabilirsin, **ancak durumunu ticket üzerinden ele almayız**.
 
 İtirazlar, davranışlarının üzerine düşünmen ve geçmişteki hatalarından ders alıp kendini geliştirdiğine, bir şansı daha hak ettiğine bizi ikna etmen için vardır. Bu nedenle itirazında aşağıdaki noktalara değinmeni bekliyoruz:
 

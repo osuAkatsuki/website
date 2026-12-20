@@ -1,6 +1,6 @@
 ---
 title: "GYIK"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **Nem kaptam megerősítő e-mailt, nem tudom megerősíteni a fiókomat!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **„Connection failed” hibát kapok, amikor megpróbálok csatlakozni az Akatsukihoz**  
-- Nézd meg, hogy a [csatlakozási útmutatónk](https://akatsuki.gg/doc/connection_guide) minden lépését helyesen követted-e. Ha így sem sikerül megoldani a problémát, gyere fel a [Discordunkra](https://akatsuki.gg/discord), és segítünk.
+- Nézd meg, hogy a [csatlakozási útmutatónk](/doc/connection_guide) minden lépését helyesen követted-e. Ha így sem sikerül megoldani a problémát, gyere fel a [Discordunkra](/discord), és segítünk.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Meg lehet jeleníteni a misseket Relaxszal?**
-- Igen! A [patcherünkkel](https://akatsuki.gg/patcher) bekapcsolhatod, hogy Relaxszal is megjelenjenek a missek.
+- Igen! A [patcherünkkel](/patcher) bekapcsolhatod, hogy Relaxszal is megjelenjenek a missek.
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Az én problémám nincs a listában**
-- Csatlakozz a [Discordunkhoz](https://akatsuki.gg/discord), és tedd fel a kérdésedet a szerver `#support` csatornáján.
+- Csatlakozz a [Discordunkhoz](/discord), és tedd fel a kérdésedet a szerver `#support` csatornáján.

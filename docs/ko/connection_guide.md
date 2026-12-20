@@ -1,15 +1,15 @@
 ---
 title: "접속 방법"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Akatsuki 접속 방법: 패처
 
-- Akatsuki 패처를 다운로드하세요. [여기](https://akatsuki.gg/patcher)에서 받을 수 있어요.
+- Akatsuki 패처를 다운로드하세요. [여기](/patcher)에서 받을 수 있어요.
 - Akatsuki 패처를 실행하세요.
 - Akatsuki에서 osu!를 즐겨 보세요!
 
-패처는 [개인정보 처리방침](https://akatsuki.gg/doc/privacy)에 설명된 대로 기술 정보를 저희에게 전송해요.
+패처는 [개인정보 처리방침](/doc/privacy)에 설명된 대로 기술 정보를 저희에게 전송해요.
 
 ## Akatsuki 접속 방법: Windows 바로 가기
 
@@ -54,4 +54,4 @@ Akatsuki에서만 플레이한다면 `"$@"`를 `-devserver akatsuki.gg`로 바�
 
 ## 문제 해결:
 
-- 문제가 있다면 언제든지 [Discord](https://akatsuki.gg/discord)로 문의해 주세요!
+- 문제가 있다면 언제든지 [Discord](/discord)로 문의해 주세요!

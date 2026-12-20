@@ -1,6 +1,6 @@
 ---
 title: "Problemen met de patcher oplossen"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## Ik kan relax-misses/failen met Relax niet inschakelen als ik de patcher gebruik!
@@ -10,7 +10,7 @@ Als je de twee "Akatsuki"-opties bovenaan het optiemenu niet ziet, is de patcher
 - Selecteer **Virus- en bedreigingsbeveiliging**.
 - Selecteer onder **Instellingen voor virus- en bedreigingsbeveiliging** de optie **Instellingen beheren**.
 - Schakel **Realtime-beveiliging** uit.
-- Download de patcher opnieuw van de [officiële downloadpagina](https://akatsuki.gg/patcher).
+- Download de patcher opnieuw van de [officiële downloadpagina](/patcher).
 
 Let op: realtime-beveiliging wordt na een tijdje automatisch weer ingeschakeld. Om te voorkomen dat dit probleem terugkomt, raden we je daarom aan om het patcherbestand uit te sluiten van Windows Defender:
 
@@ -30,7 +30,7 @@ Om dit probleem op te lossen, moet je je osu!-map opnieuw aanwijzen in de patche
 - Start osu! met de patcher.
 
 ## Ik kan de patcher niet starten! (OS Error 10061)
-Je probeert een oude versie van de patcher te starten die niet meer wordt ondersteund. Download de nieuwste versie van de patcher van de [officiële downloadpagina](https://akatsuki.gg/patcher).
+Je probeert een oude versie van de patcher te starten die niet meer wordt ondersteund. Download de nieuwste versie van de patcher van de [officiële downloadpagina](/patcher).
 
 ## Ik heb nog steeds problemen!
-Heb je na het volgen van deze handleiding nog steeds problemen? Open dan een ticket in onze [Discord](https://akatsuki.gg/discord) en beschrijf het probleem. We doen ons best om je te helpen!
+Heb je na het volgen van deze handleiding nog steeds problemen? Open dan een ticket in onze [Discord](/discord) en beschrijf het probleem. We doen ons best om je te helpen!
