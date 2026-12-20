@@ -1,0 +1,414 @@
+// A stand-in for what the website talks to: akatsuki-api, profile-history-service and the game's server. The answers look
+// like theirs. What's changed is remembered, and then in every answer that has it, so that tests can see what the
+// website has to load again.
+import {
+  achievements,
+  beatmapset,
+  countries,
+  follower,
+  history,
+  makeClans,
+  makePlay,
+  makePlayers,
+  matchEvents,
+  mika,
+  nobody,
+  noStatistics,
+  noTitle,
+  type Player,
+  premiumTitle,
+  ren,
+  statistics,
+} from "./data.ts";
+
+/** What's sent to change something. Each address gets some of these. */
+type Changes = Partial<
+  Record<"username" | "email" | "user_title" | "data" | "text" | "colour", string> &
+    Record<"name" | "tag" | "desc" | "description" | "icon" | "invite", string> &
+    Record<"favourite_mode" | "play_style" | "status" | "user" | "new_owner_user_id", number> &
+    Pick<Player, "custom_badge"> & { id: number | string }
+>;
+
+/** The API doesn't do something, and says why. */
+class Refused extends Error {
+  readonly status: number;
+
+  constructor(status: number, reason: string) {
+    super(reason);
+    this.status = status;
+  }
+}
+
+const found = <T>(value: T | undefined): T => {
+  if (value === undefined) throw new Refused(404, "not_found");
+  return value;
+};
+
+/** Returns a page of a list. The API says null if it's empty. */
+const pageOf = <T>(items: readonly T[], query: URLSearchParams): T[] | null => {
+  const length = Number(query.get("l") ?? 50);
+  const start = (Number(query.get("p") ?? 1) - 1) * length;
+  return start < items.length ? items.slice(start, start + length) : null;
+};
+
+/** Returns the id of a player's score. */
+export const scoreId = (playerId: number, index: number) => String((playerId - 9_000_000) * 1000 + index);
+
+/** Answers a request for something below /api/v1. Returns null for what isn't here, and has to be added. */
+export type Api = (request: Request) => Promise<Response | null>;
+
+/** Makes one where nothing was changed yet, and where a player is logged in, or nobody. */
+export const createApi = (loggedInAs?: number): Api => {
+  let session = loggedInAs;
+  let hasAccount = loggedInAs !== undefined;
+  let discord: object | null = { id: "123", username: "mika_at_night" };
+  let email = "mika@example.com";
+  const players = makePlayers();
+  const clans = makeClans();
+  const pinned = new Set(players.map(({ id }) => scoreId(id, 20)));
+  /** Who added whom. */
+  const friends = new Set([
+    ...[ren, nobody, nobody + 1].map((other) => `${mika} ${other}`),
+    ...[ren, follower, follower + 1].map((other) => `${other} ${mika}`),
+  ]);
+
+  const playerWith = (id: number) => found(players.find((player) => player.id === id));
+  const playerCalled = (name: string | null) => found(players.find(({ username }) => username === name));
+  const clanOf = (playerId: number) => clans.find(({ members }) => members.includes(playerId));
+  const me = () => {
+    if (session === undefined) throw new Refused(401, "not_logged_in");
+    return playerWith(session);
+  };
+  const ownClan = () => found(clans.find(({ owner }) => owner === me().id));
+
+  const inShort = ({ id, username, country, privileges, user_title }: Player) => ({
+    ...{ id, username, country, privileges, user_title },
+    username_aka: "",
+    registered_on: "2021-03-04T05:06:07Z",
+    latest_activity: "2026-11-12T13:14:15Z",
+  });
+  const friendshipWith = (playerId: number) => {
+    const friend = friends.has(`${me().id} ${playerId}`);
+    return { friend, mutual: friend && friends.has(`${playerId} ${me().id}`) };
+  };
+  const leaveClan = (playerId: number) => {
+    const clan = found(clanOf(playerId));
+    clan.members = clan.members.filter((member) => member !== playerId);
+  };
+
+  /** Players have most in osu!, a little with relax, and nothing with autopilot. */
+  const scores = (query: URLSearchParams, first: number, count: number) =>
+    Array.from({ length: { "0": count, "1": 2 }[query.get("rx") ?? ""] ?? 0 }, (_, index) => {
+      const { beatmap, score, time } = makePlay(first + index);
+      const id = scoreId(Number(query.get("id")), first + index);
+      return { id, ...score, time, play_mode: 0, completed: 3, pinned: pinned.has(id), beatmap };
+    });
+  const historyOf = (query: URLSearchParams, data: object) =>
+    Number(query.get("mode")) < 4 ? { status: "success", data } : { status: "error" };
+
+  const settings = () => {
+    const { id, username, user_title, favourite_mode, play_style, custom_badge } = me();
+    return {
+      ...{ id, username, user_title, favourite_mode, play_style, custom_badge, email },
+      eligible_titles: [premiumTitle],
+      vanilla_pp_leaderboards: false,
+      leaderboard_size: null,
+    };
+  };
+
+  const reads: Record<string, (query: URLSearchParams) => object> = {
+    "/session": () => {
+      if (session === undefined) return { user: null };
+      const { id, username, country, privileges, favourite_mode } = me();
+      const clan = clanOf(id);
+      const user = {
+        ...{ id, username, country, privileges, favourite_mode },
+        clan_id: clan?.id ?? 0,
+        owns_clan: clan?.owner === id,
+        may_have_userpage: true,
+        has_free_username_change: true,
+      };
+      return { user };
+    },
+    "/website": () => ({
+      website_maintenance: false,
+      game_maintenance: false,
+      alert: 'Applications are open! Read more on our <a href="/discord">Discord server</a>.',
+      homepage_alert: "",
+      clan_creation_open: true,
+      patcher_available: true,
+      captcha_site_key: "",
+    }),
+    "/homepage": () => ({
+      players: 109_486,
+      scores: 162_182_736,
+      beatmaps: 280_939,
+      hours_played: null,
+      trending_beatmaps: Array.from({ length: 10 }, (_, index) => ({
+        ...makePlay(index).beatmap,
+        play_count: 1000 - index,
+      })),
+    }),
+    "/homepage/activity": () => {
+      const plays = players.slice(0, 10).map(({ id, username, country }, index) => {
+        const { beatmap, score, time } = makePlay(index);
+        const { pp, mods, accuracy } = score;
+        return { userid: id, username, country, ...beatmap, pp: Math.round(pp), mods, accuracy, time };
+      });
+      return {
+        first_places: plays.map(({ time, ...play }, id) => ({ ...play, scoreid: id, score_time: time })),
+        high_pp: plays.toReversed().map((play, id) => ({ ...play, id })),
+      };
+    },
+    "/leaderboard": (query) => {
+      // As if everybody came from the country that's asked for. A shorter list would move what's below it.
+      const country = query.get("country")?.toUpperCase();
+      const users = players.map((player, index) => ({
+        ...inShort(player),
+        country: country ?? player.country,
+        chosen_mode: statistics(index + 1),
+      }));
+      return { users: pageOf(users, query) };
+    },
+    "/leaderboard/countries": () => ({ countries }),
+    "/beatmapset": (query) => {
+      const id = Number(query.get("beatmap_id"));
+      found(beatmapset.difficulties.find(({ beatmap_id }) => beatmap_id === id));
+      return beatmapset;
+    },
+    "/scores": (query) => ({
+      scores: players.slice(0, query.get("relax") === "2" ? 3 : 50).map((player, index) => {
+        const { score, time } = makePlay(index);
+        return { id: String(700_000 + index), ...score, time, user: inShort(player) };
+      }),
+    }),
+    "/match": (query) => {
+      const id = Number(query.get("id"));
+      if (id !== 1) throw new Refused(404, "not_found");
+      const after = Number(query.get("after") ?? 0);
+      return {
+        match: {
+          id,
+          name: "Mika's night shift",
+          start_time: "2026-10-01T10:01:00Z",
+          end_time: "2026-10-01T10:08:00Z",
+        },
+        events: matchEvents(players.slice(0, 6)).filter((event) => event.id > after),
+        first_event_id: 1,
+        latest_event_id: 8,
+        current_game_id: null,
+      };
+    },
+    "/badges/members": (query) => ({
+      members: query.get("id") === "42" ? null : players.slice(0, 5).map(inShort),
+    }),
+    "/clans/stats/first": (query) => {
+      const listed = clans.map(({ id, name, tag }) => ({ clan: id, name, tag, count: 3000 - id }));
+      return { clans: pageOf(listed, query) };
+    },
+    "/clans/stats/all": (query) => {
+      const listed = clans.map(({ id, name }) => ({ id, name, chosen_mode: statistics(id) }));
+      return { clans: pageOf(listed, query) };
+    },
+    "/clans/stats": (query) => {
+      const { id, name, tag } = found(clans.find((clan) => String(clan.id) === query.get("id")));
+      return { clan: { id, name, tag, chosen_mode: statistics(id) } };
+    },
+    "/clans/members": (query) => {
+      const { id, name, tag, description, icon, owner, status, members } = found(
+        clans.find((clan) => String(clan.id) === query.get("id") || clan.name === query.get("name")),
+      );
+      return {
+        clan: {
+          ...{ id, name, tag, description, icon, owner, status },
+          members: members.map((member) => inShort(playerWith(member))),
+        },
+      };
+    },
+    "/clans/self": () => ({ clan: clans.find(({ owner }) => owner === me().id) ?? null }),
+    "/users": (query) => inShort(playerCalled(query.get("name"))),
+    "/users/whatid": (query) => ({ id: playerCalled(query.get("name")).id }),
+    "/users/lookup": (query) => {
+      const name = query.get("name")?.toLowerCase() ?? "";
+      const users = players.filter(({ username }) => username.toLowerCase().includes(name));
+      return { users: users.slice(0, 25).map(({ id, username }) => ({ id, username })) };
+    },
+    "/users/full": (query) => {
+      const player = playerWith(Number(query.get("id")));
+      const { id, favourite_mode, play_style, background, custom_badge } = player;
+      const clan = clanOf(id);
+      return {
+        ...inShort(player),
+        ...{ favourite_mode, play_style, background },
+        stats: [
+          { std: statistics(7), taiko: statistics(42), ctb: noStatistics, mania: noStatistics },
+          { std: statistics(123), taiko: noStatistics, ctb: noStatistics, mania: noStatistics },
+          { std: noStatistics, taiko: noStatistics, ctb: noStatistics, mania: noStatistics },
+        ],
+        badges: [{ id: 67, name: "Night Shift", icon: "fa-moon", colour: "#41f8d5" }],
+        custom_badge: custom_badge.show ? custom_badge : null,
+        tbadges: null,
+        clan: clan ? { id: clan.id, name: clan.name, tag: clan.tag } : { id: 0, name: "", tag: "" },
+        followers: [...friends].filter((pair) => pair.endsWith(` ${id}`)).length,
+        silence_info: { reason: "", end: "1970-01-01T00:00:00Z" },
+      };
+    },
+    "/users/userpage": (query) => {
+      const { userpage } = playerWith(Number(query.get("id")));
+      return { userpage, userpage_compiled: userpage && `<div class="bbcode-container">${userpage}</div>` };
+    },
+    "/users/scores/pinned": (query) => ({
+      scores: pageOf(
+        scores(query, 0, 100).filter((score) => score.pinned),
+        query,
+      ),
+    }),
+    "/users/scores/best": (query) => ({ scores: pageOf(scores(query, 0, 25), query) }),
+    "/users/scores/first": (query) => ({ total: 12, scores: pageOf(scores(query, 40, 12), query) }),
+    "/users/scores/recent": (query) => ({ scores: pageOf(scores(query, 60, 3), query) }),
+    "/users/most_played": (query) => {
+      const played = scores(query, 80, 12).map(({ beatmap }, index) => ({ playcount: 99 - index, beatmap }));
+      return { most_played_beatmaps: pageOf(played, query) };
+    },
+    "/users/achievements": (query) => ({
+      achievements: achievements.filter(({ achieved }) => achieved || query.has("all")),
+    }),
+    "/profile-history/rank": (query) => historyOf(query, { captures: history }),
+    "/profile-history/pp": (query) => historyOf(query, { captures: history }),
+    "/profile-history/peak-rank": (query) =>
+      historyOf(query, { rank: 5, captured_at: "2026-02-22T22:32:11" }),
+    "/friends": (query) => {
+      const listed = players
+        .filter(({ id }) => friendshipWith(id).friend)
+        .map((player) => ({ ...inShort(player), is_mutual: friendshipWith(player.id).mutual }));
+      return { friends: pageOf(listed, query) };
+    },
+    "/followers": (query) => {
+      const { id } = me();
+      const listed = players.filter(
+        (player) => friends.has(`${player.id} ${id}`) && !friendshipWith(player.id).friend,
+      );
+      return { followers: pageOf(listed.map(inShort), query) };
+    },
+    "/friends/with": (query) => friendshipWith(Number(query.get("id"))),
+    "/users/self/settings": settings,
+    "/users/self/connections": () => ({ discord, twitch: null, osu: null }),
+    "/users/self/donor_info": () => ({
+      has_donor: true,
+      has_premium: me().id === mika,
+      expiration: "2027-05-06T07:08:09Z",
+      paypal_email: "donations@example.com",
+    }),
+    "/registration": () => ({ open: true, key_needed: false, has_account: hasAccount }),
+    "/registration/verification": (query) => {
+      if (query.get("user_id") !== String(nobody)) throw new Refused(403, "not_yours");
+      return { verified: true, allowed: true };
+    },
+    "/password-recovery": (query) => {
+      if (query.get("key") !== "right") throw new Refused(404, "unknown_key");
+      return { username: "Mika" };
+    },
+    // These two are from the game's server.
+    "/onlineUsers": () => ({ status: 200, result: 85 }),
+    "/isOnline": (query) => ({ status: 200, result: query.get("id") === String(mika) }),
+  };
+
+  const writes: Record<string, (changes: Changes) => object | undefined> = {
+    "/session": () => {
+      session = mika;
+      return undefined;
+    },
+    "/session/delete": () => {
+      session = undefined;
+      return undefined;
+    },
+    "/registration": () => {
+      hasAccount = true;
+      return { user_id: nobody };
+    },
+    "/password-recovery": () => undefined,
+    "/password-recovery/finish": () => undefined,
+    "/users/self/settings": ({ favourite_mode, play_style, custom_badge, user_title }) => {
+      const player = me();
+      Object.assign(player, { favourite_mode, play_style, user_title: user_title ? premiumTitle : noTitle });
+      Object.assign(player.custom_badge, custom_badge);
+      return settings();
+    },
+    "/users/self/credentials": (changes) => {
+      email = changes.email ?? email;
+      return undefined;
+    },
+    "/users/self/username": ({ username }) => void Object.assign(me(), { username }),
+    "/users/self/irc-token": () => ({ token: "made-up-token" }),
+    "/users/self/data": () => undefined,
+    "/users/self/avatar": () => undefined,
+    "/users/self/background": ({ colour: value = "" }) =>
+      void Object.assign(me(), { background: { type: 2, value, time: 1_800_000_000 } }),
+    "/users/self/background/image": () =>
+      void Object.assign(me(), { background: { type: 1, value: "new.png", time: 1_800_000_000 } }),
+    "/users/self/userpage": ({ data: userpage }) => void Object.assign(me(), { userpage }),
+    "/userpage/preview": ({ text: html }) => ({ html }),
+    "/users/self/connections/unlink-discord": () => {
+      discord = null;
+      return undefined;
+    },
+    "/users/scores/pin": ({ id }) => void pinned.add(String(id)),
+    "/users/scores/unpin": ({ id }) => void pinned.delete(String(id)),
+    "/friends/add": ({ user = 0 }) => {
+      friends.add(`${me().id} ${user}`);
+      return friendshipWith(user);
+    },
+    "/friends/del": ({ user = 0 }) => {
+      friends.delete(`${me().id} ${user}`);
+      return friendshipWith(user);
+    },
+    "/clans/join": ({ id, invite }) => {
+      const clan = found(clans.find((other) => other.id === id || other.invite === invite));
+      clan.members.push(me().id);
+      return { clan: { name: clan.name } };
+    },
+    "/clans/leave": () => {
+      const { id } = me();
+      const owned = clans.findIndex(({ owner }) => owner === id);
+      if (owned === -1) leaveClan(id);
+      else clans.splice(owned, 1);
+      return undefined;
+    },
+    "/clans/create": ({ name = "", tag = "", description = "", icon = "" }) => {
+      const { id: owner } = me();
+      const id = clans.length + 1;
+      const rest = { owner, status: 0, background: "", invite: "", members: [owner] };
+      clans.push({ id, name, tag, description, icon, ...rest });
+      return { clan_id: id };
+    },
+    "/clans/settings": ({ name, tag, desc: description, status }) =>
+      void Object.assign(ownClan(), { name, tag, description, status }),
+    "/clans/invite": () => void Object.assign(ownClan(), { invite: "qrstuvwx" }),
+    "/clans/kick": ({ user = 0 }) => {
+      leaveClan(user);
+      return undefined;
+    },
+    "/clans/transfer-ownership": ({ new_owner_user_id: owner }) => void Object.assign(ownClan(), { owner }),
+  };
+
+  const answer = async (request: Request, path: string, query: URLSearchParams) => {
+    if (request.method === "GET") return reads[path]?.(query);
+    const write = writes[path];
+    if (!write) return undefined;
+    const isJson = request.headers.get("content-type") === "application/json";
+    const changes = isJson ? ((await request.json()) as Changes) : {};
+    return { message: "Done.", ...write(changes) };
+  };
+
+  return async (request) => {
+    const { pathname, searchParams } = new URL(request.url);
+    try {
+      const body = await answer(request, pathname.replace("/api/v1", ""), searchParams);
+      return body ? Response.json({ code: 200, ...body }) : null;
+    } catch (error) {
+      if (!(error instanceof Refused)) throw error;
+      const { status, message: reason } = error;
+      return Response.json({ code: status, message: "No.", reason }, { status });
+    }
+  };
+};

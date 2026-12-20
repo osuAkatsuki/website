@@ -1,0 +1,184 @@
+// All pages of the website, for the tests of whole pages and those in a browser. Types make sure that no route is missing.
+import type { Values } from "#/i18n/translate";
+import type { FileRouteTypes } from "#/routeTree.gen";
+import { mika, nobody, ren } from "./api/data.ts";
+
+/** Texts are in English, as in the code. In other languages, the tests look for their translations. */
+export interface Page {
+  /** Where it is, if its route has parameters. */
+  address?: string;
+  /** What's before "- Akatsuki". The homepage has nothing there. */
+  title?: string;
+  values?: Values;
+  /** What's on it for visitors who aren't logged in. If it's missing, they have to log in first. */
+  guests?: readonly string[];
+  /** What's on it for players. If it's missing, it isn't for them. */
+  players?: readonly string[];
+  /**
+   * What it asks the API for without waiting, and something that's only there with the answer. If one of them fails, only
+   * this part is missing. If anything else that it asks for fails, there is no page.
+   */
+  parts?: Readonly<Record<string, string>>;
+  /** The address of something that doesn't exist, and the title that says so. */
+  missing?: { address: string; title: string };
+}
+
+/** An address that only leads to another one. */
+export interface Redirect {
+  address?: string;
+  leadsTo: string;
+  /** Browsers remember it. */
+  forever?: boolean;
+  /** Visitors who aren't logged in have to do that first. */
+  onlyPlayers?: boolean;
+}
+
+type Entry = Page | Redirect;
+
+const everybody = (...texts: string[]) => ({ guests: texts, players: texts });
+
+const profileParts = {
+  "/profile-history/rank": "#6,110",
+  "/profile-history/peak-rank": "Peak rank: #5",
+  "/users/userpage": "bbcode-container",
+  "/users/scores/pinned": "Night Song 20",
+  "/users/scores/best": "Night Song 9",
+  "/users/most_played": "Night Song 81",
+  "/users/scores/first": "Night Song 41",
+  "/users/scores/recent": "Night Song 61",
+  "/users/achievements": "Rising Star",
+};
+
+const routes: Record<Exclude<FileRouteTypes["to"], "/_health">, Entry | Entry[]> = {
+  "/": {
+    ...everybody("Trending This Week", "109,486", "online-count"),
+    parts: { "/homepage/activity": "activity-item" },
+  },
+  "/about": { leadsTo: "/team", forever: true },
+  "/b/$beatmapId": {
+    address: "/b/7000002",
+    title: "The Imaginary Band - Tom & Jerry </script><script>throw 1</script>",
+    ...everybody("Circle Size", "Nobody 5"),
+    parts: { "/scores": "WWWWWWWWWWWWWWW" },
+    missing: { address: "/b/1", title: "Beatmap not found." },
+  },
+  "/c/$clan": [
+    {
+      address: "/c/1",
+      title: "{{ clan }}'s Clan Page",
+      values: { clan: "Night Owls" },
+      ...everybody("We are never awake before noon.", "[ Ren ]"),
+      parts: { "/clans/stats": "12,345,678" },
+      missing: { address: "/c/77", title: "Clan not found" },
+    },
+    { address: "/c/Early%20Birds?rx=1", leadsTo: "/c/2?rx=1" },
+  ],
+  "/clans": [
+    { title: "Clans", ...everybody("#1 Rankings"), parts: { "/clans/stats/first": "Early Birds" } },
+    {
+      address: "/clans?sort=pp",
+      title: "Clans",
+      ...everybody("Performance Rankings"),
+      parts: { "/clans/stats/all": "Early Birds" },
+    },
+  ],
+  "/clans/create": {
+    title: "Create Clan",
+    players: ["You're already in a Clan."],
+  },
+  "/doc": { title: "Documentation", ...everybody("/doc/connection_guide") },
+  "/doc/$slug": [
+    {
+      // In English, also for those who have another language. Its title isn't in the translations.
+      address: "/doc/tos?lang=en",
+      title: "Terms of Service",
+      ...everybody("Absolutely no botting, cheating, or hacking."),
+      missing: { address: "/doc/nothing", title: "Documentation file not found!" },
+    },
+    { address: "/doc/9", leadsTo: "/doc/tos", forever: true },
+  ],
+  "/followers": { title: "Followers", players: ["Nobody 3", "Mutual"] },
+  "/friends": { title: "Friends", players: ["[ Ren ]", "Unmutual"] },
+  "/irc": { title: "IRC token", players: ["Generate a new token!"] },
+  "/leaderboard": {
+    title: "Leaderboard",
+    ...everybody("Autopilot"),
+    parts: { "/leaderboard": "Nobody 40", "/leaderboard/countries": "country-menu" },
+  },
+  "/link-{$service}": [{ address: "/link-discord", leadsTo: "/api/v1/discord/link", onlyPlayers: true }],
+  "/login": {
+    title: "Log in",
+    guests: ["Username (or email)"],
+  },
+  "/logout": { title: "Log out", guests: ["You're already logged out!"], players: ["ui primary button"] },
+  "/matches/$matchId": {
+    address: "/matches/1",
+    title: "Mika's night shift",
+    ...everybody("the match was disbanded", "998,766"),
+    missing: { address: "/matches/2", title: "Match not found." },
+  },
+  "/patcher": { title: "Akatsuki Patcher", ...everybody("Download for Windows") },
+  "/premium": {
+    title: "Akatsuki+ Membership",
+    guests: ["Akatsuki is (unfortunately) not cheap to run"],
+    players: ["donations@example.com"],
+  },
+  "/pwreset": {
+    title: "Reset password",
+    guests: ["Username or Email Address"],
+  },
+  "/pwreset/continue": {
+    address: "/pwreset/continue?k=right",
+    title: "Reset password",
+    ...everybody("Mika"),
+  },
+  "/register": { title: "Register", guests: ["Confirm Password"] },
+  "/register/verify": { title: "Welcome to Akatsuki!", guests: ["Create a shortcut of osu!.exe."] },
+  "/register/welcome": [
+    { address: `/register/welcome?u=${nobody}`, title: "Welcome!", guests: ["Welcome to Akatsuki"] },
+  ],
+  "/rx/u/$user": { address: `/rx/u/${ren}`, leadsTo: `/u/${ren}?rx=1`, forever: true },
+  "/settings": { title: "Settings", players: ["mika@example.com", "Favourite mode"] },
+  "/settings/avatar": { title: "Avatar", players: ["Open File"] },
+  "/settings/clansettings": { title: "Clan Settings", players: ["Transfer Ownership", "[ Ren ]"] },
+  "/settings/connections": { title: "Connections", players: ["Verify your official osu! identity."] },
+  "/settings/data": { title: "Your data", players: ["Download your data"] },
+  "/settings/discord": { leadsTo: "/settings/connections" },
+  "/settings/password": { title: "Email & Password", players: ["Current password"] },
+  "/settings/profbackground": { title: "Profile background", players: ["Solid colour"] },
+  "/settings/username": { title: "Change Username", players: ["Username"] },
+  "/settings/userpage": { title: "Userpage", players: ["I only play at night"] },
+  "/team": { title: "Team", ...everybody("Product Management Team", "[ Ren ]") },
+  "/terms": { leadsTo: "/doc/tos", forever: true },
+  "/u/$user": [
+    {
+      address: `/u/${ren}`,
+      title: "{{ player }}'s profile",
+      values: { player: "[ Ren ]" },
+      ...everybody("864,197,523", "Night Owls"),
+      parts: { ...profileParts, "/friends/with": "fa-user-friends" },
+      missing: { address: "/u/77", title: "User not found" },
+    },
+    {
+      address: `/u/${mika}`,
+      title: "{{ player }}'s profile",
+      values: { player: "Mika" },
+      ...everybody("#336699", "AKATSUKI+"),
+      parts: profileParts,
+    },
+    { address: "/u/Mika?mode=1", leadsTo: `/u/${mika}?mode=1` },
+  ],
+};
+
+type WithAddress<T> = T & { address: string };
+
+export const pages: WithAddress<Page>[] = [];
+export const redirects: WithAddress<Redirect>[] = [];
+
+for (const [route, found] of Object.entries(routes)) {
+  for (const entry of [found].flat()) {
+    const { address = route } = entry;
+    if ("leadsTo" in entry) redirects.push({ ...entry, address });
+    else pages.push({ ...entry, address });
+  }
+}
