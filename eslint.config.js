@@ -81,7 +81,7 @@ export default tseslint.config(
   },
   {
     // Their tools ask for a default export.
-    files: ["*.config.ts", "src/server.ts"],
+    files: ["*.config.ts", "server.ts"],
     rules: { "no-restricted-syntax": ["error", noRawHtml] },
   },
   {
