@@ -24,31 +24,27 @@ export const Team = () => {
             </p>
           </div>
           <Group badge={teamBadges.productManagement} title={t("Product Management Team")}>
-            {t("Responsible for envisioning Akatsuki's future, and creating ideas to shape the server.")}
+            {t("They decide where Akatsuki is heading, and come up with ideas for the server.")}
           </Group>
           <Group badge={teamBadges.productDevelopment} title={t("Product Development Team")}>
-            {t(
-              "Responsible for implementing and maintaining Akatsuki's infrastructure - they keep the server running, and take care of its maintenance.",
-            )}
+            {t("They build and maintain everything that Akatsuki runs on, and keep the server online.")}
           </Group>
           <Group badge={teamBadges.communityManagement} title={t("Community Management Team")}>
-            {t("Responsible for not only the community but also the management team itself.")}
+            {t("They're in charge of the community, and of the management team too.")}
           </Group>
           <Group badge={teamBadges.communitySupport} title={t("Community Support Team")}>
-            {t(
-              "Responsible for assisting players with their inquiries and overseeing the community's well-being.",
-            )}
+            {t("They answer players' questions, and make sure that everybody feels at home.")}
           </Group>
           <Group badge={teamBadges.nominationQuality} title={t("Nomination Quality Assurance Team")}>
             {t(
-              "They ensure that the Beatmap Nomination team is running at its best performance and promote changes to the Ranking Criteria when deemed necessary.",
+              "They help the Beatmap Nomination Team to do its best, and suggest changes to the Ranking Criteria when it needs them.",
             )}
           </Group>
           <Group badge={teamBadges.beatmapNomination} title={t("Beatmap Nomination Team")}>
-            {t("Responsible for handling all beatmap related inquiries; such as beatmaps status requests.")}
+            {t("They take care of everything about beatmaps, such as requests to change a beatmap's status.")}
           </Group>
           <Group badge={teamBadges.socialMedia} title={t("Social Media Management Team")}>
-            <RichText text="Responsible for managing Akatsuki's social media, such as our <a href='https://youtube.com/@akatsuki_osu'>YouTube</a> and <a href='https://twitter.com/@akatsuki_osu'>Twitter</a> accounts." />
+            <RichText text="They run Akatsuki's social media, such as our <a href='https://youtube.com/@akatsuki_osu'>YouTube</a> and <a href='https://twitter.com/@akatsuki_osu'>Twitter</a> accounts." />
           </Group>
         </div>
         <div className="ui segments">

@@ -22,7 +22,7 @@ export const UsernameSettings = () => {
         {!may(player, "renameAnytime") && (
           <p style={{ textAlign: "center", color: "#ffaa00" }}>
             {mayRename(player)
-              ? t("Attention! You are consuming your free username change!")
+              ? t("Careful: this uses up your free username change!")
               : t("You have already used your free username change.")}
           </p>
         )}

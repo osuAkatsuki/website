@@ -45,7 +45,7 @@ const RestrictionNotice = () => {
   if (!user || accountStateOf(user.privileges) !== "restricted") return null;
   return (
     <MessageBar type="warning">
-      <RichText text="Your account is currently in restricted mode, and will not be able to perform certain actions. Your profile has been hidden from normal users. Please read our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> to figure out what to do next." />
+      <RichText text="Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now." />
     </MessageBar>
   );
 };

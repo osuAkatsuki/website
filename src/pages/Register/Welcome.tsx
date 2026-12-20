@@ -73,7 +73,7 @@ const Banned = () => {
         <h2 className="ui heading big">{t("Multiaccounts are not allowed on Akatsuki")}</h2>
       </div>
       <div className="ui segment">
-        <RichText text="Your new account has been <b>banned</b> and your main account has been <b>restricted</b>. You can appeal in two months by sending an email to <b><a href='mailto:support@akatsuki.gg'>support@akatsuki.gg</a></b>. Any further accounts you create will be restricted and extend your appeal cooldown. Logging into any of your other accounts will also result in the same fate. You better read the rules next time." />
+        <RichText text="Your new account is <b>banned</b>, and your main account is <b>restricted</b>. You can appeal in two months, with an email to <b><a href='mailto:support@akatsuki.gg'>support@akatsuki.gg</a></b>. Until then, don't make more accounts, and don't log in to any others that you have: they would be restricted too, and you would have to wait longer. Please read the rules this time." />
       </div>
     </>
   );

@@ -101,7 +101,7 @@ const RegistrationForm = () => {
           name="email"
           type="email"
           autoComplete="email"
-          placeholder={t("eg. aika@akatsuki.gg")}
+          placeholder={t("e.g. aika@akatsuki.gg")}
           required
         />
         <Field
