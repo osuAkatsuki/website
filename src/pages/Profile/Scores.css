@@ -1,0 +1,10 @@
+.first-places-count {
+  font-size: medium;
+}
+
+/* As high as scores */
+@media (width <= 767px) {
+  .loading-scores {
+    --row-height: 210px;
+  }
+}

@@ -1,0 +1,9 @@
+.action-button {
+  font-size: 0.6em !important;
+}
+
+@media only screen and (min-width: 767px) {
+  .action-button {
+    font-size: 10px !important;
+  }
+}

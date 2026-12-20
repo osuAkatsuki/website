@@ -1,0 +1,11 @@
+/* The tab that only members can open */
+.ui.button.btn-disabled {
+  cursor: default;
+  background-image: none;
+  box-shadow: none;
+  opacity: 0.45;
+}
+
+.ui.button.btn-disabled:hover {
+  background: hsl(0, 0%, 15%);
+}

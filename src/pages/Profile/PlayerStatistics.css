@@ -1,0 +1,122 @@
+/* Pictures of tournaments that the player did well in */
+.tournament-badges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr;
+  gap: 7px;
+}
+
+.tournament-badges:has(.tournament-badge) {
+  margin-bottom: 8px;
+}
+
+.tournament-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.15s ease;
+}
+
+.tournament-badge:hover {
+  transform: scale(1.05);
+}
+
+.badge-image {
+  border-radius: 4px;
+}
+
+/* The values take what they need, and the names get the rest */
+.vark-info-grid .ui.two.column.table td {
+  width: auto;
+}
+
+.vark-info-grid .ui.two.column.table td.right.aligned {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.vark-info-grid td small {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* As high as with a day below the rank */
+.peak-rank td {
+  height: 57px;
+}
+
+@media (width <= 767px) {
+  /* The name is above the rank there. */
+  .peak-rank td:first-child {
+    height: auto;
+  }
+}
+
+.vark-info-grid .new-flag-margin {
+  margin-bottom: -0.3em;
+  margin-left: 6px;
+}
+
+/* How often the player got each grade */
+.grade-counts {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  margin: 12px 8px 8px;
+}
+
+.grade-badge {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 6px 8px;
+  background: linear-gradient(135deg, hsl(280, 30%, 25%) 0%, hsl(213, 35%, 20%) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+}
+
+.grade-label {
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.grade-count {
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
+.grade-badge-xh .grade-label {
+  color: #e0e0e0;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.grade-badge-x .grade-label {
+  color: #ffd700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+.grade-badge-sh .grade-label {
+  color: #e0e0e0;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.grade-badge-s .grade-label {
+  color: #ffd700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+}
+
+.grade-badge-a .grade-label {
+  color: #8ef97d;
+  text-shadow: 0 0 8px rgba(142, 249, 125, 0.5);
+}
+
+.level-progress.ui.progress {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.level-progress.ui.progress .bar {
+  background: linear-gradient(90deg, var(--color-purple) 0%, #0e53c5 100%);
+}

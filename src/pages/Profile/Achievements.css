@@ -1,0 +1,66 @@
+.achivement-data {
+  padding: 18px 22px !important;
+}
+
+.achivement-data + .extra-block {
+  margin-top: 16px;
+}
+
+/* One that the player doesn't have yet */
+.locked-achievement {
+  filter: brightness(0);
+  transition: all 500ms;
+}
+
+.locked-achievement:hover {
+  filter: brightness(0.5) drop-shadow(0 5px 5px #777);
+}
+
+.medal > img {
+  height: auto;
+}
+
+/* A medal's popup is below it, and stays inside of the page. */
+.medal > .hover-popup {
+  top: calc(100% - 4px);
+  bottom: auto;
+  width: max-content;
+  max-width: 250px;
+  white-space: normal;
+}
+
+.medal:nth-child(8n + 1) > .hover-popup {
+  left: 0;
+  transform: none;
+}
+
+.medal:nth-child(8n) > .hover-popup {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+@media (max-width: 767px) {
+  .medal {
+    position: static !important;
+  }
+
+  .medal > .hover-popup {
+    top: auto;
+    right: 0;
+    left: 0;
+    margin: 4px auto;
+    transform: none;
+  }
+}
+
+/* As high as medals */
+.loading-medals {
+  --row-height: 145px;
+}
+
+@media (width <= 767px) {
+  .loading-medals {
+    --row-height: 87px;
+  }
+}
