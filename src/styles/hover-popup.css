@@ -1,0 +1,25 @@
+/* What a mod or a medal is, when somebody points at it. It's inside of what it's about, which has a position. */
+.hover-popup {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 100;
+  display: none;
+  gap: 4px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+  background: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 40%);
+  transform: translateX(-50%);
+}
+
+:hover > .hover-popup {
+  display: grid;
+}

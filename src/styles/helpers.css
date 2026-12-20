@@ -1,0 +1,98 @@
+/* Small classes for anything, each for one purpose */
+
+/* Only for screen readers */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A button that looks like the text or icon in it */
+button.plain {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button.plain:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+a.camouflaged {
+  color: inherit;
+}
+
+a.camouflaged:hover {
+  text-decoration: underline;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.disabled {
+  pointer-events: none;
+  cursor: not-allowed !important;
+  opacity: 0.3 !important;
+}
+
+.centered {
+  text-align: center;
+}
+
+.right.aligned {
+  text-align: right;
+}
+
+.margin {
+  margin-top: 22px;
+}
+
+.little.margin.top {
+  margin-top: 8px;
+}
+
+.no.bottom.margin {
+  margin-bottom: 0;
+}
+
+.m-less {
+  margin: 0 !important;
+}
+
+.nopad {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.tiny.container {
+  margin: 0 auto;
+}
+
+@media (min-width: 769px) {
+  .tiny.container {
+    width: 720px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tiny.container {
+    width: auto;
+  }
+}
+
+/* A dark box around a whole page, such as the leaderboard */
+.akat-box {
+  padding: 24px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+}

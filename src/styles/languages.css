@@ -1,0 +1,31 @@
+/* What some languages need. Parts of a page that differ are in the styles of that part. */
+
+/* Between phrases and not inside of them */
+html:lang(ja) {
+  word-break: auto-phrase;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+/* Rubik has most Vietnamese letters, but not all, so words would have letters of two fonts */
+html:lang(vi) {
+  --font: var(--letters), "Rubik", "Rubik stand-in", "Rubik stand-in for Android", sans-serif;
+}
+
+html:not([lang="en"]) :is(h1, h2, h3, .page-tagline) {
+  text-wrap: balance;
+}
+
+/* Some languages have headings with words that are longer than a phone's screen */
+@media only screen and (max-width: 500px) {
+  html:not([lang="en"]) :is(h1, h2, h3) {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Languages whose letters are taller than Latin ones, such as Japanese, Thai and Vietnamese */
+.tall-letters .ui.list > li,
+.tall-letters .ui.checkbox label {
+  line-height: 1.35;
+}

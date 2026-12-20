@@ -1,0 +1,44 @@
+/*
+ * Between pages. The old page fades out before the new one fades in, so that their texts never overlap. The navigation
+ * stays where it is.
+ */
+::view-transition-old(root) {
+  animation: 0.08s ease-in both disappear;
+}
+
+::view-transition-new(root) {
+  animation: 0.2s ease-out 0.08s both appear;
+}
+
+@keyframes disappear {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The link that was clicked, until the next page is there */
+a[data-transitioning] {
+  opacity: 0.6;
+}
+
+/* Parts that arrive later. On a first visit there's no progress yet, and everything is shown at once. */
+.navigation-progress
+  ~ #app
+  :is(.scores, .empty-state, .achivement-data, .history-chart > *, .bbcode-container) {
+  animation: appear 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  .navigation-progress ~ #app * {
+    animation: none !important;
+  }
+}
