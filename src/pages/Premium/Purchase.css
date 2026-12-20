@@ -1,0 +1,53 @@
+.months-slider {
+  --thumb: 34px;
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: 18px;
+  margin: 0 auto;
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    hsl(var(--base) 35% 60%) calc(var(--thumb) / 2 + var(--chosen) * (100% - var(--thumb))),
+    #fafafa 0
+  );
+  border: 1px solid #d3d3d3;
+  border-radius: 4px;
+}
+
+.months-slider:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 8px;
+}
+
+/* Browsers ignore a rule that has a part they don't know, so there are two. */
+.months-slider::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: 28px;
+  appearance: none;
+  background:
+    linear-gradient(#e8e7e6 0 0) 14px 6px / 1px 14px no-repeat,
+    linear-gradient(#e8e7e6 0 0) 17px 6px / 1px 14px no-repeat,
+    #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 0.28571429rem;
+  box-shadow: inset 0 1px 7px #ebebeb;
+}
+
+.months-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: 28px;
+  background:
+    linear-gradient(#e8e7e6 0 0) 14px 6px / 1px 14px no-repeat,
+    linear-gradient(#e8e7e6 0 0) 17px 6px / 1px 14px no-repeat,
+    #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 0.28571429rem;
+  box-shadow: inset 0 1px 7px #ebebeb;
+}
+
+.paypal-form .ui.button .header {
+  color: #fff;
+}
