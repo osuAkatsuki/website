@@ -42,14 +42,17 @@ export const guestAvatarUrl = avatarUrl(999);
 export const profileBackgroundUrl = (file: string, changedAt: number): string =>
   `https://a.akatsuki.gg/profile-backgrounds/${encodeURIComponent(file)}?v=${changedAt}`;
 
-export const medalUrl = (icon: string): string => `https://assets.ppy.sh/medals/client/${icon}.png`;
+/** Where osu! keeps the pictures of beatmapsets and medals. */
+export const osuAssetsUrl = "https://assets.ppy.sh";
+
+export const medalUrl = (icon: string): string => `${osuAssetsUrl}/medals/client/${icon}.png`;
 
 /** Returns where a score's replay can be downloaded. */
 export const replayUrl = (scoreId: string): string => `/web/replays/${scoreId}`;
 
 /** Returns the address of a beatmapset's picture. Cards are smaller, and those for lists are the smallest. */
 export const coverUrl = (beatmapsetId: number, size: "cover" | "card" | "list" = "cover") =>
-  `https://assets.ppy.sh/beatmaps/${beatmapsetId}/covers/${size}.jpg` as const;
+  `${osuAssetsUrl}/beatmaps/${beatmapsetId}/covers/${size}.jpg` as const;
 
 /** Returns the address of a part of a beatmapset's music. */
 export const previewUrl = (beatmapsetId: number): string => `https://b.ppy.sh/preview/${beatmapsetId}.mp3`;

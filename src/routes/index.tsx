@@ -4,6 +4,7 @@ import { chooseMode, type ModeChoice } from "#/domain/modes";
 import { Home } from "#/pages/Home/Home";
 import { activityQuery, homepageQuery, onlineCountQuery } from "#/queries/homepage";
 import { load, startLoading } from "#/queries/load";
+import { connectToCovers } from "./-connectToCovers";
 import { useLiveAddress } from "./-liveAddress";
 import { modeParam, variantParam } from "./-searchParams";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/")({
     startLoading(queryClient, activityQuery(toChoice(deps)));
     await load(queryClient, homepageQuery);
   },
+  head: () => ({ links: [connectToCovers] }),
   component: HomeRoute,
 });
 

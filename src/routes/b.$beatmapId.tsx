@@ -12,6 +12,7 @@ import { loadOrNotFound, startLoading } from "#/queries/load";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
 import { modeParam, variantParam } from "./-searchParams";
+import { connectToCovers } from "./-connectToCovers";
 
 const searchSchema = z.object({ mode: modeParam, rx: variantParam });
 
@@ -56,6 +57,7 @@ export const Route = createFileRoute("/b/$beatmapId")({
           path: `/b/${params.beatmapId}`,
         }),
       ],
+      links: [connectToCovers],
     };
   },
   component: BeatmapRoute,
