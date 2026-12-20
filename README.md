@@ -78,3 +78,7 @@ In production, nginx sends `/api/` to akatsuki-api and everything else here, so 
 address.
 
 How the code is organised and written is in [AGENTS.md](AGENTS.md).
+
+## Thanks
+
+Akatsuki started in 2018 as a fork of [Ripple](https://ripple.moe). Thank you!

@@ -16,7 +16,7 @@ export const IrcToken = () => {
         <div className="ui segments">
           <div className="ui segment">
             {t(
-              "Here you can generate a new IRC token. You can use it to connect to Akatsuki's chat using IRC. Remember that your IRC token is like a password, anyone who knows it, has access to your account.",
+              "With an IRC token, you can use Akatsuki's chat from an IRC program. Treat it like a password, and never give it to anybody.",
             )}
           </div>
           <div className="ui right aligned segment">
@@ -29,7 +29,7 @@ export const IrcToken = () => {
                     show(
                       "success",
                       <RichText
-                        text="Your new IRC token is <code>{{ token }}</code>. The old IRC token is not valid anymore.<br>Keep it safe, don't show it around, and store it now! We won't show it to you again."
+                        text="This is your new IRC token, which replaces the old one: <code>{{ token }}</code><br>Copy it now, as we only show it once, and keep it to yourself."
                         values={{ token }}
                       />,
                     );

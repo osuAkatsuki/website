@@ -18,7 +18,6 @@ const otherClasses = [
 const otherFiles = [
   { name: /^static\/images\/logos\//, reason: "other services" },
   { name: /^static\/images\/tourney_badges\//, reason: "profiles, whose badges come from the database" },
-  { name: /^static\/images\/emotes\//, reason: "players, on their userpages" },
 ];
 
 const without = (names: readonly string[], exceptions: readonly { name: RegExp }[]) =>

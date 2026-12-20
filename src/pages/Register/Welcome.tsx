@@ -28,7 +28,7 @@ const FirstSteps = () => {
       </div>
       <div className="ui segment">
         <p>
-          <RichText text="We're glad to have you here. <b>Your account is now active.</b> You can now play on Akatsuki and <a href='/login'>log in</a> on the website!" />
+          <RichText text="<b>Your account is ready.</b> You can play on Akatsuki now, and <a href='/login'>log in</a> on the website!" />
         </p>
         <p>{t("Here's a few things you might want to check out:")}</p>
         <ul className="ui list">
@@ -36,7 +36,7 @@ const FirstSteps = () => {
             <b>
               <Link to="/login">{t("Login")}</Link>
             </b>{" "}
-            {t(" - in case you don't know where to start")}
+            {t(" - get your account on the website ready")}
           </li>
           <li>
             <b>
@@ -44,19 +44,19 @@ const FirstSteps = () => {
                 {t("Rules")}
               </Link>
             </b>{" "}
-            {t(" - in case you haven't already read them")}
+            {t(" - they're worth a few minutes")}
           </li>
           <li>
             <b>
               <Link to="/doc">{t("Documentation")}</Link>
             </b>{" "}
-            {t(" - in case, well, you need help doing stuff")}
+            {t(" - for when you're stuck")}
           </li>
           <li>
             <b>
               <a href="/discord">{t("Discord")}</a>
             </b>{" "}
-            {t(" - in case you want to talk with people about Akatsuki")}
+            {t(" - meet the other players, and ask for help")}
           </li>
         </ul>
       </div>
@@ -68,7 +68,7 @@ const Banned = () => {
   const { t } = useI18n();
   return (
     <>
-      <div className="ui segment">{t("Congratulations for not reading things!")}</div>
+      <div className="ui segment">{t("Well, we did warn you.")}</div>
       <div className="ui center aligned segment">
         <h2 className="ui heading big">{t("Multiaccounts are not allowed on Akatsuki")}</h2>
       </div>

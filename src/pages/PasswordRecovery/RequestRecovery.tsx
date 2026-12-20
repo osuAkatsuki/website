@@ -35,7 +35,7 @@ const RequestForm = () => {
   return (
     <FormCard
       introduction={t(
-        "Forgot your password? Worry not! Here you can reset it. Just tell us your username or email address, and we'll take care of it. You will receive an email at the email address you used to sign up on Akatsuki. To continue the password reset procedure, click the link on that email.",
+        "Enter your username or your email address, and we'll send an email to the address of your account. Its link lets you choose a new password.",
       )}
       fields={["username", captchaAnswer]}
       busy={request.isPending || request.isSuccess}

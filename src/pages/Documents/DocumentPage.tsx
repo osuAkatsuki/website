@@ -21,7 +21,7 @@ export const DocumentPage = ({ document, documents }: DocumentPageProps) => {
       <div>
         {outdated && (
           <div className="info-card docs-notice">
-            <RichText text="It seems like the original version of this file has been updated, so this file is out of date and may contain inaccurate information. If you want to make sure to be up-to-date, please refer to the <a href='?lang=en'>English version</a>." />
+            <RichText text="The original of this document has changed since it was translated, so some of this may be wrong. The <a href='?lang=en'>English version</a> is always up to date." />
           </div>
         )}
         <TrustedHtml className="info-card docs-text" lang={language} html={html} />

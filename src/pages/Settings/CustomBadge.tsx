@@ -23,7 +23,7 @@ export const CustomBadge = ({ badge }: CustomBadgeProps) => {
     <>
       <h2 className="ui medium header">{t("Custom badge")}</h2>
       <div className="ui warning message badge">
-        <RichText text="<b>Do not use offensive badges and do not pretend to be someone else with your badge.</b> If you abuse the badges system, you'll be silenced and you won't be able to edit your custom badge anymore." />
+        <RichText text="<b>Keep your badge friendly, and don't use it to look like somebody else.</b> Otherwise you'll be silenced, and can't change your badge anymore." />
       </div>
       <Toggle label={t("Enable")} name="badge_shown" defaultChecked={shown} onChange={setShown} />
       <div className="little top margin" hidden={!shown}>
@@ -57,7 +57,7 @@ export const CustomBadge = ({ badge }: CustomBadgeProps) => {
                 aria-label={t("Name")}
                 type="text"
                 name="badge_name"
-                placeholder={t("Dinosaur, oompa-loompa, cool guy...")}
+                placeholder={t("Night owl, streamer, snack expert...")}
                 value={name}
                 onChange={(event) => {
                   setName(event.target.value);

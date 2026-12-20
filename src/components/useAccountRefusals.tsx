@@ -17,7 +17,7 @@ export const useAccountRefusals = (): Readonly<Record<AccountRefusal, ReactNode>
     wrong_email: t("Please use a valid email address."),
     password_too_short: t("Your password is too short! It must be at least 8 characters long."),
     password_too_common: t(
-      "Your password is one of the most common passwords on the entire internet. No way we're letting you use that!",
+      "Lots of people use that password, so it's one of the first that others would try. Please choose a better one!",
     ),
     wrong_password: t("Wrong password."),
     too_many_password_checks: t("You've tried this too often. Please try again in an hour."),

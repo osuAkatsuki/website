@@ -12,7 +12,7 @@ export const PremiumMembers = ({ onClose }: { onClose: () => void }) => {
   return (
     <Dialog label={t("Special thanks")} onClose={onClose}>
       <h2 className="ui header" style={{ margin: "0 0 1.5rem" }}>
-        {t("They told me these are very cool people.")}
+        {t("These players help to keep Akatsuki running. Thank you!")}
       </h2>
       <div className="ui two column center aligned stackable grid" aria-busy={!members}>
         {members?.map((player) => (
@@ -28,7 +28,7 @@ export const PremiumMembers = ({ onClose }: { onClose: () => void }) => {
           <b>{t("Become an Akatsuki+ member!")}</b>
         </Link>
         <br />
-        <i>{t("(You get other cool perks too)")}</i>
+        <i>{t("(It comes with a few more perks)")}</i>
       </div>
     </Dialog>
   );

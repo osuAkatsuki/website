@@ -38,10 +38,7 @@ const NewPasswordForm = ({ recoveryKey, username }: FinishRecoveryProps & { user
   });
   return (
     <FormCard
-      introduction={t(
-        "Glad to have you back here, {{ player }}! To finish the password recovery, type in a new password:",
-        { player: username },
-      )}
+      introduction={t("Almost there, {{ player }}! Choose a new password:", { player: username })}
       fields={["password"]}
       busy={finish.isPending || finish.isSuccess}
       onSubmit={({ password }) => {
@@ -52,7 +49,7 @@ const NewPasswordForm = ({ recoveryKey, username }: FinishRecoveryProps & { user
               showAfter(
                 navigate({ to: "/login" }),
                 "success",
-                t("Alright, we've changed your password, you should be able to login! Have fun!"),
+                t("Your password is changed. You can log in with it now!"),
               );
             },
             onError: showFailure,

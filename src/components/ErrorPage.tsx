@@ -12,7 +12,7 @@ export const ErrorPage = ({ error }: { error: unknown }) => {
         <h1 className="sr-only">{t("Internal Server Error")}</h1>
         <div className="ui segment">
           {t(
-            "Ooops! Looks like something went really wrong while trying to process your request. Perhaps report this to a developer? Retrying doing what you were trying to do might work, too.",
+            "Something went wrong on our side. Please try again, and tell a developer if it keeps happening.",
           )}
         </div>
       </div>

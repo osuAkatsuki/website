@@ -88,7 +88,7 @@ const Thanks = () => {
       </h2>
       <div className="ui centered subtitle">
         <RichText
-          text="Your Akatsuki<sup>+</sup> expires <b>{{ time }}</b>. No need to feel guilty for not having donated!"
+          text="Your Akatsuki<sup>+</sup> expires <b>{{ time }}</b>. Thank you for supporting us!"
           values={{ time: <TimeAgo date={new Date(expiration)} /> }}
         />{" "}
         {"<3"}

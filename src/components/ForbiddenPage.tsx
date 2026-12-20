@@ -11,7 +11,7 @@ export const ForbiddenPage = ({ forGuests }: ForbiddenPageProps) => {
   const { t } = useI18n();
   return (
     <MessagePage title={t("Forbidden")}>
-      {forGuests ? t("You're already logged in!") : t("You should not be 'round here.")}
+      {forGuests ? t("You're already logged in!") : t("Nice try, but this page isn't for you.")}
     </MessagePage>
   );
 };

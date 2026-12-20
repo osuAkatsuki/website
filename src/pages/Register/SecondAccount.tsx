@@ -19,7 +19,7 @@ export const SecondAccount = () => {
               <Link to="/register" search={{ stopsign: 1 }} className="camouflaged">
                 <b>
                   {t(
-                    "If you truly have understood what's written above and you have understood that creating a multiaccount will lead to a restriction on your main account, you can click here and you'll be brought to the sign up page.",
+                    "I know that my main account gets restricted if I make a second one. Take me to the registration anyway.",
                   )}
                 </b>
               </Link>

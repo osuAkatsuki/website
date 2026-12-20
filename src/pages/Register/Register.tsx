@@ -31,7 +31,7 @@ export const Register = ({ again }: RegisterProps) => {
         {open && again && (
           <MessageBar type="warning">
             {t(
-              "Remember: this seems like it's your second account! Do not multiaccount, or you're likely to get restricted!",
+              "Careful: it looks like you already have an account. If you make a second one, you'll probably be restricted!",
             )}
           </MessageBar>
         )}
