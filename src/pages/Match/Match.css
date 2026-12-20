@@ -1,0 +1,57 @@
+.match-name-div {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  height: 40px;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.ui.segment.load-old-button-segment {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+}
+
+/* Games, and what happened between them */
+.ui.segment.game-segment,
+.ui.segment.events-segment {
+  padding: 10px 0;
+  margin: 0;
+  text-align: center;
+}
+
+.ui.segment.game-segment {
+  width: 80%;
+}
+
+.ui.segment.events-segment {
+  width: 60%;
+}
+
+.events-container {
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  font-weight: bold;
+  background: rgb(43, 46, 48);
+  border-radius: 4px;
+}
+
+.loading-circle-text {
+  padding-block: 10px;
+  text-align: center;
+}
+
+@media only screen and (max-width: 768px) {
+  .match-name-div {
+    height: 25px;
+    font-size: 16px;
+  }
+
+  .ui.segment.game-segment,
+  .ui.segment.events-segment {
+    width: 100%;
+  }
+}

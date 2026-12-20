@@ -1,0 +1,6 @@
+/* The buttons, next to the facts */
+.ui.grid > .row > .full-centered.column {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
