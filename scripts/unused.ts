@@ -4,7 +4,7 @@ import path from "node:path";
 import ts from "typescript";
 
 /** Takes the place of a value in a template, such as `rank-${grade}`. */
-const value = "\0";
+export const value = "\0";
 
 const isText = (node: ts.Node) =>
   (ts.isCallExpression(node.parent) && /(^|\.)t$/.test(node.parent.expression.getText())) ||
@@ -38,10 +38,12 @@ export const findUnusedStyles = (css: string, strings: readonly string[], allSty
   const rules = css.replace(/\/\*.*?\*\//gs, "");
   const selectors = rules.match(/[^{};]+(?=\{)/g) ?? [];
   const names = new Set(selectors.flatMap((selector) => selector.match(/[.#][a-z][\w-]*/gi) ?? []));
+  const phrases = new Set(selectors.flatMap((selector) => selector.match(/(?<=\[class\*=")[^"]+/g) ?? []));
   const variables = new Set(rules.match(/--[\w-]+(?=:)/g));
   const isNamed = isNamedIn(strings);
   return [
     ...[...names].filter((name) => !isNamed(name.slice(1))),
+    ...[...phrases].filter((phrase) => !phrase.split(" ").every(isNamed)),
     ...[...variables].filter((name) => !isNamed(name) && !new RegExp(`var\\(${name}\\b`).test(allStyles)),
   ];
 };
@@ -68,12 +70,12 @@ export const readStrings = (): string[] =>
     findStrings(file, read(file)),
   );
 
-/** Returns our styles by their files, and Semantic's, which only count as users of ours. */
-export const readStyles = () => {
-  const semantic = "src/styles/semantic.css";
-  const ours = globSync("src/**/*.css", { exclude: [semantic] });
-  return { ours: ours.map((file) => ({ file, css: read(file) })), semantic: read(semantic) };
-};
+/** Returns all styles, except those for icons that only players use. */
+export const readStyles = () =>
+  globSync("src/**/*.css", { exclude: ["src/styles/icons/{every,words,effects}.css"] }).map((file) => ({
+    file,
+    css: read(file),
+  }));
 
 /** Returns the addresses that styles and documents have. */
 export const readAddresses = (): string[] =>

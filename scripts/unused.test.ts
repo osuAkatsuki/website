@@ -26,10 +26,10 @@ const without = (names: readonly string[], exceptions: readonly { name: RegExp }
 const strings = readStrings();
 
 describe("styles", () => {
-  const { ours, semantic } = readStyles();
-  const all = [...ours.map(({ css }) => css), semantic].join("\n");
+  const styles = readStyles();
+  const all = styles.map(({ css }) => css).join("\n");
 
-  test.each(ours)("everything in $file is used", ({ css }) => {
+  test.each(styles)("everything in $file is used", ({ css }) => {
     expect(without(findUnusedStyles(css, strings, all), otherClasses)).toEqual([]);
   });
 });
@@ -60,6 +60,7 @@ describe("findUnusedStyles", () => {
     ["@media (width < 9px) { .old { top: 1.5px } }", [".old"]],
     [".card { .nested {} }", [".nested"]],
     ["/* .old */ #main .rank-A, .rank-B {}", []],
+    ['.card[class*="card big"], [class*="old card"] {}', ["old card"]],
     [":root { --used: 1; --old: 2 } .card { top: var(--used) }", ["--old"]],
   ])("%s", (css, unused) => {
     expect(findUnusedStyles(css, ["card big", "main", "rank-\0"])).toEqual(unused);

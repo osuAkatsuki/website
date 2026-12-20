@@ -189,7 +189,8 @@ const choices: { address: string; choice: string; menu?: string }[] = [
   { address: "/clans", choice: "Performance Rankings" },
   { address: "/c/1", choice: "Taiko" },
   { address: "/b/7000002", choice: "Relax" },
-  { address: "/b/7000002", choice: "osu! Hard ( 3.97)", menu: ".difficulty-menu > button" },
+  // With the letter that is a star in the font for icons
+  { address: "/b/7000002", choice: "osu! Hard ( \uf005 3.97)", menu: ".difficulty-menu > button" },
   { address: `/u/${ren}`, choice: "Relax" },
   { address: `/u/${ren}`, choice: "PP" },
 ];
@@ -257,6 +258,26 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
       expect(await tab.locator("h1").count()).toBe(1);
       await close();
     });
+  });
+
+  test.concurrent("badges have any icon, and other pages only load those that the code has", async () => {
+    const { tab, close } = await openTab(screen);
+    const fonts: string[] = [];
+    tab.on("request", (request) => {
+      if (/\/solid-\d/.test(request.url())) fonts.push(request.url());
+    });
+    await tab.goto("/leaderboard");
+    await settle(tab);
+    expect(fonts).toEqual([]);
+    await tab.goto(`/u/${ren}`);
+    await settle(tab);
+    const icon = await tab.locator(".badge i").evaluate((element) => {
+      const { content, fontFamily, fontWeight } = getComputedStyle(element, "::before");
+      return { content, isLoaded: document.fonts.check(`${fontWeight} 14px ${fontFamily}`, content) };
+    });
+    expect(icon).toEqual({ content: '"\uf186"', isLoaded: true });
+    expect(fonts).toHaveLength(1);
+    await close();
   });
 
   test("a profile still has its rank if nobody knows the best one", async () => {

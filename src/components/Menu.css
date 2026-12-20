@@ -3,3 +3,10 @@
   animation: slideInY 0.2s ease;
   transform-origin: top center;
 }
+
+@keyframes slideInY {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}

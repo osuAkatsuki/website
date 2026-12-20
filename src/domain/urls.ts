@@ -66,7 +66,5 @@ export const osuAvatarUrl = (osuId: string): string => `https://a.ppy.sh/${osuId
 
 export const captchaScriptUrl = "https://www.google.com/recaptcha/api.js?render=explicit";
 
-export const fontAwesomeUrl = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css";
-
 export const googleFontsUrl = "https://fonts.googleapis.com";
 export const googleFontFilesUrl = "https://fonts.gstatic.com";

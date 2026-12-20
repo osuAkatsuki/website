@@ -1,0 +1,82 @@
+/*
+ * Icons have the classes of Font Awesome, such as "fa-solid fa-star", or the words of Semantic UI, such as "red heart
+ * icon". Both are letters of the same font. Which letters there are is in ../icons.
+ */
+
+.fa,
+.fas,
+.far,
+.fa-solid,
+.fa-brands {
+  display: inline-block;
+  font-family: "Icons";
+  font-style: normal;
+  font-weight: 900;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+}
+
+.far {
+  font-weight: 400;
+}
+
+.fa-brands {
+  font-family: "Brand icons";
+  font-weight: 400;
+}
+
+i.icon {
+  display: inline-block;
+  width: 1.18em;
+  height: 1em;
+  margin: 0 0.25rem 0 0;
+  font-family: "Icons";
+  font-size: 1em;
+  font-style: normal;
+  font-weight: 900;
+  text-align: center;
+  text-decoration: inherit;
+}
+
+i.small.icon {
+  font-size: 0.75em;
+  line-height: 1;
+}
+
+i.big.icon {
+  font-size: 2em;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+i.circular.icon {
+  width: 2em !important;
+  height: 2em !important;
+  padding: 0.5em !important;
+  line-height: 1 !important;
+  border-radius: 500em !important;
+  box-shadow: 0 0 0 0.1em rgba(0, 0, 0, 0.1) inset;
+}
+
+i.link.icon {
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.1s ease;
+}
+
+i.link.icon:hover {
+  opacity: 1 !important;
+}
+
+i.red.icon {
+  color: #db2828 !important;
+}
+
+i.green.icon {
+  color: #21ba45 !important;
+}
+
+i.blue.icon {
+  color: #2185d0 !important;
+}

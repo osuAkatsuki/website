@@ -1,0 +1,72 @@
+.ui.progress {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  border: none;
+  margin: 1em 0 2.5em;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 0;
+  border-radius: 0.28571429rem;
+}
+
+.ui.progress:last-child {
+  margin: 0 0 1.5em;
+}
+
+.ui.progress .bar {
+  display: block;
+  line-height: 1;
+  position: relative;
+  width: 0;
+  min-width: 2em;
+  background: #888;
+  border-radius: 0.28571429rem;
+  transition:
+    width 0.1s ease,
+    background-color 0.1s ease;
+}
+
+.ui.progress .bar > .progress {
+  white-space: nowrap;
+  position: absolute;
+  width: auto;
+  font-size: 0.92857143em;
+  top: 50%;
+  right: 0.5em;
+  left: auto;
+  bottom: auto;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: none;
+  margin-top: -0.5em;
+  font-weight: 700;
+  text-align: left;
+}
+
+.ui.progress > .label {
+  position: absolute;
+  width: 100%;
+  font-size: 1em;
+  top: 100%;
+  right: auto;
+  left: 0;
+  bottom: auto;
+  color: rgba(255, 255, 255, 0.93);
+  font-weight: 700;
+  text-shadow: none;
+  margin-top: 0.2em;
+  text-align: center;
+  transition: color 0.4s ease;
+}
+
+.ui.blue.progress .bar {
+  background-color: #2185d0;
+}
+
+.ui.progress {
+  font-size: 1rem;
+}
+
+.ui.progress .bar {
+  height: 1.75em;
+}

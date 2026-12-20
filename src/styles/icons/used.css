@@ -1,0 +1,247 @@
+/*!
+ * Font Awesome Free 6.1.1 by @fontawesome, https://fontawesome.com. The fonts only have some of its icons.
+ * License: https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ */
+/* Made by `pnpm icons`, so don't change it by hand. */
+@font-face {
+  font-family: "Icons";
+  font-weight: 900;
+  font-display: block;
+  src: url("./fonts/solid.woff2") format("woff2");
+  unicode-range: U+20, U+2b, U+e561, U+f001, U+f002, U+f004, U+f005, U+f00d, U+f019, U+f02d, U+f03a, U+f03e, U+f044, U+f04b, U+f04c, U+f053, U+f054, U+f057, U+f059, U+f060, U+f061, U+f062, U+f067, U+f068, U+f07c, U+f08d, U+f090, U+f0ac, U+f0c0, U+f0c7, U+f0d7, U+f0d8, U+f105, U+f107, U+f111, U+f140, U+f15b, U+f15c, U+f1e6, U+f201, U+f234, U+f235, U+f245, U+f24e, U+f362, U+f500, U+f505, U+f544, U+f559, U+f56c, U+f7d9;
+}
+
+@font-face {
+  font-family: "Icons";
+  font-weight: 400;
+  font-display: block;
+  src: url("./fonts/regular.woff2") format("woff2");
+  unicode-range: U+20, U+f111;
+}
+
+@font-face {
+  font-family: "Brand icons";
+  font-weight: 400;
+  font-display: block;
+  src: url("./fonts/brands.woff2") format("woff2");
+  unicode-range: U+20, U+f09b, U+f1e8, U+f1ed, U+f392;
+}
+
+.fa-plus::before {
+  content: "\2b";
+}
+
+.fa-ranking-star::before {
+  content: "\e561";
+}
+
+.fa-music::before {
+  content: "\f001";
+}
+
+i.icon.search::before {
+  content: "\f002";
+}
+
+i.icon.heart::before {
+  content: "\f004";
+}
+
+.fa-star::before {
+  content: "\f005";
+}
+
+.fa-xmark::before,
+.fa-times::before {
+  content: "\f00d";
+}
+
+.fa-download::before {
+  content: "\f019";
+}
+
+.fa-book::before {
+  content: "\f02d";
+}
+
+i.icon.list::before {
+  content: "\f03a";
+}
+
+i.icon.image::before {
+  content: "\f03e";
+}
+
+.fa-pen-to-square::before {
+  content: "\f044";
+}
+
+.fa-play::before {
+  content: "\f04b";
+}
+
+.fa-pause::before {
+  content: "\f04c";
+}
+
+i.icon.chevron.left::before {
+  content: "\f053";
+}
+
+i.icon.chevron.right::before {
+  content: "\f054";
+}
+
+.fa-circle-xmark::before {
+  content: "\f057";
+}
+
+.fa-circle-question::before {
+  content: "\f059";
+}
+
+.fa-arrow-left::before {
+  content: "\f060";
+}
+
+.fa-arrow-right::before {
+  content: "\f061";
+}
+
+i.icon.arrow.up::before {
+  content: "\f062";
+}
+
+i.icon.plus::before {
+  content: "\f067";
+}
+
+i.icon.minus::before {
+  content: "\f068";
+}
+
+.fa-folder-open::before {
+  content: "\f07c";
+}
+
+i.icon.pin::before {
+  content: "\f08d";
+}
+
+i.icon.sign.in::before {
+  content: "\f090";
+}
+
+.fa-github::before {
+  content: "\f09b";
+}
+
+.fa-globe::before {
+  content: "\f0ac";
+}
+
+.fa-users::before {
+  content: "\f0c0";
+}
+
+i.icon.save::before {
+  content: "\f0c7";
+}
+
+.fa-caret-down::before {
+  content: "\f0d7";
+}
+
+.fa-caret-up::before {
+  content: "\f0d8";
+}
+
+.fa-angle-right::before,
+i.icon.angle.right::before {
+  content: "\f105";
+}
+
+.fa-angle-down::before {
+  content: "\f107";
+}
+
+.fa-circle::before,
+i.icon.circle::before {
+  content: "\f111";
+}
+
+.fa-bullseye::before {
+  content: "\f140";
+}
+
+i.icon.file::before {
+  content: "\f15b";
+}
+
+.fa-file-lines::before {
+  content: "\f15c";
+}
+
+.fa-plug::before {
+  content: "\f1e6";
+}
+
+.fa-twitch::before {
+  content: "\f1e8";
+}
+
+.fa-paypal::before {
+  content: "\f1ed";
+}
+
+.fa-chart-line::before {
+  content: "\f201";
+}
+
+.fa-user-plus::before {
+  content: "\f234";
+}
+
+.fa-user-times::before {
+  content: "\f235";
+}
+
+.fa-arrow-pointer::before {
+  content: "\f245";
+}
+
+.fa-scale-balanced::before {
+  content: "\f24e";
+}
+
+.fa-exchange-alt::before {
+  content: "\f362";
+}
+
+.fa-discord::before {
+  content: "\f392";
+}
+
+.fa-user-friends::before {
+  content: "\f500";
+}
+
+.fa-user-shield::before {
+  content: "\f505";
+}
+
+.fa-robot::before {
+  content: "\f544";
+}
+
+.fa-award::before {
+  content: "\f559";
+}
+
+.fa-file-contract::before {
+  content: "\f56c";
+}
+
+.fa-screwdriver-wrench::before {
+  content: "\f7d9";
+}

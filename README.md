@@ -51,6 +51,15 @@ pnpm translations
 It leaves the translations that are there alone, so correct them by hand. To have one translated again, delete it
 first. Medals come from the API, which the script asks for their texts.
 
+## Icons
+
+The fonts for icons only have those that the code uses, so that pages load fast. After using another icon of
+[Font Awesome](https://fontawesome.com/search?o=r&m=free), run this and commit the result. `pnpm check` fails otherwise:
+
+```sh
+pnpm icons
+```
+
 ## Documents
 
 What's at `/doc` is in `docs/`. The documents in `docs/en` are the originals: the name of a file is its address, and the

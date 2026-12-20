@@ -1,0 +1,219 @@
+.ui.checkbox {
+  position: relative;
+  display: inline-block;
+  backface-visibility: hidden;
+  outline: 0;
+  vertical-align: baseline;
+  font-style: normal;
+  min-height: 17px;
+  font-size: 1rem;
+  line-height: 17px;
+  min-width: 17px;
+}
+
+.ui.checkbox input[type="checkbox"] {
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0 !important;
+  outline: 0;
+  z-index: 3;
+  width: 17px;
+  height: 17px;
+}
+
+.ui.checkbox label {
+  cursor: auto;
+  position: relative;
+  display: block;
+  padding-left: 1.85714em;
+  outline: 0;
+  font-size: 1em;
+}
+
+.ui.checkbox label:before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  content: "";
+  background: #222;
+  border-radius: 0.21428571rem;
+  transition:
+    border 0.1s ease,
+    opacity 0.1s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+  border: 1px solid #3a3a39;
+}
+
+.ui.checkbox label:after {
+  position: absolute;
+  font-size: 14px;
+  top: 0;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  text-align: center;
+  opacity: 0;
+  color: rgba(255, 255, 255, 0.93);
+  transition:
+    border 0.1s ease,
+    opacity 0.1s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+  font-family: Checkbox;
+}
+
+.ui.checkbox label {
+  color: rgba(255, 255, 255, 0.93);
+  transition: color 0.1s ease;
+}
+
+.ui.checkbox label:hover::before {
+  background: #222;
+  border-color: rgba(34, 36, 38, 0.35);
+}
+
+.ui.checkbox label:hover {
+  color: #fff;
+}
+
+.ui.checkbox label:active::before {
+  background: #212121;
+  border-color: rgba(34, 36, 38, 0.35);
+}
+
+.ui.checkbox input:active ~ label,
+.ui.checkbox label:active::after {
+  color: #fff;
+}
+
+.ui.checkbox input:focus ~ label:before {
+  background: #222;
+  border-color: #96c8da;
+}
+
+.ui.checkbox input:focus ~ label,
+.ui.checkbox input:focus ~ label:after {
+  color: #fff;
+}
+
+.ui.checkbox input:checked ~ label:before {
+  background: #222;
+  border-color: rgba(34, 36, 38, 0.35);
+}
+
+.ui.checkbox input:checked ~ label:after {
+  opacity: 1;
+  color: #fff;
+}
+
+.ui.checkbox input:checked:focus ~ label:before {
+  background: #222;
+  border-color: #96c8da;
+}
+
+.ui.checkbox input:checked:focus ~ label:after {
+  color: #fff;
+}
+
+.ui.checkbox input[disabled] ~ label {
+  cursor: default !important;
+  opacity: 0.5;
+  color: #000;
+}
+
+.ui.toggle.checkbox {
+  min-height: 1.5rem;
+}
+
+.ui.toggle.checkbox input {
+  width: 3.5rem;
+  height: 1.5rem;
+}
+
+.ui.toggle.checkbox label {
+  min-height: 1.5rem;
+  padding-left: 4.5rem;
+  color: rgba(255, 255, 255, 0.93);
+  padding-top: 0.15em;
+}
+
+.ui.toggle.checkbox label:before {
+  display: block;
+  position: absolute;
+  content: "";
+  z-index: 1;
+  transform: none;
+  border: none;
+  top: 0;
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: none;
+  width: 3.5rem;
+  height: 1.5rem;
+  border-radius: 500rem;
+}
+
+.ui.toggle.checkbox label:after {
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.13)) #222;
+  position: absolute;
+  content: "" !important;
+  opacity: 1;
+  z-index: 2;
+  border: none;
+  box-shadow:
+    0 1px 2px 0 rgba(34, 36, 38, 0.15),
+    0 0 0 1px rgba(34, 36, 38, 0.15) inset;
+  width: 1.5rem;
+  height: 1.5rem;
+  top: 0;
+  left: 0;
+  border-radius: 500rem;
+  transition:
+    background 0.3s ease,
+    left 0.3s ease;
+}
+
+.ui.toggle.checkbox input ~ label:after {
+  left: -0.05rem;
+  box-shadow: none;
+}
+
+.ui.toggle.checkbox input:focus ~ label:before,
+.ui.toggle.checkbox label:hover::before {
+  background-color: rgba(255, 255, 255, 0.25);
+  border: none;
+}
+
+.ui.toggle.checkbox input:checked ~ label {
+  color: #fff !important;
+}
+
+.ui.toggle.checkbox input:checked ~ label:before {
+  background-color: #2185d0 !important;
+}
+
+.ui.toggle.checkbox input:checked ~ label:after {
+  left: 2.15rem;
+  box-shadow: none;
+}
+
+.ui.toggle.checkbox input:focus:checked ~ label {
+  color: #fff !important;
+}
+
+.ui.toggle.checkbox input:focus:checked ~ label:before {
+  background-color: #0d71bb !important;
+}
+
+@font-face {
+  font-family: Checkbox;
+  src: url("./checkbox.ttf");
+}
+
+.ui.checkbox input:checked ~ label:after {
+  content: "\e800";
+}

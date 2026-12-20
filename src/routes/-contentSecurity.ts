@@ -18,8 +18,8 @@ export const contentSecurityPolicy = (nonce: string): string =>
   [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' ${captcha} ${analytics}`,
-    "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com",
-    "font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' data: https://fonts.gstatic.com",
     "img-src * data: blob:",
     "media-src *",
     "connect-src 'self' https://c.akatsuki.gg https://cloudflareinsights.com",

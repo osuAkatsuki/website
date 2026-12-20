@@ -1,0 +1,134 @@
+.ui.divider {
+  margin: 1rem 0;
+  line-height: 1;
+  height: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.9);
+  user-select: none;
+  font-size: 1rem;
+}
+
+.ui.divider:not(.vertical):not(.horizontal) {
+  border-top: 1px solid rgba(34, 36, 38, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ui.horizontal.divider {
+  display: table;
+  white-space: nowrap;
+  height: auto;
+  line-height: 1;
+  text-align: center;
+}
+
+.ui.horizontal.divider:after,
+.ui.horizontal.divider:before {
+  content: "";
+  display: table-cell;
+  position: relative;
+  top: 50%;
+  width: 50%;
+  background: linear-gradient(rgb(255 255 255 / 15%) 50%, rgb(86 90 92 / 20%) 50%) no-repeat 0 0 / 100% 2px;
+}
+
+.ui.horizontal.divider:before {
+  background-position: right 1em top 50%;
+}
+
+.ui.horizontal.divider:after {
+  background-position: left 1em top 50%;
+}
+
+.ui.header {
+  border: none;
+  margin: calc(2rem - 0.14285em) 0 1rem;
+  padding: 0;
+  font-family: var(--font);
+  font-weight: 700;
+  line-height: 1.2857em;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.93);
+}
+
+.ui.header:first-child {
+  margin-top: -0.14285em;
+}
+
+.ui.header:last-child {
+  margin-bottom: 0;
+}
+
+.ui.header .sub.header {
+  display: block;
+  font-weight: 400;
+  padding: 0;
+  margin: 0;
+  line-height: 1.2em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.ui.header > .icon {
+  display: table-cell;
+  opacity: 1;
+  font-size: 1.5em;
+  padding-top: 0.14285em;
+  vertical-align: middle;
+}
+
+.ui.header .content {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.ui.header > .icon + .content {
+  padding-left: 0.75rem;
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.ui.header + p {
+  margin-top: 0;
+}
+
+h2.ui.header {
+  font-size: 1.714rem;
+}
+
+h3.ui.header {
+  font-size: 1.28rem;
+}
+
+h2.ui.header .sub.header {
+  font-size: 1.14285714rem;
+}
+
+.ui.medium.header {
+  font-size: 1.28em;
+}
+
+.ui.small.header {
+  font-size: 1.071em;
+}
+
+.ui.header .sub.header {
+  font-size: 1rem;
+}
+
+.ui.center.aligned.header {
+  text-align: center;
+}
+
+.ui.header:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
+  font-size: 1.28em;
+}
+
+h2.ui.heading.big {
+  font-size: 2rem;
+}
+
+/* With something right below it that belongs to it */
+.ui.heading:has(+ :is(p, .grid)) {
+  margin-bottom: 0.1rem;
+}

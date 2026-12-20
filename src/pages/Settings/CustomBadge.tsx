@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Settings } from "#/api/settings";
+import { EveryIcon } from "#/components/EveryIcon";
 import { iconClasses } from "#/domain/badges";
 import { iconListUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
@@ -32,10 +33,9 @@ export const CustomBadge = ({ badge }: CustomBadgeProps) => {
         </p>
         <div className="ui two column center aligned grid" style={{ marginTop: 0 }}>
           <div className="column">
-            <i
-              className={`circular ${iconClasses(icon)} big icon`}
-              style={{ justifyContent: "center", display: "inline-flex" }}
-            />
+            <EveryIcon placeholder={<Preview icon="" />}>
+              <Preview icon={icon} />
+            </EveryIcon>
             <br />
             <b>{name}</b>
           </div>
@@ -70,3 +70,10 @@ export const CustomBadge = ({ badge }: CustomBadgeProps) => {
     </>
   );
 };
+
+const Preview = ({ icon }: { icon: string }) => (
+  <i
+    className={`circular ${iconClasses(icon)} big icon`}
+    style={{ justifyContent: "center", display: "inline-flex" }}
+  />
+);

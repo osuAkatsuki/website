@@ -1,6 +1,6 @@
 /* The colours and sizes that several files use. Others are written where they're used. */
 :root {
-  /* The hue of our blues. Semantic's styles use it too. */
+  /* The hue of our blues */
   --base: 213;
 
   --color-purple: #a517f7;

@@ -1,0 +1,33 @@
+/*!
+ * Semantic UI 2.2.6, https://semantic-ui.com. We changed it, and only kept what we use.
+ * Copyright 2014 Contributors, MIT License: https://opensource.org/licenses/MIT
+ *
+ * Font Awesome Free 6.1.1 by @fontawesome, https://fontawesome.com. The fonts only have some of its icons.
+ * License: https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ */
+/* What every page has, in this order */
+@import "./palette.css";
+@import "./fonts.css";
+@import "./semantic/elements.css";
+@import "./semantic/buttons.css";
+@import "./semantic/headers.css";
+@import "./semantic/icons.css";
+@import "./semantic/images.css";
+@import "./semantic/forms.css";
+@import "./semantic/lists.css";
+@import "./semantic/segments.css";
+@import "./semantic/grids.css";
+@import "./semantic/menus.css";
+@import "./semantic/messages.css";
+@import "./semantic/tables.css";
+@import "./semantic/cards.css";
+@import "./semantic/checkboxes.css";
+@import "./semantic/dropdowns.css";
+@import "./semantic/tooltips.css";
+@import "./semantic/progress.css";
+@import "./semantic/search.css";
+@import "./icons/used.css";
+@import "./base.css";
+@import "./languages.css";
+@import "./helpers.css";
+@import "./transitions.css";

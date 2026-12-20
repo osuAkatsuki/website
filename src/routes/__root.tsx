@@ -5,26 +5,20 @@ import { ForbiddenPage } from "#/components/ForbiddenPage";
 import { MessagesProvider } from "#/components/Messages";
 import { NotFoundPage } from "#/components/NotFoundPage";
 import { languageByCode, type LanguageCode } from "#/domain/languages";
-import { fontAwesomeUrl, googleFontFilesUrl, googleFontsUrl } from "#/domain/urls";
+import { googleFontFilesUrl, googleFontsUrl } from "#/domain/urls";
 import { type I18n, I18nProvider, useI18n } from "#/i18n/I18n";
 import { Frame } from "#/pages/Frame/Frame";
 import { load } from "#/queries/load";
 import { sessionQuery } from "#/queries/session";
 import { websiteQuery } from "#/queries/website";
+import everyPage from "#/styles/every-page.css?url";
 import rubikCyrillic from "#/styles/fonts/rubik-cyrillic.woff2?url";
 import rubikLatinExtended from "#/styles/fonts/rubik-latin-ext.woff2?url";
 import rubik from "#/styles/fonts/rubik-latin.woff2?url";
-import semantic from "#/styles/semantic.css?url";
+import icons from "#/styles/icons/fonts/solid.woff2?url";
 import { obstacleOf } from "./-access";
 import { contentSecurityPolicy } from "./-contentSecurity";
 import { pageTitle } from "./-pageTitle";
-import "#/styles/palette.css";
-import "#/styles/fonts.css";
-import "#/styles/base.css";
-import "#/styles/languages.css";
-import "#/styles/semantic-changes.css";
-import "#/styles/helpers.css";
-import "#/styles/transitions.css";
 
 interface RouterContext {
   queryClient: QueryClient;
@@ -80,7 +74,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       links: [
         { rel: "icon", href: "/favicon.ico" },
         ...(font ? googleFont(font) : []),
-        ...[rubik, extraLetters[language]]
+        ...[rubik, extraLetters[language], icons]
           .filter((href) => href !== undefined)
           .map((href) => ({
             rel: "preload",
@@ -89,9 +83,8 @@ export const Route = createRootRouteWithContext<RouterContext>()({
             crossOrigin: "anonymous" as const,
             href,
           })),
-        // Ours come after these two. The router adds whatever the page and its components import.
-        { rel: "stylesheet", href: semantic },
-        { rel: "stylesheet", href: fontAwesomeUrl },
+        // The router adds whatever the page and its components import, after it.
+        { rel: "stylesheet", href: everyPage },
       ],
     };
   },

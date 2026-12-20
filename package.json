@@ -14,6 +14,7 @@
     "start": "node .output/server/index.mjs",
     "format": "prettier --write .",
     "translations": "node scripts/translations/update.ts",
+    "icons": "node scripts/icons/update.ts",
     "check": "prettier --check . && tsc && eslint . && knip && depcruise src && vitest run --project code && vite build --logLevel error && node scripts/check-bundle-size.ts && vitest run --project pages",
     "check:browser": "vite build --logLevel error && vitest run --project browser"
   },
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@fortawesome/fontawesome-free": "6.1.1",
     "@tanstack/eslint-plugin-query": "5.108.7",
     "@tanstack/eslint-plugin-router": "1.163.0",
     "@types/node": "^24.19.5",
@@ -45,6 +47,7 @@
     "marked": "18.4.2",
     "playwright": "1.66.0",
     "prettier": "3.10.3",
+    "subset-font": "2.10.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "8.76.0",
     "vitest": "5.1.2"

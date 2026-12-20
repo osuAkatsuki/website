@@ -1,0 +1,110 @@
+.ui.list,
+ol.ui.list,
+ul.ui.list {
+  list-style-type: none;
+  margin: 1em 0;
+  padding: 0;
+}
+
+.ui.list:first-child,
+ul.ui.list:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.ui.list:last-child,
+ul.ui.list:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+ol.ui.list li,
+ul.ui.list li {
+  display: list-item;
+  table-layout: fixed;
+  list-style-type: none;
+  list-style-position: outside;
+  padding: 0.21428571em 0;
+  line-height: 1.14285714em;
+}
+
+/* Links below each other need some space, so that fingers don't hit the wrong one. */
+ol.ui.list > li,
+ul.ui.list > li {
+  line-height: 1.5;
+}
+
+.ui.list > li a {
+  text-decoration: underline;
+}
+
+ol.ui.list > li:first-child:after,
+ul.ui.list > li:first-child:after {
+  content: "";
+  display: block;
+  height: 0;
+  clear: both;
+  visibility: hidden;
+}
+
+ol.ui.list li:first-child,
+ul.ui.list li:first-child {
+  padding-top: 0;
+}
+
+ol.ui.list li:last-child,
+ul.ui.list li:last-child {
+  padding-bottom: 0;
+}
+
+ul.ui.list {
+  margin-left: 1.25rem;
+}
+
+ul.ui.list li {
+  position: relative;
+}
+
+ul.ui.list li:before {
+  user-select: none;
+  pointer-events: none;
+  position: absolute;
+  top: auto;
+  left: auto;
+  font-weight: 400;
+  margin-left: -1.25rem;
+  content: "•";
+  opacity: 1;
+  vertical-align: top;
+  color: rgba(255, 255, 255, 0.93);
+}
+
+ol.ui.list {
+  counter-reset: ordered;
+  margin-left: 1.25rem;
+  list-style-type: none;
+}
+
+ol.ui.list li {
+  list-style-type: none;
+  position: relative;
+}
+
+ol.ui.list li:before {
+  position: absolute;
+  top: auto;
+  left: auto;
+  user-select: none;
+  pointer-events: none;
+  margin-left: -1.25rem;
+  counter-increment: ordered;
+  content: counters(ordered, ".") " ";
+  text-align: right;
+  color: rgba(255, 255, 255, 0.93);
+  vertical-align: middle;
+  opacity: 0.8;
+}
+
+.ui.list {
+  font-size: 1em;
+}

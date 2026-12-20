@@ -78,7 +78,8 @@ or renaming a route, before `pnpm check`, and commit it with the route. Never ch
 - Derive values while rendering. `useEffect` is only for what's outside of React, such as the DOM or a timer.
 - Navigate with `<Link>`. `useNavigate` is for when nothing is clicked. `<RichText>` makes links of the router from
   `<a href='/doc/tos'>`.
-- Addresses of other websites are in `src/domain/urls.ts`, unless they're part of a text.
+- Addresses of other websites are in `src/domain/urls.ts`, unless they're part of a text. What pages load from there also
+  has to be allowed in `src/routes/-contentSecurity.ts`.
 - Use what browsers have before writing or adding something: `<dialog>` (`Dialog`), `<input type="range">`,
   `<input type="color">`, `Intl`.
 - No new packages without a good reason. What browsers load has a budget, in `scripts/check-bundle-size.ts`.
@@ -101,16 +102,19 @@ or renaming a route, before `pnpm check`, and commit it with the route. Never ch
 
 ## Styles
 
-The look comes from Semantic UI's CSS (`src/styles/semantic.css`, without its JavaScript) and ours.
+The look comes from what we kept of Semantic UI's CSS, which is ours to change (`src/styles/semantic`), and our own.
 
 - A component's styles are next to it, in a file with its name, which it imports: `import "./Dialog.css"`. That's all it
   takes. The router loads them with the page, before it shows up.
 - What several components share is in `src/styles`, such as `hero.css`, and each of them imports it. What every page has,
-  such as the palette and our changes to Semantic's look, is imported in `src/routes/__root.tsx`.
+  such as the palette and Semantic's components, is in `every-page.css`.
 - Styles stay when people go to another page, and the order of the files isn't certain, except that those of every page
   come first. So name or nest selectors such that they only fit what they're for, never just `td` or `.row`. A rule that
   changes what another file says has to be more specific, such as `.hero-section.docs-hero`.
 - Use `!important` only where Semantic does, or where its selector is too specific.
+- Icons have the classes of [Font Awesome](https://fontawesome.com/search?o=r&m=free) 6.1: `fa-solid fa-star`. Run
+  `pnpm icons` after using a new one: pages only load those that the code has, written as a string. `<EveryIcon>` brings
+  the rest, for icons that people enter.
 - `scripts/unused.test.ts` fails if nothing uses a class, a variable or a file in `public/`. What others use is listed
   there, with the reason.
 
