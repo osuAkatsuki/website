@@ -1,3 +1,10 @@
+/* In the navigation bar, the space around the title lights up, so it has to open the menu too. */
+.ui.dropdown.item > button::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
 .ui.dropdown.active > .menu {
   display: block;
   animation: slideInY 0.2s ease;
