@@ -1,6 +1,6 @@
 ---
 title: "Restrictions & beroep"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Wat is een restriction?
@@ -21,7 +21,7 @@ Allereerst: geen paniek! Sommige restrictions zijn onterecht en in die gevallen 
 
 Alle vragen over restrictions worden afgehandeld via ons e-mailadres voor support (`support@akatsuki.gg`). Stuur alle e-mails over de status van je restriction en ook je beroep hiernaartoe. **Het is verboden om op welke manier dan ook contact op te nemen met stafleden of om tickets aan te maken in de Discord-server over je restriction/beroep. Als je dit blijft doen, kan dat gevolgen hebben voor de status van je beroep**.
 
-Of je nu in beroep gaat of om uitleg over je restriction vraagt: zet je Akatsuki-gebruikersnaam in de e-mail, zodat we weten wie je bent. Daarnaast moet je alle e-mails versturen vanaf het e-mailadres dat bij je Akatsuki-account staat. Heb je geen toegang meer tot dat e-mailadres of je Akatsuki-account, laat dit dan eerst oplossen door een ticket aan te maken op [Discord](https://akatsuki.gg/discord).
+Of je nu in beroep gaat of om uitleg over je restriction vraagt: zet je Akatsuki-gebruikersnaam in de e-mail, zodat we weten wie je bent. Daarnaast moet je alle e-mails versturen vanaf het e-mailadres dat bij je Akatsuki-account staat. Heb je geen toegang meer tot dat e-mailadres of je Akatsuki-account, laat dit dan eerst oplossen door een ticket aan te maken op [Discord](/discord).
 
 Weet je niet zeker waarom je restricted bent? Dat is niet erg en betekent vaak dat het door een geautomatiseerd proces komt. Stuur in dat geval een e-mail zoals hierboven beschreven en vraag om meer informatie over je restriction. Als die onterecht was, wordt het zo snel mogelijk opgelost. Zo niet, lees dan de onderstaande informatie over hoe we met terechte restrictions omgaan.
 
@@ -43,7 +43,7 @@ Als je in beroep gaat voordat je cooldown voorbij is, wordt je beroep simpelweg 
 
 # Hoe ga ik in beroep?
 
-Als je hier bent, denk je dat je onterecht restricted bent of is je cooldown afgelopen. Zoals hierboven staat, wordt elk beroep via e-mail afgehandeld (`support@akatsuki.gg`). Als je in beroep gaat, kan het tot een week duren voordat je antwoord krijgt. Heb je daarna nog steeds geen antwoord, dan mag je op je eigen e-mail reageren en om een update vragen. Zijn er daarna nog steeds problemen, dan kun je als laatste redmiddel een ticket aanmaken op [Discord](https://akatsuki.gg/discord) om te vragen of je beroep is ontvangen, **maar we behandelen je zaak niet in het ticket**.
+Als je hier bent, denk je dat je onterecht restricted bent of is je cooldown afgelopen. Zoals hierboven staat, wordt elk beroep via e-mail afgehandeld (`support@akatsuki.gg`). Als je in beroep gaat, kan het tot een week duren voordat je antwoord krijgt. Heb je daarna nog steeds geen antwoord, dan mag je op je eigen e-mail reageren en om een update vragen. Zijn er daarna nog steeds problemen, dan kun je als laatste redmiddel een ticket aanmaken op [Discord](/discord) om te vragen of je beroep is ontvangen, **maar we behandelen je zaak niet in het ticket**.
 
 Een beroep is er om je te laten nadenken over je acties en om ons ervan te overtuigen dat je van je fouten hebt geleerd en een nieuwe kans verdient. Daarom verwachten we dat je in je beroep de volgende punten behandelt:
 

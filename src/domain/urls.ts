@@ -3,9 +3,34 @@
 /** The address of the website itself, for links that are followed from elsewhere. */
 export const websiteUrl = "https://akatsuki.gg";
 
-/** Returns whether a link in a text leads to one of our pages, not to another website or to what other programs answer. */
-export const isOwnPage = (address: string): boolean =>
-  /^(\/(?!\/)|\?)/.test(address) && !/^\/(discord$|api\/|static\/|web\/replays\/)/.test(address);
+const ownOrigins = new Set([websiteUrl, "https://www.akatsuki.gg"]);
+
+/** What other programs answer on this website, such as replays. The browser loads them itself. */
+const notPages = /^\/(discord$|api\/|static\/|web\/replays\/|d\/)/;
+
+/**
+ * Returns the page of this website that a link in a text or in HTML leads to, such as /doc/tos for
+ * "https://akatsuki.gg/doc/tos". `from` is the path of the page that shows the link, for links such as "?lang=en".
+ * The browser's own parser reads the address, so this finds what clicking the link would open. It's undefined for
+ * other websites, for what other programs answer here, and for links within the same page.
+ */
+export const ownPage = (address: string, from: string): URL | undefined => {
+  if (address.startsWith("#")) return undefined;
+  const url = parsed(address, new URL(from, websiteUrl));
+  if (!url || !ownOrigins.has(url.origin) || notPages.test(url.pathname)) return undefined;
+  // The router would read a path such as "//example.com" as the address of another website.
+  if (url.pathname.startsWith("//")) return undefined;
+  return url;
+};
+
+/** Returns undefined for an address that the browser couldn't open either, such as "https://exa mple.com". */
+const parsed = (address: string, base: URL): URL | undefined => {
+  try {
+    return new URL(address, base);
+  } catch {
+    return undefined;
+  }
+};
 
 /** Returns the address of a player's avatar. */
 export const avatarUrl = (playerId: number): string => `https://a.akatsuki.gg/${playerId}`;

@@ -6,7 +6,7 @@ _Last updated: December 19, 2026_
 
 This page explains what information Akatsuki collects, what we use it for, and who else gets it. It covers our website, our game server, our Discord servers and the software we offer.
 
-If you have a question or a request, write to support@akatsuki.gg or open a ticket on our [Discord server](https://akatsuki.gg/discord).
+If you have a question or a request, write to support@akatsuki.gg or open a ticket on our [Discord server](/discord).
 
 # What we collect
 
@@ -25,7 +25,7 @@ If you have a question or a request, write to support@akatsuki.gg or open a tick
 # What we use it for
 
 - To run the game, the website, leaderboards and profiles.
-- To find cheating, multiple accounts and other rule breaking. We don't explain how, because that would help people get around it. Some restrictions are automatic, and you can [appeal them](https://akatsuki.gg/doc/restrictions_appeals).
+- To find cheating, multiple accounts and other rule breaking. We don't explain how, because that would help people get around it. Some restrictions are automatic, and you can [appeal them](/doc/restrictions_appeals).
 - To answer you, and to send emails you need, such as a password reset.
 - To keep our services safe, fix problems and make Akatsuki better.
 
@@ -63,7 +63,7 @@ We keep most information until you ask us to delete it, also when you stop playi
 
 # Your choices
 
-You can change much of your information in your settings, and [download a copy of it](https://akatsuki.gg/settings/data). The download also says what's not in it. You can also ask us for the rest, or to correct or delete your information. We may ask you to show that the account is yours.
+You can change much of your information in your settings, and [download a copy of it](/settings/data). The download also says what's not in it. You can also ask us for the rest, or to correct or delete your information. We may ask you to show that the account is yours.
 
 When we delete an account, we remove what identifies you from it, such as your username, email address, IP addresses, avatar and linked accounts. We also delete the chat messages you sent. Scores and statistics stay, without your name. Some things aren't removed automatically, such as replays, comments, screenshots and technical logs of your scores, so tell us if you want those deleted too.
 

@@ -1,6 +1,6 @@
 ---
 title: "자주 묻는 질문"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **인증 이메일이 안 와서 계정을 인증할 수 없어요!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Akatsuki에 접속하려고 하면 "Connection failed"라고 떠요**  
-- [접속 가이드](https://akatsuki.gg/doc/connection_guide)의 모든 단계를 제대로 따라 했는지 확인해 보세요. 그래도 해결되지 않으면 [Discord](https://akatsuki.gg/discord)로 오세요. 저희가 도와드릴게요.
+- [접속 가이드](/doc/connection_guide)의 모든 단계를 제대로 따라 했는지 확인해 보세요. 그래도 해결되지 않으면 [Discord](/discord)로 오세요. 저희가 도와드릴게요.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Relax에서 미스를 표시하는 방법이 있나요?**
-- 네! 저희 [패처](https://akatsuki.gg/patcher)를 사용하면 Relax에서도 미스가 표시되게 할 수 있어요.
+- 네! 저희 [패처](/patcher)를 사용하면 Relax에서도 미스가 표시되게 할 수 있어요.
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **제 문제는 여기에 없어요**
-- 저희 [Discord](https://akatsuki.gg/discord)에 들어와서 서버의 `#support` 채널에 질문을 남겨 주세요.
+- 저희 [Discord](/discord)에 들어와서 서버의 `#support` 채널에 질문을 남겨 주세요.

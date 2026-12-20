@@ -1,13 +1,13 @@
 ---
 title: "Privacybeleid"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Laatst bijgewerkt: 19 december 2026_
 
 Op deze pagina lees je welke gegevens Akatsuki verzamelt, waar we ze voor gebruiken en wie ze nog meer krijgt. Dit geldt voor onze website, onze gameserver, onze Discord-servers en de software die we aanbieden.
 
-Heb je een vraag of verzoek? Mail dan naar support@akatsuki.gg of open een ticket op onze [Discord-server](https://akatsuki.gg/discord).
+Heb je een vraag of verzoek? Mail dan naar support@akatsuki.gg of open een ticket op onze [Discord-server](/discord).
 
 # Wat we verzamelen
 
@@ -26,7 +26,7 @@ Heb je een vraag of verzoek? Mail dan naar support@akatsuki.gg of open een ticke
 # Waar we het voor gebruiken
 
 - Om de game, de website, de ranglijsten en de profielen te laten werken.
-- Om cheating, multiaccounts en andere overtredingen van de regels op te sporen. We leggen niet uit hoe we dat doen, omdat mensen het dan makkelijker kunnen omzeilen. Sommige restricties worden automatisch opgelegd, en je kunt [ertegen in beroep gaan](https://akatsuki.gg/doc/restrictions_appeals).
+- Om cheating, multiaccounts en andere overtredingen van de regels op te sporen. We leggen niet uit hoe we dat doen, omdat mensen het dan makkelijker kunnen omzeilen. Sommige restricties worden automatisch opgelegd, en je kunt [ertegen in beroep gaan](/doc/restrictions_appeals).
 - Om je te antwoorden en je e-mails te sturen die je nodig hebt, bijvoorbeeld om je wachtwoord te resetten.
 - Om onze diensten veilig te houden, problemen op te lossen en Akatsuki beter te maken.
 
@@ -64,7 +64,7 @@ De meeste gegevens bewaren we totdat je ons vraagt ze te verwijderen, ook als je
 
 # Jouw keuzes
 
-Je kunt veel van je gegevens wijzigen in je instellingen en er [een kopie van downloaden](https://akatsuki.gg/settings/data). In de download staat ook wat er niet in zit. Je kunt ons ook om de rest vragen, of vragen om je gegevens te corrigeren of te verwijderen. We kunnen je vragen om aan te tonen dat het account van jou is.
+Je kunt veel van je gegevens wijzigen in je instellingen en er [een kopie van downloaden](/settings/data). In de download staat ook wat er niet in zit. Je kunt ons ook om de rest vragen, of vragen om je gegevens te corrigeren of te verwijderen. We kunnen je vragen om aan te tonen dat het account van jou is.
 
 Als we een account verwijderen, halen we eruit weg waaraan jij te herkennen bent, zoals je gebruikersnaam, e-mailadres, IP-adressen, avatar en gekoppelde accounts. We verwijderen ook de chatberichten die je hebt gestuurd. Scores en statistieken blijven staan, zonder je naam. Sommige dingen worden niet automatisch verwijderd, zoals replays, reacties, screenshots en technische logs van je scores. Laat het ons dus weten als je die ook verwijderd wilt hebben.
 

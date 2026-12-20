@@ -1,10 +1,10 @@
 ---
 title: "Nominering av beatmaps"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # Så går nomineringen till
-Maps som är uppladdade på den [officiella servern](https://osu.ppy.sh) men som inte har någon nomineringsstatus kan få en egen status på Akatsuki. Om en spelare vill att en map ska utvärderas måste hen skicka den i kanalen för rätt spelläge, i kategorin Nomination Request på [Discord](https://akatsuki.gg/discord):
+Maps som är uppladdade på den [officiella servern](https://osu.ppy.sh) men som inte har någon nomineringsstatus kan få en egen status på Akatsuki. Om en spelare vill att en map ska utvärderas måste hen skicka den i kanalen för rätt spelläge, i kategorin Nomination Request på [Discord](/discord):
 
 - `#nomination-std`: För maps till osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!);
 - `#nomination-taiko`: För maps till osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko);

@@ -1,6 +1,6 @@
 ---
 title: "FAQ"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **Nie dostałem e-maila weryfikacyjnego i nie mogę zweryfikować konta!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Gdy próbuję połączyć się z Akatsuki, widzę „Connection failed”**  
-- Upewnij się, że wszystkie kroki z naszego [poradnika łączenia się z serwerem](https://akatsuki.gg/doc/connection_guide) zostały wykonane poprawnie. Jeśli nadal nie możesz rozwiązać tego problemu, wejdź na naszego [Discorda](https://akatsuki.gg/discord), a my Ci pomożemy.
+- Upewnij się, że wszystkie kroki z naszego [poradnika łączenia się z serwerem](/doc/connection_guide) zostały wykonane poprawnie. Jeśli nadal nie możesz rozwiązać tego problemu, wejdź na naszego [Discorda](/discord), a my Ci pomożemy.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Czy da się wyświetlać missy na Relaxie?**
-- Tak! Wyświetlanie missów na Relaxie możesz włączyć za pomocą naszego [patchera](https://akatsuki.gg/patcher).
+- Tak! Wyświetlanie missów na Relaxie możesz włączyć za pomocą naszego [patchera](/patcher).
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Nie ma tu mojego problemu**
-- Dołącz do naszego [Discorda](https://akatsuki.gg/discord) i zadaj pytanie na kanale `#support`.
+- Dołącz do naszego [Discorda](/discord) i zadaj pytanie na kanale `#support`.

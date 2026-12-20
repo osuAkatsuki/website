@@ -1,13 +1,13 @@
 ---
 title: "Polityka prywatności"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Ostatnia aktualizacja: 19 grudnia 2026_
 
 Na tej stronie wyjaśniamy, jakie informacje zbiera Akatsuki, do czego ich używamy i kto jeszcze je otrzymuje. Dotyczy to naszej strony internetowej, naszego serwera gry, naszych serwerów Discord i oprogramowania, które oferujemy.
 
-Jeśli masz pytanie lub prośbę, napisz na support@akatsuki.gg albo otwórz ticket na naszym [serwerze Discord](https://akatsuki.gg/discord).
+Jeśli masz pytanie lub prośbę, napisz na support@akatsuki.gg albo otwórz ticket na naszym [serwerze Discord](/discord).
 
 # Co zbieramy
 
@@ -26,7 +26,7 @@ Jeśli masz pytanie lub prośbę, napisz na support@akatsuki.gg albo otwórz tic
 # Do czego tego używamy
 
 - Do prowadzenia gry, strony internetowej, rankingów i profili.
-- Do wykrywania oszustw, multikont i innych przypadków łamania zasad. Nie wyjaśniamy, jak to robimy, bo ułatwiłoby to obchodzenie zabezpieczeń. Niektóre ograniczenia kont są nakładane automatycznie i możesz [się od nich odwołać](https://akatsuki.gg/doc/restrictions_appeals).
+- Do wykrywania oszustw, multikont i innych przypadków łamania zasad. Nie wyjaśniamy, jak to robimy, bo ułatwiłoby to obchodzenie zabezpieczeń. Niektóre ograniczenia kont są nakładane automatycznie i możesz [się od nich odwołać](/doc/restrictions_appeals).
 - Do odpowiadania Ci i wysyłania potrzebnych Ci e-maili, np. do zresetowania hasła.
 - Do dbania o bezpieczeństwo naszych usług, rozwiązywania problemów i ulepszania Akatsuki.
 
@@ -64,7 +64,7 @@ Większość informacji przechowujemy, dopóki nie poprosisz nas o ich usunięci
 
 # Twoje możliwości
 
-Wiele swoich informacji możesz zmienić w ustawieniach, możesz też [pobrać ich kopię](https://akatsuki.gg/settings/data). W pobranych danych jest też napisane, czego w nich nie ma. Możesz również poprosić nas o resztę albo o poprawienie lub usunięcie Twoich informacji. Możemy poprosić Cię o wykazanie, że konto należy do Ciebie.
+Wiele swoich informacji możesz zmienić w ustawieniach, możesz też [pobrać ich kopię](/settings/data). W pobranych danych jest też napisane, czego w nich nie ma. Możesz również poprosić nas o resztę albo o poprawienie lub usunięcie Twoich informacji. Możemy poprosić Cię o wykazanie, że konto należy do Ciebie.
 
 Gdy usuwamy konto, usuwamy z niego to, co pozwala Cię zidentyfikować, np. nazwę użytkownika, adres e-mail, adresy IP, awatar i połączone konta. Usuwamy też wysłane przez Ciebie wiadomości na czacie. Wyniki i statystyki zostają, ale bez Twojej nazwy. Niektóre rzeczy nie są usuwane automatycznie, np. replaye, komentarze, zrzuty ekranu i techniczne logi Twoich wyników, więc daj nam znać, jeśli je też chcesz usunąć.
 

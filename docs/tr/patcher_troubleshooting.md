@@ -1,6 +1,6 @@
 ---
 title: "Patcher Sorun Giderme"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## Patcher'ı kullanırken Relax'te miss'leri/fail olmayı açamıyorum!
@@ -10,7 +10,7 @@ Ayarlar menüsünün en üstünde iki "Akatsuki" seçeneğini görmüyorsan patc
 - **Virüs ve tehdit koruması**'nı seç.
 - **Virüs ve tehdit koruması ayarları** altında **Ayarları yönet**'i seç.
 - **Gerçek zamanlı koruma**'yı kapat.
-- Patcher'ı [resmî indirme sayfasından](https://akatsuki.gg/patcher) yeniden indir.
+- Patcher'ı [resmî indirme sayfasından](/patcher) yeniden indir.
 
 Gerçek zamanlı korumanın bir süre sonra otomatik olarak yeniden açılacağını unutma. Bu yüzden sorunun tekrarlanmaması için patcher dosyasını Windows Defender'ın dışında tutmanı öneririz:
 
@@ -30,7 +30,7 @@ Bu sorunu çözmek için patcher üzerinden osu! klasörünün konumunu yeniden 
 - osu!'yu patcher ile başlat.
 
 ## Patcher'ı başlatamıyorum! (OS Error 10061)
-Patcher'ın artık desteklenmeyen eski bir sürümünü başlatmaya çalışıyorsun. Lütfen patcher'ın en son sürümünü [resmî indirme sayfasından](https://akatsuki.gg/patcher) indir.
+Patcher'ın artık desteklenmeyen eski bir sürümünü başlatmaya çalışıyorsun. Lütfen patcher'ın en son sürümünü [resmî indirme sayfasından](/patcher) indir.
 
 ## Hâlâ sorun yaşıyorum!
-Bu rehberi uyguladıktan sonra hâlâ sorun yaşıyorsan lütfen [Discord](https://akatsuki.gg/discord) sunucumuzda bir ticket aç ve sorunu anlat. Yardımcı olmak için elimizden geleni yapacağız!
+Bu rehberi uyguladıktan sonra hâlâ sorun yaşıyorsan lütfen [Discord](/discord) sunucumuzda bir ticket aç ve sorunu anlat. Yardımcı olmak için elimizden geleni yapacağız!

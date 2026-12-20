@@ -9,7 +9,7 @@ If you don't see the two "Akatsuki" options at the top of the options menu, it m
 - Select **Virus & threat protection**.
 - Under **Virus & threat protection settings**, select **Manage settings**.
 - Disable **Real-time protection**.
-- Redownload the patcher from the [official download page](https://akatsuki.gg/patcher).
+- Redownload the patcher from the [official download page](/patcher).
 
 It should be noted that real-time protection will automatically be re-enabled after some time, so to prevent this issue from recurring, it is recommended to exclude the patcher file from Windows Defender:
 
@@ -29,7 +29,7 @@ To fix this issue, you must relocate your osu! directory using the patcher:
 - Launch osu! using the patcher.
 
 ## I can't launch the patcher! (OS Error 10061)
-You are attempting to launch an old version of the patcher which is no longer supported. Please download the latest version of the patcher from the [official download page](https://akatsuki.gg/patcher).
+You are attempting to launch an old version of the patcher which is no longer supported. Please download the latest version of the patcher from the [official download page](/patcher).
 
 ## I'm still having issues!
-If you are still having issues after following this guide, please open a ticket in our [Discord](https://akatsuki.gg/discord) and describe the issue. We will do our best to help!
+If you are still having issues after following this guide, please open a ticket in our [Discord](/discord) and describe the issue. We will do our best to help!

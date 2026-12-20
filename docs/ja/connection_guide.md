@@ -1,15 +1,15 @@
 ---
 title: "接続方法"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Akatsukiへの接続方法：Patcher
 
-- Akatsuki Patcherを[ここ](https://akatsuki.gg/patcher)からダウンロードします。
+- Akatsuki Patcherを[ここ](/patcher)からダウンロードします。
 - Akatsuki Patcherを起動します。
 - Akatsukiでosu!を楽しもう！
 
-Patcherは、[プライバシーポリシー](https://akatsuki.gg/doc/privacy)に記載のとおり、技術的な情報を私たちに送信します。
+Patcherは、[プライバシーポリシー](/doc/privacy)に記載のとおり、技術的な情報を私たちに送信します。
 
 ## Akatsukiへの接続方法：Windowsのショートカット
 
@@ -54,4 +54,4 @@ Akatsukiでしかプレイしないなら、`"$@"`を`-devserver akatsuki.gg`に
 
 ## 困ったときは：
 
-- 何か問題があれば、私たちの[Discord](https://akatsuki.gg/discord)で気軽に連絡してください！
+- 何か問題があれば、私たちの[Discord](/discord)で気軽に連絡してください！

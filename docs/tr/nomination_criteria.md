@@ -1,10 +1,10 @@
 ---
 title: "Beatmap Nominasyonu"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # Nominasyon Süreci
-Şu anda [resmî sunucuya](https://osu.ppy.sh) yüklenmiş olan ama herhangi bir nominasyon durumu bulunmayan map'ler, Akatsuki'de özel bir durum alabilir. Bir map'in değerlendirme sürecinden geçmesini isteyen oyuncu, onu [Discord](https://akatsuki.gg/discord)'daki Nomination Request kategorisinde, ilgili modun kanalına göndermelidir:
+Şu anda [resmî sunucuya](https://osu.ppy.sh) yüklenmiş olan ama herhangi bir nominasyon durumu bulunmayan map'ler, Akatsuki'de özel bir durum alabilir. Bir map'in değerlendirme sürecinden geçmesini isteyen oyuncu, onu [Discord](/discord)'daki Nomination Request kategorisinde, ilgili modun kanalına göndermelidir:
 
 - `#nomination-std`: osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!) map'leri için;
 - `#nomination-taiko`: osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko) map'leri için;

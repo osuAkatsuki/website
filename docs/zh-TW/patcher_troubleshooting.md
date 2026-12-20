@@ -1,6 +1,6 @@
 ---
 title: "Patcher 疑難排解"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## 使用 Patcher 時,無法啟用 Relax 的 Miss/失敗功能!
@@ -10,7 +10,7 @@ reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
 - 選擇**病毒與威脅防護**。
 - 在**病毒與威脅防護設定**下方,選擇**管理設定**。
 - 關閉**即時保護**。
-- 從[官方下載頁面](https://akatsuki.gg/patcher)重新下載 Patcher。
+- 從[官方下載頁面](/patcher)重新下載 Patcher。
 
 請注意,即時保護過一段時間後會自動重新開啟。為了避免問題再次發生,建議你把 Patcher 的檔案加入 Windows Defender 的排除項目:
 
@@ -30,7 +30,7 @@ reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
 - 用 Patcher 啟動 osu!。
 
 ## 我無法啟動 Patcher!(OS Error 10061)
-你啟動的是已經不再支援的舊版 Patcher。請從[官方下載頁面](https://akatsuki.gg/patcher)下載最新版的 Patcher。
+你啟動的是已經不再支援的舊版 Patcher。請從[官方下載頁面](/patcher)下載最新版的 Patcher。
 
 ## 我還是有問題!
-如果你照著這份指南操作後還是有問題,請在我們的 [Discord](https://akatsuki.gg/discord) 開啟客服單(ticket),並描述你遇到的問題。我們會盡力幫忙!
+如果你照著這份指南操作後還是有問題,請在我們的 [Discord](/discord) 開啟客服單(ticket),並描述你遇到的問題。我們會盡力幫忙!

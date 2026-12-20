@@ -1,15 +1,15 @@
 ---
 title: "Nasıl Bağlanılır"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Akatsuki'ye Nasıl Bağlanılır: Patcher
 
-- Akatsuki Patcher'ı [buradan](https://akatsuki.gg/patcher) indir.
+- Akatsuki Patcher'ı [buradan](/patcher) indir.
 - Akatsuki Patcher'ı çalıştır.
 - Akatsuki'de osu! oynamanın keyfini çıkar!
 
-Patcher, [gizlilik politikamızda](https://akatsuki.gg/doc/privacy) açıklandığı şekilde bize teknik bilgiler gönderir.
+Patcher, [gizlilik politikamızda](/doc/privacy) açıklandığı şekilde bize teknik bilgiler gönderir.
 
 ## Akatsuki'ye Nasıl Bağlanılır: Windows Kısayolu
 
@@ -54,4 +54,4 @@ En az iki kısayol bulundurman önerilir: biri [resmî sunucu](https://osu.ppy.s
 
 ## Sorun Giderme:
 
-- Herhangi bir sorun yaşarsan [Discord](https://akatsuki.gg/discord) sunucumuzdan bize ulaşabilirsin!
+- Herhangi bir sorun yaşarsan [Discord](/discord) sunucumuzdan bize ulaşabilirsin!

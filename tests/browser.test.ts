@@ -418,3 +418,48 @@ test("the homepage only has plays of the chosen mode", async () => {
   expect(after.filter((play) => before.includes(play))).toEqual([]);
   await close();
 });
+
+describe("links to our pages in documents and userpages", () => {
+  /** Marks the page, which a link that loads the whole website again would forget. */
+  const mark = (tab: Tab) =>
+    tab.evaluate(() => {
+      document.documentElement.dataset["marked"] = "";
+    });
+  const isMarked = (tab: Tab) => tab.evaluate(() => "marked" in document.documentElement.dataset);
+
+  test("keep the website when they're paths", async () => {
+    const { tab, errors, close } = await openTab("computer");
+    await tab.goto("/doc/faq");
+    await settle(tab);
+    await mark(tab);
+    await tab.locator(".docs-text a[href='/doc/connection_guide']").first().click();
+    await tab.waitForURL("**/doc/connection_guide");
+    await settle(tab);
+    expect(await isMarked(tab)).toBe(true);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test("keep the website when they're whole addresses", async () => {
+    const { tab, errors, close } = await openTab("computer", { player: mika });
+    await tab.goto(`/u/${mika}`);
+    await settle(tab);
+    await tab.evaluate(async (other) => {
+      const data = `<a href='https://akatsuki.gg/u/${other}'>A friend</a>`;
+      await fetch("/api/v1/users/self/userpage", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ data }),
+      });
+    }, ren);
+    await tab.reload();
+    await settle(tab);
+    await mark(tab);
+    await tab.getByRole("link", { name: "A friend" }).click();
+    await tab.waitForURL(`**/u/${ren}**`);
+    await settle(tab);
+    expect(await isMarked(tab)).toBe(true);
+    expect(errors).toEqual([]);
+    await close();
+  });
+});

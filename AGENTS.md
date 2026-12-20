@@ -79,8 +79,11 @@ or renaming a route, before `pnpm check`, and commit it with the route. Never ch
 ## React
 
 - Derive values while rendering. `useEffect` is only for what's outside of React, such as the DOM or a timer.
-- Navigate with `<Link>`. `useNavigate` is for when nothing is clicked. `<RichText>` makes links of the router from
-  `<a href='/doc/tos'>`.
+- Navigate with `<Link>`, which shows the page without loading the website again. `useNavigate` is for when nothing is
+  clicked. `ownPage` in `src/domain/urls.ts` decides what our pages are. In texts, `<RichText>` makes such links from
+  `<a href='/doc/tos'>`, and `<TrustedHtml>` does the same for HTML from the API, documents and announcements.
+- Texts and documents link to our pages by their path, such as `/doc/tos`, and never with `https://akatsuki.gg`.
+  Our old domain, with `.pw` at the end, isn't ours anymore, so nothing may lead there. `scripts/addresses.test.ts` checks both.
 - Addresses of other websites are in `src/domain/urls.ts`, unless they're part of a text.
 - Use what browsers have before writing or adding something: `<dialog>` (`Dialog`), `<input type="range">`,
   `<input type="color">`, `Intl`.

@@ -1,15 +1,15 @@
 ---
 title: "Hoe je verbinding maakt"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Verbinding maken met Akatsuki: patcher
 
-- Download de Akatsuki Patcher. Je vindt hem [hier](https://akatsuki.gg/patcher).
+- Download de Akatsuki Patcher. Je vindt hem [hier](/patcher).
 - Start de Akatsuki Patcher.
 - Veel plezier met osu! op Akatsuki!
 
-De patcher stuurt ons technische informatie, zoals beschreven in ons [privacybeleid](https://akatsuki.gg/doc/privacy).
+De patcher stuurt ons technische informatie, zoals beschreven in ons [privacybeleid](/doc/privacy).
 
 ## Verbinding maken met Akatsuki: Windows-snelkoppeling
 
@@ -54,4 +54,4 @@ We raden je aan om minstens twee snelkoppelingen te hebben: één voor de [offic
 
 ## Problemen oplossen:
 
-- Als je ergens problemen mee hebt, neem dan gerust contact met ons op via onze [Discord](https://akatsuki.gg/discord)!
+- Als je ergens problemen mee hebt, neem dan gerust contact met ons op via onze [Discord](/discord)!

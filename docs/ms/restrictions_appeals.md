@@ -1,6 +1,6 @@
 ---
 title: "Restriction & Rayuan"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Apa itu restriction?
@@ -21,7 +21,7 @@ Pertama sekali - jangan risau! Sesetengah restriction mungkin tersilap, dan dala
 
 Semua pertanyaan tentang restriction dikendalikan melalui e-mel sokongan kami (`support@akatsuki.gg`). Sebarang e-mel tentang status restriction anda, termasuk rayuan, perlu dihantar ke sini. **Menghubungi staf dalam apa-apa cara sekalipun, serta membuka tiket di server Discord, berkenaan restriction/rayuan anda adalah dilarang dan boleh menjejaskan status rayuan anda jika anda terus berbuat demikian**.
 
-Tidak kira sama ada anda menghantar rayuan atau meminta penjelasan tentang restriction anda, sila sertakan nama pengguna Akatsuki anda dalam e-mel itu supaya kami tahu siapa anda. Selain itu, anda perlu menghantar semua e-mel daripada alamat e-mel yang didaftarkan pada akaun Akatsuki anda. Jika anda sudah hilang akses kepada e-mel itu atau akaun Akatsuki anda, sila selesaikan perkara ini dahulu dengan membuka tiket di [Discord](https://akatsuki.gg/discord).
+Tidak kira sama ada anda menghantar rayuan atau meminta penjelasan tentang restriction anda, sila sertakan nama pengguna Akatsuki anda dalam e-mel itu supaya kami tahu siapa anda. Selain itu, anda perlu menghantar semua e-mel daripada alamat e-mel yang didaftarkan pada akaun Akatsuki anda. Jika anda sudah hilang akses kepada e-mel itu atau akaun Akatsuki anda, sila selesaikan perkara ini dahulu dengan membuka tiket di [Discord](/discord).
 
 Jika anda tidak pasti kenapa anda di-restrict, tidak mengapa; selalunya ini bermakna ia berpunca daripada proses automatik. Dalam kes ini, hantar e-mel seperti yang diterangkan di atas dan minta maklumat lanjut tentang restriction anda - jika ia memang tersilap, ia akan diselesaikan secepat mungkin. Jika tidak, anda patut membaca maklumat berikut tentang cara restriction yang tidak tersilap dikendalikan.
 
@@ -43,7 +43,7 @@ Jika anda menghantar rayuan sebelum cooldown rayuan anda tamat, rayuan itu akan 
 
 # Bagaimana cara membuat rayuan?
 
-Jika anda berada di sini, sama ada anda percaya anda di-restrict secara tersilap atau cooldown rayuan anda sudah tamat. Seperti yang dinyatakan di atas, semua rayuan dikendalikan melalui e-mel (`support@akatsuki.gg`). Apabila anda menghantar rayuan, balasan boleh mengambil masa sehingga seminggu. Jika selepas tempoh ini anda masih belum menerima balasan, anda bebas membalas e-mel rayuan anda dan bertanya tentang perkembangannya. Jika masih ada masalah selepas itu, sebagai jalan terakhir anda boleh membuka tiket di [Discord](https://akatsuki.gg/discord) untuk mengetahui sama ada rayuan anda telah diterima, **tetapi kami tidak akan mengendalikan kes anda dalam tiket itu**.
+Jika anda berada di sini, sama ada anda percaya anda di-restrict secara tersilap atau cooldown rayuan anda sudah tamat. Seperti yang dinyatakan di atas, semua rayuan dikendalikan melalui e-mel (`support@akatsuki.gg`). Apabila anda menghantar rayuan, balasan boleh mengambil masa sehingga seminggu. Jika selepas tempoh ini anda masih belum menerima balasan, anda bebas membalas e-mel rayuan anda dan bertanya tentang perkembangannya. Jika masih ada masalah selepas itu, sebagai jalan terakhir anda boleh membuka tiket di [Discord](/discord) untuk mengetahui sama ada rayuan anda telah diterima, **tetapi kami tidak akan mengendalikan kes anda dalam tiket itu**.
 
 Rayuan wujud supaya anda dapat merenung kembali tindakan anda, dan juga meyakinkan kami bahawa anda telah berubah daripada kesilapan lalu dan layak diberi peluang sekali lagi. Oleh itu, kami menjangkakan perkara-perkara berikut disentuh dalam rayuan anda:
 

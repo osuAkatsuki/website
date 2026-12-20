@@ -1,13 +1,13 @@
 ---
 title: "Tietosuojakäytäntö"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Päivitetty viimeksi: 19. joulukuuta 2026_
 
 Tällä sivulla kerrotaan, mitä tietoja Akatsuki kerää, mihin käytämme niitä ja kuka muu saa niitä. Se koskee verkkosivustoamme, pelipalvelintamme, Discord-palvelimiamme ja tarjoamiamme ohjelmia.
 
-Jos sinulla on kysyttävää tai pyydettävää, kirjoita osoitteeseen support@akatsuki.gg tai avaa tiketti [Discord-palvelimellamme](https://akatsuki.gg/discord).
+Jos sinulla on kysyttävää tai pyydettävää, kirjoita osoitteeseen support@akatsuki.gg tai avaa tiketti [Discord-palvelimellamme](/discord).
 
 # Mitä keräämme
 
@@ -26,7 +26,7 @@ Jos sinulla on kysyttävää tai pyydettävää, kirjoita osoitteeseen support@a
 # Mihin käytämme tietoja
 
 - Pelin, verkkosivuston, tulostaulukoiden ja profiilien pyörittämiseen.
-- Huijaamisen, useiden tilien ja muiden sääntörikkomusten löytämiseen. Emme kerro, miten teemme sen, koska se auttaisi kiertämään valvontaa. Osa rajoituksista on automaattisia, ja voit [valittaa niistä](https://akatsuki.gg/doc/restrictions_appeals).
+- Huijaamisen, useiden tilien ja muiden sääntörikkomusten löytämiseen. Emme kerro, miten teemme sen, koska se auttaisi kiertämään valvontaa. Osa rajoituksista on automaattisia, ja voit [valittaa niistä](/doc/restrictions_appeals).
 - Sinulle vastaamiseen ja tarvitsemiesi sähköpostien lähettämiseen, esimerkiksi kun vaihdat unohtuneen salasanan.
 - Palveluidemme pitämiseen turvallisina, ongelmien korjaamiseen ja Akatsukin parantamiseen.
 
@@ -64,7 +64,7 @@ Säilytämme useimmat tiedot, kunnes pyydät meitä poistamaan ne, myös silloin
 
 # Mitä voit tehdä
 
-Voit muuttaa monia tietojasi asetuksissasi ja [ladata niistä kopion](https://akatsuki.gg/settings/data). Kopiossa kerrotaan myös, mitä siitä puuttuu. Voit lisäksi pyytää meiltä loput tiedot tai pyytää meitä korjaamaan tai poistamaan tietojasi. Voimme pyytää sinua osoittamaan, että tili on sinun.
+Voit muuttaa monia tietojasi asetuksissasi ja [ladata niistä kopion](/settings/data). Kopiossa kerrotaan myös, mitä siitä puuttuu. Voit lisäksi pyytää meiltä loput tiedot tai pyytää meitä korjaamaan tai poistamaan tietojasi. Voimme pyytää sinua osoittamaan, että tili on sinun.
 
 Kun poistamme tilin, poistamme siitä tiedot, joista sinut voi tunnistaa, kuten käyttäjänimesi, sähköpostiosoitteesi, IP-osoitteesi, avatarisi ja yhdistetyt tilisi. Poistamme myös lähettämäsi chat-viestit. Tulokset ja tilastot säilyvät, mutta ilman nimeäsi. Jotkin asiat eivät poistu automaattisesti, kuten replayt, kommentit, kuvakaappaukset ja tulostesi tekniset lokit, joten kerro meille, jos haluat nekin poistettavan.
 

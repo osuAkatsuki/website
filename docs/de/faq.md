@@ -1,6 +1,6 @@
 ---
 title: "FAQ"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **Ich habe keine Bestätigungsmail bekommen und kann meinen Account nicht verifizieren!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Ich bekomme „Connection failed“, wenn ich mich mit Akatsuki verbinden will**  
-- Vergewissere dich, dass du alle Schritte aus unserer [Verbindungsanleitung](https://akatsuki.gg/doc/connection_guide) richtig befolgt hast. Wenn du das Problem trotzdem nicht lösen kannst, komm auf unseren [Discord](https://akatsuki.gg/discord) und wir helfen dir.
+- Vergewissere dich, dass du alle Schritte aus unserer [Verbindungsanleitung](/doc/connection_guide) richtig befolgt hast. Wenn du das Problem trotzdem nicht lösen kannst, komm auf unseren [Discord](/discord) und wir helfen dir.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Kann ich mir bei Relax Misses anzeigen lassen?**
-- Ja! Mit unserem [Patcher](https://akatsuki.gg/patcher) kannst du die Anzeige von Misses bei Relax aktivieren.
+- Ja! Mit unserem [Patcher](/patcher) kannst du die Anzeige von Misses bei Relax aktivieren.
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Mein Problem ist hier nicht aufgeführt**
-- Komm auf unseren [Discord](https://akatsuki.gg/discord) und stell deine Frage dort im Kanal `#support`.
+- Komm auf unseren [Discord](/discord) und stell deine Frage dort im Kanal `#support`.

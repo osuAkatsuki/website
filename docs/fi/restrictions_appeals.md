@@ -1,6 +1,6 @@
 ---
 title: "Rajoitukset ja valitukset"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Mikä on rajoitus?
@@ -21,7 +21,7 @@ Ensinnäkin: ei hätää! Jotkin rajoitukset voivat olla virheellisiä, ja sillo
 
 Kaikki rajoituksia koskevat kyselyt käsitellään tukisähköpostimme kautta (`support@akatsuki.gg`). Lähetä tänne kaikki rajoituksesi tilaa koskevat sähköpostit sekä valitukset. **Rajoitustasi tai valitustasi koskeva yhteydenotto henkilökunnan jäseniin missä tahansa muodossa sekä tikettien luominen siitä Discord-palvelimella on kielletty, ja jos jatkat tätä sinnikkäästi, se voi vaikuttaa valituksesi tilaan**.
 
-Lähetitpä sitten valituksen tai pyysit lisätietoja rajoituksestasi, kerro sähköpostissa Akatsuki-käyttäjänimesi, jotta tiedämme, kuka olet. Lisäksi sinun täytyy lähettää kaikki sähköpostit Akatsuki-tiliisi merkitystä sähköpostiosoitteesta. Jos et enää pääse kyseiseen sähköpostiin tai Akatsuki-tilillesi, hoida asia ensin kuntoon luomalla tiketti [Discordissa](https://akatsuki.gg/discord).
+Lähetitpä sitten valituksen tai pyysit lisätietoja rajoituksestasi, kerro sähköpostissa Akatsuki-käyttäjänimesi, jotta tiedämme, kuka olet. Lisäksi sinun täytyy lähettää kaikki sähköpostit Akatsuki-tiliisi merkitystä sähköpostiosoitteesta. Jos et enää pääse kyseiseen sähköpostiin tai Akatsuki-tilillesi, hoida asia ensin kuntoon luomalla tiketti [Discordissa](/discord).
 
 Jos et ole varma, miksi tilisi rajoitettiin, se ei haittaa: usein se tarkoittaa, että syynä oli automaattinen prosessi. Lähetä tällöin sähköposti yllä kuvatulla tavalla ja pyydä lisätietoja rajoituksestasi. Jos rajoitus tehtiin virheellisesti, asia korjataan mahdollisimman pian. Jos ei, lue alta, miten aiheelliset rajoitukset käsitellään.
 
@@ -43,7 +43,7 @@ Jos lähetät valituksen ennen kuin odotusaikasi on päättynyt, valitus yksinke
 
 # Miten teen valituksen?
 
-Jos olet täällä, uskot joko, että tilisi rajoitettiin virheellisesti, tai valituksesi odotusaika on päättynyt. Kuten yllä todettiin, kaikki valitukset käsitellään sähköpostitse (`support@akatsuki.gg`). Kun lähetät valituksen, vastauksen saaminen voi kestää jopa viikon. Jos et ole tämän ajan jälkeen vieläkään saanut vastausta, voit vapaasti vastata valitukseesi ja kysyä, missä mennään. Jos ongelmia on vielä senkin jälkeen, voit viimeisenä keinona luoda tiketin [Discordissa](https://akatsuki.gg/discord) ja selvittää, onko valituksesi vastaanotettu, **mutta emme käsittele tapaustasi tiketissä**.
+Jos olet täällä, uskot joko, että tilisi rajoitettiin virheellisesti, tai valituksesi odotusaika on päättynyt. Kuten yllä todettiin, kaikki valitukset käsitellään sähköpostitse (`support@akatsuki.gg`). Kun lähetät valituksen, vastauksen saaminen voi kestää jopa viikon. Jos et ole tämän ajan jälkeen vieläkään saanut vastausta, voit vapaasti vastata valitukseesi ja kysyä, missä mennään. Jos ongelmia on vielä senkin jälkeen, voit viimeisenä keinona luoda tiketin [Discordissa](/discord) ja selvittää, onko valituksesi vastaanotettu, **mutta emme käsittele tapaustasi tiketissä**.
 
 Valitusten tarkoitus on, että mietit tekojasi ja vakuutat meidät siitä, että olet ottanut opiksesi aiemmista virheistäsi ja ansaitset uuden mahdollisuuden. Siksi odotamme, että käsittelet valituksessasi seuraavat kohdat:
 

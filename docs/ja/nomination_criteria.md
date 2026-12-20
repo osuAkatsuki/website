@@ -1,10 +1,10 @@
 ---
 title: "ビートマップのノミネート"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # ノミネートの流れ
-[公式サーバー](https://osu.ppy.sh)に投稿されていて、まだノミネートステータスが付いていないマップには、Akatsuki独自のステータスを付けることができます。マップの審査を希望するプレイヤーは、[Discord](https://akatsuki.gg/discord)のNomination Requestカテゴリーにある、該当するモードのチャンネルにマップを送ってください。
+[公式サーバー](https://osu.ppy.sh)に投稿されていて、まだノミネートステータスが付いていないマップには、Akatsuki独自のステータスを付けることができます。マップの審査を希望するプレイヤーは、[Discord](/discord)のNomination Requestカテゴリーにある、該当するモードのチャンネルにマップを送ってください。
 
 - `#nomination-std`：osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!)のマップ用
 - `#nomination-taiko`：osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko)のマップ用

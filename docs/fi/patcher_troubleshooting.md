@@ -1,6 +1,6 @@
 ---
 title: "Patcherin vianmääritys"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## En saa Relaxin missejä tai failaamista käyttöön patcherilla!
@@ -10,7 +10,7 @@ Jos et näe asetusvalikon yläosassa kahta ”Akatsuki”-asetusta, patcher ei o
 - Valitse **Virus- ja uhkasuojaus** (Virus & threat protection).
 - Valitse kohdasta **Virus- ja uhkasuojauksen asetukset** (Virus & threat protection settings) **Hallitse asetuksia** (Manage settings).
 - Poista **Reaaliaikainen suojaus** (Real-time protection) käytöstä.
-- Lataa patcher uudelleen [viralliselta lataussivulta](https://akatsuki.gg/patcher).
+- Lataa patcher uudelleen [viralliselta lataussivulta](/patcher).
 
 Huomaa, että reaaliaikainen suojaus menee jonkin ajan kuluttua automaattisesti takaisin päälle. Jotta ongelma ei toistuisi, patcherin tiedosto kannattaa lisätä Windows Defenderin poikkeuksiin:
 
@@ -30,7 +30,7 @@ Korjaa ongelma määrittämällä osu!-kansiosi sijainti uudelleen patcherilla:
 - Käynnistä osu! patcherilla.
 
 ## En saa patcheria käynnistymään! (OS Error 10061)
-Yrität käynnistää patcherin vanhaa versiota, jota ei enää tueta. Lataa patcherin uusin versio [viralliselta lataussivulta](https://akatsuki.gg/patcher).
+Yrität käynnistää patcherin vanhaa versiota, jota ei enää tueta. Lataa patcherin uusin versio [viralliselta lataussivulta](/patcher).
 
 ## Minulla on edelleen ongelmia!
-Jos ongelmat jatkuvat, vaikka olet noudattanut tätä ohjetta, avaa tiketti [Discordissamme](https://akatsuki.gg/discord) ja kuvaile ongelma. Teemme parhaamme auttaaksemme!
+Jos ongelmat jatkuvat, vaikka olet noudattanut tätä ohjetta, avaa tiketti [Discordissamme](/discord) ja kuvaile ongelma. Teemme parhaamme auttaaksemme!

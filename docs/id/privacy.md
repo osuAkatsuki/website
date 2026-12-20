@@ -1,13 +1,13 @@
 ---
 title: "Kebijakan Privasi"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Terakhir diperbarui: 19 Desember 2026_
 
 Halaman ini menjelaskan informasi apa saja yang dikumpulkan Akatsuki, untuk apa kami menggunakannya, dan siapa lagi yang mendapatkannya. Kebijakan ini mencakup website kami, server game kami, server Discord kami, dan software yang kami tawarkan.
 
-Kalau kamu punya pertanyaan atau permintaan, kirim email ke support@akatsuki.gg atau buka tiket di [server Discord](https://akatsuki.gg/discord) kami.
+Kalau kamu punya pertanyaan atau permintaan, kirim email ke support@akatsuki.gg atau buka tiket di [server Discord](/discord) kami.
 
 # Apa yang kami kumpulkan
 
@@ -26,7 +26,7 @@ Kalau kamu punya pertanyaan atau permintaan, kirim email ke support@akatsuki.gg 
 # Untuk apa kami menggunakannya
 
 - Untuk menjalankan game, website, leaderboard, dan profil.
-- Untuk menemukan cheat, multiaccount, dan pelanggaran peraturan lainnya. Kami tidak menjelaskan caranya, karena itu akan membantu orang mengakalinya. Sebagian restriction diberikan secara otomatis, dan kamu bisa [mengajukan banding](https://akatsuki.gg/doc/restrictions_appeals).
+- Untuk menemukan cheat, multiaccount, dan pelanggaran peraturan lainnya. Kami tidak menjelaskan caranya, karena itu akan membantu orang mengakalinya. Sebagian restriction diberikan secara otomatis, dan kamu bisa [mengajukan banding](/doc/restrictions_appeals).
 - Untuk menjawabmu, dan untuk mengirim email yang kamu butuhkan, misalnya untuk reset password.
 - Untuk menjaga keamanan layanan kami, memperbaiki masalah, dan membuat Akatsuki lebih baik.
 
@@ -64,7 +64,7 @@ Kami menyimpan sebagian besar informasi sampai kamu meminta kami menghapusnya, j
 
 # Pilihanmu
 
-Kamu bisa mengubah banyak informasimu di pengaturan, dan [men-download salinannya](https://akatsuki.gg/settings/data). Di dalam download itu juga disebutkan apa saja yang tidak disertakan. Kamu juga bisa meminta sisanya kepada kami, atau meminta kami memperbaiki atau menghapus informasimu. Kami mungkin memintamu membuktikan bahwa akun itu milikmu.
+Kamu bisa mengubah banyak informasimu di pengaturan, dan [men-download salinannya](/settings/data). Di dalam download itu juga disebutkan apa saja yang tidak disertakan. Kamu juga bisa meminta sisanya kepada kami, atau meminta kami memperbaiki atau menghapus informasimu. Kami mungkin memintamu membuktikan bahwa akun itu milikmu.
 
 Saat menghapus akun, kami menghilangkan hal-hal yang mengidentifikasi dirimu dari akun itu, misalnya username, alamat email, alamat IP, avatar, dan akun terhubung. Kami juga menghapus pesan chat yang kamu kirim. Skor dan statistik tetap ada, tanpa namamu. Beberapa hal tidak dihapus secara otomatis, misalnya replay, komentar, screenshot, dan log teknis skormu, jadi beri tahu kami kalau kamu ingin semua itu dihapus juga.
 

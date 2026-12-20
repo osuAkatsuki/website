@@ -1,13 +1,13 @@
 ---
 title: "Dasar Privasi"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Kemas kini terakhir: 19 Disember 2026_
 
 Halaman ini menerangkan maklumat yang dikumpulkan oleh Akatsuki, tujuan kami menggunakannya, dan siapa lagi yang menerimanya. Dasar ini meliputi laman web kami, server game kami, server Discord kami dan perisian yang kami tawarkan.
 
-Kalau anda ada soalan atau permintaan, tulis kepada support@akatsuki.gg atau buka tiket di [server Discord](https://akatsuki.gg/discord) kami.
+Kalau anda ada soalan atau permintaan, tulis kepada support@akatsuki.gg atau buka tiket di [server Discord](/discord) kami.
 
 # Apa yang kami kumpulkan
 
@@ -26,7 +26,7 @@ Kalau anda ada soalan atau permintaan, tulis kepada support@akatsuki.gg atau buk
 # Tujuan kami menggunakannya
 
 - Untuk mengendalikan game, laman web, leaderboard dan profil.
-- Untuk mengesan cheating, multiaccount dan pelanggaran peraturan yang lain. Kami tidak menerangkan caranya, kerana itu akan membantu orang mengelakinya. Sesetengah restriction adalah automatik, dan anda boleh [membuat rayuan terhadapnya](https://akatsuki.gg/doc/restrictions_appeals).
+- Untuk mengesan cheating, multiaccount dan pelanggaran peraturan yang lain. Kami tidak menerangkan caranya, kerana itu akan membantu orang mengelakinya. Sesetengah restriction adalah automatik, dan anda boleh [membuat rayuan terhadapnya](/doc/restrictions_appeals).
 - Untuk menjawab anda, dan untuk menghantar e-mel yang anda perlukan, seperti untuk set semula kata laluan.
 - Untuk memastikan perkhidmatan kami selamat, membetulkan masalah dan menjadikan Akatsuki lebih baik.
 
@@ -64,7 +64,7 @@ Kami menyimpan kebanyakan maklumat sehingga anda meminta kami memadamnya, walaup
 
 # Pilihan anda
 
-Anda boleh menukar banyak daripada maklumat anda dalam tetapan, dan [memuat turun salinannya](https://akatsuki.gg/settings/data). Muat turun itu juga menyatakan apa yang tidak disertakan di dalamnya. Anda juga boleh meminta yang selebihnya daripada kami, atau meminta kami membetulkan atau memadam maklumat anda. Kami mungkin meminta anda membuktikan bahawa akaun itu milik anda.
+Anda boleh menukar banyak daripada maklumat anda dalam tetapan, dan [memuat turun salinannya](/settings/data). Muat turun itu juga menyatakan apa yang tidak disertakan di dalamnya. Anda juga boleh meminta yang selebihnya daripada kami, atau meminta kami membetulkan atau memadam maklumat anda. Kami mungkin meminta anda membuktikan bahawa akaun itu milik anda.
 
 Apabila kami memadam akaun, kami membuang daripadanya apa yang mengenal pasti anda, seperti nama pengguna, alamat e-mel, alamat IP, avatar dan akaun yang dipautkan. Kami juga memadam mesej chat yang anda hantar. Skor dan statistik kekal, tanpa nama anda. Sesetengah perkara tidak dibuang secara automatik, seperti replay, komen, tangkapan skrin dan log teknikal skor anda, jadi beritahu kami kalau anda mahu semua itu dipadam juga.
 

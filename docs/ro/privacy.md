@@ -1,13 +1,13 @@
 ---
 title: "Politica de confidențialitate"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Ultima actualizare: 19 decembrie 2026_
 
 Pagina asta explică ce informații colectează Akatsuki, la ce le folosim și cine le mai primește. Se aplică site-ului nostru, serverului nostru de joc, serverelor noastre de Discord și programelor pe care le oferim.
 
-Dacă ai o întrebare sau o cerere, scrie-ne la support@akatsuki.gg sau deschide un tichet pe [serverul nostru de Discord](https://akatsuki.gg/discord).
+Dacă ai o întrebare sau o cerere, scrie-ne la support@akatsuki.gg sau deschide un tichet pe [serverul nostru de Discord](/discord).
 
 # Ce colectăm
 
@@ -26,7 +26,7 @@ Dacă ai o întrebare sau o cerere, scrie-ne la support@akatsuki.gg sau deschide
 # La ce le folosim
 
 - Ca să funcționeze jocul, site-ul, clasamentele și profilurile.
-- Ca să depistăm trișatul, multiaccounturile și alte încălcări ale regulilor. Nu explicăm cum, pentru că asta i-ar ajuta pe unii să ne ocolească măsurile. Unele restricții sunt automate și poți [face apel împotriva lor](https://akatsuki.gg/doc/restrictions_appeals).
+- Ca să depistăm trișatul, multiaccounturile și alte încălcări ale regulilor. Nu explicăm cum, pentru că asta i-ar ajuta pe unii să ne ocolească măsurile. Unele restricții sunt automate și poți [face apel împotriva lor](/doc/restrictions_appeals).
 - Ca să-ți răspundem și să-ți trimitem emailurile de care ai nevoie, cum ar fi cel pentru resetarea parolei.
 - Ca să ne păstrăm serviciile în siguranță, să rezolvăm probleme și să facem Akatsuki mai bun.
 
@@ -64,7 +64,7 @@ Păstrăm majoritatea informațiilor până când ne ceri să le ștergem, chiar
 
 # Ce poți face
 
-Poți schimba o mare parte din informațiile tale în setări și poți [descărca o copie a lor](https://akatsuki.gg/settings/data). În fișierul descărcat scrie și ce nu este inclus. Ne poți cere și restul, sau să-ți corectăm ori să-ți ștergem informațiile. S-ar putea să-ți cerem să dovedești că acel cont este al tău.
+Poți schimba o mare parte din informațiile tale în setări și poți [descărca o copie a lor](/settings/data). În fișierul descărcat scrie și ce nu este inclus. Ne poți cere și restul, sau să-ți corectăm ori să-ți ștergem informațiile. S-ar putea să-ți cerem să dovedești că acel cont este al tău.
 
 Când ștergem un cont, eliminăm din el ce te identifică, cum ar fi numele de utilizator, adresa de email, adresele IP, avatarul și conturile asociate. Ștergem și mesajele de chat pe care le-ai trimis. Scorurile și statisticile rămân, fără numele tău. Unele lucruri nu sunt eliminate automat, cum ar fi replay-urile, comentariile, capturile de ecran și logurile tehnice ale scorurilor tale, așa că spune-ne dacă vrei să le ștergem și pe acestea.
 

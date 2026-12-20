@@ -1,6 +1,6 @@
 ---
 title: "Patcherのトラブルシューティング"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## Patcherを使っているのに、Relaxのミス表示やFailを有効にできない！
@@ -10,7 +10,7 @@ reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
 - **ウイルスと脅威の防止**を選択します。
 - **ウイルスと脅威の防止の設定**の下にある**設定の管理**を選択します。
 - **リアルタイム保護**をオフにします。
-- [公式ダウンロードページ](https://akatsuki.gg/patcher)からPatcherをもう一度ダウンロードします。
+- [公式ダウンロードページ](/patcher)からPatcherをもう一度ダウンロードします。
 
 なお、リアルタイム保護はしばらくすると自動的に再び有効になります。同じ問題が再発しないように、PatcherのファイルをWindows Defenderの対象から除外しておくことをおすすめします：
 
@@ -30,7 +30,7 @@ reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
 - Patcherを使ってosu!を起動します。
 
 ## Patcherを起動できない！（OS Error 10061）
-すでにサポートが終了した古いバージョンのPatcherを起動しようとしています。[公式ダウンロードページ](https://akatsuki.gg/patcher)から最新バージョンのPatcherをダウンロードしてください。
+すでにサポートが終了した古いバージョンのPatcherを起動しようとしています。[公式ダウンロードページ](/patcher)から最新バージョンのPatcherをダウンロードしてください。
 
 ## まだ問題が解決しない！
-このガイドのとおりに試しても問題が解決しない場合は、[Discord](https://akatsuki.gg/discord)でチケットを作成し、問題の内容を説明してください。解決できるよう全力でサポートします！
+このガイドのとおりに試しても問題が解決しない場合は、[Discord](/discord)でチケットを作成し、問題の内容を説明してください。解決できるよう全力でサポートします！

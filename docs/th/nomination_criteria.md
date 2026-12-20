@@ -1,10 +1,10 @@
 ---
 title: "การ Nominate Beatmap"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # ขั้นตอนการ Nominate
-แมพที่ส่งขึ้น[เซิร์ฟเวอร์ทางการ](https://osu.ppy.sh)แล้วแต่ยังไม่มีสถานะการ Nominate ใดๆ สามารถรับสถานะเฉพาะของ Akatsuki ได้ ถ้าผู้เล่นอยากให้แมพไหนเข้าสู่ขั้นตอนการประเมิน ต้องส่งแมพนั้นในห้องของโหมดนั้นๆ ซึ่งอยู่ในหมวดหมู่ Nomination Request บน [Discord](https://akatsuki.gg/discord):
+แมพที่ส่งขึ้น[เซิร์ฟเวอร์ทางการ](https://osu.ppy.sh)แล้วแต่ยังไม่มีสถานะการ Nominate ใดๆ สามารถรับสถานะเฉพาะของ Akatsuki ได้ ถ้าผู้เล่นอยากให้แมพไหนเข้าสู่ขั้นตอนการประเมิน ต้องส่งแมพนั้นในห้องของโหมดนั้นๆ ซึ่งอยู่ในหมวดหมู่ Nomination Request บน [Discord](/discord):
 
 - `#nomination-std`: สำหรับแมพ osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!);
 - `#nomination-taiko`: สำหรับแมพ osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko);

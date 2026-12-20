@@ -1,6 +1,6 @@
 ---
 title: "Restriction & Banding"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Apa itu restriction?
@@ -21,7 +21,7 @@ Pertama-tama, jangan panik! Sebagian restriction bisa saja keliru, dan dalam kas
 
 Semua pertanyaan soal restriction ditangani lewat email support kami (`support@akatsuki.gg`). Semua email tentang status restriction kamu, begitu juga banding, harus dikirim ke sana. **Dilarang menghubungi anggota staf dengan cara apa pun maupun membuat tiket di server Discord terkait restriction/banding kamu, dan kalau kamu terus-menerus melakukannya, status bandingmu bisa terpengaruh**.
 
-Baik saat mengirim banding maupun meminta penjelasan soal restriction kamu, cantumkan username Akatsuki kamu di email supaya kami tahu siapa kamu. Selain itu, semua email harus dikirim dari alamat email yang terdaftar di akun Akatsuki kamu. Kalau kamu kehilangan akses ke email itu atau ke akun Akatsuki kamu, selesaikan dulu masalah ini dengan membuat tiket di [Discord](https://akatsuki.gg/discord).
+Baik saat mengirim banding maupun meminta penjelasan soal restriction kamu, cantumkan username Akatsuki kamu di email supaya kami tahu siapa kamu. Selain itu, semua email harus dikirim dari alamat email yang terdaftar di akun Akatsuki kamu. Kalau kamu kehilangan akses ke email itu atau ke akun Akatsuki kamu, selesaikan dulu masalah ini dengan membuat tiket di [Discord](/discord).
 
 Kalau kamu tidak yakin kenapa kamu di-restrict, tidak apa-apa. Sering kali itu berarti penyebabnya adalah proses otomatis. Dalam kasus ini, kirim email seperti yang dijelaskan di atas dan minta informasi lebih lanjut tentang restriction kamu. Kalau ternyata keliru, masalahnya akan diselesaikan secepat mungkin. Kalau tidak, baca informasi berikut tentang bagaimana restriction yang tidak keliru ditangani.
 
@@ -43,7 +43,7 @@ Kalau kamu mengirim banding sebelum cooldown bandingmu selesai, banding itu akan
 
 # Bagaimana cara mengajukan banding?
 
-Kalau kamu sampai di sini, berarti kamu yakin restriction kamu keliru atau cooldown bandingmu sudah berakhir. Seperti disebutkan di atas, semua banding ditangani lewat email (`support@akatsuki.gg`). Setelah kamu mengirim banding, balasannya bisa memakan waktu hingga satu minggu. Kalau setelah itu kamu masih belum menerima balasan, kamu bebas membalas email bandingmu dan menanyakan perkembangannya. Kalau setelah itu masih ada masalah, sebagai upaya terakhir kamu boleh membuat tiket di [Discord](https://akatsuki.gg/discord) untuk mencari tahu apakah email bandingmu sudah masuk ke kami, **tapi kami tidak akan menangani kasusmu di tiket tersebut**.
+Kalau kamu sampai di sini, berarti kamu yakin restriction kamu keliru atau cooldown bandingmu sudah berakhir. Seperti disebutkan di atas, semua banding ditangani lewat email (`support@akatsuki.gg`). Setelah kamu mengirim banding, balasannya bisa memakan waktu hingga satu minggu. Kalau setelah itu kamu masih belum menerima balasan, kamu bebas membalas email bandingmu dan menanyakan perkembangannya. Kalau setelah itu masih ada masalah, sebagai upaya terakhir kamu boleh membuat tiket di [Discord](/discord) untuk mencari tahu apakah email bandingmu sudah masuk ke kami, **tapi kami tidak akan menangani kasusmu di tiket tersebut**.
 
 Banding ada supaya kamu bisa merenungkan tindakanmu sekaligus meyakinkan kami bahwa kamu sudah belajar dari kesalahanmu di masa lalu dan layak mendapat kesempatan lagi. Karena itu, kami mengharapkan poin-poin berikut dibahas dalam bandingmu:
 

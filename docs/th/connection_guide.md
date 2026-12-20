@@ -1,15 +1,15 @@
 ---
 title: "วิธีเชื่อมต่อ"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## วิธีเชื่อมต่อกับ Akatsuki: Patcher
 
-- ดาวน์โหลด Akatsuki Patcher ได้[ที่นี่](https://akatsuki.gg/patcher)
+- ดาวน์โหลด Akatsuki Patcher ได้[ที่นี่](/patcher)
 - เปิด Akatsuki Patcher
 - ขอให้สนุกกับการเล่น osu! บน Akatsuki!
 
-Patcher จะส่งข้อมูลทางเทคนิคมาให้เรา ตามที่อธิบายไว้ใน[นโยบายความเป็นส่วนตัว](https://akatsuki.gg/doc/privacy)ของเรา
+Patcher จะส่งข้อมูลทางเทคนิคมาให้เรา ตามที่อธิบายไว้ใน[นโยบายความเป็นส่วนตัว](/doc/privacy)ของเรา
 
 ## วิธีเชื่อมต่อกับ Akatsuki: ทางลัดบน Windows
 
@@ -54,4 +54,4 @@ Patcher จะส่งข้อมูลทางเทคนิคมาให
 
 ## แก้ปัญหา:
 
-- ถ้าเจอปัญหาอะไร ติดต่อเราผ่าน [Discord](https://akatsuki.gg/discord) ของเราได้เลย!
+- ถ้าเจอปัญหาอะไร ติดต่อเราผ่าน [Discord](/discord) ของเราได้เลย!

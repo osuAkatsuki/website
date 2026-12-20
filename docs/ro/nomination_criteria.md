@@ -1,10 +1,10 @@
 ---
 title: "Nominalizarea beatmapurilor"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # Procesul de nominalizare
-Mapele care sunt încărcate în prezent pe [serverul oficial](https://osu.ppy.sh), dar nu au niciun status de nominalizare, pot primi unul personalizat pe Akatsuki. Dacă un jucător vrea ca o mapă să treacă printr-un proces de evaluare, trebuie să o trimită pe canalul modului de joc respectiv, din categoria Nomination Request de pe [Discord](https://akatsuki.gg/discord):
+Mapele care sunt încărcate în prezent pe [serverul oficial](https://osu.ppy.sh), dar nu au niciun status de nominalizare, pot primi unul personalizat pe Akatsuki. Dacă un jucător vrea ca o mapă să treacă printr-un proces de evaluare, trebuie să o trimită pe canalul modului de joc respectiv, din categoria Nomination Request de pe [Discord](/discord):
 
 - `#nomination-std`: Disponibil pentru mape de osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!);
 - `#nomination-taiko`: Disponibil pentru mape de osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko);

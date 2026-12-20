@@ -1,15 +1,15 @@
 ---
 title: "Cara Menyambung"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Cara Menyambung ke Akatsuki: Patcher
 
-- Muat turun Akatsuki Patcher [di sini](https://akatsuki.gg/patcher).
+- Muat turun Akatsuki Patcher [di sini](/patcher).
 - Jalankan Akatsuki Patcher.
 - Selamat bermain osu! di Akatsuki!
 
-Patcher ini menghantar maklumat teknikal kepada kami, seperti yang diterangkan dalam [dasar privasi](https://akatsuki.gg/doc/privacy) kami.
+Patcher ini menghantar maklumat teknikal kepada kami, seperti yang diterangkan dalam [dasar privasi](/doc/privacy) kami.
 
 ## Cara Menyambung ke Akatsuki: Shortcut Windows
 
@@ -54,4 +54,4 @@ Anda disyorkan menyimpan sekurang-kurangnya dua shortcut: satu untuk [server ras
 
 ## Penyelesaian masalah:
 
-- Jika anda menghadapi sebarang masalah, jangan segan untuk menghubungi kami melalui [Discord](https://akatsuki.gg/discord) kami!
+- Jika anda menghadapi sebarang masalah, jangan segan untuk menghubungi kami melalui [Discord](/discord) kami!

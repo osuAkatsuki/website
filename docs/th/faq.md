@@ -1,6 +1,6 @@
 ---
 title: "คำถามที่พบบ่อย"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **ฉันไม่ได้รับอีเมลยืนยัน เลยยืนยันบัญชีไม่ได้!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **ขึ้นว่า "Connection failed" ตอนพยายามเชื่อมต่อกับ Akatsuki**  
-- เช็กให้แน่ใจว่าคุณทำตามทุกขั้นตอนใน[วิธีเชื่อมต่อ](https://akatsuki.gg/doc/connection_guide)อย่างถูกต้องแล้ว ถ้ายังแก้ไม่ได้ เข้ามาใน [Discord](https://akatsuki.gg/discord) ของเราได้เลย เดี๋ยวเราช่วยเอง
+- เช็กให้แน่ใจว่าคุณทำตามทุกขั้นตอนใน[วิธีเชื่อมต่อ](/doc/connection_guide)อย่างถูกต้องแล้ว ถ้ายังแก้ไม่ได้ เข้ามาใน [Discord](/discord) ของเราได้เลย เดี๋ยวเราช่วยเอง
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **มีวิธีให้แสดง miss ตอนเล่น Relax ไหม?**
-- มี! คุณเปิดให้แสดง miss ตอนเล่น Relax ได้ด้วย [patcher](https://akatsuki.gg/patcher) ของเรา
+- มี! คุณเปิดให้แสดง miss ตอนเล่น Relax ได้ด้วย [patcher](/patcher) ของเรา
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **ปัญหาของฉันไม่มีอยู่ในนี้**
-- เข้ามาใน [Discord](https://akatsuki.gg/discord) ของเรา แล้วถามคำถามของคุณในห้อง `#support` ของเซิร์ฟเวอร์ได้เลย
+- เข้ามาใน [Discord](/discord) ของเรา แล้วถามคำถามของคุณในห้อง `#support` ของเซิร์ฟเวอร์ได้เลย

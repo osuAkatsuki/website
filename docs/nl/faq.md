@@ -1,6 +1,6 @@
 ---
 title: "Veelgestelde vragen"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **Ik heb de verificatiemail niet ontvangen en kan mijn account niet verifiëren!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Ik krijg "Connection failed" als ik verbinding probeer te maken met Akatsuki**  
-- Controleer of je alle stappen uit onze [verbindingsgids](https://akatsuki.gg/doc/connection_guide) goed hebt gevolgd. Kom je er dan nog steeds niet uit, kom dan naar onze [Discord](https://akatsuki.gg/discord), dan helpen we je verder.
+- Controleer of je alle stappen uit onze [verbindingsgids](/doc/connection_guide) goed hebt gevolgd. Kom je er dan nog steeds niet uit, kom dan naar onze [Discord](/discord), dan helpen we je verder.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Kan ik misses laten weergeven op Relax?**
-- Ja! Met onze [patcher](https://akatsuki.gg/patcher) kun je inschakelen dat misses op Relax worden weergegeven.
+- Ja! Met onze [patcher](/patcher) kun je inschakelen dat misses op Relax worden weergegeven.
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Mijn probleem staat er niet bij**
-- Kom naar onze [Discord](https://akatsuki.gg/discord) en stel je vraag in het kanaal `#support` van de server.
+- Kom naar onze [Discord](/discord) en stel je vraag in het kanaal `#support` van de server.

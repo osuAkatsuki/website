@@ -1,6 +1,6 @@
 ---
 title: "常见问题"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **我没有收到验证邮件,没法验证账号!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **连接 Akatsuki 时提示“Connection failed”(连接失败)**  
-- 请确认你已经正确完成了[连接指南](https://akatsuki.gg/doc/connection_guide)里的所有步骤。如果还是解决不了,就来我们的 [Discord](https://akatsuki.gg/discord),我们会帮你。
+- 请确认你已经正确完成了[连接指南](/doc/connection_guide)里的所有步骤。如果还是解决不了,就来我们的 [Discord](/discord),我们会帮你。
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **有办法在 Relax 中显示 Miss 吗?**
-- 有!使用我们的[补丁程序](https://akatsuki.gg/patcher),就可以在 Relax 中显示 Miss。
+- 有!使用我们的[补丁程序](/patcher),就可以在 Relax 中显示 Miss。
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **这里没有我遇到的问题**
-- 加入我们的 [Discord](https://akatsuki.gg/discord),在服务器的 `#support` 频道里提问吧。
+- 加入我们的 [Discord](/discord),在服务器的 `#support` 频道里提问吧。

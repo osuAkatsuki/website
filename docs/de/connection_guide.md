@@ -1,15 +1,15 @@
 ---
 title: "So verbindest du dich"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## So verbindest du dich mit Akatsuki: Patcher
 
-- Lade den Akatsuki Patcher herunter, du findest ihn [hier](https://akatsuki.gg/patcher).
+- Lade den Akatsuki Patcher herunter, du findest ihn [hier](/patcher).
 - Starte den Akatsuki Patcher.
 - Viel Spaß beim osu!-Spielen auf Akatsuki!
 
-Der Patcher sendet uns technische Informationen, wie in unserer [Datenschutzerklärung](https://akatsuki.gg/doc/privacy) beschrieben.
+Der Patcher sendet uns technische Informationen, wie in unserer [Datenschutzerklärung](/doc/privacy) beschrieben.
 
 ## So verbindest du dich mit Akatsuki: Windows-Verknüpfung
 
@@ -54,4 +54,4 @@ Wir empfehlen dir, mindestens zwei Verknüpfungen zu haben: eine für den [offiz
 
 ## Problemlösung:
 
-- Wenn du Probleme hast, kannst du dich jederzeit über unseren [Discord](https://akatsuki.gg/discord) bei uns melden!
+- Wenn du Probleme hast, kannst du dich jederzeit über unseren [Discord](/discord) bei uns melden!

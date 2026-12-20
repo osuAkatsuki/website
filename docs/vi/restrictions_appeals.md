@@ -1,6 +1,6 @@
 ---
 title: "Hạn chế & Kháng cáo"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Hạn chế tài khoản là gì?
@@ -21,7 +21,7 @@ Trước hết - đừng lo! Một số trường hợp hạn chế có thể l�
 
 Mọi thắc mắc về việc hạn chế đều được xử lý qua email hỗ trợ của chúng mình (`support@akatsuki.gg`). Mọi email về tình trạng hạn chế cũng như đơn kháng cáo đều phải gửi đến địa chỉ này. **Nghiêm cấm liên hệ với thành viên đội ngũ dưới bất kỳ hình thức nào, cũng như tạo ticket trong máy chủ Discord, về việc hạn chế/kháng cáo của bạn; nếu bạn cố tình tiếp diễn, việc này có thể ảnh hưởng đến tình trạng đơn kháng cáo của bạn**.
 
-Dù bạn gửi đơn kháng cáo hay muốn hỏi rõ hơn về việc mình bị hạn chế, hãy ghi tên người dùng Akatsuki của bạn trong email để chúng mình biết bạn là ai. Ngoài ra, bạn phải gửi mọi email từ địa chỉ email đã đăng ký với tài khoản Akatsuki của mình. Nếu bạn không còn truy cập được email đó hoặc tài khoản Akatsuki của mình, trước tiên hãy giải quyết việc này bằng cách tạo ticket trên [Discord](https://akatsuki.gg/discord).
+Dù bạn gửi đơn kháng cáo hay muốn hỏi rõ hơn về việc mình bị hạn chế, hãy ghi tên người dùng Akatsuki của bạn trong email để chúng mình biết bạn là ai. Ngoài ra, bạn phải gửi mọi email từ địa chỉ email đã đăng ký với tài khoản Akatsuki của mình. Nếu bạn không còn truy cập được email đó hoặc tài khoản Akatsuki của mình, trước tiên hãy giải quyết việc này bằng cách tạo ticket trên [Discord](/discord).
 
 Nếu bạn không rõ vì sao mình bị hạn chế thì cũng không sao, thường điều đó có nghĩa là do một quy trình tự động. Trong trường hợp này, hãy gửi email như hướng dẫn ở trên và hỏi thêm thông tin về việc hạn chế của bạn - nếu đó là nhầm lẫn, vấn đề sẽ được giải quyết sớm nhất có thể. Nếu không phải, bạn nên đọc phần thông tin dưới đây về cách xử lý các trường hợp hạn chế không phải do nhầm lẫn.
 
@@ -43,7 +43,7 @@ Nếu bạn gửi đơn kháng cáo trước khi hết thời gian chờ, đơn 
 
 # Mình kháng cáo bằng cách nào?
 
-Nếu bạn đọc đến đây, thì hoặc là bạn tin rằng mình bị hạn chế nhầm, hoặc là thời gian chờ kháng cáo của bạn đã hết. Như đã nêu ở trên, mọi đơn kháng cáo đều được xử lý qua email (`support@akatsuki.gg`). Sau khi gửi đơn kháng cáo, bạn có thể phải chờ đến một tuần mới nhận được phản hồi. Nếu sau thời gian này bạn vẫn chưa nhận được phản hồi, bạn cứ trả lời vào chính email kháng cáo của mình để hỏi về tình hình. Nếu sau đó vẫn còn vấn đề, thì giải pháp cuối cùng là bạn có thể tạo ticket trên [Discord](https://akatsuki.gg/discord) để hỏi xem đơn kháng cáo của bạn đã được nhận chưa, **nhưng chúng mình sẽ không xử lý trường hợp của bạn trong ticket**.
+Nếu bạn đọc đến đây, thì hoặc là bạn tin rằng mình bị hạn chế nhầm, hoặc là thời gian chờ kháng cáo của bạn đã hết. Như đã nêu ở trên, mọi đơn kháng cáo đều được xử lý qua email (`support@akatsuki.gg`). Sau khi gửi đơn kháng cáo, bạn có thể phải chờ đến một tuần mới nhận được phản hồi. Nếu sau thời gian này bạn vẫn chưa nhận được phản hồi, bạn cứ trả lời vào chính email kháng cáo của mình để hỏi về tình hình. Nếu sau đó vẫn còn vấn đề, thì giải pháp cuối cùng là bạn có thể tạo ticket trên [Discord](/discord) để hỏi xem đơn kháng cáo của bạn đã được nhận chưa, **nhưng chúng mình sẽ không xử lý trường hợp của bạn trong ticket**.
 
 Kháng cáo là dịp để bạn suy ngẫm về hành động của mình, cũng như thuyết phục chúng mình rằng bạn đã tiến bộ sau những sai lầm trong quá khứ và xứng đáng có thêm một cơ hội. Vì vậy, chúng mình mong đơn kháng cáo của bạn đề cập đến những điểm sau:
 

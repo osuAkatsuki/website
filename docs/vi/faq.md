@@ -1,6 +1,6 @@
 ---
 title: "Câu hỏi thường gặp"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **Mình không nhận được email xác minh, mình không xác minh tài khoản được!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Mình bị lỗi "Connection failed" khi kết nối tới Akatsuki**  
-- Hãy chắc chắn rằng bạn đã làm đúng tất cả các bước trong [hướng dẫn kết nối](https://akatsuki.gg/doc/connection_guide) của chúng mình. Nếu vẫn không khắc phục được, hãy vào [Discord](https://akatsuki.gg/discord) của chúng mình, chúng mình sẽ giúp bạn.
+- Hãy chắc chắn rằng bạn đã làm đúng tất cả các bước trong [hướng dẫn kết nối](/doc/connection_guide) của chúng mình. Nếu vẫn không khắc phục được, hãy vào [Discord](/discord) của chúng mình, chúng mình sẽ giúp bạn.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Có cách nào để hiện miss khi chơi Relax không?**
-- Có! Bạn có thể bật hiển thị miss khi chơi Relax bằng [patcher](https://akatsuki.gg/patcher) của chúng mình.
+- Có! Bạn có thể bật hiển thị miss khi chơi Relax bằng [patcher](/patcher) của chúng mình.
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Vấn đề của mình không có ở đây**
-- Hãy tham gia [Discord](https://akatsuki.gg/discord) của chúng mình và đặt câu hỏi trong kênh `#support` của máy chủ.
+- Hãy tham gia [Discord](/discord) của chúng mình và đặt câu hỏi trong kênh `#support` của máy chủ.

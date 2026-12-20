@@ -1,10 +1,10 @@
 ---
 title: "Nominasi Beatmap"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # Proses Nominasi
-Map yang sudah di-submit di [server resmi](https://osu.ppy.sh) tetapi belum punya status nominasi apa pun bisa mendapatkan status khusus di Akatsuki. Kalau pemain ingin sebuah map melalui proses evaluasi, map itu harus dikirim ke channel yang sesuai dengan modenya di kategori Nomination Request di [Discord](https://akatsuki.gg/discord):
+Map yang sudah di-submit di [server resmi](https://osu.ppy.sh) tetapi belum punya status nominasi apa pun bisa mendapatkan status khusus di Akatsuki. Kalau pemain ingin sebuah map melalui proses evaluasi, map itu harus dikirim ke channel yang sesuai dengan modenya di kategori Nomination Request di [Discord](/discord):
 
 - `#nomination-std`: Tersedia untuk map osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!);
 - `#nomination-taiko`: Tersedia untuk map osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko);

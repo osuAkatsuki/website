@@ -1,6 +1,6 @@
 ---
 title: "Usein kysytyt kysymykset"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **En saanut vahvistusviestiä sähköpostiini, joten en voi vahvistaa tiliäni!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Saan ilmoituksen \"Connection failed\", kun yritän yhdistää Akatsukiin**  
-- Varmista, että olet tehnyt kaikki [yhdistämisohjeemme](https://akatsuki.gg/doc/connection_guide) vaiheet oikein. Jos ongelma ei vieläkään ratkea, tule [Discordiimme](https://akatsuki.gg/discord), niin autamme sinua.
+- Varmista, että olet tehnyt kaikki [yhdistämisohjeemme](/doc/connection_guide) vaiheet oikein. Jos ongelma ei vieläkään ratkea, tule [Discordiimme](/discord), niin autamme sinua.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Voiko missit saada näkyviin Relaxilla?**
-- Kyllä! Saat missit näkyviin Relaxilla [patcherimme](https://akatsuki.gg/patcher) avulla.
+- Kyllä! Saat missit näkyviin Relaxilla [patcherimme](/patcher) avulla.
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Ongelmaani ei ole tässä listassa**
-- Liity [Discordiimme](https://akatsuki.gg/discord) ja esitä kysymyksesi palvelimen `#support`-kanavalla.
+- Liity [Discordiimme](/discord) ja esitä kysymyksesi palvelimen `#support`-kanavalla.

@@ -1,15 +1,15 @@
 ---
 title: "Näin yhdistät"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Näin yhdistät Akatsukiin: Patcher
 
-- Lataa Akatsuki Patcher [täältä](https://akatsuki.gg/patcher).
+- Lataa Akatsuki Patcher [täältä](/patcher).
 - Käynnistä Akatsuki Patcher.
 - Pidä hauskaa pelatessasi osu!a Akatsukissa!
 
-Patcher lähettää meille teknisiä tietoja [tietosuojakäytännössämme](https://akatsuki.gg/doc/privacy) kuvatulla tavalla.
+Patcher lähettää meille teknisiä tietoja [tietosuojakäytännössämme](/doc/privacy) kuvatulla tavalla.
 
 ## Näin yhdistät Akatsukiin: Windowsin pikakuvake
 
@@ -54,4 +54,4 @@ Suosittelemme pitämään vähintään kahta pikakuvaketta: yhtä [viralliselle 
 
 ## Vianmääritys:
 
-- Jos kohtaat ongelmia, ota rohkeasti yhteyttä [Discordissamme](https://akatsuki.gg/discord)!
+- Jos kohtaat ongelmia, ota rohkeasti yhteyttä [Discordissamme](/discord)!

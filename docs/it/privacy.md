@@ -1,13 +1,13 @@
 ---
 title: "Informativa sulla privacy"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Ultimo aggiornamento: 19 dicembre 2026_
 
 Questa pagina spiega quali informazioni raccoglie Akatsuki, per cosa le usiamo e chi altro le riceve. Riguarda il nostro sito, il nostro server di gioco, i nostri server Discord e i programmi che offriamo.
 
-Se hai una domanda o una richiesta, scrivi a support@akatsuki.gg o apri un ticket sul nostro [server Discord](https://akatsuki.gg/discord).
+Se hai una domanda o una richiesta, scrivi a support@akatsuki.gg o apri un ticket sul nostro [server Discord](/discord).
 
 # Cosa raccogliamo
 
@@ -26,7 +26,7 @@ Se hai una domanda o una richiesta, scrivi a support@akatsuki.gg o apri un ticke
 # Per cosa le usiamo
 
 - Per far funzionare il gioco, il sito, le classifiche e i profili.
-- Per individuare cheat, multiaccount e altre violazioni delle regole. Non spieghiamo come, perché aiuterebbe ad aggirare i controlli. Alcune limitazioni sono automatiche e puoi [fare ricorso](https://akatsuki.gg/doc/restrictions_appeals).
+- Per individuare cheat, multiaccount e altre violazioni delle regole. Non spieghiamo come, perché aiuterebbe ad aggirare i controlli. Alcune limitazioni sono automatiche e puoi [fare ricorso](/doc/restrictions_appeals).
 - Per risponderti e per inviarti le email di cui hai bisogno, come quella per reimpostare la password.
 - Per mantenere sicuri i nostri servizi, risolvere problemi e migliorare Akatsuki.
 
@@ -64,7 +64,7 @@ Conserviamo la maggior parte delle informazioni finché non ci chiedi di elimina
 
 # Le tue scelte
 
-Puoi modificare gran parte delle tue informazioni nelle impostazioni e [scaricarne una copia](https://akatsuki.gg/settings/data). Il download indica anche cosa non è incluso. Puoi inoltre chiederci il resto, oppure di correggere o eliminare le tue informazioni. Potremmo chiederti di dimostrare che l'account è tuo.
+Puoi modificare gran parte delle tue informazioni nelle impostazioni e [scaricarne una copia](/settings/data). Il download indica anche cosa non è incluso. Puoi inoltre chiederci il resto, oppure di correggere o eliminare le tue informazioni. Potremmo chiederti di dimostrare che l'account è tuo.
 
 Quando eliminiamo un account, rimuoviamo ciò che ti identifica, come username, indirizzo email, indirizzi IP, avatar e account collegati. Eliminiamo anche i messaggi in chat che hai inviato. Punteggi e statistiche restano, senza il tuo nome. Alcune cose non vengono rimosse automaticamente, come replay, commenti, screenshot e log tecnici dei tuoi punteggi, quindi dicci se vuoi eliminare anche quelle.
 

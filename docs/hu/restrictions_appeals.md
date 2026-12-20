@@ -1,6 +1,6 @@
 ---
 title: "Korlátozások és fellebbezések"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Mi az a korlátozás?
@@ -21,7 +21,7 @@ Először is: ne ess pánikba! Előfordul, hogy egy korlátozás téves, és ily
 
 A korlátozásokkal kapcsolatos összes megkeresést a támogatási e-mail-címünkön (`support@akatsuki.gg`) kezeljük. Ide küldj minden e-mailt a korlátozásod állapotáról, és a fellebbezésedet is. **Tilos a korlátozásoddal vagy fellebbezéseddel kapcsolatban bármilyen módon megkeresni a staff tagjait, illetve hibajegyet nyitni a Discord-szerveren, és ha ezt kitartóan folytatod, az hatással lehet a fellebbezésedre**.
 
-Akár fellebbezést küldesz, akár a korlátozásodról szeretnél többet megtudni, írd bele az e-mailbe az Akatsuki-felhasználónevedet, hogy tudjuk, ki vagy. Ezenkívül minden e-mailt az Akatsuki-fiókodhoz megadott e-mail-címről kell küldened. Ha már nem férsz hozzá ehhez az e-mail-címhez vagy az Akatsuki-fiókodhoz, előbb ezt rendezd: nyiss egy hibajegyet a [Discordon](https://akatsuki.gg/discord).
+Akár fellebbezést küldesz, akár a korlátozásodról szeretnél többet megtudni, írd bele az e-mailbe az Akatsuki-felhasználónevedet, hogy tudjuk, ki vagy. Ezenkívül minden e-mailt az Akatsuki-fiókodhoz megadott e-mail-címről kell küldened. Ha már nem férsz hozzá ehhez az e-mail-címhez vagy az Akatsuki-fiókodhoz, előbb ezt rendezd: nyiss egy hibajegyet a [Discordon](/discord).
 
 Ha nem tudod biztosan, miért korlátoztak, az nem baj, és gyakran azt jelenti, hogy egy automatizált folyamat okozta. Ilyenkor küldj egy e-mailt a fent leírtak szerint, és kérj további információt a korlátozásodról. Ha tévedésből történt, a lehető leghamarabb megoldjuk. Ha nem, olvasd el az alábbiakat arról, hogyan kezeljük a nem téves korlátozásokat.
 
@@ -43,7 +43,7 @@ Ha a várakozási időd lejárta előtt küldesz fellebbezést, azt egyszerűen 
 
 # Hogyan fellebbezhetek?
 
-Ha idáig eljutottál, akkor vagy úgy gondolod, hogy tévedésből korlátoztak, vagy lejárt a várakozási időd. Ahogy fentebb írtuk, minden fellebbezést e-mailben (`support@akatsuki.gg`) kezelünk. A fellebbezésed elküldése után akár egy hetet is várnod kell a válaszra. Ha ennyi idő után sem kaptál választ, nyugodtan válaszolj a saját fellebbezésedre, és kérdezd meg, hol tart az ügy. Ha ezután is gond van, végső megoldásként nyithatsz egy hibajegyet a [Discordon](https://akatsuki.gg/discord), hogy megtudd, megkaptuk-e a fellebbezésedet, **de az ügyeddel a hibajegyben nem foglalkozunk**.
+Ha idáig eljutottál, akkor vagy úgy gondolod, hogy tévedésből korlátoztak, vagy lejárt a várakozási időd. Ahogy fentebb írtuk, minden fellebbezést e-mailben (`support@akatsuki.gg`) kezelünk. A fellebbezésed elküldése után akár egy hetet is várnod kell a válaszra. Ha ennyi idő után sem kaptál választ, nyugodtan válaszolj a saját fellebbezésedre, és kérdezd meg, hol tart az ügy. Ha ezután is gond van, végső megoldásként nyithatsz egy hibajegyet a [Discordon](/discord), hogy megtudd, megkaptuk-e a fellebbezésedet, **de az ügyeddel a hibajegyben nem foglalkozunk**.
 
 A fellebbezés arra való, hogy átgondold a tetteidet, és meggyőzz minket arról, hogy tanultál a múltbeli hibáidból, és megérdemelsz egy újabb esélyt. Ezért azt várjuk, hogy a fellebbezésed kitérjen a következő pontokra:
 

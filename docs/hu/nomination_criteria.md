@@ -1,10 +1,10 @@
 ---
 title: "Beatmapek nominálása"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # A nominálás folyamata
-Azok a mapok, amelyek fel vannak töltve a [hivatalos szerverre](https://osu.ppy.sh), de nincs nominálási státuszuk, egyedi státuszt kaphatnak az Akatsukin. Ha egy játékos szeretné, hogy egy mapot elbíráljanak, a [Discordon](https://akatsuki.gg/discord), a Nomination Request kategóriában kell elküldenie, a megfelelő játékmód csatornájába:
+Azok a mapok, amelyek fel vannak töltve a [hivatalos szerverre](https://osu.ppy.sh), de nincs nominálási státuszuk, egyedi státuszt kaphatnak az Akatsukin. Ha egy játékos szeretné, hogy egy mapot elbíráljanak, a [Discordon](/discord), a Nomination Request kategóriában kell elküldenie, a megfelelő játékmód csatornájába:
 
 - `#nomination-std`: osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!) mapokhoz;
 - `#nomination-taiko`: osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko) mapokhoz;

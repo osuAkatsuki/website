@@ -1,13 +1,13 @@
 ---
 title: "Integritetspolicy"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Senast uppdaterad: 19 december 2026_
 
 På den här sidan förklarar vi vilken information Akatsuki samlar in, vad vi använder den till och vilka andra som får den. Den gäller vår webbplats, vår spelserver, våra Discord-servrar och den programvara vi erbjuder.
 
-Om du har en fråga eller ett önskemål kan du skriva till support@akatsuki.gg eller öppna ett ärende på vår [Discord-server](https://akatsuki.gg/discord).
+Om du har en fråga eller ett önskemål kan du skriva till support@akatsuki.gg eller öppna ett ärende på vår [Discord-server](/discord).
 
 # Vad vi samlar in
 
@@ -26,7 +26,7 @@ Om du har en fråga eller ett önskemål kan du skriva till support@akatsuki.gg 
 # Vad vi använder den till
 
 - För att driva spelet, webbplatsen, topplistorna och profilerna.
-- För att upptäcka fusk, multiaccounts och andra regelbrott. Vi förklarar inte hur, eftersom det skulle hjälpa folk att komma runt det. Vissa restrictions är automatiska, och du kan [överklaga dem](https://akatsuki.gg/doc/restrictions_appeals).
+- För att upptäcka fusk, multiaccounts och andra regelbrott. Vi förklarar inte hur, eftersom det skulle hjälpa folk att komma runt det. Vissa restrictions är automatiska, och du kan [överklaga dem](/doc/restrictions_appeals).
 - För att svara dig och skicka mejl som du behöver, till exempel för att återställa lösenordet.
 - För att hålla våra tjänster säkra, lösa problem och göra Akatsuki bättre.
 
@@ -64,7 +64,7 @@ Vi sparar det mesta av informationen tills du ber oss att radera den, även om d
 
 # Dina valmöjligheter
 
-Du kan ändra mycket av din information i dina inställningar och [ladda ner en kopia av den](https://akatsuki.gg/settings/data). I nedladdningen står det också vad som inte ingår. Du kan även be oss om resten, eller be oss att rätta eller radera din information. Vi kan be dig visa att kontot är ditt.
+Du kan ändra mycket av din information i dina inställningar och [ladda ner en kopia av den](/settings/data). I nedladdningen står det också vad som inte ingår. Du kan även be oss om resten, eller be oss att rätta eller radera din information. Vi kan be dig visa att kontot är ditt.
 
 När vi raderar ett konto tar vi bort det som identifierar dig från det, till exempel ditt användarnamn, din e-postadress, dina IP-adresser, din avatar och dina länkade konton. Vi raderar också chattmeddelandena du har skickat. Scores och statistik finns kvar, utan ditt namn. Vissa saker tas inte bort automatiskt, till exempel replays, kommentarer, skärmbilder och tekniska loggar över dina scores, så säg till om du vill att de också ska raderas.
 

@@ -1,6 +1,6 @@
 ---
 title: "Întrebări frecvente"
-reference_version: ddf544bbbb6258bea2ffaf404caafd38
+reference_version: c5ee121b5fa391ef1b1360c7ee8e579d
 ---
 
 - **Nu am primit emailul de verificare, nu-mi pot verifica contul!**
@@ -9,7 +9,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Primesc „Connection failed” când încerc să mă conectez la Akatsuki**  
-- Asigură-te că ai urmat corect toți pașii din [ghidul nostru de conectare](https://akatsuki.gg/doc/connection_guide). Dacă tot nu reușești să rezolvi problema, intră pe [Discordul](https://akatsuki.gg/discord) nostru și te ajutăm noi.
+- Asigură-te că ai urmat corect toți pașii din [ghidul nostru de conectare](/doc/connection_guide). Dacă tot nu reușești să rezolvi problema, intră pe [Discordul](/discord) nostru și te ajutăm noi.
 
 -----------------------
 
@@ -39,7 +39,7 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Se pot afișa missurile pe Relax?**
-- Da! Poți activa afișarea missurilor pe Relax cu [patcherul](https://akatsuki.gg/patcher) nostru.
+- Da! Poți activa afișarea missurilor pe Relax cu [patcherul](/patcher) nostru.
 
 -----------------------
 
@@ -59,4 +59,4 @@ reference_version: ddf544bbbb6258bea2ffaf404caafd38
 -----------------------
 
 - **Problema mea nu apare aici**
-- Intră pe [Discordul](https://akatsuki.gg/discord) nostru și pune-ți întrebarea pe canalul `#support` al serverului.
+- Intră pe [Discordul](/discord) nostru și pune-ți întrebarea pe canalul `#support` al serverului.

@@ -1,15 +1,15 @@
 ---
 title: "Csatlakozási útmutató"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Csatlakozás az Akatsukihoz: Patcher
 
-- Töltsd le az Akatsuki Patchert, amelyet [itt](https://akatsuki.gg/patcher) találsz.
+- Töltsd le az Akatsuki Patchert, amelyet [itt](/patcher) találsz.
 - Futtasd az Akatsuki Patchert.
 - Jó játékot az Akatsukin!
 
-A patcher technikai információkat küld nekünk az [adatvédelmi szabályzatunkban](https://akatsuki.gg/doc/privacy) leírtak szerint.
+A patcher technikai információkat küld nekünk az [adatvédelmi szabályzatunkban](/doc/privacy) leírtak szerint.
 
 ## Csatlakozás az Akatsukihoz: Windows-parancsikon
 
@@ -54,4 +54,4 @@ Ha kizárólag az Akatsukin játszol, a `"$@"` helyére beírhatod a `-devserver
 
 ## Hibaelhárítás:
 
-- Ha bármilyen problémád van, keress minket bátran a [Discordunkon](https://akatsuki.gg/discord)!
+- Ha bármilyen problémád van, keress minket bátran a [Discordunkon](/discord)!

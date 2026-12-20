@@ -1,6 +1,6 @@
 ---
 title: "Rezolvarea problemelor cu patcherul"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## Nu pot activa missurile pe Relax/failul pe Relax când folosesc patcherul!
@@ -10,7 +10,7 @@ Dacă nu vezi cele două opțiuni „Akatsuki” în partea de sus a meniului de
 - Selectează **Protecție împotriva virușilor și a amenințărilor** (Virus & threat protection).
 - Sub **Setări protecție împotriva virușilor și a amenințărilor** (Virus & threat protection settings), selectează **Gestionare setări** (Manage settings).
 - Dezactivează **Protecție în timp real** (Real-time protection).
-- Descarcă din nou patcherul de pe [pagina oficială de descărcare](https://akatsuki.gg/patcher).
+- Descarcă din nou patcherul de pe [pagina oficială de descărcare](/patcher).
 
 Reține că protecția în timp real se va reactiva automat după un timp, așa că, pentru ca problema să nu mai apară, îți recomandăm să excluzi fișierul patcherului din Windows Defender:
 
@@ -30,7 +30,7 @@ Ca să rezolvi problema, trebuie să indici din nou folderul osu! cu ajutorul pa
 - Lansează osu! folosind patcherul.
 
 ## Nu pot lansa patcherul! (OS Error 10061)
-Încerci să lansezi o versiune veche a patcherului, care nu mai este acceptată. Descarcă cea mai recentă versiune a patcherului de pe [pagina oficială de descărcare](https://akatsuki.gg/patcher).
+Încerci să lansezi o versiune veche a patcherului, care nu mai este acceptată. Descarcă cea mai recentă versiune a patcherului de pe [pagina oficială de descărcare](/patcher).
 
 ## Tot am probleme!
-Dacă tot ai probleme după ce ai urmat acest ghid, deschide un tichet pe serverul nostru de [Discord](https://akatsuki.gg/discord) și descrie problema. Vom face tot posibilul să te ajutăm!
+Dacă tot ai probleme după ce ai urmat acest ghid, deschide un tichet pe serverul nostru de [Discord](/discord) și descrie problema. Vom face tot posibilul să te ajutăm!

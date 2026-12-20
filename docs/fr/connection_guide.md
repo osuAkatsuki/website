@@ -1,15 +1,15 @@
 ---
 title: "Comment se connecter"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Comment se connecter à Akatsuki : patcher
 
-- Télécharge le patcher Akatsuki, que tu trouveras [ici](https://akatsuki.gg/patcher).
+- Télécharge le patcher Akatsuki, que tu trouveras [ici](/patcher).
 - Lance le patcher Akatsuki.
 - Amuse-toi bien sur osu! avec Akatsuki !
 
-Le patcher nous envoie des informations techniques, comme décrit dans notre [politique de confidentialité](https://akatsuki.gg/doc/privacy).
+Le patcher nous envoie des informations techniques, comme décrit dans notre [politique de confidentialité](/doc/privacy).
 
 ## Comment se connecter à Akatsuki : raccourci Windows
 
@@ -54,4 +54,4 @@ Il est recommandé de garder au moins deux raccourcis : un pour le [serveur offi
 
 ## Dépannage :
 
-- Si tu as le moindre problème, n'hésite pas à nous contacter sur notre [Discord](https://akatsuki.gg/discord) !
+- Si tu as le moindre problème, n'hésite pas à nous contacter sur notre [Discord](/discord) !

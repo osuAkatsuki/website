@@ -1,10 +1,10 @@
 ---
 title: "Nomeação de beatmaps"
-reference_version: 32dffcf096d4766051ac7ee5c8f38df7
+reference_version: 54ffa901ced04e6b0010506e92af730a
 ---
 
 # Processo de nomeação
-Mapas que já foram enviados ao [servidor oficial](https://osu.ppy.sh), mas não têm nenhum status de nomeação, podem receber um status próprio no Akatsuki. Se um jogador quiser que um mapa passe por um processo de avaliação, ele deve enviá-lo no canal do modo correspondente, na categoria Nomination Request do [Discord](https://akatsuki.gg/discord):
+Mapas que já foram enviados ao [servidor oficial](https://osu.ppy.sh), mas não têm nenhum status de nomeação, podem receber um status próprio no Akatsuki. Se um jogador quiser que um mapa passe por um processo de avaliação, ele deve enviá-lo no canal do modo correspondente, na categoria Nomination Request do [Discord](/discord):
 
 - `#nomination-std`: disponível para mapas de osu! [standard](https://osu.ppy.sh/wiki/en/Game_mode/osu!);
 - `#nomination-taiko`: disponível para mapas de osu! [taiko](https://osu.ppy.sh/wiki/en/Game_mode/osu!taiko);

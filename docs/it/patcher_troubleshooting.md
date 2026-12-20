@@ -1,6 +1,6 @@
 ---
 title: "Risoluzione dei problemi del patcher"
-reference_version: 2c257c8d4d199d982d9d25a02b0fb2fa
+reference_version: a42286971e840e5f82b4843b5c049eb6
 ---
 
 ## Non riesco ad attivare i miss o il fail in Relax quando uso il patcher!
@@ -10,7 +10,7 @@ Se non vedi le due opzioni "Akatsuki" in cima al menu delle opzioni, significa c
 - Seleziona **Protezione da virus e minacce**.
 - In **Impostazioni di Protezione da virus e minacce**, seleziona **Gestisci impostazioni**.
 - Disattiva **Protezione in tempo reale**.
-- Scarica di nuovo il patcher dalla [pagina di download ufficiale](https://akatsuki.gg/patcher).
+- Scarica di nuovo il patcher dalla [pagina di download ufficiale](/patcher).
 
 Tieni presente che la protezione in tempo reale si riattiverà automaticamente dopo un po', quindi, per evitare che il problema si ripresenti, ti consigliamo di escludere il file del patcher da Windows Defender:
 
@@ -30,7 +30,7 @@ Per risolvere questo problema, devi indicare di nuovo la posizione della tua car
 - Avvia osu! tramite il patcher.
 
 ## Non riesco ad avviare il patcher! (OS Error 10061)
-Stai cercando di avviare una vecchia versione del patcher che non è più supportata. Scarica l'ultima versione del patcher dalla [pagina di download ufficiale](https://akatsuki.gg/patcher).
+Stai cercando di avviare una vecchia versione del patcher che non è più supportata. Scarica l'ultima versione del patcher dalla [pagina di download ufficiale](/patcher).
 
 ## Ho ancora problemi!
-Se hai ancora problemi dopo aver seguito questa guida, apri un ticket sul nostro [Discord](https://akatsuki.gg/discord) e descrivi il problema. Faremo del nostro meglio per aiutarti!
+Se hai ancora problemi dopo aver seguito questa guida, apri un ticket sul nostro [Discord](/discord) e descrivi il problema. Faremo del nostro meglio per aiutarti!

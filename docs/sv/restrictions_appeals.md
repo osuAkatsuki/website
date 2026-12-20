@@ -1,6 +1,6 @@
 ---
 title: "Restrictions och överklaganden"
-reference_version: abc9a2888184dc7633ad015be6422be9
+reference_version: 9cba9438b6ddb82af176b49bb63f1baa
 ---
 
 # Vad är en restriction?
@@ -21,7 +21,7 @@ Först och främst – ta det lugnt! Vissa restrictions kan vara felaktiga, och 
 
 Alla frågor om restrictions hanteras via vår supportadress (`support@akatsuki.gg`). Alla mejl om din restriction, liksom överklaganden, ska skickas dit. **Det är förbjudet att kontakta teammedlemmar på något som helst sätt, liksom att skapa tickets på Discord-servern, angående din restriction eller ditt överklagande, och det kan påverka ditt överklagande om du envisas med det**.
 
-Oavsett om du skickar ett överklagande eller ber om ett förtydligande om din restriction ska du ange ditt användarnamn på Akatsuki i mejlet så att vi vet vem du är. Du måste dessutom skicka alla mejl från den e-postadress som är angiven på ditt Akatsuki-konto. Om du har förlorat åtkomsten till den e-postadressen eller till ditt Akatsuki-konto behöver du först lösa det genom att skapa en ticket på [Discord](https://akatsuki.gg/discord).
+Oavsett om du skickar ett överklagande eller ber om ett förtydligande om din restriction ska du ange ditt användarnamn på Akatsuki i mejlet så att vi vet vem du är. Du måste dessutom skicka alla mejl från den e-postadress som är angiven på ditt Akatsuki-konto. Om du har förlorat åtkomsten till den e-postadressen eller till ditt Akatsuki-konto behöver du först lösa det genom att skapa en ticket på [Discord](/discord).
 
 Om du är osäker på varför du blev restricted är det ingen fara, och det betyder ofta att det berodde på en automatisk process. Skicka i så fall ett mejl enligt beskrivningen ovan och be om mer information om din restriction – om den var ett misstag löser vi det så snart som möjligt. Om inte bör du läsa informationen nedan om hur restrictions som inte är felaktiga hanteras.
 
@@ -43,7 +43,7 @@ Om du skickar ett överklagande innan din cooldown är över kommer det helt enk
 
 # Hur överklagar jag?
 
-Om du är här anser du antingen att du blev restricted av misstag eller så har din cooldown gått ut. Som nämnts ovan hanteras alla överklaganden via e-post (`support@akatsuki.gg`). När du skickar ett överklagande kan det ta upp till en vecka innan du får svar. Om du fortfarande inte har fått något svar efter den tiden får du gärna svara på ditt överklagande och be om en uppdatering. Om det fortfarande är problem efter det kan du som en sista utväg skapa en ticket på [Discord](https://akatsuki.gg/discord) för att ta reda på om ditt överklagande har kommit fram, **men vi kommer inte att hantera ditt ärende i din ticket**.
+Om du är här anser du antingen att du blev restricted av misstag eller så har din cooldown gått ut. Som nämnts ovan hanteras alla överklaganden via e-post (`support@akatsuki.gg`). När du skickar ett överklagande kan det ta upp till en vecka innan du får svar. Om du fortfarande inte har fått något svar efter den tiden får du gärna svara på ditt överklagande och be om en uppdatering. Om det fortfarande är problem efter det kan du som en sista utväg skapa en ticket på [Discord](/discord) för att ta reda på om ditt överklagande har kommit fram, **men vi kommer inte att hantera ditt ärende i din ticket**.
 
 Överklaganden finns för att du ska reflektera över det du har gjort och övertyga oss om att du har lärt dig av dina tidigare misstag och förtjänar en ny chans. Därför förväntar vi oss att ditt överklagande tar upp följande punkter:
 

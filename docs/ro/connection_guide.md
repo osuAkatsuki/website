@@ -1,15 +1,15 @@
 ---
 title: "Cum te conectezi"
-reference_version: 97d1b88975a17b794a7e547469227598
+reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ---
 
 ## Cum te conectezi la Akatsuki: Patcher
 
-- Descarcă Akatsuki Patcher, îl găsești [aici](https://akatsuki.gg/patcher).
+- Descarcă Akatsuki Patcher, îl găsești [aici](/patcher).
 - Rulează Akatsuki Patcher.
 - Distracție plăcută cu osu! pe Akatsuki!
 
-Patcherul ne trimite informații tehnice, așa cum este descris în [politica noastră de confidențialitate](https://akatsuki.gg/doc/privacy).
+Patcherul ne trimite informații tehnice, așa cum este descris în [politica noastră de confidențialitate](/doc/privacy).
 
 ## Cum te conectezi la Akatsuki: scurtătură Windows
 
@@ -54,4 +54,4 @@ Dacă joci exclusiv pe Akatsuki, poți înlocui `"$@"` cu `-devserver akatsuki.g
 
 ## Rezolvarea problemelor:
 
-- Dacă ai vreo problemă, ne poți contacta oricând pe [Discord](https://akatsuki.gg/discord)!
+- Dacă ai vreo problemă, ne poți contacta oricând pe [Discord](/discord)!

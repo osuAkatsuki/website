@@ -1,13 +1,13 @@
 ---
 title: "Politique de confidentialité"
-reference_version: fee6a77306db16fe4303f4fa1768227c
+reference_version: 7bb99f76bc37347976f3047038188081
 ---
 
 _Dernière mise à jour : 19 décembre 2026_
 
 Cette page explique quelles informations Akatsuki collecte, à quoi elles nous servent et qui d'autre les reçoit. Elle concerne notre site web, notre serveur de jeu, nos serveurs Discord et les logiciels que nous proposons.
 
-Si tu as une question ou une demande, écris à support@akatsuki.gg ou ouvre un ticket sur notre [serveur Discord](https://akatsuki.gg/discord).
+Si tu as une question ou une demande, écris à support@akatsuki.gg ou ouvre un ticket sur notre [serveur Discord](/discord).
 
 # Ce que nous collectons
 
@@ -26,7 +26,7 @@ Si tu as une question ou une demande, écris à support@akatsuki.gg ou ouvre un 
 # À quoi elles nous servent
 
 - À faire fonctionner le jeu, le site web, les classements et les profils.
-- À repérer la triche, les multicomptes et les autres infractions aux règles. Nous n'expliquons pas comment, car cela aiderait à contourner nos contrôles. Certaines restrictions sont automatiques, et tu peux [les contester](https://akatsuki.gg/doc/restrictions_appeals).
+- À repérer la triche, les multicomptes et les autres infractions aux règles. Nous n'expliquons pas comment, car cela aiderait à contourner nos contrôles. Certaines restrictions sont automatiques, et tu peux [les contester](/doc/restrictions_appeals).
 - À te répondre, et à t'envoyer les e-mails dont tu as besoin, par exemple pour réinitialiser ton mot de passe.
 - À assurer la sécurité de nos services, à résoudre les problèmes et à améliorer Akatsuki.
 
@@ -64,7 +64,7 @@ Nous conservons la plupart des informations jusqu'à ce que tu nous demandes de 
 
 # Tes choix
 
-Tu peux modifier une grande partie de tes informations dans tes paramètres, et [en télécharger une copie](https://akatsuki.gg/settings/data). Le téléchargement indique aussi ce qu'il ne contient pas. Tu peux également nous demander le reste, ou nous demander de corriger ou de supprimer tes informations. Nous pouvons te demander de prouver que le compte est bien à toi.
+Tu peux modifier une grande partie de tes informations dans tes paramètres, et [en télécharger une copie](/settings/data). Le téléchargement indique aussi ce qu'il ne contient pas. Tu peux également nous demander le reste, ou nous demander de corriger ou de supprimer tes informations. Nous pouvons te demander de prouver que le compte est bien à toi.
 
 Quand nous supprimons un compte, nous en retirons ce qui t'identifie, comme ton nom d'utilisateur, ton adresse e-mail, tes adresses IP, ton avatar et tes comptes liés. Nous supprimons aussi les messages de chat que tu as envoyés. Les scores et les statistiques restent, sans ton nom. Certaines choses ne sont pas supprimées automatiquement, comme les replays, les commentaires, les captures d'écran et les journaux techniques de tes scores : dis-nous si tu veux qu'elles soient supprimées aussi.
 
