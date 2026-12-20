@@ -71,8 +71,9 @@ or renaming a route, before `pnpm check`, and commit it with the route. Never ch
 - Pages can do without bancho-service and profile-history-service, so requests to them soon give up. A part that needs
   more than its own data says in `failed` what it shows without them.
 - Use `zod/mini`, never `zod`.
-- IDs that can be bigger than 2^53 are strings, as JavaScript rounds such numbers. Score IDs are, as autopilot's start
-  at about 6.1 × 10^18. Read them with `z.string()`, and never with `z.number()` or `BigInt`.
+- IDs that can be bigger than 2^53 are strings in the API's answers, as `JSON.parse` would round them. Score IDs are, as
+  autopilot's start at about 6.1 × 10^18. Read them with `z.string()`, which fails if the API sends a number. Never use
+  `BigInt`: nothing calculates with an ID. The homepage's activity sends numbers, so it doesn't use them.
 - There are no server functions. Loaders run on the server and in the browser, and talk to the API from both.
 
 ## React
