@@ -1,0 +1,47 @@
+import {
+  keepPreviousData,
+  queryOptions,
+  skipToken,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import {
+  previewUserpage,
+  saveAvatar,
+  saveBackgroundColour,
+  saveBackgroundImage,
+  saveUserpage,
+} from "#/api/personalisation";
+import { refreshProfiles } from "./profile";
+
+export const useSaveAvatar = () => useMutation({ mutationFn: saveAvatar });
+
+/** Saves an image or a colour as the background of the player's profile. An empty colour removes it. */
+export const useSaveBackground = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (background: File | string) =>
+      typeof background === "string" ? saveBackgroundColour(background) : saveBackgroundImage(background),
+    onSuccess: () => refreshProfiles(queryClient),
+  });
+};
+
+const previewQuery = (text: string | undefined) =>
+  queryOptions({
+    queryKey: ["userpagePreview", text],
+    queryFn: text === undefined ? skipToken : () => previewUserpage(text),
+    staleTime: Infinity,
+  });
+
+/** Returns what a userpage will look like. It's undefined until there is a text. */
+export const useUserpagePreview = (text: string | undefined) =>
+  useQuery({ ...previewQuery(text), placeholderData: keepPreviousData });
+
+export const useSaveUserpage = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: saveUserpage,
+    onSuccess: () => refreshProfiles(queryClient),
+  });
+};
