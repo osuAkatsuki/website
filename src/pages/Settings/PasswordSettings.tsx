@@ -15,8 +15,8 @@ export const PasswordSettings = () => {
   const { show } = useMessages();
   const save = useSaveCredentials();
   const settings = useSettings();
-  // What the form started with. The settings can be loaded again meanwhile.
-  const [email] = useState(settings.email);
+  // What's in the field if nobody changes it. The settings can be loaded again meanwhile, with another one.
+  const [email, setEmail] = useState(settings.email);
   const [newPassword, setNewPassword] = useState("");
   const [currentPassword, setCurrentPassword] = useState("");
   const showFailure = useFailureMessage<CredentialsRefusal>({
@@ -42,6 +42,7 @@ export const PasswordSettings = () => {
               },
               {
                 onSuccess: () => {
+                  setEmail(values.email);
                   setNewPassword("");
                   setCurrentPassword("");
                   show("success", t("Your settings have been saved."));

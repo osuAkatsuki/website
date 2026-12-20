@@ -346,7 +346,8 @@ export const createApi = (loggedInAs?: number): Api => {
       return settings();
     },
     "/users/self/credentials": (changes) => {
-      email = changes.email ?? email;
+      // An empty one means that it stays the same.
+      if (changes.email) email = changes.email;
       return undefined;
     },
     "/users/self/username": ({ username }) => void Object.assign(me(), { username }),

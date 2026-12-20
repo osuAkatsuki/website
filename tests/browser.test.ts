@@ -108,7 +108,12 @@ const openTab = async (screen: keyof typeof screens, options: VisitorOptions = {
   tab.on("console", (message) => {
     if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
   });
-  return { tab, errors, asked, close: () => context.close() };
+  const close = async () => {
+    // Answers can still be on their way.
+    await context.unrouteAll({ behavior: "ignoreErrors" });
+    await context.close();
+  };
+  return { tab, errors, asked, close };
 };
 
 /** Waits until everything is there. */
@@ -333,15 +338,30 @@ describe("somebody who logs out", () => {
   });
 });
 
-test("the password can be changed without undoing a change of the email", async () => {
+test("the email is only sent if it was changed since it was saved", async () => {
   const { tab, close } = await openTab("computer", { player: mika });
   await tab.goto("/settings/password");
   await settle(tab);
+  const email = await tab.inputValue("[name=email]");
+  const save = async () => {
+    await tab.fill("[name=current_password]", "12345678");
+    const request = tab.waitForRequest("**/users/self/credentials");
+    await tab.locator("main form").getByRole("button", { name: "Save" }).click();
+    const sent = (await request).postDataJSON() as { email: string };
+    // It's empty again once everything is saved.
+    await tab.waitForFunction(
+      () => !document.querySelector<HTMLInputElement>("[name=current_password]")?.value,
+    );
+    return sent.email;
+  };
+  // Changing only the password can't undo what was changed on another device.
   await tab.fill("[name=new_password]", "a-new-password");
-  await tab.fill("[name=current_password]", "12345678");
-  const request = tab.waitForRequest("**/users/self/credentials");
-  await tab.locator("main form").getByRole("button", { name: "Save" }).click();
-  expect((await request).postDataJSON()).toMatchObject({ email: "", new_password: "a-new-password" });
+  expect(await save()).toBe("");
+  await tab.fill("[name=email]", "another@example.com");
+  expect(await save()).toBe("another@example.com");
+  expect(await save()).toBe("");
+  await tab.fill("[name=email]", email);
+  expect(await save()).toBe(email);
   await close();
 });
 
