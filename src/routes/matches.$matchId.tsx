@@ -5,6 +5,7 @@ import { Match } from "#/pages/Match/Match";
 import { loadOrNotFound } from "#/queries/load";
 import { matchQuery } from "#/queries/matches";
 import { pageTitle } from "./-pageTitle";
+import { connectToCovers } from "./-connectToCovers";
 
 export const Route = createFileRoute("/matches/$matchId")({
   loader: async ({ context: { queryClient }, params }) => {
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/matches/$matchId")({
     const title = match.status === "notFound" ? match.context.i18n.t("Match not found.") : loaderData?.name;
     return {
       meta: title ? [pageTitle(title)] : [],
+      links: [connectToCovers],
     };
   },
   component: MatchRoute,

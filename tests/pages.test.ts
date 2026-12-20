@@ -1,6 +1,7 @@
 // Asks the website that `vite build` made for every page, and reads the HTML, which is what people see first.
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { defaultLanguage, languages } from "#/domain/languages";
+import { osuAssetsUrl } from "#/domain/urls";
 import { createI18n } from "#/i18n/I18n";
 import { loadTexts } from "#/i18n/loadTexts";
 import { mika, nobody, ren } from "./api/data.ts";
@@ -52,6 +53,7 @@ const open = async (address: string, options: VisitorOptions = {}, onPart?: (htm
     /** React leaves one of these where it couldn't show something. The browser tries it again. */
     brokenParts: html.split(/<!--\$!-->|\$RX\(/).length - 1,
     asked: new Set(visitor.asked),
+    preconnects: [...html.matchAll(/<link rel="preconnect" href="([^"]+)"/g)].map(([, href]) => href),
     lacks: (texts: readonly string[]) => texts.filter((text) => !content.includes(text)),
   };
 };
@@ -189,4 +191,15 @@ test("the website says that it runs", async () => {
   const response = await fetch(`${website.origin}/_health`);
   expect(response.status).toBe(200);
   expect(await response.text()).toBe("ok");
+});
+
+test.each(["/", `/u/${ren}`, "/b/7000002", "/matches/1"])(
+  "%s connects to the covers' server early",
+  async (address) => {
+    expect((await open(address)).preconnects).toContain(osuAssetsUrl);
+  },
+);
+
+test("pages without covers don't", async () => {
+  expect((await open("/doc/tos?lang=en")).preconnects).not.toContain(osuAssetsUrl);
 });
