@@ -140,6 +140,12 @@ const violationsOn = async (tab: Tab) => {
 /** Opens the menus one after the other, and returns what's in them that something else covers. */
 const coveredInMenus = async (tab: Tab) => {
   const covered: string[] = [];
+  // Their whole area has to open them, and not only the text in the middle.
+  for (const menu of await tab.locator("#navbar .dropdown:visible").all()) {
+    await menu.click({ position: { x: 3, y: 3 } });
+    if (!/\bactive\b/.test((await menu.getAttribute("class")) ?? "")) covered.push(await menu.innerText());
+    await tab.keyboard.press("Escape");
+  }
   const buttons = tab.locator(".dropdown > button:visible, #mobile-menu-toggle:visible");
   for (const button of await buttons.all()) {
     await button.click();
