@@ -143,8 +143,12 @@ const coveredInMenus = async (tab: Tab) => {
   const buttons = tab.locator(".dropdown > button:visible, #mobile-menu-toggle:visible");
   for (const button of await buttons.all()) {
     await button.click();
-    // They fade in.
-    await tab.waitForTimeout(300);
+    // They slide in, which takes longer on a busy computer.
+    await tab.evaluate(async () => {
+      const menus = document.querySelectorAll(".dropdown.active > .menu, .phone-menu-panel");
+      const animations = [...menus].flatMap((menu) => menu.getAnimations({ subtree: true }));
+      await Promise.all(animations.map(({ finished }) => finished));
+    });
     covered.push(
       ...(await tab.evaluate(() => {
         const items = document.querySelectorAll(
