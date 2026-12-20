@@ -1,0 +1,20 @@
+.t-player {
+  width: 60%;
+}
+
+/* A player's flag and name */
+.flag-container {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  white-space: nowrap;
+}
+
+.flag-container > a {
+  position: relative;
+  display: block;
+  margin: 0 3px;
+}
+
+.flag-container img {
+  position: relative;
+}
