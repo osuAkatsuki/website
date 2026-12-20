@@ -1,0 +1,10 @@
+/* Otherwise it's as wide as 20 letters of its font, which changes when the font arrives. */
+#navbar .prompt {
+  width: 15.6em;
+}
+
+@media (width < 992px) {
+  #navbar .prompt {
+    width: 15em;
+  }
+}

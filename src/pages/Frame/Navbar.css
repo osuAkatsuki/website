@@ -1,0 +1,45 @@
+#navbar {
+  --navbar-height: 55px;
+  position: relative;
+  /* With a name, menus in it can't be above the page unless all of it is. */
+  z-index: 100;
+  margin-bottom: 0;
+  view-transition-name: navigation;
+  background: linear-gradient(90deg, hsl(280, 20%, 15%) 0%, hsl(213, 25%, 18%) 100%);
+}
+
+/* Pages without a big heading start right below it. */
+#app:not(:has(.huge.heading)) #navbar {
+  box-shadow: 0 4px 10px 0 rgb(0 0 0 / 21%);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo img {
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.8));
+  opacity: 0.9;
+  transition: 0.2s ease;
+}
+
+.navbar-logo:hover img {
+  opacity: 1;
+}
+
+@media (max-width: 992px) {
+  #navbar {
+    margin-inline: 0;
+  }
+
+  #navbar .item {
+    margin: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  #navbar {
+    height: var(--navbar-height);
+  }
+}

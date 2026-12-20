@@ -1,0 +1,17 @@
+#language-selector {
+  position: relative;
+  display: inline-block;
+  margin-left: 5px;
+}
+
+/* The list is the browser's own, so it works with keyboards, screen readers and phones */
+#language-selector select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  font-size: 16px;
+  color: #fff;
+  background: #222;
+  opacity: 0;
+  cursor: pointer;
+}

@@ -1,0 +1,14 @@
+.footer {
+  flex-shrink: 0;
+  padding: 15px 20px;
+  text-align: center;
+  background: hsl(var(--base), 0%, 2%);
+}
+
+.footer a {
+  white-space: nowrap;
+}
+
+.footer-links {
+  display: inline-block;
+}
