@@ -2,17 +2,26 @@ import { describe, expect, test } from "vitest";
 import { adminPanelUrl, ownPage } from "./urls";
 
 describe("ownPage", () => {
+  const from = "/doc/faq?lang=it";
+  const pageOf = (address: string) => {
+    const url = ownPage(address, from);
+    return url && url.pathname + url.search + url.hash;
+  };
+
   test.each([
     ["/", "/"],
     ["/doc/tos", "/doc/tos"],
     ["/login?redir=/settings", "/login?redir=/settings"],
-    ["?lang=en", "?lang=en"],
+    ["?lang=en", "/doc/faq?lang=en"],
+    ["connection_guide", "/doc/connection_guide"],
+    ["/doc/faq#login", "/doc/faq#login"],
+    ["/./doc/tos", "/doc/tos"],
     ["/discordians", "/discordians"],
     ["https://akatsuki.gg/u/1001?mode=0", "/u/1001?mode=0"],
     ["https://www.akatsuki.gg/doc/tos", "/doc/tos"],
-    ["https://AKATSUKI.gg", "/"],
+    ["HTTPS://AKATSUKI.gg", "/"],
   ])("finds %s at %s", (address, page) => {
-    expect(ownPage(address)).toBe(page);
+    expect(pageOf(address)).toBe(page);
   });
   test.each([
     "https://example.com",
@@ -28,8 +37,14 @@ describe("ownPage", () => {
     "/web/replays/1",
     "/d/1",
     "/static/images/logos/logo.png",
+    "/./api/v1/ping",
+    "/%2e%2e/api/v1/ping",
+    "/\\example.com",
+    "https://akatsuki.gg/\\example.com",
+    "https://exa mple.com",
+    "javascript:alert(1)",
   ])("leaves %s to the browser", (address) => {
-    expect(ownPage(address)).toBeUndefined();
+    expect(ownPage(address, from)).toBeUndefined();
   });
 });
 

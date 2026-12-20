@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { createContext, Fragment, type ReactNode, use } from "react";
 import type { LanguageCode } from "#/domain/languages";
 import { ownPage } from "#/domain/urls";
@@ -70,13 +70,16 @@ const renderNode = (node: RichNode, values: RichValues, onClick?: () => void): R
 };
 
 const TextLink = ({ address, children }: { address: string; children: ReactNode }) => {
-  const page = ownPage(address);
+  const from = useLocation({ select: ({ href }) => href });
+  const page = ownPage(address, from);
   if (page === undefined) return <a href={address}>{children}</a>;
-  const [path = "", search = ""] = page.split("?");
-  // Without a path, it's the page that shows the text.
-  const to: string = path === "" ? "." : path;
+  const to: string = page.pathname;
   return (
-    <Link to={to} search={Object.fromEntries(new URLSearchParams(search))}>
+    <Link
+      to={to}
+      search={Object.fromEntries(page.searchParams)}
+      {...(page.hash && { hash: page.hash.slice(1) })}
+    >
       {children}
     </Link>
   );
