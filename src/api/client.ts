@@ -86,6 +86,8 @@ const request = async (
   try {
     response = await fetch(transport.origin + address, {
       ...init,
+      // TanStack Query decides what's still fresh. Browsers would even keep a wrong redirect forever.
+      cache: "no-store",
       headers: { ...transport.headers, ...headers },
       signal: AbortSignal.timeout(milliseconds),
     });

@@ -49,3 +49,10 @@ test.each([
   expect(await fetchIsOnline(1000)).toBeNull();
   await expect(fetchPeakRank({ playerId: 1000, mode: 0, variant: 0 })).rejects.toBeInstanceOf(ApiError);
 });
+
+test("browsers always ask the API, whatever they remember", async () => {
+  const ask = vi.fn(() => Promise.resolve(Response.json({})));
+  vi.stubGlobal("fetch", ask);
+  await get("/ping", {}, z.object({}));
+  expect(ask).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ cache: "no-store" }));
+});
