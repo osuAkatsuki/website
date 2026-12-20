@@ -18,6 +18,7 @@ import {
 import { useUnlink } from "#/queries/connections";
 import { useChangeFriendship } from "#/queries/friends";
 import { useSaveBackground, useSaveUserpage } from "#/queries/personalisation";
+import { useFinishRecovery } from "#/queries/passwordRecovery";
 import { usePinScore } from "#/queries/playerScores";
 import { useRegister } from "#/queries/registration";
 import { useLogIn, useLogOut } from "#/queries/session";
@@ -104,9 +105,9 @@ const changes: Record<string, Change[]> = {
   useCreateClan: [change(useCreateClan, clan, { who: nobody })],
   useJoinClan: [change(useJoinClan, { id: 2 }, { who: nobody })],
   useLeaveClan: [
-    change(useLeaveClan, undefined, { who: ren }),
+    change(useLeaveClan, { id: 1, disband: false }, { who: ren }),
     // Who owns the clan disbands it.
-    change(useLeaveClan, undefined),
+    change(useLeaveClan, { id: 1, disband: true }),
   ],
   useChangeClan: [change(useChangeClan, clan)],
   useKickMember: [change(useKickMember, ren)],
@@ -114,6 +115,8 @@ const changes: Record<string, Change[]> = {
   useGenerateInvite: [change(useGenerateInvite, undefined)],
   useLogIn: [change(useLogIn, { username: "Mika", password: "1" }, { who: null })],
   useLogOut: [change(useLogOut, undefined)],
+  // It logs out everywhere.
+  useFinishRecovery: [change(useFinishRecovery, { key: "right", password: "12345678" })],
   useRegister: [change(useRegister, account, { who: null })],
 };
 
@@ -121,7 +124,6 @@ const changes: Record<string, Change[]> = {
 const withoutEffect = [
   "useExportData",
   "useFindPlayerId",
-  "useFinishRecovery",
   "useLoadOlderEvents",
   "useMakeIrcToken",
   "useRequestRecovery",

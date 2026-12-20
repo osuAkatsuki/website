@@ -1,4 +1,5 @@
 import type { ReactNode, SubmitEvent } from "react";
+import { useEarlySubmit } from "./earlySubmits";
 
 interface FormProps<Text extends string, Checkbox extends string> {
   id?: string;
@@ -21,9 +22,10 @@ export const Form = <Text extends string, Checkbox extends string = never>({
   busy,
   children,
 }: FormProps<Text, Checkbox>) => {
+  const early = useEarlySubmit();
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || !early["data-hydrated"]) return;
     const data = new FormData(event.currentTarget);
     const textOf = (name: string) => {
       const value = data.get(name);
@@ -36,8 +38,9 @@ export const Form = <Text extends string, Checkbox extends string = never>({
   };
   return (
     <form
+      {...early}
       id={id}
-      // Without it, browsers put what was entered into the address if somebody is faster than our scripts.
+      // Without it, browsers put what was entered into the address if scripts are turned off.
       method="post"
       className={`ui form${busy ? " loading" : ""}`}
       aria-busy={busy}

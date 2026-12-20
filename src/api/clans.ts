@@ -115,8 +115,14 @@ export const joinClan = async (way: WayToJoin) => {
   return joined.name;
 };
 
-/** Leaves the clan that the player is in. If they own it, it's deleted. */
-export const leaveClan = () => sendOnly("/clans/leave", {});
+export type LeaveClanRefusal = "clan_changed";
+
+/**
+ * Leaves a clan, or disbands it, which only its owner can. Refuses if that isn't possible anymore, for example because the
+ * player has become the owner since they opened its page.
+ */
+export const leaveClan = ({ id, disband }: { id: number; disband: boolean }) =>
+  sendOnly("/clans/leave", { clan_id: id, disband });
 
 const ownClan = z.object({
   id: z.number(),

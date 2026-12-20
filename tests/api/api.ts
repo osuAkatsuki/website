@@ -25,8 +25,8 @@ import {
 type Changes = Partial<
   Record<"username" | "email" | "user_title" | "data" | "text" | "colour", string> &
     Record<"name" | "tag" | "desc" | "description" | "icon" | "invite", string> &
-    Record<"favourite_mode" | "play_style" | "status" | "user" | "new_owner_user_id", number> &
-    Pick<Player, "custom_badge"> & { id: number | string }
+    Record<"favourite_mode" | "play_style" | "status" | "user" | "new_owner_user_id" | "clan_id", number> &
+    Pick<Player, "custom_badge"> & { id: number | string; disband: boolean }
 >;
 
 /** The API doesn't do something, and says why. */
@@ -149,15 +149,23 @@ export const createApi = (loggedInAs?: number): Api => {
         play_count: 1000 - index,
       })),
     }),
-    "/homepage/activity": () => {
-      const plays = players.slice(0, 10).map(({ id, username, country }, index) => {
-        const { beatmap, score, time } = makePlay(index);
-        const { pp, mods, accuracy } = score;
-        return { userid: id, username, country, ...beatmap, pp: Math.round(pp), mods, accuracy, time };
-      });
+    "/homepage/activity": (query) => {
+      const autopilot = query.get("rx") === "2";
+      const plays = (autopilot ? players.slice(10, 20) : players.slice(0, 10)).map(
+        ({ id, username, country }, index) => {
+          const { beatmap, score, time } = makePlay(index);
+          const { pp, mods, accuracy } = score;
+          return { userid: id, username, country, ...beatmap, pp: Math.round(pp), mods, accuracy, time };
+        },
+      );
       return {
-        first_places: plays.map(({ time, ...play }, id) => ({ ...play, scoreid: id, score_time: time })),
-        high_pp: plays.toReversed().map((play, id) => ({ ...play, id })),
+        // Autopilot's are so long that they're all the same in JavaScript.
+        first_places: plays.map(({ time, ...play }, id) => ({
+          ...play,
+          scoreid: autopilot ? 2 ** 62 : id,
+          score_time: time,
+        })),
+        high_pp: plays.toReversed().map((play, id) => ({ ...play, id: autopilot ? 2 ** 62 : id })),
       };
     },
     "/leaderboard": (query) => {
@@ -327,7 +335,10 @@ export const createApi = (loggedInAs?: number): Api => {
       return { user_id: nobody };
     },
     "/password-recovery": () => undefined,
-    "/password-recovery/finish": () => undefined,
+    "/password-recovery/finish": () => {
+      session = undefined;
+      return undefined;
+    },
     "/users/self/settings": ({ favourite_mode, play_style, custom_badge, user_title }) => {
       const player = me();
       Object.assign(player, { favourite_mode, play_style, user_title: user_title ? premiumTitle : noTitle });
@@ -367,11 +378,12 @@ export const createApi = (loggedInAs?: number): Api => {
       clan.members.push(me().id);
       return { clan: { name: clan.name } };
     },
-    "/clans/leave": () => {
+    "/clans/leave": ({ clan_id, disband }) => {
       const { id } = me();
       const owned = clans.findIndex(({ owner }) => owner === id);
-      if (owned === -1) leaveClan(id);
-      else clans.splice(owned, 1);
+      if (clanOf(id)?.id !== clan_id || disband !== (owned !== -1)) throw new Refused(409, "clan_changed");
+      if (disband) clans.splice(owned, 1);
+      else leaveClan(id);
       return undefined;
     },
     "/clans/create": ({ name = "", tag = "", description = "", icon = "" }) => {

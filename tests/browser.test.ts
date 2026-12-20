@@ -306,3 +306,95 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     await close();
   });
 });
+
+describe("somebody who logs out", () => {
+  test.each(["/settings/password", "/irc"])("isn't on %s anymore, also on a phone", async (address) => {
+    const { tab, close } = await openTab("phone", { player: mika });
+    await tab.goto(address);
+    await settle(tab);
+    await tab.click("#mobile-menu-toggle");
+    await tab.getByRole("button", { name: "Log out" }).click();
+    await tab.getByText("Successfully logged out.").waitFor();
+    expect(new URL(tab.url()).pathname).toBe("/");
+    await close();
+  });
+
+  test("isn't there in other tabs either", async () => {
+    const { tab, close } = await openTab("computer", { player: mika });
+    await tab.goto("/settings/password");
+    await settle(tab);
+    const other = await tab.context().newPage();
+    await other.goto("/logout");
+    await settle(other);
+    await other.locator("main").getByRole("button", { name: "Log out" }).click();
+    // Nobody has to come back to the first tab for that.
+    await tab.waitForURL("**/login?**");
+    await close();
+  });
+});
+
+test("the password can be changed without undoing a change of the email", async () => {
+  const { tab, close } = await openTab("computer", { player: mika });
+  await tab.goto("/settings/password");
+  await settle(tab);
+  await tab.fill("[name=new_password]", "a-new-password");
+  await tab.fill("[name=current_password]", "12345678");
+  const request = tab.waitForRequest("**/users/self/credentials");
+  await tab.locator("main form").getByRole("button", { name: "Save" }).click();
+  expect((await request).postDataJSON()).toMatchObject({ email: "", new_password: "a-new-password" });
+  await close();
+});
+
+test("a form that's submitted before our scripts are there is sent once they are", async () => {
+  const { tab, close } = await openTab("computer");
+  const { promise: canLoad, resolve: letLoad } = Promise.withResolvers<undefined>();
+  await tab.route("**/assets/*.js", async (route) => {
+    await canLoad;
+    await route.continue();
+  });
+  const logins: unknown[] = [];
+  tab.on("request", (request) => {
+    if (request.method() === "POST") logins.push(request.postDataJSON());
+  });
+  await tab.goto("/login", { waitUntil: "commit" });
+  await tab.fill("[name=username]", "Mika");
+  await tab.fill("[name=password]", "12345678");
+  await tab.press("[name=password]", "Enter");
+  await tab.locator("form.loading").waitFor();
+  expect(await tab.inputValue("[name=username]")).toBe("Mika");
+  letLoad(undefined);
+  await tab.getByText("Hey Mika! You are now logged in.").waitFor();
+  expect(logins).toMatchObject([{ username: "Mika", password: "12345678" }]);
+  await close();
+});
+
+test("data that was asked for is saved, also from another page", async () => {
+  const { promise: canAnswer, resolve: letAnswer } = Promise.withResolvers<undefined>();
+  const before = (path: string) => (path === "/users/self/data" ? canAnswer : undefined);
+  const { tab, close } = await openTab("computer", { player: mika, before });
+  await tab.goto("/settings/data");
+  await settle(tab);
+  await tab.fill("[name=password]", "12345678");
+  await tab.locator("main form").getByRole("button", { name: "Download" }).click();
+  await tab.getByRole("link", { name: "Avatar" }).click();
+  // The address changes before the page does.
+  await tab.locator("[name=password]").waitFor({ state: "detached" });
+  const download = tab.waitForEvent("download");
+  letAnswer(undefined);
+  expect((await download).suggestedFilename()).toBe(`akatsuki-data-${mika}.zip`);
+  await close();
+});
+
+test("the homepage only has plays of the chosen mode", async () => {
+  const { tab, close } = await openTab("computer");
+  await tab.goto("/?rx=2");
+  await settle(tab);
+  const plays = tab.locator(".activity-item");
+  const before = await plays.allInnerTexts();
+  await tab.getByRole("link", { name: "Relax", exact: true }).click();
+  await settle(tab);
+  const after = await plays.allInnerTexts();
+  expect(after).toHaveLength(before.length);
+  expect(after.filter((play) => before.includes(play))).toEqual([]);
+  await close();
+});

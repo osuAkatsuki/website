@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import type { Clan, JoinClanRefusal, WayToJoin } from "#/api/clans";
+import type { Clan, JoinClanRefusal, LeaveClanRefusal, WayToJoin } from "#/api/clans";
 import { ActionButton } from "#/components/ActionButton";
 import { useFailureMessage, useMessages } from "#/components/Messages";
 import { membershipAction } from "#/domain/clans";
@@ -44,12 +44,13 @@ const MembershipItem = ({ clan }: { clan: Clan }) => {
   const { mutate: join, isPending: joining } = useJoinClan();
   const { mutate: leave, isPending: leaving } = useLeaveClan();
   const busy = joining || leaving;
-  const showFailure = useFailureMessage<JoinClanRefusal>({
+  const showFailure = useFailureMessage<JoinClanRefusal | LeaveClanRefusal>({
     already_in_a_clan: t("You're already in a Clan."),
     closed: t("You are not authorized to do this."),
     full: t("This clan is full."),
     invite_not_found: t("Invite was not found."),
     clan_not_found: t("That clan could not be found."),
+    clan_changed: t("This clan has just changed, so nothing was done. Please have another look."),
   });
 
   const joinWith = (way: WayToJoin) => {
@@ -103,12 +104,15 @@ const MembershipItem = ({ clan }: { clan: Clan }) => {
           style={{ backgroundColor: "rgb(255 0 0 / 30%)" }}
           busy={busy}
           onClick={() => {
-            leave(undefined, {
-              onSuccess: () => {
-                show("success", t("Successfully left."));
+            leave(
+              { id: clan.id, disband: false },
+              {
+                onSuccess: () => {
+                  show("success", t("Successfully left."));
+                },
+                onError: showFailure,
               },
-              onError: showFailure,
-            });
+            );
           }}
         >
           {t("Leave")}
@@ -122,13 +126,16 @@ const MembershipItem = ({ clan }: { clan: Clan }) => {
           busy={busy}
           onClick={() => {
             if (!window.confirm(t("Do you want to disband your clan? This can't be undone."))) return;
-            leave(undefined, {
-              onSuccess: () => {
-                // There's no page for the clan anymore.
-                showAfter(navigate({ to: "/" }), "success", t("Successfully left."));
+            leave(
+              { id: clan.id, disband: true },
+              {
+                onSuccess: () => {
+                  // There's no page for the clan anymore.
+                  showAfter(navigate({ to: "/" }), "success", t("Successfully left."));
+                },
+                onError: showFailure,
               },
-              onError: showFailure,
-            });
+            );
           }}
         >
           {t("Disband")}

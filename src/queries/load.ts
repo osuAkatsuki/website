@@ -17,6 +17,15 @@ export const load = <TData, TKey extends QueryKey>(
   query: QueryExecuteOptions<TData, Error, TData, TData, TKey>,
 ): Promise<TData> => queryClient.query({ ...query, staleTime: Infinity });
 
+/**
+ * Like `load`, but asks even if it was loaded already. It's for what a form starts with, because saving the form would
+ * undo what was changed on another device since.
+ */
+export const loadNewest = <TData, TKey extends QueryKey>(
+  queryClient: QueryClient,
+  query: QueryExecuteOptions<TData, Error, TData, TData, TKey>,
+): Promise<TData> => queryClient.query({ ...query, staleTime: 0 });
+
 /** Like `load`, but for the first page of a list that can get longer. */
 const loadFirstPage = <TPage, TKey extends QueryKey, TPageParam>(
   queryClient: QueryClient,

@@ -32,12 +32,16 @@ export const startOver = async (queryClient: QueryClient) => {
   await queryClient.invalidateQueries();
 };
 
+/** Tells the other tabs that somebody has logged in or out here. The server has no tabs. */
+const otherTabs = typeof window === "undefined" ? undefined : new BroadcastChannel("session");
+
 /** Logs in, and returns who it is. */
 export const useLogIn = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (credentials: Credentials) => {
       await logIn(credentials);
+      otherTabs?.postMessage("changed");
       await startOver(queryClient);
       const player = await load(queryClient, sessionQuery);
       if (!player) throw new Error("The browser didn't keep the session.");
@@ -48,26 +52,39 @@ export const useLogIn = () => {
 
 export const useLogOut = () => {
   const queryClient = useQueryClient();
-  return useMutation({ mutationFn: logOut, onSuccess: () => startOver(queryClient) });
+  return useMutation({
+    mutationFn: logOut,
+    onSuccess: () => {
+      otherTabs?.postMessage("changed");
+      return startOver(queryClient);
+    },
+  });
 };
 
-/** Loads the page again if somebody else logged in, or out, in another tab. What it shows is for who it was before. */
+/**
+ * Loads the page again if somebody else logged in, or out, in another tab. What it shows is for who it was before. Other
+ * tabs say so right away. Looking again when somebody comes back also finds what happened in another way.
+ */
 export const useReloadForOtherPlayer = () => {
   const queryClient = useQueryClient();
   useEffect(() => {
     const check = async () => {
-      if (document.visibilityState !== "visible") return;
       const before = queryClient.getQueryData(sessionQuery.queryKey);
-      const now = await queryClient.query(sessionQuery);
+      const now = await queryClient.query({ ...sessionQuery, staleTime: 0 });
       if (now?.id !== before?.id) window.location.reload();
     };
     const listener = () => {
       // Without an answer, everything stays as it is.
       check().catch(() => undefined);
     };
-    document.addEventListener("visibilitychange", listener);
+    const listenerWhenVisible = () => {
+      if (document.visibilityState === "visible") listener();
+    };
+    otherTabs?.addEventListener("message", listener);
+    document.addEventListener("visibilitychange", listenerWhenVisible);
     return () => {
-      document.removeEventListener("visibilitychange", listener);
+      otherTabs?.removeEventListener("message", listener);
+      document.removeEventListener("visibilitychange", listenerWhenVisible);
     };
   }, [queryClient]);
 };

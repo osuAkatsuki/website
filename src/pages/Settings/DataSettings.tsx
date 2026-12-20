@@ -21,7 +21,9 @@ const saveFile = (content: Blob, name: string) => {
 export const DataSettings = () => {
   const { t } = useI18n();
   const player = usePlayer();
-  const exportData = useExportData();
+  const exportData = useExportData(player.id, (archive) => {
+    saveFile(archive, `akatsuki-data-${player.id}.zip`);
+  });
   const showFailure = useFailureMessage<ExportRefusal>({
     ...useAccountRefusals(),
     too_many_exports: t("You can only download your data a few times a day. Please try again tomorrow."),
@@ -46,12 +48,7 @@ export const DataSettings = () => {
           fields={["password"]}
           busy={exportData.isPending}
           onSubmit={({ password }) => {
-            exportData.mutate(password, {
-              onSuccess: (archive) => {
-                saveFile(archive, `akatsuki-data-${player.id}.zip`);
-              },
-              onError: showFailure,
-            });
+            exportData.mutate(password, { onError: showFailure });
           }}
         >
           <Field

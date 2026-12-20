@@ -97,7 +97,15 @@ const Plays = ({ plays, mode, describe, none }: PlaysProps) =>
   plays.length === 0 ? (
     <p className="no-activity">{none}</p>
   ) : (
-    plays.map((play) => <Play key={play.id} play={play} mode={mode} describe={describe} />)
+    plays.map((play) => (
+      // Autopilot's scores have IDs that JavaScript rounds, so many plays would have the same.
+      <Play
+        key={`${play.userid} ${play.beatmap_id} ${play.time}`}
+        play={play}
+        mode={mode}
+        describe={describe}
+      />
+    ))
   );
 
 const Play = ({ play, mode, describe }: { play: ActivityPlay; mode: Mode; describe: Describe }) => {

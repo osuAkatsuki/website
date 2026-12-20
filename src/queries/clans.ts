@@ -67,7 +67,12 @@ const refreshClans = (queryClient: QueryClient) => {
 
 const useClanMutation = <TData, TVariables>(mutationFn: (variables: TVariables) => Promise<TData>) => {
   const queryClient = useQueryClient();
-  return useMutation({ mutationFn, onSuccess: () => refreshClans(queryClient) });
+  return useMutation({
+    mutationFn,
+    onSuccess: () => refreshClans(queryClient),
+    // What the API refuses is often something that has changed since the page was loaded.
+    onError: () => refreshClans(queryClient),
+  });
 };
 
 export const useJoinClan = () => useClanMutation(joinClan);
