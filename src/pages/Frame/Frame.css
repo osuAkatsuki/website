@@ -1,0 +1,20 @@
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 8px;
+  z-index: 2000;
+  padding: 10px 16px;
+  color: #fff;
+  background: #000;
+  border-radius: 0 0 8px 8px;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Takes the space that's left, so that the footer is at the bottom */
+#app {
+  flex: 1;
+  padding-bottom: 22px;
+}

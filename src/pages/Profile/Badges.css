@@ -1,0 +1,30 @@
+.profile-badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.profile-badges .badge {
+  /* Supporters choose the classes of their icon, and those of Semantic could make it cover the page. */
+  contain: layout;
+  padding: 3px 11px;
+  margin-bottom: 4px;
+  background: var(--color-bg-elevated);
+  border-radius: 4px;
+}
+
+@media (max-width: 767px) {
+  .profile-badges {
+    justify-content: center;
+    margin-top: 4px;
+  }
+}
+
+@media screen and (max-width: 499px) {
+  .profile-badges:has(.badge) {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}

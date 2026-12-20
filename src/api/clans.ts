@@ -1,0 +1,179 @@
+import { z } from "zod/mini";
+import { parseId } from "#/domain/ids";
+import type { ModeChoice } from "#/domain/modes";
+import { get, send, sendOnly } from "./client";
+
+export interface ClanLeaderboardChoice extends ModeChoice {
+  page: number;
+}
+
+export const clansPerPage = 50;
+
+const listOptions = ({ mode, variant, page }: ClanLeaderboardChoice) => ({
+  m: mode,
+  rx: variant,
+  p: page,
+  l: clansPerPage,
+});
+
+const firstPlaces = z.object({ clan: z.number(), name: z.string(), tag: z.string(), count: z.number() });
+
+/** Returns the clans whose members have the most first places. */
+export const fetchClansByFirstPlaces = async (choice: ClanLeaderboardChoice) => {
+  const { clans } = await get(
+    "/clans/stats/first",
+    listOptions(choice),
+    z.object({ clans: z.nullable(z.array(firstPlaces)) }),
+  );
+  return clans ?? [];
+};
+
+const performance = z.object({
+  id: z.number(),
+  name: z.string(),
+  chosen_mode: z.object({
+    ranked_score: z.number(),
+    pp: z.number(),
+    accuracy: z.number(),
+    playcount: z.number(),
+  }),
+});
+
+export const fetchClansByPerformance = async (choice: ClanLeaderboardChoice) => {
+  const { clans } = await get(
+    "/clans/stats/all",
+    listOptions(choice),
+    z.object({ clans: z.nullable(z.array(performance)) }),
+  );
+  return clans ?? [];
+};
+
+// The database has a space where nothing was entered.
+const enteredText = z.string().check(z.trim());
+
+const member = z.object({
+  id: z.number(),
+  username: z.string(),
+  country: z.string(),
+  registered_on: z.string(),
+});
+
+const clan = z.object({
+  id: z.number(),
+  name: z.string(),
+  tag: z.string(),
+  description: enteredText,
+  icon: enteredText,
+  owner: z.number(),
+  /** One of joinPolicies. */
+  status: z.number(),
+  /** Everybody who isn't restricted, with the owner. */
+  members: z.array(member),
+});
+
+export type Clan = z.infer<typeof clan>;
+
+/** Returns a clan by its id or its name, and refuses with status 404 if there's none. */
+export const fetchClan = async (idOrName: string): Promise<Clan> => {
+  const id = parseId(idOrName);
+  const answer = await get("/clans/members", id ? { id } : { name: idOrName }, z.object({ clan }));
+  return answer.clan;
+};
+
+export interface ClanStatsChoice extends ModeChoice {
+  clanId: number;
+}
+
+const stats = z.object({
+  global_leaderboard_rank: z.number(),
+  pp: z.number(),
+  ranked_score: z.number(),
+  total_score: z.number(),
+  playcount: z.number(),
+  replays_watched: z.number(),
+  total_hits: z.number(),
+});
+
+/** Returns what a clan's members have achieved together in a mode. */
+export const fetchClanStats = async ({ clanId, mode, variant }: ClanStatsChoice) => {
+  const { clan: found } = await get(
+    "/clans/stats",
+    { id: clanId, m: mode, rx: variant },
+    z.object({ clan: z.object({ chosen_mode: stats }) }),
+  );
+  return found.chosen_mode;
+};
+
+/** Open clans can be joined by their id, and all others that aren't closed with an invite. */
+export type WayToJoin = { id: number } | { invite: string };
+
+export type JoinClanRefusal = "already_in_a_clan" | "closed" | "full" | "invite_not_found" | "clan_not_found";
+
+/** Joins a clan, and returns its name. */
+export const joinClan = async (way: WayToJoin) => {
+  const { clan: joined } = await send("/clans/join", way, z.object({ clan: z.object({ name: z.string() }) }));
+  return joined.name;
+};
+
+/** Leaves the clan that the player is in. If they own it, it's deleted. */
+export const leaveClan = () => sendOnly("/clans/leave", {});
+
+const ownClan = z.object({
+  id: z.number(),
+  name: z.string(),
+  tag: z.string(),
+  description: enteredText,
+  background: enteredText,
+  status: z.number(),
+  /** Empty if there's none. */
+  invite: z.string(),
+});
+
+export type OwnClan = z.infer<typeof ownClan>;
+
+/** Returns the clan that the player owns, with what only its owner may see, or null. */
+export const fetchOwnClan = async (): Promise<OwnClan | null> => {
+  const answer = await get("/clans/self", {}, z.object({ clan: z.nullable(ownClan) }));
+  return answer.clan;
+};
+
+export interface NewClan {
+  name: string;
+  tag: string;
+  description: string;
+  icon: string;
+}
+
+/** What can be wrong with a clan's name and tag. */
+export type ChangeClanRefusal = "name_invalid" | "name_taken" | "tag_invalid" | "tag_taken";
+
+export type CreateClanRefusal = ChangeClanRefusal | "closed" | "already_in_a_clan";
+
+/** Creates a clan that the player owns, and returns its id. */
+export const createClan = async (clan: NewClan) => {
+  const { clan_id: id } = await send("/clans/create", clan, z.object({ clan_id: z.number() }));
+  return id;
+};
+
+export interface ClanChanges {
+  name: string;
+  tag: string;
+  description: string;
+  status: number;
+  /** Only for players with Akatsuki+. It's removed if it's empty. */
+  background?: string;
+}
+
+/** Changes the clan that the player owns. */
+export const changeClan = ({ name, tag, description, status, background }: ClanChanges) =>
+  sendOnly("/clans/settings", { name, tag, desc: description, status, bg: background });
+
+/** Replaces the invite of the clan that the player owns. */
+export const generateInvite = () => sendOnly("/clans/invite", {});
+
+/** Removes a member from the clan that the player owns. */
+export const kickMember = (playerId: number) => sendOnly("/clans/kick", { user: playerId });
+
+/** Makes a member the owner of the clan that the player owns. */
+export const transferClan = (playerId: number) =>
+  sendOnly("/clans/transfer-ownership", { new_owner_user_id: playerId });

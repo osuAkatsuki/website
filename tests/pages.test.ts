@@ -1,0 +1,192 @@
+// Asks the website that `vite build` made for every page, and reads the HTML, which is what people see first.
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { defaultLanguage, languages } from "#/domain/languages";
+import { createI18n } from "#/i18n/I18n";
+import { loadTexts } from "#/i18n/loadTexts";
+import { mika, nobody, ren } from "./api/data.ts";
+import { type Page, pages, redirects } from "./pages.ts";
+import { startWebsite, troubles, userAgent, type VisitorOptions } from "./website.ts";
+
+let website: Awaited<ReturnType<typeof startWebsite>>;
+
+beforeAll(async () => {
+  website = await startWebsite();
+});
+
+afterAll(() => {
+  website.stop();
+});
+
+const entities: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#x27": "'" };
+const decode = (html: string) =>
+  html.replaceAll(/&(amp|lt|gt|quot|#x27);/g, (_, name: string) => entities[name] ?? "");
+
+/** Opens an address as a new visitor, and checks what's true for all of them. `onPart` gets the HTML as it arrives. */
+const open = async (address: string, options: VisitorOptions = {}, onPart?: (html: string) => void) => {
+  const visitor = website.visit(options);
+  const { session, language } = visitor.cookies;
+  const headers = {
+    cookie: `session=${session}; language=${language}`,
+    "user-agent": userAgent,
+  };
+  const response = await fetch(website.origin + address, { headers, redirect: "manual" });
+  let html = "";
+  for await (const part of response.body?.pipeThrough(new TextDecoderStream()) ?? []) {
+    html += part;
+    onPart?.(html);
+  }
+  // Scripts have the answers of the API for the browser, so a text in them isn't on the page yet.
+  const content = decode(html.replaceAll(/<script\b.*?<\/script>|<!-- -->/gs, ""));
+
+  expect(visitor.unknown, "what's missing in tests/api/api.ts").toEqual([]);
+  expect([website.api, session].filter((secret) => html.includes(secret))).toEqual([]);
+  expect(html.includes("throw 1</script>"), "what people write is a part of the page").toBe(false);
+  expect(/\{\{ \w+ \}\}|\bundefined\b|\bNaN\b|\[object \w+\]/.exec(content)).toBeNull();
+
+  return {
+    status: response.status,
+    leadsTo: response.headers.get("location"),
+    title: /<title>(.*?)<\/title>/.exec(content)?.[1],
+    headings: html.split("<h1").length - 1,
+    language: /<html lang="(.*?)"/.exec(html)?.[1],
+    /** React leaves one of these where it couldn't show something. The browser tries it again. */
+    brokenParts: html.split(/<!--\$!-->|\$RX\(/).length - 1,
+    asked: new Set(visitor.asked),
+    lacks: (texts: readonly string[]) => texts.filter((text) => !content.includes(text)),
+  };
+};
+
+const english = createI18n(defaultLanguage, {});
+const titleOf = ({ title, values }: Page, { t } = english) =>
+  title === undefined ? "Akatsuki" : `${t(title, values)} - Akatsuki`;
+
+/** Who sees more of a page. */
+const visitorOf = ({ players }: Page) => (players ? { player: mika } : {});
+
+describe.each(pages)("$address", (page) => {
+  const { address, guests, players, parts = {}, missing } = page;
+  const texts = players ?? guests ?? [];
+  const textsOfParts = Object.values(parts);
+
+  test("guests", async () => {
+    const opened = await open(address);
+    if (!guests) {
+      expect(opened.leadsTo).toBe(`/login?redir=${encodeURIComponent(address)}`);
+      return;
+    }
+    // Some parts are only for players.
+    const askedFor = Object.entries(parts).filter(([path]) => opened.asked.has(path));
+    expect(opened).toMatchObject({ status: 200, title: titleOf(page), headings: 1, brokenParts: 0 });
+    expect(opened.lacks([...guests, ...askedFor.map(([, text]) => text)])).toEqual([]);
+  });
+
+  test("players", async () => {
+    const opened = await open(address, { player: mika });
+    if (!players) {
+      expect(opened).toMatchObject({ status: 403, title: "Forbidden - Akatsuki", headings: 1 });
+      return;
+    }
+    expect(opened).toMatchObject({ status: 200, title: titleOf(page), headings: 1, brokenParts: 0 });
+    expect(opened.lacks([...players, ...textsOfParts])).toEqual([]);
+  });
+
+  test.each(troubles)("if the API answers with %s", async (trouble) => {
+    const { asked } = await open(address, visitorOf(page));
+    for (const failing of asked) {
+      const before = (path: string) => (path === failing ? trouble : undefined);
+      const opened = await open(address, { ...visitorOf(page), before });
+      if (failing in parts) {
+        expect(opened, failing).toMatchObject({ status: 200, title: titleOf(page), headings: 1 });
+        expect(opened.lacks([...texts, ...textsOfParts])).toEqual([parts[failing]]);
+        expect(opened.brokenParts, failing).toBeGreaterThan(0);
+      } else {
+        expect(opened, failing).toMatchObject({ status: 500, headings: 1 });
+        expect(opened.lacks(["Internal Server Error"])).toEqual([]);
+      }
+    }
+  });
+
+  test("doesn't claim something else if the API fails", async () => {
+    const answered = [...Object.keys(parts), "/session", "/website"];
+    const before = (path: string) => (answered.includes(path) ? undefined : "status 500");
+    const { title } = await open(address, { ...visitorOf(page), before });
+    expect(title).toBeOneOf([titleOf(page), "Akatsuki"]);
+  });
+
+  if (page.parts) {
+    test("is there before its parts", async () => {
+      const { promise: canAnswer, resolve: letAnswer } = Promise.withResolvers<undefined>();
+      const before = (path: string) => (path in parts ? canAnswer : undefined);
+      let first: string | undefined;
+      // If the page waits for one of its parts, this never ends.
+      const opened = await open(address, { ...visitorOf(page), before }, (html) => {
+        // What comes behind it isn't shown yet.
+        first ??= /<main\b.*<h1\b.*<\/main>/s.exec(html)?.[0];
+        if (first) letAnswer(undefined);
+      });
+      expect(textsOfParts.filter((text) => first?.includes(text))).toEqual([]);
+      expect(opened.lacks(textsOfParts)).toEqual([]);
+    });
+  }
+
+  if (missing) {
+    test("something that doesn't exist", async () => {
+      const opened = await open(missing.address);
+      expect(opened).toMatchObject({ status: 404, title: titleOf(missing), headings: 1 });
+    });
+  }
+});
+
+describe.each(languages)("$name", ({ code: language }) => {
+  test("all pages", async () => {
+    const i18n = createI18n(language, await loadTexts(language));
+    for (const page of pages) {
+      const opened = await open(page.address, { ...visitorOf(page), language });
+      expect(opened).toMatchObject({ status: 200, language, title: titleOf(page, i18n), headings: 1 });
+      const texts = page.players ?? page.guests ?? [];
+      expect(opened.lacks(texts.map((text) => i18n.t(text)))).toEqual([]);
+    }
+  });
+});
+
+describe.each(redirects)("$address", ({ address, leadsTo, forever = false, onlyPlayers = false }) => {
+  test("leads to another page", async () => {
+    const opened = await open(address, onlyPlayers ? { player: mika } : {});
+    expect(opened).toMatchObject({ status: forever ? 301 : 307, leadsTo });
+  });
+
+  if (onlyPlayers) {
+    test("needs a login first", async () => {
+      expect((await open(address)).leadsTo).toBe(`/login?redir=${encodeURIComponent(address)}`);
+    });
+  }
+});
+
+test.each(["/followers", "/settings/profbackground"])("%s needs a privilege", async (address) => {
+  const opened = await open(address, { player: ren });
+  expect(opened).toMatchObject({ status: 403, title: "Forbidden - Akatsuki", headings: 1 });
+});
+
+test("players without a clan can make one", async () => {
+  const opened = await open("/clans/create", { player: nobody });
+  expect(opened.lacks(["Clan Tag (1 to 8 characters)"])).toEqual([]);
+});
+
+test("pages don't need the game's server", async () => {
+  website.gameServer.before = () => "no connection";
+  for (const address of ["/", `/u/${mika}`]) {
+    expect(await open(address)).toMatchObject({ status: 200, headings: 1 });
+  }
+  delete website.gameServer.before;
+});
+
+test("what isn't a page doesn't exist", async () => {
+  const opened = await open("/nothing");
+  expect(opened).toMatchObject({ status: 404, title: "Not Found - Akatsuki", headings: 1 });
+});
+
+test("the website says that it runs", async () => {
+  const response = await fetch(`${website.origin}/_health`);
+  expect(response.status).toBe(200);
+  expect(await response.text()).toBe("ok");
+});

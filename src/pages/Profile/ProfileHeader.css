@@ -1,0 +1,201 @@
+.profile-info-container {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* The background: a picture or a colour */
+.profile-heading-image,
+.profile-heading-solid {
+  position: relative;
+  height: 250px;
+  border-radius: 5px 5px 0 0;
+}
+
+.profile-heading-image {
+  background:
+    linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)),
+    var(--user-bg) 50% / cover;
+}
+
+.profile-heading-solid {
+  background-color: var(--user-bg, rgb(5, 5, 5));
+}
+
+.profile-heading-customisation {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(1px);
+}
+
+.profile-info {
+  position: relative;
+  padding: 12px;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+.profile-info .row {
+  display: flex;
+  align-items: flex-start !important;
+}
+
+.avatar-column {
+  width: auto !important;
+  padding-right: 0 !important;
+}
+
+.profile-avatar {
+  width: 110px;
+  height: 110px;
+  margin-top: 5px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px #000;
+}
+
+.profile-details {
+  flex: 1;
+  width: auto !important;
+}
+
+.profile-user-info,
+.profile-smaller-section,
+.profile-country {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.profile-username {
+  margin-bottom: 0;
+  font-size: 28pt;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-shadow: 0 2px 10px #000;
+  white-space: nowrap;
+}
+
+.profile-username > a {
+  display: inline-block;
+}
+
+.pflag {
+  width: 28px;
+  aspect-ratio: 1;
+}
+
+.profile-country-name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.online-status {
+  display: flex;
+}
+
+.psmaller-text {
+  font-size: 14px;
+}
+
+.ranks-column {
+  flex-shrink: 0;
+  width: auto !important;
+}
+
+@media only screen and (min-width: 767px) {
+  .profile-info {
+    padding: 20px;
+    font-size: 16px;
+  }
+
+  .profile-avatar {
+    width: 140px;
+    height: 140px;
+  }
+
+  .profile-country-name {
+    font-size: 16px;
+  }
+
+  .psmaller-text {
+    font-size: 15px;
+  }
+}
+
+/* Long names would be wider than a phone. */
+@media (max-width: 990px) {
+  .profile-details {
+    container-type: inline-size;
+  }
+
+  .profile-username {
+    font-size: min(28pt, calc((100cqi - 20px) / var(--name-width)));
+  }
+}
+
+/* Everything is below each other, and in the middle. */
+@media (max-width: 767px) {
+  .profile-heading-image,
+  .profile-heading-solid {
+    height: auto;
+    min-height: 250px;
+    padding-bottom: 20px;
+  }
+
+  .profile-info .row {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .avatar-column {
+    display: flex !important;
+    justify-content: center;
+    width: 100% !important;
+    padding: 0 !important;
+    margin-bottom: 12px;
+  }
+
+  .profile-details {
+    width: 100% !important;
+    padding: 0 !important;
+    text-align: center;
+  }
+
+  .profile-user-info {
+    flex-direction: column;
+  }
+
+  .profile-smaller-section {
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  .bottom-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 4px;
+  }
+
+  .profile-dates,
+  .profile-actions {
+    margin-top: 4px;
+  }
+
+  .ranks-column {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 499px) {
+  .profile-info {
+    margin-top: 20px;
+  }
+}

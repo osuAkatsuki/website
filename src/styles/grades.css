@@ -1,0 +1,25 @@
+/* The colour of a score's grade */
+.rank-SS,
+.rank-S {
+  color: #f9c77d;
+}
+
+.rank-A {
+  color: #8ef97d;
+}
+
+.rank-B {
+  color: #7dccf9;
+}
+
+.rank-C {
+  color: #d17df9;
+}
+
+.rank-D {
+  color: #f97d84;
+}
+
+.rank-F {
+  color: #f97d7d;
+}

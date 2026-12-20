@@ -1,0 +1,17 @@
+import { z } from "zod/mini";
+import { safeRedirect } from "#/domain/redirects";
+
+// Addresses can be typed or outdated, so whatever is wrong counts as missing.
+const optional = <T extends z.ZodMiniType>(schema: T) => z.catch(z.optional(schema), undefined);
+
+export const modeParam = optional(z.literal([0, 1, 2, 3]));
+export const variantParam = optional(z.literal([0, 1, 2]));
+export const idParam = optional(z.int().check(z.positive()));
+/** Something that's only there if it's true. */
+export const flagParam = optional(z.literal(1));
+export const textParam = optional(z.string());
+export const pageParam = optional(z.int().check(z.positive()));
+export const countryParam = optional(z.string().check(z.regex(/^[a-z]{2}$/i), z.toLowerCase()));
+export const oneOfParam = <const T extends string>(values: readonly T[]) => optional(z.enum(values));
+/** Where to go after logging in. */
+export const redirectParam = optional(z.pipe(z.string(), z.transform(safeRedirect)));

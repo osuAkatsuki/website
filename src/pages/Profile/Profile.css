@@ -1,0 +1,15 @@
+/* The numbers, with everything else next to them */
+.vark-info-grid {
+  width: 29.25% !important;
+}
+
+.vark-list-grid {
+  width: 70.75% !important;
+}
+
+@media only screen and (max-width: 992px) {
+  .vark-info-grid,
+  .vark-list-grid {
+    width: 100% !important;
+  }
+}

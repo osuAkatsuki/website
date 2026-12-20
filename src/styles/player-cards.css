@@ -1,0 +1,49 @@
+/* A player in a list, with their picture */
+.player {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem;
+  background: #2f2f2f;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: 0.1s ease;
+}
+
+.player:hover {
+  transform: scale(0.98);
+}
+
+.player .front {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.player .user-avatar {
+  width: 5rem;
+  height: 5rem;
+  object-fit: cover;
+  border-radius: 500px;
+}
+
+.player .header {
+  font-size: 1.1rem;
+}
+
+.player .front > .header {
+  margin-top: 0.2rem;
+}
+
+.player .sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 0.1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.player .notlock-icon {
+  height: auto;
+}

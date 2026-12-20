@@ -1,0 +1,27 @@
+/* The colours and sizes that several files use. Others are written where they're used. */
+:root {
+  /* The hue of our blues. Semantic's styles use it too. */
+  --base: 213;
+
+  --color-purple: #a517f7;
+  --color-blue: #2c97fb;
+
+  --color-bg-secondary: hsl(var(--base), 0%, 10%);
+  --color-bg-elevated: hsl(var(--base), 0%, 15%);
+
+  --color-text-primary: #f9f9f9;
+  --color-text-secondary: rgba(255, 255, 255, 0.8);
+  --color-text-muted: rgba(255, 255, 255, 0.6);
+
+  --radius-md: 8px;
+
+  /* The homepage and those that look like it, such as the documents, are purple. */
+  --home-bg: #191527;
+  --home-bg-hover: #262238;
+  --home-border: rgba(255, 255, 255, 0.06);
+  --home-gradient: linear-gradient(135deg, #387efc 0%, #c940fd 100%);
+  --home-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --home-text: #fff;
+  --home-text-secondary: rgba(255, 255, 255, 0.7);
+  --home-text-muted: rgba(255, 255, 255, 0.5);
+}

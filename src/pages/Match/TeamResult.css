@@ -1,0 +1,41 @@
+.team-score-displayer {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 20px;
+}
+
+.team-score-container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 20px;
+}
+
+.team-name {
+  font-size: 15px;
+}
+
+.team-score {
+  font-size: 25px;
+  font-weight: normal;
+}
+
+.team-difference-win {
+  margin-block: 10px;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+@media only screen and (max-width: 768px) {
+  .team-name {
+    font-size: 13px;
+  }
+
+  .team-score {
+    font-size: 20px;
+  }
+
+  .team-difference-win {
+    font-size: 15px;
+  }
+}

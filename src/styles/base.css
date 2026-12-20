@@ -1,0 +1,71 @@
+/* What elements look like without a class, on every page */
+html {
+  /* Pages that fit on the screen leave the same space, so that nothing moves between pages. */
+  scrollbar-gutter: stable;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: hsl(280, 15%, 8%);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, hsl(280, 15%, 8%) 0%, hsl(213, 20%, 10%) 100%) fixed;
+}
+
+body::-webkit-scrollbar {
+  width: 12px;
+  background-color: hsl(var(--base), 0%, 25%);
+}
+
+body::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--base), 0%, 40%);
+  border-radius: 10px;
+}
+
+::selection {
+  background: hsla(var(--base), 50%, 65%, 0.5);
+}
+
+img {
+  max-width: 100%;
+}
+
+code {
+  padding: 2px 4px;
+  font-family:
+    Menlo,
+    Monaco,
+    Consolas,
+    courier new,
+    monospace;
+  font-size: 90%;
+  color: #c7254e;
+  background-color: #f9f2f4;
+  border-radius: 4px;
+}
+
+/* Only the keyboard shows where the focus is. A click doesn't. */
+:focus {
+  outline: none;
+}
+
+:focus-visible:not([tabindex="-1"]),
+.ui.checkbox input:focus-visible ~ label:before,
+#language-selector:has(select:focus-visible) {
+  outline: 2px solid #acd2f9 !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

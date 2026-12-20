@@ -1,0 +1,27 @@
+/* Fast at first, so that a click has an effect at once, then slower, and to the end when everything is there. */
+.navigation-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10000;
+  height: 3px;
+  pointer-events: none;
+  background: #ac88d8;
+  transform-origin: left;
+  view-transition-name: navigation-progress;
+}
+
+.navigation-progress.running {
+  transform: scaleX(0.9);
+  transition: transform 6s cubic-bezier(0.05, 0.6, 0.1, 1);
+
+  @starting-style {
+    transform: scaleX(0.08);
+  }
+}
+
+.navigation-progress.complete {
+  opacity: 0;
+  transition:
+    transform 0.2s ease-out,
+    opacity 0.25s ease-in 0.2s;
+}

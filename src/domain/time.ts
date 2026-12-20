@@ -1,0 +1,76 @@
+import type { LanguageCode } from "./languages";
+
+const units = [
+  ["year", 31_536_000],
+  ["month", 2_592_000],
+  ["day", 86_400],
+  ["hour", 3600],
+  ["minute", 60],
+] as const;
+
+type Unit = (typeof units)[number][0];
+
+/** Returns the biggest unit that a time fits into, such as 3 hours. It's undefined below a minute. */
+const biggestUnit = (seconds: number): { amount: number; unit: Unit } | undefined => {
+  const found = units.find(([, length]) => Math.abs(seconds) >= length);
+  return found && { amount: Math.trunc(seconds / found[1]), unit: found[0] };
+};
+
+/** Returns when something was, such as "4 years ago". */
+export const timeAgo = (date: Date, now: Date, language: LanguageCode): string => {
+  const { amount, unit } = biggestUnit((date.getTime() - now.getTime()) / 1000) ?? {
+    amount: 0,
+    unit: "minute",
+  };
+  // "now" for anything that has just happened
+  const numeric = amount === 0 ? "auto" : "always";
+  return new Intl.RelativeTimeFormat(language, { numeric }).format(amount, amount === 0 ? "second" : unit);
+};
+
+/**
+ * Returns an amount of time as short as possible, such as "3d". Minutes are longer, because "3m" is three
+ * months.
+ */
+export const shortTimeAgo = (date: Date, now: Date, language: LanguageCode): string | undefined => {
+  const found = biggestUnit((now.getTime() - date.getTime()) / 1000);
+  if (!found) return undefined;
+  return new Intl.NumberFormat(language, {
+    style: "unit",
+    unit: found.unit,
+    unitDisplay: found.unit === "minute" ? "short" : "narrow",
+  }).format(found.amount);
+};
+
+/** Returns an amount of days such as "30d". */
+export const formatDays = (days: number, language: LanguageCode): string =>
+  new Intl.NumberFormat(language, { style: "unit", unit: "day", unitDisplay: "narrow" }).format(days);
+
+/** Returns a day such as "30 days ago". */
+export const daysAgo = (days: number, language: LanguageCode): string =>
+  new Intl.RelativeTimeFormat(language).format(-days, "day");
+
+/** Returns a day such as "9 Mar 2022". English ones start with the day too. */
+export const formatDay = (date: Date, language: LanguageCode, timeZone: string): string =>
+  new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone,
+  }).format(date);
+
+/** Returns everything about a time, for those who point at a shorter one. */
+export const formatExactTime = (date: Date, language: LanguageCode, timeZone: string): string =>
+  new Intl.DateTimeFormat(language, { dateStyle: "long", timeStyle: "long", timeZone }).format(date);
+
+/** Returns a time of the day such as "17:34:59". */
+export const formatClock = (date: Date, timeZone: string): string =>
+  new Intl.DateTimeFormat("en-GB", { timeStyle: "medium", timeZone }).format(date);
+
+/** Returns a day and the time, such as "27 December 2025 17:34:59". */
+export const formatDayAndClock = (date: Date, language: LanguageCode, timeZone: string): string => {
+  const day = new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
+    dateStyle: "long",
+    timeZone,
+  });
+  return `${day.format(date)} ${formatClock(date, timeZone)}`;
+};

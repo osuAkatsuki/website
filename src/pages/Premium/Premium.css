@@ -1,0 +1,9 @@
+/* When the membership ends */
+.ui.centered.subtitle {
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+}
+
+.ui.centered.subtitle b {
+  color: var(--color-text-primary);
+}

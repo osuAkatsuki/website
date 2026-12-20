@@ -1,0 +1,18 @@
+.new-flag {
+  display: inline-block;
+  width: 20px !important;
+  aspect-ratio: 1;
+  margin: 0 0.5em 0 0;
+  line-height: 11px;
+  vertical-align: baseline;
+}
+
+.fixed--flag--margin {
+  margin-right: 0.4em;
+  margin-bottom: -0.3em;
+}
+
+.fixed--flag--cards {
+  margin-right: 0.2em;
+  margin-bottom: -0.3em;
+}

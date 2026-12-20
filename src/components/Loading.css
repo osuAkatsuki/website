@@ -1,0 +1,32 @@
+.loading-row {
+  height: var(--row-height, 80px);
+  margin-bottom: 2px;
+  background: rgb(255 255 255 / 6%);
+  border-radius: 4px;
+  animation: loading-row 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes loading-row {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-row {
+    animation: none;
+  }
+}
+
+/*
+ * Parts whose heights aren't known before they're loaded. Each one shows up after those above it, so nothing that's shown
+ * moves.
+ */
+.in-order > :is(.loading-rows, :has(.loading-rows)) ~ * {
+  display: none;
+}
+
+/* It would only jump down as soon as the missing parts are there. */
+#app:has(.loading-rows) ~ .footer {
+  visibility: hidden;
+}

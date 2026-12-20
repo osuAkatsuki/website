@@ -1,0 +1,29 @@
+.hero-buttons.patcher-buttons {
+  align-items: stretch;
+  width: max-content;
+  min-width: min(250px, 100%);
+  max-width: 100%;
+  margin: 1.75rem auto 0;
+}
+
+.patcher-privacy {
+  margin: 1.5rem 0 0;
+  font-size: 13px;
+  color: var(--home-text-secondary);
+}
+
+.card-grid.patcher-features {
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 769px) {
+  .card-grid.patcher-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .card-grid.patcher-features {
+    margin-bottom: 2rem;
+  }
+}

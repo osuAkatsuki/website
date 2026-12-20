@@ -1,0 +1,91 @@
+.phone-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .phone-menu {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    padding-right: 13px;
+    margin-left: auto;
+  }
+}
+
+/* Easy to hit with a thumb, up to the edge of the screen */
+#mobile-menu-toggle {
+  position: relative;
+  margin-right: 0;
+}
+
+#mobile-menu-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px -13px;
+}
+
+/* Below the bar, on top of the page */
+.phone-menu-panel {
+  position: absolute;
+  top: var(--navbar-height);
+  right: 0;
+  left: 0;
+  z-index: 115;
+  background: var(--color-bg-secondary);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.phone-menu-panel .single {
+  display: block;
+  padding: 8px 4px;
+  font-size: 17px;
+  line-height: 20px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.phone-menu-head {
+  display: flex;
+  padding: 8px 6px 8px 10px;
+  background: var(--color-bg-elevated);
+}
+
+.phone-menu-player {
+  display: flex;
+  flex: 1;
+  gap: 9px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.phone-menu-player img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.phone-menu-guest {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  justify-content: end;
+  white-space: nowrap;
+}
+
+.phone-menu-links {
+  padding: 8px 0 8px 18px;
+}
+
+.phone-submenu {
+  display: grid;
+  margin-top: 6px;
+}
+
+.phone-menu-panel .phone-submenu .single {
+  margin-left: 6px;
+  font-size: 14px;
+  color: #ffffffd9;
+}

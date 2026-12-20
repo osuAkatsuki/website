@@ -1,0 +1,41 @@
+/* A <dialog>, which the browser puts above everything else */
+.popup-dialog {
+  width: min(850px, 95vw);
+  max-height: 90vh;
+  padding: 0;
+  overflow-y: auto;
+  color: inherit;
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: 0.28571429rem;
+}
+
+.popup-dialog::backdrop {
+  background: rgb(0 0 0 / 85%);
+}
+
+.popup-dialog[open],
+.popup-dialog[open]::backdrop {
+  animation: appear 0.2s ease;
+}
+
+.popup-dialog-content {
+  position: relative;
+  padding: 1.5rem;
+  background: #222;
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  text-align: center !important;
+}
+
+.modal-close + * {
+  border-radius: 0.28571429rem 0.28571429rem 0 0;
+}

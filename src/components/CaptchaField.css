@@ -1,0 +1,4 @@
+/* Google's own elements */
+.g-recaptcha > div > div {
+  margin: 0 auto;
+}

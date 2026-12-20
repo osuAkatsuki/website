@@ -1,0 +1,63 @@
+.profile-label {
+  padding: 0 7px;
+  font-size: 12px;
+  font-weight: 900;
+  background: #000000b8;
+  border-radius: 6px;
+  box-shadow: 0 1px 5px #000;
+}
+
+/* The titles, by the ids that the API gives them */
+.label-bot {
+  color: #ccccff;
+}
+
+.label-product_manager {
+  color: #1d7cd5;
+}
+
+.label-developer {
+  color: #66a9f7;
+}
+
+.label-designer {
+  color: #e93944;
+}
+
+.label-community_manager {
+  color: #ee4343;
+}
+
+.label-community_support {
+  color: #ffb523;
+}
+
+.label-event_manager {
+  color: #d6ca63;
+}
+
+.label-nqa {
+  color: #ad55ff;
+}
+
+.label-nominator {
+  color: #b476fc;
+}
+
+.label-scorewatcher {
+  color: #e07fc4;
+}
+
+.label-champion {
+  color: #41f8d5;
+}
+
+.label-donor {
+  color: #5fd5eb;
+}
+
+.label-premium {
+  background-image: linear-gradient(to right, #dd51f6, #9828ee, #4f95f4, #2652be);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

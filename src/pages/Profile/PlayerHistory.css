@@ -1,0 +1,6 @@
+/* As high as the graph */
+.no-history {
+  display: grid;
+  place-content: center;
+  height: 235px;
+}

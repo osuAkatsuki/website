@@ -1,0 +1,32 @@
+.rank--bmap--font {
+  font-size: 1.4em;
+}
+
+/* Silver */
+.leaderboard-table :is(.rank-SHD, .rank-SSHD) {
+  color: #acd2f9;
+}
+
+.leaderboard-table .mods {
+  justify-content: center;
+}
+
+.width-30 {
+  width: 30%;
+}
+
+.ui.sortable.table thead th.no-sort {
+  cursor: auto;
+  background: none;
+}
+
+/* Sorts with a click anywhere in the heading, not only on its text. */
+.ui.sortable.table th {
+  position: relative;
+}
+
+.ui.sortable.table th > button::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}

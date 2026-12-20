@@ -1,0 +1,113 @@
+import { z } from "zod/mini";
+import { type Mode, type ModeChoice, statsMode, type Variant } from "#/domain/modes";
+import { get, orNull } from "./client";
+
+const statistics = z.object({
+  ranked_score: z.number(),
+  total_score: z.number(),
+  playcount: z.number(),
+  /** In seconds. */
+  playtime: z.number(),
+  replays_watched: z.number(),
+  total_hits: z.number(),
+  /** The digits after the point say how far the next level is. */
+  level: z.number(),
+  accuracy: z.number(),
+  pp: z.number(),
+  global_leaderboard_rank: z.nullable(z.number()),
+  country_leaderboard_rank: z.nullable(z.number()),
+  max_combo: z.number(),
+  grades: z.object({
+    xh_count: z.number(),
+    x_count: z.number(),
+    sh_count: z.number(),
+    s_count: z.number(),
+    a_count: z.number(),
+  }),
+});
+
+export type Statistics = z.infer<typeof statistics>;
+
+const statisticsByMode = z.object({ std: statistics, taiko: statistics, ctb: statistics, mania: statistics });
+
+const badge = z.object({ name: z.string(), icon: z.string(), colour: z.string() });
+
+export type Badge = z.infer<typeof badge>;
+
+const background = z.object({
+  /** Nothing, a picture, a colour or a GIF. */
+  type: z.literal([0, 1, 2, 3]),
+  /** The name of a file, or a colour. */
+  value: z.string(),
+  /** When it was changed. */
+  time: z.number(),
+});
+
+export type Background = z.infer<typeof background>;
+
+const profile = z.object({
+  id: z.number(),
+  username: z.string(),
+  country: z.string(),
+  privileges: z.number(),
+  registered_on: z.string(),
+  latest_activity: z.string(),
+  user_title: z.object({ id: z.string(), title: z.string() }),
+  favourite_mode: z.literal([0, 1, 2, 3]),
+  followers: z.number(),
+  clan: z.object({ id: z.number(), name: z.string(), tag: z.string() }),
+  badges: z.nullable(z.array(badge)),
+  custom_badge: z.nullable(badge),
+  /** For tournaments. Their icons are addresses of pictures. */
+  tbadges: z.nullable(z.array(z.object({ name: z.string(), icon: z.string() }))),
+  silence_info: z.object({ reason: z.string(), end: z.string() }),
+  background: z.nullish(background),
+  /** Of vanilla, relax and autopilot. */
+  stats: z.tuple([statisticsByMode, statisticsByMode, statisticsByMode]),
+});
+
+export type Profile = z.infer<typeof profile>;
+
+const nameInStatistics = { 0: "std", 1: "taiko", 2: "ctb", 3: "mania" } as const;
+
+export const statisticsOf = ({ stats }: Profile, mode: Mode, variant: Variant): Statistics =>
+  stats[variant][nameInStatistics[mode]];
+
+/** Returns everything about a player but the userpage, or null if there is nobody with this id. */
+export const fetchProfile = (id: number) => orNull(get("/users/full", { id }, profile));
+
+/** Returns what a player wrote about themselves with BBCode, and the HTML that the API made of it. Both can be empty. */
+export const fetchUserpage = async (id: number) => {
+  const { userpage, userpage_compiled: html } = await get(
+    "/users/userpage",
+    { id, de: 1 },
+    z.object({ userpage: z.string(), userpage_compiled: z.string() }),
+  );
+  return { text: userpage, html };
+};
+
+const achievement = z.object({
+  id: z.number(),
+  name: z.string(),
+  description: z.string(),
+  /** The name of a picture. */
+  icon: z.string(),
+  achieved: z.boolean(),
+});
+
+export type Achievement = z.infer<typeof achievement>;
+
+export interface AchievementsChoice extends ModeChoice {
+  playerId: number;
+  /** Whether those that the player doesn't have yet are returned too. */
+  all: boolean;
+}
+
+export const fetchAchievements = async ({ playerId, all, ...choice }: AchievementsChoice) => {
+  const { achievements } = await get(
+    "/users/achievements",
+    { id: playerId, mode: statsMode(choice), all: all ? "" : undefined },
+    z.object({ achievements: z.array(achievement) }),
+  );
+  return achievements;
+};

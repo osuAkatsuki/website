@@ -1,0 +1,17 @@
+/* Parts about a choice, such as a mode, after another one was chosen. Fast answers don't make them flicker. */
+[data-shown] {
+  transition: opacity 0.2s ease-out;
+}
+
+[data-shown="outdated"] {
+  pointer-events: none;
+  opacity: 0.35;
+  transition: opacity 0.12s ease-in 0.05s;
+  animation: waiting 0.7s ease-in-out 1s infinite alternate;
+}
+
+@keyframes waiting {
+  to {
+    opacity: 0.2;
+  }
+}

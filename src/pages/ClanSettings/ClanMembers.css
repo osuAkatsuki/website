@@ -1,0 +1,19 @@
+.ui.segment > h2.clan-heading.members {
+  margin: 24px 0 -4px;
+  text-align: center;
+}
+
+.clan-members .ui.card {
+  margin: 0;
+}
+
+.clan-members .ui.card .header {
+  min-height: 24px;
+}
+
+.clan-member-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  float: right;
+}

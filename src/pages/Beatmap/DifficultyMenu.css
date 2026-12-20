@@ -1,0 +1,24 @@
+.ui.difficulty-menu > .menu {
+  /* Some beatmapsets have hundreds of difficulties. */
+  max-height: min(60vh, 500px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-width: 100%;
+}
+
+.ui.difficulty-menu > .button {
+  margin-right: 0;
+}
+
+.difficulty-menu img {
+  display: inline-block;
+  width: auto;
+  max-height: 2em;
+  margin-right: 0.78571429rem;
+  vertical-align: middle;
+}
+
+.modes-icons {
+  margin-top: -0.8em !important;
+  font-size: 1.2em;
+}

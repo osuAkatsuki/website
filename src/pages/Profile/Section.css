@@ -1,0 +1,17 @@
+.sui {
+  padding: 0 !important;
+}
+
+.sui .header-top {
+  padding: 16px;
+  background: var(--color-bg-elevated);
+}
+
+/* Below each other */
+.ui.segment.margin {
+  margin-bottom: 12px !important;
+}
+
+.ui.segment.margin:last-child {
+  margin-bottom: 0 !important;
+}

@@ -1,0 +1,48 @@
+import { useState } from "react";
+import type { ImageRefusal } from "#/api/personalisation";
+import { useFailureMessage, useMessages } from "#/components/Messages";
+import { SettingsLayout } from "#/components/SettingsLayout";
+import { imageTypes } from "#/domain/images";
+import { avatarUrl } from "#/domain/urls";
+import { useI18n } from "#/i18n/I18n";
+import { useSaveAvatar } from "#/queries/personalisation";
+import { usePlayer } from "#/queries/session";
+import { ImageForm } from "./ImageForm";
+import { PreviewImage } from "./PreviewImage";
+import { useImageRefusals } from "./useImageRefusals";
+
+export const AvatarSettings = () => {
+  const { t } = useI18n();
+  const { show } = useMessages();
+  const player = usePlayer();
+  const save = useSaveAvatar();
+  const showFailure = useFailureMessage<ImageRefusal>(useImageRefusals());
+  const [preview, setPreview] = useState(avatarUrl(player.id));
+  return (
+    <SettingsLayout title={t("Avatar")} player={player}>
+      <div className="ui center aligned segment">
+        <div className="ui compact segment" style={{ margin: "0 auto" }}>
+          <PreviewImage url={preview} side={256} />
+        </div>
+        <ImageForm
+          types={imageTypes}
+          onPreview={setPreview}
+          busy={save.isPending}
+          onSave={(image) => {
+            save.mutate(image, {
+              onSuccess: () => {
+                show(
+                  "success",
+                  t(
+                    "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.",
+                  ),
+                );
+              },
+              onError: showFailure,
+            });
+          }}
+        />
+      </div>
+    </SettingsLayout>
+  );
+};
