@@ -1,0 +1,12 @@
+import type { ImageRefusal } from "#/api/personalisation";
+import { useI18n } from "#/i18n/I18n";
+
+/** Returns what's wrong with an image, by the reasons of the API. */
+export const useImageRefusals = (): Readonly<Record<ImageRefusal, string>> => {
+  const { t } = useI18n();
+  return {
+    image_too_big: t("The image must be at most 4096 pixels on each side and 12 megapixels total."),
+    not_an_image: t("The image must be a PNG, JPEG or GIF file of at most 10 MB."),
+    busy: t("Something went wrong. Please try again later."),
+  };
+};
