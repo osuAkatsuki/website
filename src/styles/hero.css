@@ -24,50 +24,13 @@
   align-items: center;
 }
 
+/* The buttons of buttons.css, as big as each other. */
+.hero-buttons > :is(.btn-primary, .btn-secondary) {
+  min-width: 180px;
+}
+
 .page-tagline + .hero-buttons {
   margin-top: 1.75rem;
-}
-
-.btn-primary,
-.btn-secondary {
-  padding: 14px 36px;
-  border-radius: 14px;
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: 0.3px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  text-decoration: none;
-  /* Buttons don't take the page's font by themselves. */
-  font-family: inherit;
-  min-width: 180px;
-  text-align: center;
-}
-
-.btn-primary {
-  background: var(--home-gradient);
-  color: #fff;
-  box-shadow: 0 4px 20px rgba(56, 126, 252, 0.3);
-}
-
-.btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(56, 126, 252, 0.4);
-  color: #fff;
-}
-
-.btn-secondary {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--home-text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-}
-
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--home-text);
-  transform: translateY(-3px);
 }
 
 .homepage-main {
@@ -90,8 +53,7 @@
     margin: 0 auto;
   }
 
-  .btn-primary,
-  .btn-secondary {
+  .hero-buttons > :is(.btn-primary, .btn-secondary) {
     width: 100%;
   }
 

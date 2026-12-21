@@ -3,6 +3,7 @@ import { Content } from "#/components/Content";
 import { useFailureMessage, useMessages } from "#/components/Messages";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useMakeIrcToken } from "#/queries/settings";
+import "#/styles/buttons.css";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
 
