@@ -73,7 +73,7 @@ const profile = z.object({
   background: z.nullish(background),
   /** A colour such as "#ff66aa", or empty without one. Only with Akatsuki+, as the months. */
   accent_colour: z.optional(z.string()),
-  /** How many months of Akatsuki+ the player had in total. */
+  /** How many months of Akatsuki+ were bought for the player in total. Those that the team gave don't count. */
   akatsuki_plus_months: z.optional(z.number()),
   /** Of vanilla, relax and autopilot. */
   stats: z.tuple([statisticsByMode, statisticsByMode, statisticsByMode]),

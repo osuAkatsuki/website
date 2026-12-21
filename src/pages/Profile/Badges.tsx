@@ -11,7 +11,7 @@ const shownAtFirst = 4;
 
 interface BadgesProps {
   badges: readonly Badge[];
-  /** How long the player has had Akatsuki+ in total, which its badge says */
+  /** How many months of Akatsuki+ were bought for the player in total, which its badge shows */
   monthsOfPremium: number;
   /** The one that a supporter made for themselves. */
   customBadge: Badge | null;

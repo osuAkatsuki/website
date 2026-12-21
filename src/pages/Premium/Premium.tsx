@@ -30,11 +30,7 @@ const SmallPrint = () => {
     <div className="premium-small-print">
       <section className="info-card">
         <h2>{t("Akatsuki is (unfortunately) not cheap to run")}</h2>
-        <p>
-          {t(
-            "Our platform is free-to-win, and relies on donations from users, in the form of subscriptions.",
-          )}
-        </p>
+        <p>{t("Our platform is free-to-win, and relies on donations from its players.")}</p>
         <p>
           {t(
             "All money received from donations go towards server, development, maintenance and other costs associated with running Akatsuki.",

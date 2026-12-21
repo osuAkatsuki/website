@@ -27,7 +27,8 @@ export const ProfileSettings = () => {
   const settings = useSettings();
   const save = useSaveSettings();
   const [playStyle, setPlayStyle] = useState(settings.play_style);
-  const mayHaveAccent = may(player, "haveAccentColour");
+  /** Without it, the API can't save one yet. */
+  const canHaveAccent = may(player, "haveAccentColour") && settings.accent_colour !== undefined;
   const mayHaveBadge = may(player, "haveCustomBadge");
 
   return (
@@ -53,7 +54,7 @@ export const ProfileSettings = () => {
             ...(may(player, "chooseLeaderboardSize") && {
               leaderboard_size: Number(entered.leaderboard_size) || usualLeaderboardSize,
             }),
-            ...(mayHaveAccent && { accent_colour: entered.accent_shown ? entered.accent_colour : "" }),
+            ...(canHaveAccent && { accent_colour: entered.accent_shown ? entered.accent_colour : "" }),
             ...(mayHaveBadge && { custom_badge: badge }),
           };
           save.mutate(changed, {
@@ -65,7 +66,7 @@ export const ProfileSettings = () => {
         }}
       >
         <General player={player} settings={settings} />
-        {mayHaveAccent && <AccentColour saved={settings.accent_colour ?? ""} />}
+        {canHaveAccent && <AccentColour saved={settings.accent_colour ?? ""} />}
         {mayHaveBadge && <CustomBadge badge={settings.custom_badge} />}
         <section className="info-card">
           <h2>{t("Playstyle")}</h2>

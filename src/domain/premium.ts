@@ -17,6 +17,6 @@ export const milestones = [24, 12, 6] as const;
 
 export type Milestone = (typeof milestones)[number];
 
-/** Returns the last milestone that somebody has reached who had Akatsuki+ for some months in total. */
+/** Returns the last milestone that somebody has reached for whom some months of Akatsuki+ were bought in total. */
 export const milestoneAfter = (months: number): Milestone | undefined =>
   milestones.find((milestone) => months >= milestone);

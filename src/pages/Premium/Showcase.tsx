@@ -29,7 +29,7 @@ export const Showcase = () => {
           <span />
         </div>
       </Shown>
-      <Shown title={t("Your own badge")} text={t("Choose its icon, its colour and what it says.")}>
+      <Shown title={t("Your own badge")} text={t("Choose its icon and what it says.")}>
         <BadgeSamples />
       </Shown>
       <Shown
@@ -83,16 +83,16 @@ const Shown = ({ title, text, children }: ShownProps) => (
 const BadgeSamples = () => {
   const { t } = useI18n();
   const samples = [
-    { icon: "moon", colour: "#9fd0ff", name: t("Night owl") },
-    { icon: "dragon", colour: "#4ade80", name: t("Final boss") },
-    { icon: "mug-hot", colour: "#ffb86b", name: t("Powered by coffee") },
-    { icon: "ghost", colour: "#d6a8ff", name: t("Missed the last note") },
+    { icon: "moon", name: t("Night owl") },
+    { icon: "dragon", name: t("Final boss") },
+    { icon: "mug-hot", name: t("Powered by coffee") },
+    { icon: "ghost", name: t("Missed the last note") },
   ];
   return (
     <div className="showcase-badges">
-      {samples.map(({ icon, colour, name }) => (
+      {samples.map(({ icon, name }) => (
         <span key={icon}>
-          <i className={`fa-solid fa-${icon}`} style={{ color: colour }} /> {name}
+          <i className={`fa-solid fa-${icon}`} /> {name}
         </span>
       ))}
     </div>
