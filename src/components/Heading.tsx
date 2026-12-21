@@ -13,24 +13,28 @@ type HeadingPicture = "matches" | "not-found" | "settings";
 
 export interface HeadingProps {
   title: string;
-  /** One of our photos, or the address of another one. */
-  picture: HeadingPicture | `https://${string}`;
+  /** One of our photos. */
+  picture: HeadingPicture;
   right?: boolean;
 }
 
 /** The title of a page, on top of a picture. */
+const photo = (name: string) => {
+  const file = files[`./headings/${name}.avif`];
+  if (file === undefined) throw new Error(`There's no photo ./headings/${name}.avif.`);
+  return file;
+};
+
 export const Heading = ({ title, picture, right = false }: HeadingProps) => {
-  const wide = files[`./headings/${picture}.avif`] ?? encodeURI(picture);
-  const small = files[`./headings/${picture}-small.avif`] ?? wide;
+  const wide = photo(picture);
+  const small = photo(`${picture}-small`);
   // It's the biggest thing on the page, and browsers would only find it after the styles. The sizes make them choose the
   // same one as Heading.css, no matter how sharp the screen is.
   preload(wide, {
     as: "image",
     fetchPriority: "high",
-    ...(small !== wide && {
-      imageSrcSet: `${small} 900w, ${wide} 1920w`,
-      imageSizes: "(max-width: 768px) 1px, 9999px",
-    }),
+    imageSrcSet: `${small} 900w, ${wide} 1920w`,
+    imageSizes: "(max-width: 768px) 1px, 9999px",
   });
   return (
     <div

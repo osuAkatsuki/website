@@ -1,32 +1,94 @@
-.rank--bmap--font {
-  font-size: 1.4em;
+/* Ten columns instead of the leaderboard's six, and ranks only up to #50, so the others are narrower. Below its
+   smallest width, it scrolls sideways. */
+.beatmap-scores-scroll {
+  overflow-x: auto;
+}
+
+.ranking-table.beatmap-score-table {
+  min-width: 860px;
+}
+
+.ranking-table.beatmap-score-table .ranking-rank {
+  width: 64px;
+}
+
+.ranking-table.beatmap-score-table .beatmap-column {
+  width: 8%;
+  white-space: nowrap;
+}
+
+.ranking-table.beatmap-score-table :is(.beatmap-grade, .beatmap-replay) {
+  width: 64px;
+}
+
+.ranking-table.beatmap-score-table .beatmap-mods {
+  width: 12%;
+}
+
+.ranking-table.beatmap-score-table .ranking-sorted {
+  width: 13%;
+}
+
+.ranking-table.beatmap-score-table > tbody .beatmap-grade {
+  font-size: 16px;
+  font-weight: 700;
 }
 
 /* Silver */
-.leaderboard-table :is(.rank-SHD, .rank-SSHD) {
+.beatmap-score-table :is(.rank-SHD, .rank-SSHD) {
   color: #acd2f9;
 }
 
-.leaderboard-table .mods {
+.beatmap-score-table .mods {
   justify-content: center;
 }
 
-.width-30 {
-  width: 30%;
+.beatmap-replay-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--home-text-secondary);
 }
 
-.ui.sortable.table thead th.no-sort {
-  cursor: auto;
-  background: none;
+.beatmap-replay-link:hover {
+  color: var(--home-text);
 }
 
 /* Sorts with a click anywhere in the heading, not only on its text. */
-.ui.sortable.table th {
+.beatmap-score-table > thead th {
   position: relative;
 }
 
-.ui.sortable.table th > button::after {
+.beatmap-score-table > thead th > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  color: inherit;
+}
+
+.beatmap-score-table > thead th > button::after {
   position: absolute;
   inset: 0;
   content: "";
+}
+
+.beatmap-score-table > thead th > button:hover,
+.beatmap-score-table > thead th[aria-sort] {
+  color: var(--home-text);
+}
+
+@media (max-width: 640px) {
+  .homepage-main .beatmap-scores {
+    padding: 1rem;
+  }
+
+  /* As on computers, not as in the leaderboard's narrow columns */
+  .ranking-table.beatmap-score-table .ranking-rank {
+    width: 64px;
+  }
+
+  .ranking-table.beatmap-score-table .ranking-sorted {
+    width: 13%;
+  }
 }

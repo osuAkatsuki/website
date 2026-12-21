@@ -1,4 +1,5 @@
 import { z } from "zod/mini";
+import { scoresRankedBy } from "#/domain/beatmaps";
 import { type ModeChoice, modes } from "#/domain/modes";
 import { get } from "./client";
 
@@ -55,15 +56,18 @@ const score = z.object({
 
 export type BeatmapScore = z.infer<typeof score>;
 
+/** The API's names of what scores are ranked by. */
+const sortFields = { score: "score", pp: "pp" } as const;
+
 export interface BeatmapScoresChoice extends ModeChoice {
   beatmapId: number;
 }
 
-/** Returns the best score of each of the best players, sorted by score in vanilla, and otherwise by pp. */
+/** Returns the best score of each of the best players, sorted by what they're ranked by. */
 export const fetchBeatmapScores = async ({ beatmapId, mode, variant }: BeatmapScoresChoice) => {
   const { scores } = await get(
     "/scores",
-    { b: beatmapId, m: mode, relax: variant, sort: variant === 0 ? "score,desc" : "pp,desc", l: 50 },
+    { b: beatmapId, m: mode, relax: variant, sort: `${sortFields[scoresRankedBy(variant)]},desc`, l: 50 },
     z.object({ scores: z.nullable(z.array(score)) }),
   );
   return scores ?? [];

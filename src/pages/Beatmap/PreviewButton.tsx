@@ -23,8 +23,8 @@ export const PreviewButton = ({ beatmapsetId }: { beatmapsetId: number }) => {
   };
 
   return (
-    <button type="button" className="ui purple labeled icon button" onClick={toggle}>
-      <i className={`fa-solid ${playing ? "fa-pause" : "fa-play"} icon`} />
+    <button type="button" className="btn-secondary" onClick={toggle}>
+      <i className={`fa-solid ${playing ? "fa-pause" : "fa-play"}`} aria-hidden="true" />
       {playing ? t("Pause Audio") : t("Preview Audio")}
       {/* eslint-disable-next-line jsx-a11y/media-has-caption -- it's music */}
       <audio

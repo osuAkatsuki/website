@@ -1,0 +1,184 @@
+/* Tables of what's ranked, such as the leaderboards: a row is a strip, and the column it's ranked by comes last. */
+
+/* Its columns have widths of their own, so that long names are cut short instead of pushing the numbers out. */
+.ranking-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-table > thead th {
+  padding: 4px 14px 0;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--home-text-muted);
+}
+
+.ranking-table > thead th.ranking-sorted {
+  font-weight: 600;
+  color: var(--home-text);
+}
+
+.ranking-table > thead th.ranking-name {
+  text-align: start;
+}
+
+.ranking-table > tbody > tr > * {
+  height: 52px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--home-row);
+}
+
+.ranking-table > tbody > tr > :first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.ranking-table > tbody > tr > :last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.ranking-table > tbody > tr:hover > * {
+  filter: brightness(1.2);
+}
+
+/* Wide enough for a rank such as #109,486. */
+.ranking-table .ranking-rank {
+  width: 96px;
+}
+
+.ranking-table .ranking-wide {
+  width: 13%;
+}
+
+.ranking-table .ranking-sorted {
+  width: 16%;
+}
+
+.ranking-table > tbody .ranking-rank,
+.ranking-table > tbody .ranking-sorted,
+.ranking-table > tbody .ranking-wide {
+  white-space: nowrap;
+}
+
+.ranking-table > tbody .ranking-rank {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--home-text-secondary);
+  background: var(--home-row-dark);
+}
+
+.ranking-table > tbody .ranking-rank[data-place="1"] {
+  color: #f5c451;
+}
+
+.ranking-table > tbody .ranking-rank[data-place="2"] {
+  color: #d5dce6;
+}
+
+.ranking-table > tbody .ranking-rank[data-place="3"] {
+  color: #e0a173;
+}
+
+.ranking-table > tbody .ranking-name {
+  text-align: start;
+}
+
+.ranking-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The flag or the tag keeps its size, and the name gets what's left. */
+.ranking-who > * {
+  flex-shrink: 0;
+}
+
+.ranking-who > :last-child {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.ranking-link {
+  display: block;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--home-text);
+}
+
+.ranking-link:hover {
+  color: #5eb3ff;
+}
+
+.ranking-flag {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+/* The number that it's sorted by is in the gradient of the homepage's pp, which needs a dark background to be read. */
+.ranking-table > tbody .ranking-sorted {
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--home-row-dark);
+}
+
+.ranking-value {
+  background: var(--home-gradient);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ranking-level {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--home-text-muted);
+}
+
+.ranking-detail {
+  display: none;
+  font-size: 12px;
+  color: var(--home-text-muted);
+}
+
+@media (max-width: 640px) {
+  .ranking-table .ranking-wide {
+    display: none;
+  }
+
+  .ranking-detail {
+    display: block;
+  }
+
+  .ranking-table > tbody > tr > * {
+    padding: 0 10px;
+  }
+
+  .ranking-table .ranking-rank {
+    width: 72px;
+  }
+
+  .ranking-table > tbody .ranking-rank {
+    padding: 0 6px;
+    font-size: 13px;
+  }
+
+  .ranking-table .ranking-sorted {
+    width: 108px;
+  }
+
+  .ranking-table > thead th {
+    padding: 4px 8px 0;
+  }
+}

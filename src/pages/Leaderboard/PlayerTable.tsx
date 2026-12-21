@@ -2,12 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { type LeaderboardChoice, type LeaderboardPlayer, playersPerPage } from "#/api/leaderboard";
 import { FlagLink } from "#/components/FlagLink";
 import { Pagination } from "#/components/Pagination";
+import { RankCell } from "#/components/RankCell";
 import { formatNumber, formatPercent } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { useLeaderboard } from "#/queries/leaderboard";
 import { CompactScore } from "./CompactScore";
-import { RankCell } from "./RankCell";
 import type { RankingTableProps } from "./ranking";
+import "#/styles/ranking-table.css";
 
 /** A page of the leaderboard of players. The column that it's sorted by is the last. */
 export const PlayerTable = ({

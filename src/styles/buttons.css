@@ -1,7 +1,12 @@
-/* Buttons in the look of the homepage. Without `btn-small`, they're the big ones that lead on from a hero. */
+/* Buttons in the look of the homepage, with an icon before their text if they have one. Without `btn-small`, they're the
+   big ones that lead on from a hero. */
 
 .btn-primary,
 .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 14px 36px;
   border-radius: 14px;
   font-weight: 600;

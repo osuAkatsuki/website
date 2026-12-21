@@ -29,8 +29,15 @@
   min-width: 180px;
 }
 
-.page-tagline + .hero-buttons {
+:is(.page-title, .page-tagline) + .hero-buttons {
   margin-top: 1.75rem;
+}
+
+/* Next to each other, and below each other on phones */
+.hero-buttons.hero-buttons-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .homepage-main {
@@ -64,6 +71,11 @@
 
   .hero-buttons > :is(.btn-primary, .btn-secondary) {
     width: 100%;
+  }
+
+  .hero-buttons.hero-buttons-row {
+    flex-direction: column;
+    flex-wrap: nowrap;
   }
 
   .homepage-main {
