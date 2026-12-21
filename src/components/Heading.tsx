@@ -9,8 +9,7 @@ const files = import.meta.glob<string>("./headings/*.avif", {
   query: "?url",
 });
 
-type HeadingPicture =
-  "login" | "matches" | "not-found" | "register" | "second-account" | "settings" | "welcome";
+type HeadingPicture = "matches" | "not-found" | "settings";
 
 export interface HeadingProps {
   title: string;

@@ -2,6 +2,9 @@ import { Navigate } from "@tanstack/react-router";
 import { Content } from "#/components/Content";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useVerification } from "#/queries/registration";
+import "#/styles/hero.css";
+import "#/styles/cards.css";
+import "./RegisterGuide.css";
 
 interface VerifyProps {
   /** Who has just registered, or tried to log in. Without it, the page doesn't notice that they're verified. */
@@ -15,16 +18,21 @@ export const Verify = ({ userId }: VerifyProps) => {
   if (verification?.verified) return <Navigate to="/register/welcome" search={{ u: userId }} />;
 
   return (
-    <Content heading={{ title: t("Welcome to Akatsuki!"), picture: "welcome", right: true }}>
-      <div className="ui container">
-        <div className="ui segment">
-          <h2 className="ui heading big">{t("Connecting to Akatsuki's servers")}</h2>
-          <h3 className="ui heading">
+    <Content>
+      <div className="hero-section">
+        <div className="hero-content">
+          <h1 className="page-title">{t("Welcome to Akatsuki!")}</h1>
+        </div>
+      </div>
+      <div className="homepage-main narrow-main">
+        <section className="info-card register-guide">
+          <h2>{t("Connecting to Akatsuki's servers")}</h2>
+          <p className="register-guide-lead">
             {t("To switch to akatsuki, you must run your osu with the -devserver command line argument.")}
             <br />
             {t("The simplest way to do this is probably with a shortcut:")}
-          </h3>
-          <ol className="ui list">
+          </p>
+          <ol>
             <li>
               <a href="/static/images/connection/conn_1.png">{t("Create a shortcut of osu!.exe.")}</a>
             </li>
@@ -45,7 +53,7 @@ export const Verify = ({ userId }: VerifyProps) => {
           <p>
             <RichText text="If you have any problems connecting, feel free to join our <a href='/discord'>Discord server</a> and move to the #help channel.<br>Please provide as much information as you can in your message!" />
           </p>
-        </div>
+        </section>
       </div>
     </Content>
   );

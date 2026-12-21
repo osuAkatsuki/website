@@ -10,6 +10,8 @@ import { Refusal } from "#/domain/refusal";
 import { useI18n } from "#/i18n/I18n";
 import { useLogIn } from "#/queries/session";
 import { useWebsite } from "#/queries/website";
+import "#/styles/hero.css";
+import "#/styles/cards.css";
 
 interface LoginProps {
   /** The page that somebody has to log in for. */
@@ -49,8 +51,13 @@ export const Login = ({ redirectTo }: LoginProps) => {
   return (
     <>
       {redirectTo && logIn.isIdle && <MessageBar type="warning">{t("You need to login first.")}</MessageBar>}
-      <Content heading={{ title: t("Log in"), picture: "login" }}>
-        <div className="ui tiny container">
+      <Content>
+        <div className="hero-section">
+          <div className="hero-content">
+            <h1 className="page-title">{t("Log in")}</h1>
+          </div>
+        </div>
+        <div className="homepage-main narrow-main">
           <FormCard
             fields={["username", "password", captchaAnswer]}
             busy={logIn.isPending || logIn.isSuccess}

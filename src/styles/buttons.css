@@ -51,3 +51,9 @@
 :is(.btn-primary, .btn-secondary).btn-small:hover {
   transform: none;
 }
+
+:is(.btn-primary, .btn-secondary):disabled {
+  cursor: default;
+  opacity: 0.5;
+  transform: none;
+}

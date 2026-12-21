@@ -40,6 +40,15 @@
   overflow: hidden;
 }
 
+/* For a form or a little text, below a message about it, if there is one */
+.homepage-main.narrow-main {
+  max-width: 560px;
+}
+
+.homepage-main.narrow-main > * + * {
+  margin-top: 1rem;
+}
+
 @media (max-width: 768px) {
   .hero-section {
     min-height: auto;

@@ -2,6 +2,9 @@ import { type ReactNode, useId } from "react";
 import { useI18n } from "#/i18n/I18n";
 import { ActionButton } from "./ActionButton";
 import { Form } from "./Form";
+import "#/styles/buttons.css";
+import "#/styles/cards.css";
+import "./FormCard.css";
 
 interface FormCardProps<Name extends string> {
   /** What it's for, above the form. */
@@ -24,16 +27,18 @@ export const FormCard = <Name extends string>({
   const { t } = useI18n();
   const id = useId();
   return (
-    <div className="ui raised segments">
-      {introduction && <div className="ui segment">{introduction}</div>}
-      <div className="ui segment">
-        <Form id={id} busy={busy} {...form} />
-      </div>
-      <div className="ui right aligned segment">
-        <ActionButton type="submit" form={id} className="ui primary button" busy={busy} disabled={invalid}>
-          {t("Submit")}
-        </ActionButton>
-      </div>
-    </div>
+    <section className="info-card form-card">
+      {introduction && <p className="form-card-introduction">{introduction}</p>}
+      <Form id={id} busy={busy} {...form} />
+      <ActionButton
+        type="submit"
+        form={id}
+        className="btn-primary form-card-submit"
+        busy={busy}
+        disabled={invalid}
+      >
+        {t("Submit")}
+      </ActionButton>
+    </section>
   );
 };
