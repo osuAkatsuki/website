@@ -16,7 +16,7 @@ interface ProfileActionsProps {
   followers: number;
 }
 
-/** What whoever looks at the profile can do, and how many follow the player. */
+/** What whoever looks at the profile can do, and how many follow the player, next to the mode bar. */
 export const ProfileActions = ({ playerId, followers }: ProfileActionsProps) => {
   const { t } = useI18n();
   const viewer = useSession();
@@ -63,9 +63,7 @@ export const ProfileActions = ({ playerId, followers }: ProfileActionsProps) => 
           </a>
         </>
       )}
-      <p className="profile-followers">
-        <b>{formatNumber(followers)}</b> {t("Followers")}
-      </p>
+      <p className="profile-followers">{t("{{ count }} followers", { count: formatNumber(followers) })}</p>
     </div>
   );
 };
@@ -76,10 +74,27 @@ const FriendButton = ({ playerId }: { playerId: number }) => {
   const friendship = useFriendship(playerId);
   const { mutate: changeFriendship, isPending } = useChangeFriendship(playerId);
   const showFailure = useFailureMessage({});
-  const { look, icon, text } = {
-    none: { look: "btn-primary", icon: "fa-user-plus", text: t("Add friend") },
-    friend: { look: "btn-secondary", icon: "fa-user-check", text: t("Remove friend") },
-    mutual: { look: "btn-secondary", icon: "fa-user-group", text: t("Unmutual friend") },
+  // As in the mockup, adding has a plus in its text, and the others an icon.
+  const { look, content } = {
+    none: { look: "btn-primary", content: `+ ${t("Add friend")}` },
+    friend: {
+      look: "btn-secondary",
+      content: (
+        <>
+          <i className="fa-solid fa-user-check" aria-hidden="true" />
+          {t("Remove friend")}
+        </>
+      ),
+    },
+    mutual: {
+      look: "btn-secondary",
+      content: (
+        <>
+          <i className="fa-solid fa-user-group" aria-hidden="true" />
+          {t("Unmutual friend")}
+        </>
+      ),
+    },
   }[friendship];
   return (
     <ActionButton
@@ -89,8 +104,7 @@ const FriendButton = ({ playerId }: { playerId: number }) => {
         changeFriendship(friendship, { onError: showFailure });
       }}
     >
-      <i className={`fa-solid ${icon}`} aria-hidden="true" />
-      {text}
+      {content}
     </ActionButton>
   );
 };

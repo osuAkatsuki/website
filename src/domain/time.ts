@@ -55,17 +55,21 @@ export const formatDaysInFull = (days: number, language: LanguageCode): string =
 /** profile-history-service records each player once a day, at midnight in this zone. Their days are the same for everybody. */
 export const recordsTimeZone = "UTC";
 
-/** Returns a day of the records without its year, such as "1 Oct". English ones start with the day too. */
+/** Returns a day of the records without its year, such as "Oct 1". */
 export const formatDayOfMonth = (date: Date, language: LanguageCode): string =>
-  new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
+  new Intl.DateTimeFormat(language, {
     day: "numeric",
     month: "short",
     timeZone: recordsTimeZone,
   }).format(date);
 
-/** Returns a day such as "9 Mar 2022". English ones start with the day too. */
+/** Returns a month such as "Dec 2017". */
+export const formatMonth = (date: Date, language: LanguageCode, timeZone: string): string =>
+  new Intl.DateTimeFormat(language, { month: "short", year: "numeric", timeZone }).format(date);
+
+/** Returns a day such as "Mar 9, 2022". */
 export const formatDay = (date: Date, language: LanguageCode, timeZone: string): string =>
-  new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
+  new Intl.DateTimeFormat(language, {
     day: "numeric",
     month: "short",
     year: "numeric",

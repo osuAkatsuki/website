@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
-  margin: 12px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -47,9 +47,26 @@
   transform: none;
 }
 
-.profile-medals-more {
-  display: flex;
-  margin: 12px auto 0;
+/* At the top right of the card, as a link */
+.profile-medals {
+  position: relative;
+}
+
+button.profile-medals-all {
+  position: absolute;
+  top: 21px;
+  right: 21px;
+  font-size: 13px;
+  color: #8fb4ff;
+  text-decoration: underline;
+}
+
+.profile-main .info-card.profile-medals > h2 {
+  margin-bottom: 12px;
+}
+
+button.profile-medals-all:hover {
+  color: #c9dbff;
 }
 
 /* As high as two rows of medals in the narrow column */

@@ -9,7 +9,6 @@ import { medalUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useAchievements } from "#/queries/profile";
 import { useSession } from "#/queries/session";
-import "#/styles/buttons.css";
 import "#/styles/hover-popup.css";
 import "./Achievements.css";
 
@@ -21,7 +20,7 @@ export const Achievements = ({ choice }: { choice: PlaysChoice }) => {
   const { t } = useI18n();
   return (
     <section className="info-card profile-medals">
-      <h2>{t("Achievements")}</h2>
+      <h2>{t("Medals")}</h2>
       <ChosenPart choice={choice} placeholder={<LoadingRows rows={1} className="loading-medals" />}>
         {/* With a key, all of them are only shown until somebody looks at another mode. */}
         {(shown) => <Medals key={hashKey([shown])} choice={shown} />}
@@ -52,12 +51,12 @@ const Medals = ({ choice }: { choice: PlaysChoice }) => {
       {visible.length < achievements.length && (
         <button
           type="button"
-          className="btn-secondary btn-small profile-medals-more"
+          className="plain profile-medals-all"
           onClick={() => {
             setShowAll(true);
           }}
         >
-          {t("Show more")}
+          {t("All {{ count }}", { count: achievements.length })}
         </button>
       )}
     </>

@@ -6,6 +6,7 @@ import {
   formatDayAndClock,
   formatDayOfMonth,
   formatDays,
+  formatMonth,
   formatDaysInFull,
   shortTimeAgo,
   timeAgo,
@@ -55,7 +56,7 @@ test("a time of the day depends on the time zone, and so can the day", () => {
 });
 
 test.each([
-  ["en", "3 Oct 2017"],
+  ["en", "Oct 3, 2017"],
   ["de", "3. Okt. 2017"],
   ["ja", "2017年10月3日"],
 ] as const)("days are short in %s, but have the name of their month", (language, expected) => {
@@ -70,6 +71,10 @@ test.each([
 });
 
 test("days of a month", () => {
-  expect(formatDayOfMonth(new Date("2026-10-01T00:00:00Z"), "en")).toBe("1 Oct");
+  expect(formatDayOfMonth(new Date("2026-10-01T00:00:00Z"), "en")).toBe("Oct 1");
   expect(formatDayOfMonth(new Date("2026-10-01T00:00:00Z"), "de")).toBe("1. Okt.");
+});
+
+test("a month has its year", () => {
+  expect(formatMonth(new Date("2017-12-04T12:00:00Z"), "en", "UTC")).toBe("Dec 2017");
 });

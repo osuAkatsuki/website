@@ -3,7 +3,6 @@ import { ActionButton } from "#/components/ActionButton";
 import { EmptyState } from "#/components/EmptyState";
 import { useFailureMessage } from "#/components/Messages";
 import { useI18n } from "#/i18n/I18n";
-import "#/styles/buttons.css";
 import "./LongList.css";
 
 interface LongListProps {
@@ -15,7 +14,7 @@ interface LongListProps {
   children: ReactNode;
 }
 
-/** Scores or beatmaps, with a button that loads more. */
+/** Scores or beatmaps, with a link-like button below them that loads more. */
 export const LongList = ({ isEmpty, hasMore, isLoadingMore, loadMore, children }: LongListProps) => {
   const { t } = useI18n();
   const showFailure = useFailureMessage({});
@@ -27,13 +26,13 @@ export const LongList = ({ isEmpty, hasMore, isLoadingMore, loadMore, children }
       {hasMore && (
         <div className="long-list-more">
           <ActionButton
-            className="btn-secondary btn-small"
+            className="plain show-more"
             busy={isLoadingMore}
             onClick={() => {
               loadMore().catch(showFailure);
             }}
           >
-            {t("Load more")}
+            {t("Show more")}
           </ActionButton>
         </div>
       )}

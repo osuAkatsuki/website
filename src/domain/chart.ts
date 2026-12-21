@@ -115,24 +115,6 @@ export const partsOf = <T extends { time: number }>(points: readonly T[]): T[][]
     return parts;
   }, []);
 
-/**
- * Returns the days that have a label, at midnight in UTC: the first of each month in a few months, and every seventh day
- * back from the last in a few weeks.
- */
-export const labelledDays = ({ min, max }: Range): number[] => {
-  const last = new Date(max);
-  if (max - min > 45 * dayLength) {
-    const firsts = [];
-    for (let month = new Date(Date.UTC(last.getUTCFullYear(), last.getUTCMonth())); month.getTime() > min;) {
-      firsts.unshift(month.getTime());
-      month = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() - 1));
-    }
-    return firsts;
-  }
-  const lastDay = Date.UTC(last.getUTCFullYear(), last.getUTCMonth(), last.getUTCDate());
-  return [4, 3, 2, 1].map((weeks) => lastDay - weeks * 7 * dayLength).filter((day) => day > min);
-};
-
 /** Returns which point is the closest to a place on a chart, from 0 at the left to 1 at the right. */
 export const closestPoint = (place: number, points: readonly Point[]): number => {
   const x = place * 100;
@@ -145,19 +127,6 @@ export const closestPoint = (place: number, points: readonly Point[]): number =>
   ).index;
 };
 
-/** How far a curve stays level next to a point, compared to the distance to the next one. */
-const smoothness = 0.35;
-
-const round = (value: number) => Number(value.toFixed(2));
-
-/** Returns the path of an SVG that goes through all points without corners, and doesn't overshoot any. */
-export const smoothPath = (points: readonly Point[]): string =>
-  points
-    .map(({ x, y }, index) => {
-      const end = `${round(x)} ${round(y)}`;
-      const before = points[index - 1];
-      if (!before) return `M${end}`;
-      const bend = (x - before.x) * smoothness;
-      return `C${round(before.x + bend)} ${round(before.y)} ${round(x - bend)} ${round(y)} ${end}`;
-    })
-    .join("");
+/** Returns the path of an SVG with straight lines through the points. */
+export const linePath = (points: readonly Point[]): string =>
+  points.map(({ x, y }, index) => `${index === 0 ? "M" : "L"}${x} ${y}`).join("");

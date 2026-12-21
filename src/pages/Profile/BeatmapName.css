@@ -1,41 +1,60 @@
-/* A beatmap's picture, darker so that what's on it can be read, and its name next to it */
+/* A beatmap's picture, blurred and darker so that what's on it can be read, and its name next to it. Below the picture
+   are the mockup's colours, which are what's seen if it can't be loaded. */
+.beatmap-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .beatmap-name-cover {
   position: relative;
   display: block;
+  flex-shrink: 0;
   width: 72px;
   height: 44px;
   overflow: hidden;
+  background: var(--placeholder);
   border-radius: 8px;
 }
 
-.beatmap-name-cover > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.55);
+.beatmap-name-cover::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--cover) 50% / cover;
+  filter: blur(1.5px) brightness(0.6);
+  /* So that the blur's edges are outside */
+  transform: scale(1.1);
 }
 
 .beatmap-name {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 5px;
+  min-width: 0;
 }
 
 /* Names that are too long have two lines. */
-.beatmap-name > .ranking-link {
+.beatmap-name-link {
   display: -webkit-box;
   max-width: 100%;
-  font-size: 14px;
-  line-height: 1.3;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: normal;
+  color: var(--home-text);
   white-space: normal;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
+.beatmap-name-link:hover {
+  color: #c9dbff;
+}
+
 .beatmap-name-difficulty {
-  color: var(--home-text-muted);
+  color: rgb(255 255 255 / 60%);
 }
 
 @media (max-width: 640px) {

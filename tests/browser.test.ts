@@ -222,8 +222,9 @@ const choices: {
   { address: "/b/7000002", choice: "osu! Hard 3.97", menu: ".difficulty-menu > button" },
   // Ren pinned scores in vanilla only.
   { address: `/u/${ren}`, choice: "Relax", resizes: true },
-  { address: `/u/${ren}`, choice: "PP" },
-  { address: `/u/${ren}`, choice: "First Places 12", resizes: true, shows: "Night Song 41" },
+  { address: `/u/${ren}`, choice: "Performance" },
+  { address: `/u/${ren}`, choice: "Pinned 1", resizes: true, shows: "Night Song 20" },
+  { address: `/u/${ren}`, choice: "First places 12", resizes: true, shows: "Night Song 41" },
   { address: `/u/${ren}`, choice: "Recent", resizes: true, shows: "Night Song 61" },
   { address: `/u/${ren}`, choice: "Most played", resizes: true, shows: "Night Song 81" },
 ];
@@ -297,9 +298,9 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     const before = (path: string) => (path === "/profile-history/peak-rank" ? "status 500" : undefined);
     const { tab, close } = await openTab(screen, { before });
     await tab.goto(`/u/${mika}`);
-    const row = tab.locator(".peak-rank");
-    await row.getByText("N/A").waitFor();
+    await settle(tab);
     expect(await tab.locator(".profile-rank").innerText()).toBe("#7");
+    expect(await tab.getByText("Best ever").count()).toBe(0);
     await close();
   });
 

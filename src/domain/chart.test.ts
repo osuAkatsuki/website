@@ -1,13 +1,12 @@
 import { expect, test } from "vitest";
 import {
   closestPoint,
-  labelledDays,
+  linePath,
   logarithmicTicks,
   partsOf,
   placeTime,
   placeValues,
   roundTicks,
-  smoothPath,
 } from "./chart";
 import { dayLength } from "./time";
 
@@ -71,24 +70,6 @@ test("days without anything known split the line", () => {
 });
 
 test.each([
-  [
-    "the first of each month in a few months",
-    "2026-09-24",
-    "2026-12-21",
-    ["2026-10-01", "2026-11-01", "2026-12-01"],
-  ],
-  [
-    "every seventh day back from the last in a few weeks",
-    "2026-11-21",
-    "2026-12-21T18:03:54",
-    ["2026-11-23", "2026-11-30", "2026-12-07", "2026-12-14"],
-  ],
-])("%s", (_, from, to, days) => {
-  const range = { min: Date.parse(`${from}Z`), max: Date.parse(`${to}Z`) };
-  expect(labelledDays(range).map((day) => new Date(day).toISOString().slice(0, 10))).toEqual(days);
-});
-
-test.each([
   [-0.2, 0],
   [0.4, 1],
   [0.76, 2],
@@ -98,12 +79,12 @@ test.each([
   expect(closestPoint(place, points)).toBe(point);
 });
 
-test("a curve starts and ends level at each point", () => {
+test("lines are straight from point to point", () => {
   const points = [
     { x: 0, y: 5 },
     { x: 10, y: 20 },
   ];
-  expect(smoothPath(points)).toBe("M0 5C3.5 5 6.5 20 10 20");
+  expect(linePath(points)).toBe("M0 5L10 20");
 });
 
 test.each([

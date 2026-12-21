@@ -19,7 +19,7 @@ export const PlayerDetails = ({ profile, choice }: PlayerDetailsProps) => {
   return (
     <>
       <section className="info-card profile-details">
-        <h2>{t("Statistics")}</h2>
+        <h2>{t("Details")}</h2>
         <dl className="facts profile-facts">
           <Fact name={t("Ranked score")}>{formatNumber(statistics.ranked_score)}</Fact>
           <Fact name={t("Total score")}>{formatNumber(statistics.total_score)}</Fact>
@@ -36,6 +36,7 @@ export const PlayerDetails = ({ profile, choice }: PlayerDetailsProps) => {
   );
 };
 
+/** How far the next level is */
 const Level = ({ level }: { level: number }) => {
   const { t } = useI18n();
   const reached = Math.floor(level);
@@ -44,7 +45,7 @@ const Level = ({ level }: { level: number }) => {
     <div className="profile-level">
       <div className="profile-level-names">
         <span>{t("Level {{ level }}", { level: reached })}</span>
-        <span>{progress}%</span>
+        <span>{t("{{ percent }}% to {{ level }}", { percent: progress, level: reached + 1 })}</span>
       </div>
       <progress max={100} value={progress} aria-label={t("Level {{ level }}", { level: reached + 1 })} />
     </div>

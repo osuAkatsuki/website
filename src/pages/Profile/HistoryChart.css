@@ -1,36 +1,45 @@
-/* The values on the left, the days below, and the line on lines that are as faint as possible. */
+/* The mockup's chart is a picture 720 wide and 240 high, which is as wide as the card. Its plot is 56 from the left, 8
+   from the right, 14 from the top and 30 from the bottom, and its texts, lines and dots grow with it. */
 .history-chart {
-  display: flex;
-  height: 260px;
-  padding-bottom: 24px;
+  --unit: calc(100cqw / 720);
+  position: relative;
+  aspect-ratio: 720 / 240;
   color: #8b7cff;
 }
 
+.history-chart-container {
+  container-type: inline-size;
+}
+
+.history-chart-values,
+.history-chart-plot {
+  position: absolute;
+  top: calc(14 / 240 * 100%);
+  bottom: calc(30 / 240 * 100%);
+}
+
 .history-chart-values {
-  position: relative;
-  flex-shrink: 0;
-  width: 64px;
+  left: 0;
+  width: calc(48 / 720 * 100%);
 }
 
 .history-chart-values > span,
 .history-chart-days > span {
   position: absolute;
-  font-size: 11px;
+  font-size: calc(11 * var(--unit));
   line-height: 1;
-  color: var(--home-text-muted);
+  color: rgb(255 255 255 / 55%);
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 .history-chart-values > span {
-  right: 12px;
+  right: 0;
   transform: translateY(-50%);
 }
 
 .history-chart-plot {
-  position: relative;
-  flex: 1;
-  min-width: 0;
+  right: calc(8 / 720 * 100%);
+  left: calc(56 / 720 * 100%);
 }
 
 .history-chart-plot > svg {
@@ -50,10 +59,16 @@
   stroke-width: 1;
 }
 
+.history-chart-area {
+  fill: currentColor;
+  fill-opacity: 0.1;
+}
+
 .history-chart-line {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: calc(2 * var(--unit));
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
 
@@ -71,19 +86,49 @@
   stroke-linecap: round;
 }
 
+/* Today, and the day that's described */
+:is(.history-chart-end, .history-chart-point) {
+  position: absolute;
+  width: calc(14 * var(--unit));
+  height: calc(14 * var(--unit));
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.history-chart-end {
+  background: currentColor;
+  border: calc(2 * var(--unit)) solid var(--home-bg);
+}
+
+.history-chart-point {
+  left: 0;
+  background: #fff;
+  border: calc(2 * var(--unit)) solid currentColor;
+}
+
+/* The first day starts where the line starts, today ends where it ends, and the others are in the middle. Their line is
+   at 234 of 240. */
 .history-chart-days {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 15 / 196 * 100%);
   right: 0;
   left: 0;
 }
 
 .history-chart-days > span {
-  top: 8px;
   transform: translateX(-50%);
 }
 
-/* The slider that chooses a day covers the chart, and only its day can be seen. */
+.history-chart-days > :first-child {
+  transform: none;
+}
+
+.history-chart-days > :last-child {
+  transform: translateX(-100%);
+}
+
+/* The slider that chooses a day covers the chart, and can't be seen itself. */
 .history-chart-plot > input {
   position: absolute;
   inset: 0;
@@ -100,60 +145,50 @@
   border-radius: 4px;
 }
 
+/* As high as the plot, so that the dot is where the day's value is. Its line reaches a little further, as in the mockup. */
 .history-chart-day {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-left: 1px dashed rgb(255 255 255 / 25%);
   pointer-events: none;
 }
 
-.history-chart-point {
+.history-chart-day::before {
   position: absolute;
+  top: calc(-2 * var(--unit));
+  bottom: calc(-2 * var(--unit));
   left: 0;
-  width: 10px;
-  height: 10px;
-  background: currentColor;
-  border: 2px solid var(--home-bg);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
+  content: "";
+  border-left: 1px solid rgb(255 255 255 / 25%);
 }
 
 .history-chart-popup {
   position: absolute;
-  top: 0;
-  left: 12px;
+  top: calc(6px - 14 * var(--unit));
+  left: 0;
   z-index: 1;
   padding: 8px 12px;
   font-size: 12px;
-  color: var(--home-text-secondary);
+  color: rgb(255 255 255 / 60%);
   white-space: nowrap;
   background: var(--home-bg-hover);
   border: 1px solid rgb(255 255 255 / 10%);
   border-radius: 10px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+  transform: translateX(-50%);
 }
 
-.history-chart-day.right > .history-chart-popup {
-  right: 12px;
-  left: auto;
+.history-chart-popup.start {
+  transform: translateX(8px);
 }
 
-.history-chart-popup > p {
-  margin: 2px 0 0;
+.history-chart-popup.end {
+  transform: translateX(calc(-100% - 8px));
 }
 
-.history-chart-popup b {
+.history-chart-popup > b {
+  display: block;
+  font-size: 15px;
   font-weight: 600;
   color: var(--home-text);
-}
-
-@media (max-width: 640px) {
-  .history-chart {
-    height: 220px;
-  }
-
-  .history-chart-values {
-    width: 52px;
-  }
 }

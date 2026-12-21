@@ -1,67 +1,52 @@
-/* The tiles: four in a row, two on smaller screens. The rank's number is the biggest on the page. */
+/* The mockup's tiles: four in a row, two on smaller screens. The rank's number is the biggest on the page. */
 .stat-tiles {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
   margin: 0;
-}
-
-.info-card.stat-tile {
-  padding: 20px;
 }
 
 .stat-tile > dt {
   font-size: 13px;
-  color: var(--home-text-secondary);
+  font-weight: 400;
+  color: rgb(255 255 255 / 65%);
 }
 
 .stat-tile > dd {
   display: flex;
   flex-direction: column;
-  gap: 4px;
   margin: 0;
 }
 
 .stat-tile-value {
-  margin: 10px 0 2px;
+  margin-top: 10px;
   font-size: 30px;
   font-weight: 600;
-  line-height: 1.15;
   color: var(--home-text);
-  font-variant-numeric: tabular-nums;
 }
 
 .stat-tile-rank .stat-tile-value {
-  margin-top: 2px;
+  margin-top: 4px;
   font-size: 48px;
   font-weight: 700;
+  line-height: 1.1;
 }
 
-/* One line of text, even without any, so that nothing moves when it arrives. What's too long is cut short. */
+/* As high as a line of text, even without one, so that nothing moves when it arrives */
 .stat-tile-line {
   display: block;
-  height: 20px;
+  min-height: 1lh;
+  margin-top: 4px;
   overflow: hidden;
   font-size: 13px;
-  line-height: 20px;
-  color: var(--home-text-muted);
+  color: rgb(255 255 255 / 55%);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.stat-tile-line :is(img, i) {
-  margin-right: 6px;
-  vertical-align: -3px;
-}
-
-.stat-tile-line b {
-  font-weight: 500;
-  color: var(--home-text);
-}
-
-.stat-tile-flag {
-  width: 18px;
-  height: 18px;
+.stat-tile-line.stat-tile-peak {
+  margin-top: 8px;
+  font-size: 12px;
 }
 
 .stat-tile-change.better {
@@ -70,6 +55,24 @@
 
 .stat-tile-change.worse {
   color: var(--color-red);
+}
+
+/* As in the mockup: as wide as its own shape, in the middle, with the room below it that a line of text has */
+.stat-tile-sparkline {
+  display: block;
+  width: 120px;
+  height: 28px;
+  margin: 10px auto 4px;
+  overflow: visible;
+}
+
+.stat-tile-sparkline > path {
+  fill: none;
+  stroke: #8b7cff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
 
 @media (max-width: 1000px) {

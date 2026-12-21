@@ -11,6 +11,7 @@ import { AccountNotices } from "./AccountNotices";
 import { Achievements } from "./Achievements";
 import { PlayerDetails } from "./PlayerDetails";
 import { PlayerHistory } from "./PlayerHistory";
+import { ProfileActions } from "./ProfileActions";
 import { ProfileHeader } from "./ProfileHeader";
 import { Scores } from "./Scores";
 import { StatTiles } from "./StatTiles";
@@ -31,15 +32,18 @@ interface ProfileProps {
 export const Profile = ({ profile, choice }: ProfileProps) => (
   <Content>
     <div className="homepage-main profile-main">
-      <ProfileHeader profile={profile} />
-      <ModeBar
-        chosen={choice}
-        linkTo={({ mode, variant }) => ({
-          to: "/u/$user",
-          params: { user: String(profile.id) },
-          search: { mode, rx: variant },
-        })}
-      />
+      <ProfileHeader profile={profile} choice={choice} />
+      <div className="profile-mode-row">
+        <ModeBar
+          chosen={choice}
+          linkTo={({ mode, variant }) => ({
+            to: "/u/$user",
+            params: { user: String(profile.id) },
+            search: { mode, rx: variant },
+          })}
+        />
+        <ProfileActions playerId={profile.id} followers={profile.followers} />
+      </div>
       <AccountNotices profile={profile} />
       <StatTiles profile={profile} choice={choice} />
       <div className="profile-columns">

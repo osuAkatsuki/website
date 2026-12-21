@@ -4,10 +4,22 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 1180px;
+  /* 1180px inside, as in the mockup */
+  max-width: 1228px;
+  padding: 28px 24px 64px;
+  /* The mockup's, which is the font's own */
+  line-height: normal;
 }
 
-.profile-main > .mode-bar {
+/* The mode bar, with what one can do on the profile at its right */
+.profile-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-mode-row > .mode-bar {
   margin-bottom: 0;
 }
 
@@ -40,13 +52,24 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
-  min-height: 36px;
-  margin-bottom: 12px;
+  gap: 8px 10px;
+  margin-bottom: 14px;
 }
 
-.info-card .profile-card-heading > h2 {
-  margin: 0 auto 0 0;
+.profile-main .info-card .profile-card-heading > h2 {
+  margin: 0;
+}
+
+/* The mockup's cards */
+.profile-main .info-card {
+  padding: 20px;
+}
+
+.profile-main .info-card h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: normal;
 }
 
 .profile-notice {
@@ -67,9 +90,15 @@
 }
 
 /* The player's own page. Long ones scroll inside of it. */
+.profile-main .info-card.profile-userpage > h2 {
+  margin-bottom: 12px;
+}
+
 .profile-userpage #userpage-content {
   max-height: 420px;
   padding: 0 4px 0 0;
+  /* As players wrote their pages for it */
+  line-height: 1.4285em;
 }
 
 @media (max-width: 640px) {

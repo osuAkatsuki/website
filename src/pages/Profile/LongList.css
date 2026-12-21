@@ -3,3 +3,15 @@
   justify-content: center;
   margin-top: 12px;
 }
+
+/* Looks like a link, as in the mockup */
+button.show-more {
+  padding: 0;
+  font-size: 13px;
+  color: #8fb4ff;
+  text-decoration: underline;
+}
+
+button.show-more:hover {
+  color: #c9dbff;
+}

@@ -1,24 +1,14 @@
-/* At the bottom right of the header, and below everything else in it on phones */
+/* At the right of the mode bar, and below it on phones */
 .profile-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
   gap: 8px 12px;
+  margin-left: auto;
 }
 
 .profile-followers {
   margin: 0;
   font-size: 13px;
-  color: var(--home-text-secondary);
-}
-
-.profile-followers > b {
-  color: var(--home-text);
-}
-
-@media (max-width: 640px) {
-  .profile-actions {
-    justify-content: center;
-  }
+  color: rgb(255 255 255 / 65%);
 }

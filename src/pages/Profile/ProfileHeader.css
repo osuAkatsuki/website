@@ -4,19 +4,17 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 240px;
+  /* The mockup's sizes don't have their border and padding in them, as these do. */
+  min-height: 322px;
   overflow: hidden;
   background: var(--user-bg, linear-gradient(135deg, #2a2050, #4a2a6a 55%, #1d2b55));
   /* Not below the border, which the darkening doesn't cover */
   background-clip: padding-box;
   border: 1px solid var(--home-border);
   border-radius: 20px;
-  box-shadow: var(--home-shadow);
 }
 
-/* A picture has more room than a colour. */
 .profile-hero.profile-hero-picture {
-  min-height: 320px;
   background: var(--user-bg) 50% / cover padding-box;
 }
 
@@ -32,6 +30,7 @@
   );
 }
 
+/* The avatar is at the top of the player's details, and the ranks at the bottom. */
 .profile-hero-content {
   position: relative;
   display: flex;
@@ -43,12 +42,12 @@
 
 .profile-avatar {
   flex-shrink: 0;
-  width: 132px;
-  height: 132px;
+  align-self: flex-start;
+  width: 138px;
+  height: 138px;
   object-fit: cover;
   border: 3px solid rgb(255 255 255 / 12%);
   border-radius: 28px;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
 }
 
 .profile-identity {
@@ -72,37 +71,22 @@
   font-weight: 700;
   line-height: 1.1;
   color: var(--home-text);
-  text-shadow: 0 2px 10px rgb(0 0 0 / 60%);
   overflow-wrap: anywhere;
-}
-
-.profile-label.profile-clan {
-  color: var(--home-text);
-}
-
-.profile-label.profile-clan:hover {
-  background: rgb(38 34 56 / 90%);
 }
 
 .profile-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 16px;
+  gap: 6px 14px;
   font-size: 14px;
-  color: var(--home-text-secondary);
-}
-
-.profile-meta b {
-  font-weight: 500;
-  color: var(--home-text);
+  color: rgb(255 255 255 / 75%);
 }
 
 .profile-country {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--home-text);
+  gap: 7px;
 }
 
 .profile-flag {
@@ -128,6 +112,41 @@
   background: var(--color-green);
 }
 
+.profile-hero-ranks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-hero-rank {
+  display: flex;
+  flex-direction: column;
+  min-width: 144px;
+  padding: 12px 16px;
+  color: var(--home-text);
+  background: rgb(16 13 26 / 70%);
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 14px;
+}
+
+a.profile-hero-rank:hover {
+  color: var(--home-text);
+  border-color: rgb(255 255 255 / 20%);
+}
+
+.profile-hero-rank > span {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 60%);
+}
+
+.profile-hero-rank > b {
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 /* On phones, everything is below each other, in the middle, and long names get smaller to fit. */
 @media (max-width: 640px) {
   .profile-hero {
@@ -143,6 +162,7 @@
   }
 
   .profile-avatar {
+    align-self: center;
     width: 104px;
     height: 104px;
     border-radius: 24px;
@@ -156,7 +176,8 @@
   }
 
   .profile-name-row,
-  .profile-meta {
+  .profile-meta,
+  .profile-hero-ranks {
     justify-content: center;
   }
 

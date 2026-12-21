@@ -1,6 +1,5 @@
 import type { PlayerScore, PlaysChoice } from "#/api/playerScores";
 import { ModBadges } from "#/components/ModBadges";
-import { RankCell } from "#/components/RankCell";
 import { TimeAgo } from "#/components/TimeAgo";
 import { formatNumber, formatPercent } from "#/domain/format";
 import { gradeOf } from "#/domain/grades";
@@ -11,15 +10,13 @@ import { PinButton } from "./PinButton";
 
 interface ScoreRowProps {
   score: PlayerScore;
-  /** Its place in the list, if it has one. */
-  place: number | undefined;
   /** The leaderboards that it can be pinned in, if the one who looks at it can pin it. */
   pinnedFor: PlaysChoice | undefined;
   onOpen: (score: PlayerScore) => void;
 }
 
 /** A score. A click anywhere but on its links opens everything about it. */
-export const ScoreRow = ({ score, place, pinnedFor, onOpen }: ScoreRowProps) => {
+export const ScoreRow = ({ score, pinnedFor, onOpen }: ScoreRowProps) => {
   const { t } = useI18n();
   const { beatmap, play_mode: mode } = score;
   const grade = gradeOf(mode, { ...score, passed: isPassed(score.completed) });
@@ -35,14 +32,13 @@ export const ScoreRow = ({ score, place, pinnedFor, onOpen }: ScoreRowProps) => 
         if (!isOnControl) open();
       }}
     >
-      {place !== undefined && <RankCell rank={place} />}
-      <th scope="row" className="ranking-name profile-score-name">
+      <th scope="row" className="profile-score-name">
         <BeatmapName
           beatmap={beatmap}
           onCover={<span className={`profile-score-grade rank-${grade}`}>{grade.replace("HD", "")}</span>}
         >
           <ModBadges mods={score.mods} mode={mode} />
-          <span className="ranking-detail profile-score-detail">
+          <span className="profile-score-detail">
             <span>{formatPercent(score.accuracy)}</span>
             <Misses score={score} />
             <TimeAgo date={new Date(score.time)} short />
@@ -52,25 +48,25 @@ export const ScoreRow = ({ score, place, pinnedFor, onOpen }: ScoreRowProps) => 
           {t("Score details")}
         </button>
       </th>
-      <td className="ranking-wide">
+      <td className="profile-score-number">
         {formatPercent(score.accuracy)}
-        <span className="ranking-level">{formatNumber(score.max_combo)}x</span>
+        <span className="profile-score-combo">{formatNumber(score.max_combo)}x</span>
       </td>
-      <td className="ranking-wide">
+      <td className="profile-score-number profile-score-misses-column">
         <Misses score={score} />
       </td>
-      <td className="ranking-wide">
-        <TimeAgo date={new Date(score.time)} short />
+      <td className="profile-score-number profile-score-when">
+        <TimeAgo date={new Date(score.time)} />
       </td>
-      <td className="ranking-sorted">
+      <td className="profile-score-pp">
         {score.pp === 0 ? (
           // Such as on beatmaps that are loved
           <>
-            <span className="ranking-value">{formatNumber(score.score)}</span>
-            <span className="ranking-level">{t("Points")}</span>
+            <span className="profile-score-value">{formatNumber(score.score)}</span>
+            <span className="profile-score-combo">{t("Points")}</span>
           </>
         ) : (
-          <span className="ranking-value">{formatNumber(Math.round(score.pp))}pp</span>
+          <span className="profile-score-value">{formatNumber(Math.round(score.pp))}pp</span>
         )}
       </td>
       {pinnedFor && (

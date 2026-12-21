@@ -3,15 +3,12 @@ import { useI18n } from "#/i18n/I18n";
 import { useSession } from "#/queries/session";
 import { ScoreRow } from "./ScoreRow";
 import "#/styles/grades.css";
-import "#/styles/ranking-table.css";
 import "./ScoreTable.css";
 
 interface ScoreTableProps {
   scores: readonly PlayerScore[];
   /** Whose scores they are, and of which leaderboards. */
   choice: PlaysChoice;
-  /** Whether they have their place in the list, as the best scores do. */
-  numbered: boolean;
   onOpen: (score: PlayerScore) => void;
 }
 
@@ -19,32 +16,27 @@ interface ScoreTableProps {
  * Scores with their beatmaps, the most important numbers about them, and their pp. Players can pin their own scores
  * with a button after that.
  */
-export const ScoreTable = ({ scores, choice, numbered, onOpen }: ScoreTableProps) => {
+export const ScoreTable = ({ scores, choice, onOpen }: ScoreTableProps) => {
   const { t } = useI18n();
   const canPin = useSession()?.id === choice.playerId;
   return (
-    <table className="ranking-table profile-score-table">
+    <table className="profile-score-table">
       <thead>
         <tr>
-          {numbered && (
-            <th scope="col" className="ranking-rank">
-              {t("Rank")}
-            </th>
-          )}
-          <th scope="col" className="ranking-name">
+          <th scope="col" className="profile-score-beatmap-column">
             {t("Beatmap")}
           </th>
-          <th scope="col" className="ranking-wide">
+          <th scope="col" className="profile-score-number profile-score-accuracy-column">
             {t("Accuracy")}
           </th>
-          <th scope="col" className="ranking-wide">
+          <th scope="col" className="profile-score-number profile-score-misses-column">
             {t("Misses")}
           </th>
-          <th scope="col" className="ranking-wide">
-            {t("Time")}
+          <th scope="col" className="profile-score-number">
+            {t("When")}
           </th>
-          <th scope="col" className="ranking-sorted">
-            {t("PP")}
+          <th scope="col" className="profile-score-pp">
+            {t("pp")}
           </th>
           {canPin && (
             <th scope="col" className="profile-score-pin">
@@ -54,14 +46,8 @@ export const ScoreTable = ({ scores, choice, numbered, onOpen }: ScoreTableProps
         </tr>
       </thead>
       <tbody>
-        {scores.map((score, index) => (
-          <ScoreRow
-            key={score.id}
-            score={score}
-            place={numbered ? index + 1 : undefined}
-            pinnedFor={canPin ? choice : undefined}
-            onOpen={onOpen}
-          />
+        {scores.map((score) => (
+          <ScoreRow key={score.id} score={score} pinnedFor={canPin ? choice : undefined} onOpen={onOpen} />
         ))}
       </tbody>
     </table>

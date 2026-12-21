@@ -5,7 +5,6 @@
   font-weight: 700;
   letter-spacing: 0.6px;
   background: rgb(16 13 26 / 75%);
-  border: 1px solid rgb(255 255 255 / 10%);
   border-radius: 6px;
 }
 
@@ -58,9 +57,8 @@
   color: #5fd5eb;
 }
 
-/* Filled, as text in a gradient can't be read on every background picture */
+/* Supporters have the gradient of the homepage's buttons. */
 .profile-label.label-premium {
   color: #fff;
-  background: linear-gradient(135deg, #9828ee, #2652be);
-  border-color: transparent;
+  background: linear-gradient(135deg, #387efc 0%, #c940fd 100%);
 }
