@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { useI18n } from "#/i18n/I18n";
+import "./PlayStyles.css";
 
 interface PlayStylesProps {
   /** One bit for each, in the order below. */
@@ -24,22 +25,20 @@ export const PlayStyles = ({ chosen, onChange }: PlayStylesProps) => {
     t("Eggplant"),
   ];
   return (
-    <div className="ui three column doubling grid">
+    <div className="play-styles">
       {names.map((name, index) => {
         const bit = 1 << index;
         return (
-          <div key={name} className="column">
-            <div className="ui checkbox">
-              <input
-                type="checkbox"
-                id={`${id}${index}`}
-                checked={(chosen & bit) !== 0}
-                onChange={() => {
-                  onChange(chosen ^ bit);
-                }}
-              />
-              <label htmlFor={`${id}${index}`}>{name}</label>
-            </div>
+          <div key={name} className="ui checkbox">
+            <input
+              type="checkbox"
+              id={`${id}${index}`}
+              checked={(chosen & bit) !== 0}
+              onChange={() => {
+                onChange(chosen ^ bit);
+              }}
+            />
+            <label htmlFor={`${id}${index}`}>{name}</label>
           </div>
         );
       })}

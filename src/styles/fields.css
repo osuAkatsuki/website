@@ -1,0 +1,24 @@
+/* The fields of forms in the look of the homepage, in what has the class `home-fields` */
+
+.home-fields .ui.form .field > label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--home-text-secondary);
+}
+
+.home-fields .ui.form .field > :is(input, select, textarea) {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--home-text);
+  /* Only its colour, as a select's arrow is a picture in its background */
+  background-color: var(--home-row-dark);
+  border: 1px solid var(--home-border);
+  border-radius: 10px;
+}
+
+.home-fields .ui.form .field > :is(input, select, textarea):focus {
+  background-color: var(--home-row-dark);
+  border-color: rgba(56, 126, 252, 0.6);
+  box-shadow: 0 0 0 3px rgba(56, 126, 252, 0.15);
+}

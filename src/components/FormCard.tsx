@@ -4,6 +4,7 @@ import { ActionButton } from "./ActionButton";
 import { Form } from "./Form";
 import "#/styles/buttons.css";
 import "#/styles/cards.css";
+import "#/styles/fields.css";
 import "./FormCard.css";
 
 interface FormCardProps<Name extends string> {
@@ -27,7 +28,7 @@ export const FormCard = <Name extends string>({
   const { t } = useI18n();
   const id = useId();
   return (
-    <section className="info-card form-card">
+    <section className="info-card form-card home-fields">
       {introduction && <p>{introduction}</p>}
       <Form id={id} busy={busy} {...form} />
       <ActionButton

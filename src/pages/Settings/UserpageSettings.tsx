@@ -20,13 +20,11 @@ export const UserpageSettings = () => {
   const player = usePlayer();
   return (
     <SettingsLayout title={t("Userpage")} player={player}>
-      <div className="ui segment">
-        {player.may_have_userpage ? (
-          <UserpageForm playerId={player.id} />
-        ) : (
-          t("Your userpage privileges have been revoked by an Administrator.")
-        )}
-      </div>
+      {player.may_have_userpage ? (
+        <UserpageForm playerId={player.id} />
+      ) : (
+        <p className="info-card">{t("Your userpage privileges have been revoked by an Administrator.")}</p>
+      )}
     </SettingsLayout>
   );
 };
@@ -58,28 +56,30 @@ const UserpageForm = ({ playerId }: { playerId: number }) => {
         });
       }}
     >
-      <textarea
-        className="monospace"
-        aria-label={t("Userpage")}
-        value={text}
-        onChange={(event) => {
-          setText(event.target.value);
-        }}
-      />
-      <p>
-        <a href={bbcodeHelpUrl} target="_blank" rel="noreferrer">
-          {t("BBCode syntax reference")}
-        </a>
-      </p>
-      <div className="ui divider" />
-      {tooLong ? (
-        <div className="ui segment" id="userpage-content">
-          {tooLongMessage}
+      <section className="info-card">
+        <div className="field">
+          <textarea
+            className="monospace"
+            aria-label={t("Userpage")}
+            value={text}
+            onChange={(event) => {
+              setText(event.target.value);
+            }}
+          />
         </div>
+        <p>
+          <a href={bbcodeHelpUrl} target="_blank" rel="noreferrer">
+            {t("BBCode syntax reference")}
+          </a>
+        </p>
+      </section>
+      {tooLong ? (
+        <section className="info-card userpage-preview" id="userpage-content">
+          {tooLongMessage}
+        </section>
       ) : (
         <Preview text={text} saved={userpage} />
       )}
-      <div className="ui divider" />
       <SubmitButton>{t("Save")}</SubmitButton>
     </Form>
   );
@@ -95,9 +95,9 @@ const Preview = ({ text, saved }: PreviewProps) => {
   const isSaved = settledText === saved.text;
   const { data: html, isFetching } = useUserpagePreview(isSaved ? undefined : settledText);
   return (
-    <div className={`ui segment${isFetching ? " loading" : ""}`} id="userpage-content">
+    <section className="info-card userpage-preview" id="userpage-content" aria-busy={isFetching}>
       <Bbcode html={isSaved ? saved.html : (html ?? saved.html)} />
-    </div>
+    </section>
   );
 };
 

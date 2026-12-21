@@ -17,28 +17,26 @@ export const ConnectionSettings = () => {
   const others = services.filter((service) => !connections[service]);
   return (
     <SettingsLayout title={t("Connections")} player={usePlayer()}>
-      <div className="ui segment">
-        {linked.length > 0 && (
-          <div className="connections-section">
-            <h2>{t("Linked accounts")}</h2>
-            <div className="connections-card-grid">
-              {linked.map(({ service, account }) => (
-                <LinkedAccount key={service} service={service} account={account} />
-              ))}
-            </div>
+      {linked.length > 0 && (
+        <section className="info-card connections-section">
+          <h2>{t("Linked accounts")}</h2>
+          <div className="connections-card-grid">
+            {linked.map(({ service, account }) => (
+              <LinkedAccount key={service} service={service} account={account} />
+            ))}
           </div>
-        )}
-        {others.length > 0 && (
-          <div className="connections-section">
-            <h2>{t("Add a connection")}</h2>
-            <div className="connections-add-list">
-              {others.map((service) => (
-                <NewConnection key={service} service={service} />
-              ))}
-            </div>
+        </section>
+      )}
+      {others.length > 0 && (
+        <section className="info-card connections-section">
+          <h2>{t("Add a connection")}</h2>
+          <div className="connections-add-list">
+            {others.map((service) => (
+              <NewConnection key={service} service={service} />
+            ))}
           </div>
-        )}
-      </div>
+        </section>
+      )}
     </SettingsLayout>
   );
 };

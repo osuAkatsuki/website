@@ -4,6 +4,7 @@ import { useFailureMessage, useMessages } from "#/components/Messages";
 import { useI18n } from "#/i18n/I18n";
 import { useUnlink } from "#/queries/connections";
 import { useServiceDescription } from "./useServiceDescription";
+import "#/styles/buttons.css";
 
 interface LinkedAccountProps {
   service: Service;
@@ -45,7 +46,7 @@ export const LinkedAccount = ({ service, account }: LinkedAccountProps) => {
           {t("View profile")}
         </a>
         <ActionButton
-          className="ui button"
+          className="btn-secondary btn-small"
           busy={unlink.isPending}
           onClick={() => {
             unlink.mutate(service, {

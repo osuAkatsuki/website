@@ -1,0 +1,86 @@
+/* The menu at the left, and the cards of the chosen settings next to it */
+.homepage-main.settings-main {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.info-card.settings-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.75rem;
+}
+
+.settings-menu > .settings-link {
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--home-text-secondary);
+}
+
+.settings-menu > a.settings-link:hover {
+  color: var(--home-text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* The chosen one, as a chosen tab */
+.settings-menu > .settings-link.active {
+  color: var(--home-text);
+  background: rgba(165, 23, 247, 0.15);
+  border-color: rgba(165, 23, 247, 0.2);
+}
+
+.settings-menu > .settings-locked {
+  cursor: default;
+  color: var(--home-text-muted);
+}
+
+.settings-content,
+.settings-content > .ui.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+/* Below each other in a card, such as fields and their heading */
+.settings-content .info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.settings-content .info-card > h2 {
+  margin: 0;
+}
+
+/* The card puts them apart already. */
+.settings-content .info-card > .field {
+  margin: 0;
+}
+
+/* What players should know before they change something */
+.info-card p.settings-warning {
+  color: #ffaa00;
+}
+
+/* On phones, the menu is a row above them, which scrolls sideways. */
+@media (max-width: 768px) {
+  .homepage-main.settings-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .info-card.settings-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0.5rem;
+  }
+
+  .settings-menu > .settings-link {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}

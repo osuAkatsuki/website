@@ -11,6 +11,8 @@ import { may } from "#/domain/privileges";
 import { useI18n } from "#/i18n/I18n";
 import { useChangeClan } from "#/queries/clans";
 import { usePlayer } from "#/queries/session";
+import "#/styles/buttons.css";
+import "./ClanForm.css";
 
 /** What others see of a clan, and who can join it. */
 export const ClanForm = ({ clan }: { clan: OwnClan }) => {
@@ -22,7 +24,7 @@ export const ClanForm = ({ clan }: { clan: OwnClan }) => {
   const showFailure = useFailureMessage<ChangeClanRefusal>(useClanRefusals());
 
   return (
-    <div className="ui segment">
+    <>
       <Form
         id={formId}
         fields={["name", "tag", "description", "status", "background"]}
@@ -77,12 +79,11 @@ export const ClanForm = ({ clan }: { clan: OwnClan }) => {
           />
         )}
       </Form>
-      <br />
-      <div className="centered">
-        <ActionButton type="submit" form={formId} className="ui primary button" busy={isPending}>
+      <div className="clan-form-save">
+        <ActionButton type="submit" form={formId} className="btn-primary btn-small" busy={isPending}>
           {t("Save")}
         </ActionButton>
       </div>
-    </div>
+    </>
   );
 };
