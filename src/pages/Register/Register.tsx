@@ -11,6 +11,8 @@ import { shortestPassword, usernamePattern } from "#/domain/accounts";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useRegister, useRegistration } from "#/queries/registration";
 import { useWebsite } from "#/queries/website";
+import "#/styles/hero.css";
+import "#/styles/cards.css";
 
 interface RegisterProps {
   /** Whether the visitor seems to have an account, and wants to make another one. */
@@ -21,8 +23,13 @@ export const Register = ({ again }: RegisterProps) => {
   const { t } = useI18n();
   const { open } = useRegistration();
   return (
-    <Content heading={{ title: t("Register"), picture: "register" }}>
-      <div className="ui tiny container">
+    <Content>
+      <div className="hero-section">
+        <div className="hero-content">
+          <h1 className="page-title">{t("Register")}</h1>
+        </div>
+      </div>
+      <div className="homepage-main narrow-main">
         {!open && (
           <MessageBar type="error">
             {t("Sorry, it's not possible to register at the moment. Please try again later.")}
@@ -61,7 +68,7 @@ const RegistrationForm = () => {
   });
 
   return (
-    <div>
+    <>
       {isDifferent && (
         <div role="status">
           <MessageBar type="warning">{t("The passwords don't match!")}</MessageBar>
@@ -131,6 +138,6 @@ const RegistrationForm = () => {
         />
         <CaptchaField siteKey={captchaKey} attempt={register.submittedAt} />
       </FormCard>
-    </div>
+    </>
   );
 };

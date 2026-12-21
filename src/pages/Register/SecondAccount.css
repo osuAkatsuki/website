@@ -1,0 +1,9 @@
+.info-card.second-account {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.btn-primary.second-account-back {
+  margin-top: 1.25rem;
+}

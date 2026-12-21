@@ -3,18 +3,25 @@ import type { CreateClanRefusal } from "#/api/clans";
 import { Content } from "#/components/Content";
 import { Field } from "#/components/Field";
 import { FormCard } from "#/components/FormCard";
-import { useFailureMessage, useMessages } from "#/components/Messages";
+import { MessageBar, useFailureMessage, useMessages } from "#/components/Messages";
 import { useClanRefusals } from "#/components/useClanRefusals";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useCreateClan } from "#/queries/clans";
 import { usePlayer } from "#/queries/session";
 import { useWebsite } from "#/queries/website";
+import "#/styles/hero.css";
+import "#/styles/cards.css";
 
 export const CreateClan = () => {
   const { t } = useI18n();
   return (
-    <Content heading={{ title: t("Create Clan"), picture: "register" }}>
-      <div className="ui container">
+    <Content>
+      <div className="hero-section">
+        <div className="hero-content">
+          <h1 className="page-title">{t("Create Clan")}</h1>
+        </div>
+      </div>
+      <div className="homepage-main narrow-main">
         <NewClan />
       </div>
     </Content>
@@ -36,9 +43,9 @@ const NewClan = () => {
     already_in_a_clan: inAClan,
   });
 
-  if (!open) return <div className="ui error message">{closed}</div>;
+  if (!open) return <MessageBar type="error">{closed}</MessageBar>;
   // Whoever has just created one is on the way to it.
-  if (player.clan_id !== 0 && create.isIdle) return <div className="ui segment">{inAClan}</div>;
+  if (player.clan_id !== 0 && create.isIdle) return <p className="info-card">{inAClan}</p>;
 
   return (
     <FormCard

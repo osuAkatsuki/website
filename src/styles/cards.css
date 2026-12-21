@@ -54,7 +54,7 @@
 }
 
 /* Links in a text are underlined, so that they don't differ only by their colour. */
-:is(.hero-content, .homepage-main) :is(p, li) a {
+:is(.hero-content, .homepage-main) :is(p, li, label) a {
   text-decoration: underline;
 }
 

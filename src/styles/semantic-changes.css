@@ -98,30 +98,15 @@ i.icon {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
-/* Menus and headings */
+/* Menus */
 
 .menu:not(.secondary) > .item.active {
   font-weight: 700;
 }
 
-h2.ui.heading.big {
-  font-size: 2rem;
-}
-
-/* With something right below it that belongs to it */
-.ui.heading:has(+ :is(p, .grid)) {
-  margin-bottom: 0.1rem;
-}
-
 /* Lists and links in texts */
 
-/* Links below each other need some space, so that fingers don't hit the wrong one. */
-.ui.list > li {
-  line-height: 1.5 !important;
-}
-
 .ui.segment p a:not(.button),
-.ui.message a:not(.button),
-.ui.list > li a {
+.ui.message a:not(.button) {
   text-decoration: underline;
 }

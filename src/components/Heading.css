@@ -9,10 +9,6 @@
   box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.21);
 }
 
-.huge.heading.right > .ui.container {
-  text-align: right;
-}
-
 /* Long titles make it higher. The page starts on top of its last 65 pixels. */
 .huge.heading > .ui.container {
   padding-block: 66px;

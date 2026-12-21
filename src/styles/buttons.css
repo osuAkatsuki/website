@@ -56,3 +56,10 @@
 :is(.btn-primary, .btn-secondary).btn-small:hover {
   transform: none;
 }
+
+/* As those that are busy, which have the class `disabled` */
+:is(.btn-primary, .btn-secondary):disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+  transform: none;
+}

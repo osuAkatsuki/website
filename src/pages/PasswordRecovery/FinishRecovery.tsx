@@ -7,6 +7,8 @@ import { useFailureMessage, useMessages } from "#/components/Messages";
 import { useAccountRefusals } from "#/components/useAccountRefusals";
 import { useI18n } from "#/i18n/I18n";
 import { useFinishRecovery, useRecovery } from "#/queries/passwordRecovery";
+import "#/styles/hero.css";
+import "#/styles/cards.css";
 
 interface FinishRecoveryProps {
   /** It's in the link in the email. */
@@ -19,8 +21,12 @@ export const FinishRecovery = ({ recoveryKey }: FinishRecoveryProps) => {
   const { username } = useRecovery(recoveryKey);
   return (
     <Content>
-      <h1 className="sr-only">{t("Reset password")}</h1>
-      <div className="ui tiny container">
+      <div className="hero-section">
+        <div className="hero-content">
+          <h1 className="page-title">{t("Reset password")}</h1>
+        </div>
+      </div>
+      <div className="homepage-main narrow-main">
         <NewPasswordForm recoveryKey={recoveryKey} username={username} />
       </div>
     </Content>

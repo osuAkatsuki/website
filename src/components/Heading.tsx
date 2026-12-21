@@ -9,14 +9,12 @@ const files = import.meta.glob<string>("./headings/*.avif", {
   query: "?url",
 });
 
-type HeadingPicture =
-  "login" | "matches" | "not-found" | "register" | "second-account" | "settings" | "welcome";
+type HeadingPicture = "matches" | "not-found" | "settings";
 
 export interface HeadingProps {
   title: string;
   /** One of our photos. */
   picture: HeadingPicture;
-  right?: boolean;
 }
 
 /** The title of a page, on top of a picture. */
@@ -26,7 +24,7 @@ const photo = (name: string) => {
   return file;
 };
 
-export const Heading = ({ title, picture, right = false }: HeadingProps) => {
+export const Heading = ({ title, picture }: HeadingProps) => {
   const wide = photo(picture);
   const small = photo(`${picture}-small`);
   // It's the biggest thing on the page, and browsers would only find it after the styles. The sizes make them choose the
@@ -39,7 +37,7 @@ export const Heading = ({ title, picture, right = false }: HeadingProps) => {
   });
   return (
     <div
-      className={`huge heading${right ? " right" : ""}`}
+      className="huge heading"
       style={{ "--picture": `url("${wide}")`, "--small-picture": `url("${small}")` } as CSSProperties}
     >
       <div className="ui container">
