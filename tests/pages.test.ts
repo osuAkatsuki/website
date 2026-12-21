@@ -86,6 +86,15 @@ test("keeps idle connections open for longer than Node does by default", async (
   agent.destroy();
 }, 10_000);
 
+test("keeps idle connections to the services open for longer than Node does by default", async () => {
+  await open(`/u/${mika}`);
+  const opened = website.apiConnections();
+  // Node closes idle connections that it opened after 4 seconds.
+  await new Promise((resolve) => setTimeout(resolve, 6000));
+  await open(`/u/${mika}`);
+  expect(website.apiConnections()).toBe(opened);
+}, 15_000);
+
 describe.each(pages)("$address", (page) => {
   const { address, guests, players, parts = {}, missing } = page;
   const texts = players ?? guests ?? [];

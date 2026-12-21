@@ -22,17 +22,27 @@ export const listen = async (answer: (request: Request) => Promise<Response | nu
           message.socket.destroy();
           return;
         }
-        response.writeHead(answered.status, { "content-type": "application/json" });
+        // Setting the Connection header keeps Node from sending a Keep-Alive timeout hint, which the services don't
+        // send either. Clients that get no hint use their own idle timeout.
+        response.writeHead(answered.status, { "content-type": "application/json", connection: "keep-alive" });
         response.end(await answered.text());
       })
       .catch((error: unknown) => {
         response.writeHead(500).end(String(error));
       });
   });
+  // Like the services, it keeps idle connections for longer than the website does.
+  server.keepAliveTimeout = 2 * 60 * 60 * 1000;
+  let connections = 0;
+  server.on("connection", () => {
+    connections += 1;
+  });
   server.listen(port, "127.0.0.1");
   await once(server, "listening");
   return {
     origin: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+    /** How many connections have been opened to it. */
+    connections: () => connections,
     stop: () => {
       server.close();
       server.closeAllConnections();
