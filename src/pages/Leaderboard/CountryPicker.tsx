@@ -1,18 +1,25 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { ChoiceLink } from "#/components/ChoiceLink";
 import { Dialog } from "#/components/Dialog";
 import { Flag } from "#/components/Flag";
-import { Loading, LoadingRows } from "#/components/Loading";
+import { Loading } from "#/components/Loading";
 import { countryName, isKnownCountry } from "#/domain/countries";
 import { useI18n } from "#/i18n/I18n";
-import { useCountries } from "#/queries/leaderboard";
+import { countriesQuery, useCountries } from "#/queries/leaderboard";
+import { startLoading } from "#/queries/load";
 import { addressOf, type PlayerRanking } from "./ranking";
 
 /** Says whose leaderboard it is, everybody's or a country's, and opens the list of countries to choose another. */
 export const CountryPicker = ({ ranking }: { ranking: PlayerRanking }) => {
   const { t, language } = useI18n();
+  const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const { country } = ranking.choice;
+  // Before the click, so that the list is usually there when it opens.
+  const prepare = () => {
+    startLoading(queryClient, countriesQuery);
+  };
   const close = () => {
     setOpen(false);
   };
@@ -22,6 +29,8 @@ export const CountryPicker = ({ ranking }: { ranking: PlayerRanking }) => {
         type="button"
         className="country-picker"
         aria-haspopup="dialog"
+        onPointerEnter={prepare}
+        onFocus={prepare}
         onClick={() => {
           setOpen(true);
         }}
@@ -33,12 +42,33 @@ export const CountryPicker = ({ ranking }: { ranking: PlayerRanking }) => {
       </button>
       {open && (
         <Dialog label={t("All countries")} className="country-dialog" onClose={close}>
-          <Loading placeholder={<LoadingRows rows={12} />}>
+          <Loading placeholder={<CountriesLoading />}>
             <Countries ranking={ranking} onChoose={close} />
           </Loading>
         </Dialog>
       )}
     </>
+  );
+};
+
+/** About as many as there are, so that the dialog keeps its size. */
+const countriesWhileLoading = 120;
+
+/** Grey flags and names where the countries will be. */
+const CountriesLoading = () => {
+  const { t } = useI18n();
+  return (
+    <div>
+      <span className="sr-only">{t("Loading...")}</span>
+      <ul className="country-list" aria-hidden="true">
+        {Array.from({ length: countriesWhileLoading }, (_, index) => (
+          <li key={index} className="country-choice">
+            <span className="country-flag country-loading" />
+            <span className="country-loading country-name-loading" />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 };
 

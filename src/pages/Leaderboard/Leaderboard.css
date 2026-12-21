@@ -71,6 +71,33 @@
   color: var(--home-text);
 }
 
+.country-loading {
+  display: block;
+  background: rgb(255 255 255 / 6%);
+  border-radius: 4px;
+  /* The shimmer of Loading.css. */
+  animation: loading-row 1.2s ease-in-out infinite alternate;
+}
+
+.country-name-loading {
+  width: 55%;
+  height: 12px;
+}
+
+.country-list > :nth-child(3n + 1) .country-name-loading {
+  width: 70%;
+}
+
+.country-list > :nth-child(4n + 2) .country-name-loading {
+  width: 40%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .country-loading {
+    animation: none;
+  }
+}
+
 .country-choice.active {
   background: rgba(165, 23, 247, 0.2);
   color: var(--home-text);

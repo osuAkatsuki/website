@@ -485,10 +485,16 @@ describe("links to our pages in documents and userpages", () => {
 
 describe.each(["computer", "phone"] as const)("the leaderboard of a country, on a %s", (screen) => {
   test("is chosen in the list of countries", async () => {
-    const { tab, errors, close } = await openTab(screen);
+    const { tab, errors, asked, close } = await openTab(screen);
     await tab.goto("/leaderboard");
     await settle(tab);
-    await tab.getByRole("button", { name: "All countries" }).click();
+    const button = tab.getByRole("button", { name: "All countries" });
+    // The list starts loading before the click.
+    await button.hover();
+    await expect
+      .poll(() => asked.some((path) => path.startsWith("/api/v1/leaderboard/countries")))
+      .toBe(true);
+    await button.click();
     const countries = tab.getByRole("dialog", { name: "All countries" });
     await countries.getByRole("link", { name: "Brazil", exact: true }).click();
     await tab.waitForURL(/[?&]country=br(&|$)/);
