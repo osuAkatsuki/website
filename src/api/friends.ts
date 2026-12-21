@@ -8,7 +8,8 @@ export interface ListedPlayer extends z.infer<typeof player> {
   friendship: Friendship;
 }
 
-export const friendsPerPage = 18;
+/** Player cards are in rows of one to four (`src/styles/player-cards.css`), which a full page fills. */
+export const friendsPerPage = 24;
 
 const listOptions = (page: number) => ({ p: page, l: friendsPerPage, sort: "username,asc" });
 
