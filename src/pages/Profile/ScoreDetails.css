@@ -1,3 +1,21 @@
-.popup-dialog .definition.table {
-  margin-top: 0;
+.page-heading.score-details-beatmap {
+  /* Room for the button that closes it */
+  padding-right: 2rem;
+}
+
+.facts.score-details-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.score-details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .facts.score-details-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

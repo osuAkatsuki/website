@@ -1,201 +1,164 @@
-.profile-info-container {
+/* The player's background, which is darker towards the bottom, so that what's on it can be read */
+.profile-hero {
+  position: relative;
   display: flex;
-  flex: none;
   flex-direction: column;
-  width: 100%;
+  justify-content: flex-end;
+  min-height: 320px;
+  overflow: hidden;
+  background: var(--user-bg, linear-gradient(135deg, #2a2050, #4a2a6a 55%, #1d2b55));
+  border: 1px solid var(--home-border);
+  border-radius: 20px;
+  box-shadow: var(--home-shadow);
 }
 
-/* The background: a picture or a colour */
-.profile-heading-image,
-.profile-heading-solid {
-  position: relative;
-  height: 250px;
-  border-radius: 5px 5px 0 0;
+.profile-hero.profile-hero-picture {
+  background: var(--user-bg) 50% / cover;
 }
 
-.profile-heading-image {
-  background:
-    linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)),
-    var(--user-bg) 50% / cover;
-}
-
-.profile-heading-solid {
-  background-color: var(--user-bg, rgb(5, 5, 5));
-}
-
-.profile-heading-customisation {
+.profile-hero::before {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  backdrop-filter: blur(1px);
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    rgb(16 13 26 / 10%) 0%,
+    rgb(16 13 26 / 55%) 55%,
+    rgb(16 13 26 / 95%) 100%
+  );
 }
 
-.profile-info {
+.profile-hero-content {
   position: relative;
-  padding: 12px;
-  margin-top: 30px;
-  font-size: 14px;
-}
-
-.profile-info .row {
   display: flex;
-  align-items: flex-start !important;
-}
-
-.avatar-column {
-  width: auto !important;
-  padding-right: 0 !important;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 28px;
 }
 
 .profile-avatar {
-  width: 110px;
-  height: 110px;
-  margin-top: 5px;
+  flex-shrink: 0;
+  width: 132px;
+  height: 132px;
   object-fit: cover;
-  border-radius: 15px;
-  box-shadow: 0 2px 10px #000;
+  border: 3px solid rgb(255 255 255 / 12%);
+  border-radius: 28px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
 }
 
-.profile-details {
-  flex: 1;
-  width: auto !important;
-}
-
-.profile-user-info,
-.profile-smaller-section,
-.profile-country {
+.profile-identity {
   display: flex;
-  gap: 8px;
+  flex: 999 1 320px;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.profile-name-row {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 10px;
 }
 
-.profile-username {
-  margin-bottom: 0;
-  font-size: 28pt;
+.profile-name {
+  margin: 0;
+  font-size: 40px;
   font-weight: 700;
-  color: var(--color-text-primary);
-  text-shadow: 0 2px 10px #000;
-  white-space: nowrap;
+  line-height: 1.1;
+  color: var(--home-text);
+  text-shadow: 0 2px 10px rgb(0 0 0 / 60%);
+  overflow-wrap: anywhere;
 }
 
-.profile-username > a {
-  display: inline-block;
+.profile-label.profile-clan {
+  color: var(--home-text);
 }
 
-.pflag {
-  width: 28px;
-  aspect-ratio: 1;
+.profile-label.profile-clan:hover {
+  background: rgb(38 34 56 / 90%);
 }
 
-.profile-country-name {
-  overflow: hidden;
+.profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
   font-size: 14px;
-  font-weight: 400;
-  color: var(--color-text-primary);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  color: var(--home-text-secondary);
+}
+
+.profile-meta b {
+  font-weight: 500;
+  color: var(--home-text);
+}
+
+.profile-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--home-text);
+}
+
+.profile-flag {
+  width: 22px;
+  height: 22px;
 }
 
 .online-status {
-  display: flex;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.psmaller-text {
-  font-size: 14px;
+.online-status::before {
+  width: 8px;
+  height: 8px;
+  content: "";
+  background: var(--home-text-muted);
+  border-radius: 50%;
 }
 
-.ranks-column {
-  flex-shrink: 0;
-  width: auto !important;
+.online-status.online::before {
+  background: var(--color-green);
 }
 
-@media only screen and (min-width: 767px) {
-  .profile-info {
-    padding: 20px;
-    font-size: 16px;
+/* On phones, everything is below each other, in the middle, and long names get smaller to fit. */
+@media (max-width: 640px) {
+  .profile-hero {
+    min-height: 0;
   }
 
-  .profile-avatar {
-    width: 140px;
-    height: 140px;
-  }
-
-  .profile-country-name {
-    font-size: 16px;
-  }
-
-  .psmaller-text {
-    font-size: 15px;
-  }
-}
-
-/* Long names would be wider than a phone. */
-@media (max-width: 990px) {
-  .profile-details {
-    container-type: inline-size;
-  }
-
-  .profile-username {
-    font-size: min(28pt, calc((100cqi - 20px) / var(--name-width)));
-  }
-}
-
-/* Everything is below each other, and in the middle. */
-@media (max-width: 767px) {
-  .profile-heading-image,
-  .profile-heading-solid {
-    height: auto;
-    min-height: 250px;
-    padding-bottom: 20px;
-  }
-
-  .profile-info .row {
-    flex-direction: column !important;
-    align-items: center !important;
-  }
-
-  .avatar-column {
-    display: flex !important;
-    justify-content: center;
-    width: 100% !important;
-    padding: 0 !important;
-    margin-bottom: 12px;
-  }
-
-  .profile-details {
-    width: 100% !important;
-    padding: 0 !important;
+  .profile-hero-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 72px 16px 20px;
     text-align: center;
   }
 
-  .profile-user-info {
-    flex-direction: column;
+  .profile-avatar {
+    width: 104px;
+    height: 104px;
+    border-radius: 24px;
   }
 
-  .profile-smaller-section {
-    justify-content: center;
-    margin-top: 4px;
-  }
-
-  .bottom-column {
-    display: flex;
-    flex-direction: column;
+  .profile-identity {
+    flex: none;
     align-items: center;
-    margin-top: 4px;
+    width: 100%;
+    container-type: inline-size;
   }
 
-  .profile-dates,
-  .profile-actions {
-    margin-top: 4px;
+  .profile-name-row,
+  .profile-meta {
+    justify-content: center;
   }
 
-  .ranks-column {
-    display: none !important;
-  }
-}
-
-@media screen and (max-width: 499px) {
-  .profile-info {
-    margin-top: 20px;
+  .profile-name {
+    font-size: min(32px, calc(100cqi / var(--name-width)));
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
 }

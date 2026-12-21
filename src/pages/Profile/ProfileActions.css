@@ -1,9 +1,24 @@
-.action-button {
-  font-size: 0.6em !important;
+/* At the bottom right of the header, and below everything else in it on phones */
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
 }
 
-@media only screen and (min-width: 767px) {
-  .action-button {
-    font-size: 10px !important;
+.profile-followers {
+  margin: 0;
+  font-size: 13px;
+  color: var(--home-text-secondary);
+}
+
+.profile-followers > b {
+  color: var(--home-text);
+}
+
+@media (max-width: 640px) {
+  .profile-actions {
+    justify-content: center;
   }
 }

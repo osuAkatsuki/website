@@ -1,0 +1,154 @@
+/* The scores of a player, in the rows of the leaderboards. The beatmap's name gets what the numbers don't need. */
+.ranking-table.profile-score-table {
+  margin-top: -6px;
+}
+
+.ranking-table.profile-score-table > tbody > tr > * {
+  height: 60px;
+}
+
+.ranking-table.profile-score-table .ranking-rank {
+  width: 64px;
+}
+
+.ranking-table.profile-score-table .ranking-wide {
+  width: 10%;
+}
+
+.ranking-table.profile-score-table .ranking-sorted {
+  width: 12%;
+}
+
+.profile-score {
+  cursor: pointer;
+}
+
+.profile-score-cover {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.profile-score-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+}
+
+.profile-score-grade {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 20px;
+  font-weight: 800;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 70%);
+  transform: translate(-50%, -50%);
+}
+
+.profile-score-beatmap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+/* Names that are too long have two lines. */
+.profile-score-beatmap > .ranking-link {
+  display: -webkit-box;
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.profile-score-difficulty {
+  color: var(--home-text-muted);
+}
+
+.profile-score-beatmap > .mods {
+  top: 0;
+}
+
+.profile-score-fc {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-green);
+  background: rgb(74 222 128 / 12%);
+  border-radius: 6px;
+}
+
+.profile-score-misses.missed {
+  color: #fca5a5;
+}
+
+/* The cross only says what the number is where there's no heading above it. */
+.profile-score-misses > .fa-xmark {
+  display: none;
+  margin-right: 3px;
+}
+
+.profile-score-detail > * + *::before {
+  content: " · ";
+  color: var(--home-text-muted);
+}
+
+.profile-score-detail > .profile-score-misses > .fa-xmark {
+  display: inline;
+}
+
+.profile-score-detail .profile-score-fc {
+  padding: 0 6px;
+}
+
+.ranking-table .profile-score-more {
+  width: 44px;
+  padding: 0 8px 0 0;
+}
+
+.profile-score-more > button {
+  width: 32px;
+  height: 32px;
+  color: var(--home-text-muted);
+  border-radius: 8px;
+}
+
+.profile-score-more > button:hover {
+  color: var(--home-text);
+  background: rgb(255 255 255 / 8%);
+}
+
+.ranking-table > tbody .profile-score-more {
+  background: var(--home-row-dark);
+}
+
+/* Phones only have the beatmap and the pp. A tap on a score opens everything about it. */
+@media (max-width: 640px) {
+  .profile-score-cover {
+    width: 52px;
+    height: 38px;
+  }
+
+  .ranking-table.profile-score-table :is(.ranking-rank, .profile-score-more) {
+    display: none;
+  }
+
+  .ranking-table.profile-score-table > tbody > tr > .ranking-name {
+    border-radius: 10px 0 0 10px;
+  }
+
+  .ranking-table.profile-score-table > tbody > tr > .ranking-sorted {
+    border-radius: 0 10px 10px 0;
+  }
+
+  .ranking-table.profile-score-table .ranking-sorted {
+    width: 76px;
+  }
+}

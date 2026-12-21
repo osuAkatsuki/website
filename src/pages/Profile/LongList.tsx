@@ -1,42 +1,42 @@
 import type { ReactNode } from "react";
 import { ActionButton } from "#/components/ActionButton";
 import { EmptyState } from "#/components/EmptyState";
-import { useI18n } from "#/i18n/I18n";
 import { useFailureMessage } from "#/components/Messages";
+import { useI18n } from "#/i18n/I18n";
+import "#/styles/buttons.css";
 import "./LongList.css";
 
 interface LongListProps {
+  isEmpty: boolean;
   hasMore: boolean;
   isLoadingMore: boolean;
   loadMore: () => Promise<unknown>;
-  children: readonly ReactNode[];
+  /** The list. */
+  children: ReactNode;
 }
 
 /** Scores or beatmaps, with a button that loads more. */
-export const LongList = ({ hasMore, isLoadingMore, loadMore, children }: LongListProps) => {
+export const LongList = ({ isEmpty, hasMore, isLoadingMore, loadMore, children }: LongListProps) => {
   const { t } = useI18n();
   const showFailure = useFailureMessage({});
+  if (isEmpty)
+    return <EmptyState title={t("No scores yet")} description={t("Play some maps to see scores here")} />;
   return (
-    <div className="score-data">
-      {children.length === 0 ? (
-        <EmptyState title={t("No scores yet")} description={t("Play some maps to see scores here")} />
-      ) : (
-        <>
-          <div className="scores">{children}</div>
-          <div className="extra-block">
-            <ActionButton
-              className={`show-button${hasMore ? "" : " disabled"}`}
-              disabled={!hasMore}
-              busy={isLoadingMore}
-              onClick={() => {
-                loadMore().catch(showFailure);
-              }}
-            >
-              {t("Load more")}
-            </ActionButton>
-          </div>
-        </>
+    <>
+      {children}
+      {hasMore && (
+        <div className="long-list-more">
+          <ActionButton
+            className="btn-secondary btn-small"
+            busy={isLoadingMore}
+            onClick={() => {
+              loadMore().catch(showFailure);
+            }}
+          >
+            {t("Load more")}
+          </ActionButton>
+        </div>
       )}
-    </div>
+    </>
   );
 };

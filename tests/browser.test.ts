@@ -213,7 +213,8 @@ const choices: { address: string; choice: string; menu?: string; within?: string
   { address: "/c/1", choice: "Taiko" },
   { address: "/b/7000002", choice: "Relax" },
   { address: "/b/7000002", choice: "osu! Hard 3.97", menu: ".difficulty-menu > button" },
-  { address: `/u/${ren}`, choice: "Relax" },
+  // Ren pinned scores in vanilla only.
+  { address: `/u/${ren}`, choice: "Relax", resizes: true },
   { address: `/u/${ren}`, choice: "PP" },
 ];
 
@@ -288,7 +289,7 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     await tab.goto(`/u/${mika}`);
     const row = tab.locator(".peak-rank");
     await row.getByText("N/A").waitFor();
-    expect(await tab.locator(".profile-rank").first().innerText()).toBe("# 7");
+    expect(await tab.locator(".profile-rank").innerText()).toBe("#7");
     await close();
   });
 

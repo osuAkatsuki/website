@@ -45,6 +45,18 @@ export const shortTimeAgo = (date: Date, now: Date, language: LanguageCode): str
 export const formatDays = (days: number, language: LanguageCode): string =>
   new Intl.NumberFormat(language, { style: "unit", unit: "day", unitDisplay: "narrow" }).format(days);
 
+/** Returns an amount of days such as "30 days". */
+export const formatDaysInFull = (days: number, language: LanguageCode): string =>
+  new Intl.NumberFormat(language, { style: "unit", unit: "day", unitDisplay: "long" }).format(days);
+
+/** Returns a day in UTC without its year, such as "1 Oct". English ones start with the day too. */
+export const formatDayOfMonth = (date: Date, language: LanguageCode): string =>
+  new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(date);
+
 /** Returns a day such as "30 days ago". */
 export const daysAgo = (days: number, language: LanguageCode): string =>
   new Intl.RelativeTimeFormat(language).format(-days, "day");
@@ -74,3 +86,8 @@ export const formatDayAndClock = (date: Date, language: LanguageCode, timeZone: 
   });
   return `${day.format(date)} ${formatClock(date, timeZone)}`;
 };
+
+/** Returns the milliseconds since 1970 of a time in UTC that has no zone, such as "2026-12-21T18:03:54.185131". */
+export const utcTime = (text: string): number =>
+  // Browsers only have to read up to milliseconds.
+  Date.parse(`${text.replace(/(\.\d{3})\d+$/, "$1")}Z`);

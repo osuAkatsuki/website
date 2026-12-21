@@ -45,32 +45,11 @@ a.camouflaged:hover {
   opacity: 0.3 !important;
 }
 
-.centered {
-  text-align: center;
-}
-
 .right.aligned {
   text-align: right;
 }
 
-.margin {
-  margin-top: 22px;
-}
-
-.little.margin.top {
-  margin-top: 8px;
-}
-
-.no.bottom.margin {
-  margin-bottom: 0;
-}
-
 .m-less {
-  margin: 0 !important;
-}
-
-.nopad {
-  padding: 0 !important;
   margin: 0 !important;
 }
 

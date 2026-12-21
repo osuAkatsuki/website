@@ -5,9 +5,12 @@ import {
   formatClock,
   formatDay,
   formatDayAndClock,
+  formatDayOfMonth,
   formatDays,
+  formatDaysInFull,
   shortTimeAgo,
   timeAgo,
+  utcTime,
 } from "./time";
 
 const now = new Date("2026-12-20T12:00:00Z");
@@ -58,4 +61,17 @@ test.each([
   ["ja", "2017年10月3日"],
 ] as const)("days are short in %s, but have the name of their month", (language, expected) => {
   expect(formatDay(new Date("2017-10-03T12:00:00Z"), language, "UTC")).toBe(expected);
+});
+
+test.each([
+  ["2026-12-21T00:00:04", "2026-12-21T00:00:04.000Z"],
+  ["2026-12-21T18:03:54.185131", "2026-12-21T18:03:54.185Z"],
+])("%s is a time in UTC", (text, time) => {
+  expect(new Date(utcTime(text)).toISOString()).toBe(time);
+});
+
+test("amounts of days and days of a month", () => {
+  expect(formatDaysInFull(30, "en")).toBe("30 days");
+  expect(formatDayOfMonth(new Date("2026-10-01T00:00:00Z"), "en")).toBe("1 Oct");
+  expect(formatDayOfMonth(new Date("2026-10-01T00:00:00Z"), "de")).toBe("1. Okt.");
 });

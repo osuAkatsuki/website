@@ -3,54 +3,90 @@ import type { HistoryKind } from "#/api/playerHistory";
 import type { PlaysChoice } from "#/api/playerScores";
 import { ChosenPart } from "#/components/ChosenPart";
 import { EmptyState } from "#/components/EmptyState";
+import { dayLength } from "#/domain/chart";
+import { formatDays, formatDaysInFull } from "#/domain/time";
 import { useI18n } from "#/i18n/I18n";
 import { useHistory } from "#/queries/playerHistory";
 import { HistoryChart } from "./HistoryChart";
+import "#/styles/tabs.css";
 import "./PlayerHistory.css";
 
-/** How a player's rank or pp changed in the last 90 days. */
-export const PlayerHistory = ({ choice }: { choice: PlaysChoice }) => {
-  const { t } = useI18n();
-  const [kind, setKind] = useState<HistoryKind>("rank");
+/** profile-history-service has no more than that. */
+const dayChoices = [30, 90] as const;
 
-  const choices = [
-    { choice: "rank", name: t("Rank") },
-    { choice: "pp", name: t("PP") },
+type Days = (typeof dayChoices)[number];
+
+/** How a player's rank or pp changed in the last weeks or months. */
+export const PlayerHistory = ({ choice }: { choice: PlaysChoice }) => {
+  const { t, language } = useI18n();
+  const [kind, setKind] = useState<HistoryKind>("rank");
+  const [days, setDays] = useState<Days>(90);
+  const kinds = [
+    { kind: "rank", name: t("Rank") },
+    { kind: "pp", name: t("PP") },
   ] as const;
 
   return (
-    <div className="ui segment">
-      <div className="ui small buttons">
-        {choices.map(({ choice, name }) => (
-          <button
-            key={choice}
-            type="button"
-            className={`ui button${choice === kind ? " active" : ""}`}
-            aria-pressed={choice === kind}
-            onClick={() => {
-              setKind(choice);
-            }}
-          >
-            {name}
-          </button>
-        ))}
+    <section className="info-card profile-history">
+      <div className="profile-card-heading">
+        <h2>{t("History")}</h2>
+        <div className="tabs">
+          {kinds.map((other) => (
+            <button
+              key={other.kind}
+              type="button"
+              className={`tab${other.kind === kind ? " active" : ""}`}
+              aria-pressed={other.kind === kind}
+              onClick={() => {
+                setKind(other.kind);
+              }}
+            >
+              {other.name}
+            </button>
+          ))}
+        </div>
+        <div className="tabs history-days">
+          {dayChoices.map((other) => (
+            <button
+              key={other}
+              type="button"
+              className={`tab${other === days ? " active" : ""}`}
+              aria-pressed={other === days}
+              onClick={() => {
+                setDays(other);
+              }}
+            >
+              <span aria-hidden="true">{formatDays(other, language)}</span>
+              <span className="sr-only">{formatDaysInFull(other, language)}</span>
+            </button>
+          ))}
+        </div>
       </div>
       <ChosenPart choice={{ kind, choice }} placeholder={<div className="history-chart" />}>
-        {(shown) => <Chart {...shown} />}
+        {(shown) => <Chart {...shown} days={days} />}
       </ChosenPart>
-    </div>
+    </section>
   );
 };
 
-const Chart = ({ kind, choice }: { kind: HistoryKind; choice: PlaysChoice }) => {
+interface ChartProps {
+  kind: HistoryKind;
+  choice: PlaysChoice;
+  days: Days;
+}
+
+const Chart = ({ kind, choice, days }: ChartProps) => {
   const history = useHistory(kind, choice);
-  return history ? <HistoryChart history={history} /> : <NoHistory />;
+  const last = history?.points.at(-1);
+  if (!history || !last) return <NoHistory />;
+  const points = history.points.filter(({ time }) => time >= last.time - days * dayLength);
+  return <HistoryChart kind={kind} points={points} days={days} />;
 };
 
 const NoHistory = () => {
   const { t } = useI18n();
   return (
-    <div className="no-history">
+    <div className="history-chart no-history">
       <EmptyState
         title={t("No history available")}
         description={t("Play some maps to start tracking progress")}

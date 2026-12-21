@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { type CSSProperties, Suspense } from "react";
 import { preload } from "react-dom";
-import type { PlaysChoice } from "#/api/playerScores";
 import type { Background, Profile } from "#/api/profile";
 import { Flag } from "#/components/Flag";
 import { TimeAgo } from "#/components/TimeAgo";
@@ -14,75 +13,57 @@ import { RichText, useI18n } from "#/i18n/I18n";
 import { useIsOnline } from "#/queries/profile";
 import { Badges } from "./Badges";
 import { ProfileActions } from "./ProfileActions";
-import { Ranks } from "./Ranks";
 import "./ProfileHeader.css";
 import "./UserTitle.css";
 
-interface ProfileHeaderProps {
-  profile: Profile;
-  choice: PlaysChoice;
-}
-
-/** Who a player is, on top of the background that supporters can choose. */
-export const ProfileHeader = ({ profile, choice }: ProfileHeaderProps) => {
+/** Who a player is, on the background that supporters can choose. It's the same in every mode. */
+export const ProfileHeader = ({ profile }: { profile: Profile }) => {
   const { id, background } = profile;
   const shownBackground = background && may(profile, "haveProfileBackground") ? background : undefined;
   const picture = shownBackground && pictureOf(shownBackground);
   // It's the biggest thing on the page, and browsers would only find it after the styles.
   if (picture) preload(picture, { as: "image", fetchPriority: "high" });
   return (
-    <div className="profile-info-container">
-      <div
-        className={picture ? "profile-heading-image" : "profile-heading-solid"}
-        style={
-          picture
-            ? customProperty("--user-bg", `url("${picture}")`)
-            : shownBackground && colourOf(shownBackground)
-        }
-      >
-        <div className="profile-heading-customisation" />
-        <div className="profile-info">
-          <div className="ui grid">
-            <div className="row">
-              <div className="avatar-column column">
-                <img src={avatarUrl(id)} alt="" className="profile-avatar" width="140" height="140" />
-              </div>
-              <div className="profile-details column">
-                <NameAndTitle profile={profile} />
-                <div className="profile-smaller-section">
-                  <Country code={profile.country} />
-                  {/* Not in a `Loading`, as nobody sees that it's missing. */}
-                  <Suspense fallback={<OnlineStatus online={null} />}>
-                    <LoadedOnlineStatus playerId={id} />
-                  </Suspense>
-                </div>
-                <div className="column bottom-column">
-                  <Badges badges={profile.badges ?? []} customBadge={profile.custom_badge} />
-                  <div className="profile-dates">
-                    <div className="psmaller-text">
-                      <RichText
-                        text="Player since: <b>{{ time }}</b>"
-                        values={{ time: <TimeAgo date={new Date(profile.registered_on)} /> }}
-                      />
-                    </div>
-                    <div className="psmaller-text">
-                      <RichText
-                        text="Last seen: <b>{{ time }}</b>"
-                        values={{ time: <TimeAgo date={new Date(profile.latest_activity)} /> }}
-                      />
-                    </div>
-                  </div>
-                  <ProfileActions playerId={id} />
-                </div>
-              </div>
-              <div className="ranks-column column">
-                <Ranks profile={profile} choice={choice} />
-              </div>
-            </div>
+    <section
+      className={`profile-hero${picture ? " profile-hero-picture" : ""}`}
+      style={
+        picture
+          ? customProperty("--user-bg", `url("${picture}")`)
+          : shownBackground && colourOf(shownBackground)
+      }
+    >
+      <div className="profile-hero-content">
+        <img src={avatarUrl(id)} alt="" className="profile-avatar" width="132" height="132" />
+        <div className="profile-identity">
+          <NameAndTitle profile={profile} />
+          <div className="profile-meta">
+            <Country code={profile.country} />
+            {/* Not in a `Loading`, as nobody sees that it's missing. */}
+            <Suspense fallback={<OnlineStatus online={null} />}>
+              <LoadedOnlineStatus playerId={id} />
+            </Suspense>
+            <span>
+              <RichText
+                text="Player since: <b>{{ time }}</b>"
+                values={{ time: <TimeAgo date={new Date(profile.registered_on)} /> }}
+              />
+            </span>
+            <span>
+              <RichText
+                text="Last seen: <b>{{ time }}</b>"
+                values={{ time: <TimeAgo date={new Date(profile.latest_activity)} /> }}
+              />
+            </span>
           </div>
+          <Badges
+            badges={profile.badges ?? []}
+            customBadge={profile.custom_badge}
+            tournamentBadges={profile.tbadges ?? []}
+          />
         </div>
+        <ProfileActions playerId={id} followers={profile.followers} />
       </div>
-    </div>
+    </section>
   );
 };
 
@@ -94,24 +75,24 @@ const colourOf = ({ type, value }: Background) =>
 
 const customProperty = (name: `--${string}`, value: string | number) => ({ [name]: value }) as CSSProperties;
 
-const NameAndTitle = ({ profile: { username, clan, user_title: title } }: { profile: Profile }) => {
-  const shownName = clan.id ? `${clan.tag} ${username}` : username;
-  return (
-    <div className="profile-user-info">
-      <h1 className="profile-username" style={customProperty("--name-width", nameWidth(shownName))}>
-        {clan.id !== 0 && (
-          <>
-            <Link to="/c/$clan" params={{ clan: String(clan.id) }} title={clan.name}>
-              {clan.tag}
-            </Link>{" "}
-          </>
-        )}
-        {username}
-      </h1>
-      {title.title && <div className={`profile-label label-${title.id}`}>{title.title}</div>}
-    </div>
-  );
-};
+const NameAndTitle = ({ profile: { username, clan, user_title: title } }: { profile: Profile }) => (
+  <div className="profile-name-row">
+    <h1 className="profile-name" style={customProperty("--name-width", nameWidth(username))}>
+      {username}
+    </h1>
+    {clan.id !== 0 && (
+      <Link
+        to="/c/$clan"
+        params={{ clan: String(clan.id) }}
+        title={clan.name}
+        className="profile-label profile-clan"
+      >
+        {clan.tag}
+      </Link>
+    )}
+    {title.title && <span className={`profile-label label-${title.id}`}>{title.title}</span>}
+  </div>
+);
 
 const Country = ({ code }: { code: string }) => {
   const { language } = useI18n();
@@ -119,10 +100,10 @@ const Country = ({ code }: { code: string }) => {
   // We only know it after a player's first login.
   if (!name) return null;
   return (
-    <div className="profile-country">
-      <Flag country={code} className="pflag" decorative />
-      <div className="profile-country-name">{name}</div>
-    </div>
+    <span className="profile-country">
+      <Flag country={code} className="profile-flag" decorative />
+      {name}
+    </span>
   );
 };
 
@@ -134,9 +115,11 @@ const LoadedOnlineStatus = ({ playerId }: { playerId: number }) => (
 const OnlineStatus = ({ online }: { online: boolean | null }) => {
   const { t } = useI18n();
   return (
-    <div className="online-status" style={online === null ? { visibility: "hidden" } : undefined}>
-      <i className={`${online ? "green" : "red"} circle icon`} />
+    <span
+      className={`online-status${online ? " online" : ""}`}
+      style={online === null ? { visibility: "hidden" } : undefined}
+    >
       {online ? t("Online") : t("Offline")}
-    </div>
+    </span>
   );
 };

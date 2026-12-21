@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { leaderboardModes, leaderboardOf, scoresRankedBy } from "./beatmaps";
+import { leaderboardModes, leaderboardOf, scoresRankedBy, splitSongName } from "./beatmaps";
 
 test("beatmaps for osu! have leaderboards in every mode", () => {
   expect(leaderboardOf(0, { mode: 2, variant: 1 })).toEqual({ mode: 2, variant: 1 });
@@ -22,4 +22,12 @@ test("scores are ranked by score in vanilla, and by pp with relax and autopilot"
 test("beatmaps for osu! have leaderboards in all modes, and others only in theirs", () => {
   expect(leaderboardModes(0)).toEqual([0, 1, 2, 3]);
   expect(leaderboardModes(1)).toEqual([1]);
+});
+
+test.each([
+  ["xi - FREEDOM DiVE [FOUR DIMENSIONS]", { song: "xi - FREEDOM DiVE", difficulty: "FOUR DIMENSIONS" }],
+  ["Camellia - [Extra] Song [Insane]", { song: "Camellia - [Extra] Song", difficulty: "Insane" }],
+  ["A song without a difficulty", { song: "A song without a difficulty" }],
+])("%s", (songName, parts) => {
+  expect(splitSongName(songName)).toEqual(parts);
 });

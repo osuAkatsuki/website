@@ -1,10 +1,14 @@
-.first-places-count {
-  font-size: medium;
+/* How many there are, such as of first places */
+.tab-count {
+  margin-left: 6px;
+  padding: 1px 7px;
+  font-size: 11px;
+  color: var(--home-text-secondary);
+  background: rgb(255 255 255 / 8%);
+  border-radius: 999px;
 }
 
-/* As high as scores */
-@media (width <= 767px) {
-  .loading-scores {
-    --row-height: 210px;
-  }
+/* As high as rows of scores */
+.loading-scores {
+  --row-height: 58px;
 }

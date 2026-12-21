@@ -4,59 +4,152 @@ export interface Range {
   max: number;
 }
 
+/** A place on a chart, in percent from the left and from the top. */
 export interface Point {
   x: number;
   y: number;
 }
 
-/** Returns a range with some room around the values: a fifth of their range, but at least 5. */
-export const rangeAround = (values: readonly number[], lowest: number): Range => {
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const room = Math.max(5, Math.ceil((max - min) / 5));
-  return { min: Math.max(lowest, min - room), max: max + room };
-};
-
-/** Returns evenly spaced values from the minimum to the maximum. */
-export const ticksOf = ({ min, max }: Range, count: number): number[] =>
-  Array.from({ length: count }, (_, index) => min + ((max - min) * index) / (count - 1));
-
-/** Returns where a value is between the minimum and the maximum, in percent. */
-export const percentOf = (value: number, { min, max }: Range): number => ((value - min) / (max - min)) * 100;
-
-interface Scale {
-  /** The lowest value that there can be. */
-  lowest: number;
-  /** Whether low values are at the top, as for ranks. */
-  lowIsTop: boolean;
+/** A value at a time, in milliseconds since 1970. */
+export interface TimedValue {
+  time: number;
+  value: number;
 }
 
+export const dayLength = 86_400_000;
+
 /**
- * Returns where the points and ticks of a chart are, in percent from the left and from the top. The points have the same
- * distance from each other, and the ticks start at the top.
+ * Ranks are on a logarithmic scale, with the best at the top, so that climbing from #2,000 to #1,000 looks as big as from
+ * #200 to #100. Pp are on a linear one.
  */
-export const placeValues = (values: readonly number[], { lowest, lowIsTop }: Scale) => {
-  const range = rangeAround(values, lowest);
-  const fromTop = (value: number) => (lowIsTop ? percentOf(value, range) : 100 - percentOf(value, range));
-  const steps = Math.max(values.length - 1, 1);
-  return {
-    points: values.map((value, index): Point => ({ x: (index / steps) * 100, y: fromTop(value) })),
-    ticks: ticksOf(range, 5)
-      .map((value) => ({ value, y: fromTop(value) }))
-      .toSorted((a, b) => a.y - b.y),
-  };
+export type ValueScale = "rank" | "pp";
+
+/** About this many values have a line and a label. */
+const wantedTicks = 4;
+
+/** Ranks that differ by less than this factor have ticks of a linear scale, because 1, 2 and 5 would be too few. */
+const logarithmicTicksFrom = 3;
+
+/**
+ * Returns round values in a range, such as 650, 700 and 750: 1, 2 or 5 times a power of ten apart, whichever is the
+ * closest to the wanted count.
+ */
+export const roundTicks = ({ min, max }: Range, count: number): number[] => {
+  const rough = (max - min) / count;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const distance = (step: number) => Math.abs(Math.log(step / rough));
+  const closest = [2, 5, 10].reduce(
+    (best, factor) => (distance(factor * power) < distance(best) ? factor * power : best),
+    power,
+  );
+  // Ranks and pp are whole numbers.
+  const step = Math.max(1, closest);
+  const first = Math.ceil(min / step);
+  const last = Math.floor(max / step);
+  return Array.from({ length: Math.max(last - first + 1, 0) }, (_, index) => (first + index) * step);
 };
 
-/** Returns which of a chart's points is the closest to a place on it, from 0 at the left to 1 at the right. */
-export const closestPoint = (place: number, points: number): number =>
-  Math.min(Math.max(Math.round(place * (points - 1)), 0), points - 1);
+/** Returns 1, 2 and 5 times the powers of ten that are in a range, or only 1 times them if those are too many. */
+export const logarithmicTicks = ({ min, max }: Range): number[] => {
+  const all = [];
+  for (let power = 10 ** Math.floor(Math.log10(min)); power <= max; power *= 10) {
+    all.push(power, 2 * power, 5 * power);
+  }
+  const inRange = all.filter((value) => value >= min && value <= max);
+  return inRange.length > 2 * wantedTicks
+    ? inRange.filter((value) => Number.isInteger(Math.log10(value)))
+    : inRange;
+};
+
+interface Placed {
+  /** Returns how far from the top a value is, in percent. */
+  place: (value: number) => number;
+  ticks: { value: number; y: number }[];
+}
+
+/** Returns where values are, with some room above and below them, and the round values that have a line. */
+export const placeValues = (values: readonly number[], scale: ValueScale): Placed => {
+  const lowest = Math.min(...values);
+  const highest = Math.max(...values);
+  if (scale === "pp") {
+    const room = Math.max(5, (highest - lowest) / 10);
+    const range = { min: Math.max(0, lowest - room), max: highest + room };
+    const place = (value: number) => 100 - ((value - range.min) / (range.max - range.min)) * 100;
+    return { place, ticks: roundTicks(range, wantedTicks).map((value) => ({ value, y: place(value) })) };
+  }
+  // A tenth of the range, at least 2%, in both directions.
+  const room = Math.max(Math.log(highest / lowest) / 10, Math.log(1.02));
+  const range = { min: Math.max(1, lowest / Math.exp(room)), max: highest * Math.exp(room) };
+  const place = (value: number) => (Math.log(value / range.min) / Math.log(range.max / range.min)) * 100;
+  const ticks =
+    range.max / range.min >= logarithmicTicksFrom ? logarithmicTicks(range) : roundTicks(range, wantedTicks);
+  return { place, ticks: ticks.map((value) => ({ value, y: place(value) })) };
+};
+
+/** Returns how far from the left a time is between two others, in percent. */
+export const placeTime = (time: number, { min, max }: Range): number =>
+  max === min ? 100 : ((time - min) / (max - min)) * 100;
+
+/** Days that are more than this apart don't have a line between them, as nothing is known in between. */
+const longestStep = 1.5 * dayLength;
+
+/** Returns the points in parts, which end where nothing is known for more than a day. */
+export const partsOf = <T extends { time: number }>(points: readonly T[]): T[][] =>
+  points.reduce<T[][]>((parts, point, index) => {
+    const before = points[index - 1];
+    const part = parts.at(-1);
+    if (part && before && point.time - before.time <= longestStep) part.push(point);
+    else parts.push([point]);
+    return parts;
+  }, []);
+
+/**
+ * Returns the days that have a label, at midnight in UTC: the first of each month in a few months, and every seventh day
+ * back from the last in a few weeks.
+ */
+export const labelledDays = ({ min, max }: Range): number[] => {
+  const last = new Date(max);
+  if (max - min > 45 * dayLength) {
+    const firsts = [];
+    for (let month = new Date(Date.UTC(last.getUTCFullYear(), last.getUTCMonth())); month.getTime() > min;) {
+      firsts.unshift(month.getTime());
+      month = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() - 1));
+    }
+    return firsts;
+  }
+  const lastDay = Date.UTC(last.getUTCFullYear(), last.getUTCMonth(), last.getUTCDate());
+  return [4, 3, 2, 1].map((weeks) => lastDay - weeks * 7 * dayLength).filter((day) => day > min);
+};
+
+/** Returns which point is the closest to a place on a chart, from 0 at the left to 1 at the right. */
+export const closestPoint = (place: number, points: readonly Point[]): number => {
+  const x = place * 100;
+  return points.reduce(
+    (closest, point, index) => {
+      const distance = Math.abs(point.x - x);
+      return distance < closest.distance ? { index, distance } : closest;
+    },
+    { index: 0, distance: Infinity },
+  ).index;
+};
+
+/**
+ * Returns how much a value changed in some days, up to the last one: compared to the last value that's at least as old.
+ * It's undefined if there's none.
+ */
+export const changeIn = (days: number, values: readonly TimedValue[]): number | undefined => {
+  const last = values.at(-1);
+  if (!last) return undefined;
+  const before = values.findLast(({ time }) => time <= last.time - days * dayLength);
+  return before && last.value - before.value;
+};
 
 /** How far a curve stays level next to a point, compared to the distance to the next one. */
 const smoothness = 0.35;
 
 const round = (value: number) => Number(value.toFixed(2));
 
-/** Returns the path of an SVG that goes through all points without corners. */
+/** Returns the path of an SVG that goes through all points without corners, and doesn't overshoot any. */
 export const smoothPath = (points: readonly Point[]): string =>
   points
     .map(({ x, y }, index) => {

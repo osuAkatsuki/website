@@ -7,26 +7,28 @@ import { usePinScore } from "#/queries/playerScores";
 interface PinButtonProps {
   score: PlayerScore;
   choice: PlaysChoice;
+  /** After it worked. The score that it got is outdated then. */
+  onDone: () => void;
 }
 
 /** Puts one of your scores on top of your profile, or takes it away from there. */
-export const PinButton = ({ score: { id, pinned }, choice }: PinButtonProps) => {
+export const PinButton = ({ score: { id, pinned }, choice, onDone }: PinButtonProps) => {
   const { t } = useI18n();
   const { show } = useMessages();
   const showFailure = useFailureMessage({});
   const { mutateAsync: pin, isPending } = usePinScore(choice);
-  const label = pinned ? t("Unpin Score") : t("Pin Score");
 
   const change = () => {
-    // The button can be gone by then, with a score that isn't pinned anymore.
     pin({ id, pinned: !pinned }).then(() => {
       show("success", pinned ? t("Score unpinned.") : t("Score pinned."));
+      onDone();
     }, showFailure);
   };
 
   return (
-    <ActionButton className="plain" title={label} aria-label={label} busy={isPending} onClick={change}>
-      <i className="pin icon" />
+    <ActionButton className="btn-secondary btn-small" busy={isPending} onClick={change}>
+      <i className="fa-solid fa-thumbtack" aria-hidden="true" />
+      {pinned ? t("Unpin Score") : t("Pin Score")}
     </ActionButton>
   );
 };

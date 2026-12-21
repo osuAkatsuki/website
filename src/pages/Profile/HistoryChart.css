@@ -1,135 +1,159 @@
+/* The values on the left, the days below, and the line on lines that are as faint as possible. */
 .history-chart {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 8px;
-  height: 235px;
-  padding: 44px 30px 44px 19px;
-  font-size: 11px;
-  background: rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius-md);
+  display: flex;
+  height: 260px;
+  padding-bottom: 24px;
+  color: #8b7cff;
 }
 
-.history-chart-rank {
-  color: var(--color-purple);
-}
-
-.history-chart-pp {
-  color: var(--color-blue);
-}
-
-.history-chart-values,
-.history-chart-days {
-  line-height: 0;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-/* All are in the same cell, which is as wide as the widest. */
 .history-chart-values {
-  display: grid;
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+}
+
+.history-chart-values > span,
+.history-chart-days > span {
+  position: absolute;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--home-text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .history-chart-values > span {
-  position: relative;
-  grid-area: 1 / 1;
-  height: 0;
-  margin-top: 1px;
-  text-align: right;
+  right: 12px;
+  transform: translateY(-50%);
 }
 
 .history-chart-plot {
   position: relative;
-  background: repeating-linear-gradient(rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 25%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.history-chart-plot:has(:focus-visible) {
-  outline: 2px solid;
-  outline-offset: 4px;
+  flex: 1;
+  min-width: 0;
 }
 
 .history-chart-plot > svg {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 3px 6px rgb(from currentColor r g b / 30%));
+}
+
+.history-chart-plot :is(line, path) {
+  vector-effect: non-scaling-stroke;
+}
+
+.history-chart-grid {
+  stroke: rgb(255 255 255 / 7%);
+  stroke-width: 1;
+}
+
+.history-chart-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* Where nothing is known */
+.history-chart-gap {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0.5;
+}
+
+.history-chart-dot {
+  stroke: currentColor;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.history-chart-days {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
 }
 
 .history-chart-days > span {
-  position: absolute;
-  top: calc(100% + 20px);
-  white-space: nowrap;
+  top: 8px;
   transform: translateX(-50%);
 }
 
+/* The slider that chooses a day covers the chart, and only its day can be seen. */
 .history-chart-plot > input {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   margin: 0;
-  cursor: default;
+  cursor: crosshair;
   opacity: 0;
-  /* Fingers can still scroll the page. */
-  touch-action: pan-y;
 }
 
-/* The chosen day: a line from the top to the bottom, with a point on the curve and a text next to it */
+.history-chart:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 .history-chart-day {
   position: absolute;
-  inset-block: 0;
-  border-left: 1px dashed;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed rgb(255 255 255 / 25%);
+  pointer-events: none;
 }
 
 .history-chart-point {
   position: absolute;
-  width: 13px;
-  height: 13px;
+  left: 0;
+  width: 10px;
+  height: 10px;
   background: currentColor;
-  border: 2px solid #fff;
+  border: 2px solid var(--home-bg);
   border-radius: 50%;
-  transform: translate(-7px, -50%);
+  transform: translate(-50%, -50%);
 }
 
 .history-chart-popup {
   position: absolute;
-  top: 50%;
-  left: 5px;
+  top: 0;
+  left: 12px;
   z-index: 1;
-  overflow: hidden;
+  padding: 8px 12px;
   font-size: 12px;
-  color: #fff;
+  color: var(--home-text-secondary);
   white-space: nowrap;
-  background: rgba(30, 30, 30, 0.8);
-  border-radius: 5px;
-  box-shadow: 2px 2px 6px -4px #999;
-  transform: translateY(-50%);
+  background: var(--home-bg-hover);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
 }
 
 .history-chart-day.right > .history-chart-popup {
-  right: 5px;
+  right: 12px;
   left: auto;
 }
 
-.history-chart-popup > div {
-  padding: 4px 10px;
-  margin-bottom: 4px;
-  text-align: center;
-  background: rgba(0, 0, 0, 0.7);
-  border-bottom: 1px solid #333;
-}
-
 .history-chart-popup > p {
-  padding: 3.5px 10px;
-  margin: 0;
-}
-
-.history-chart-popup > p:last-child {
-  margin-bottom: 4px;
+  margin: 2px 0 0;
 }
 
 .history-chart-popup b {
-  margin-left: 4px;
+  font-weight: 600;
+  color: var(--home-text);
+}
+
+@media (max-width: 640px) {
+  .history-chart {
+    height: 220px;
+  }
+
+  .history-chart-values {
+    width: 52px;
+  }
 }

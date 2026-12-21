@@ -4,6 +4,12 @@
   color: #f9c77d;
 }
 
+/* With Hidden, they're silver. */
+.rank-SSHD,
+.rank-SHD {
+  color: #acd2f9;
+}
+
 .rank-A {
   color: #8ef97d;
 }

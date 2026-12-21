@@ -16,3 +16,9 @@ export const leaderboardOf = (
 
 /** What the scores on a beatmap are ranked by: their score in vanilla, and their pp with relax and autopilot. */
 export const scoresRankedBy = (variant: Variant): "score" | "pp" => (variant === 0 ? "score" : "pp");
+
+/** Returns the song of a beatmap, such as "xi - FREEDOM DiVE", and its difficulty, from "xi - FREEDOM DiVE [FOUR DIMENSIONS]". */
+export const splitSongName = (songName: string): { song: string; difficulty?: string } => {
+  const { song, difficulty } = /^(?<song>.+) \[(?<difficulty>.+)\]$/.exec(songName)?.groups ?? {};
+  return song && difficulty ? { song, difficulty } : { song: songName };
+};
