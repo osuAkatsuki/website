@@ -18,9 +18,11 @@
 }
 
 .ui.dropdown.difficulty-menu > .menu {
-  /* Some beatmapsets have hundreds of difficulties. */
+  /* Some beatmapsets have hundreds of difficulties, and some have long names. */
   max-height: min(60vh, 500px);
   min-width: 100%;
+  /* On phones, as far from the screen's right edge as from its left */
+  max-width: min(480px, calc(100vw - 72px));
   margin-top: 6px;
   padding: 6px;
   overflow-y: auto;
@@ -49,6 +51,7 @@
 }
 
 .difficulty-name {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
