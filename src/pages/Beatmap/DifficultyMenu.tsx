@@ -45,8 +45,8 @@ const DifficultyName = ({ difficulty: { mode, name, stars } }: { difficulty: Dif
       alt={modeNames[mode]}
       width="52"
       height="52"
-    />
-    <span className="difficulty-name">{name}</span>
+    />{" "}
+    <span className="difficulty-name">{name}</span>{" "}
     <span className="difficulty-stars">
       <i className="fa-solid fa-star" aria-hidden="true" /> {stars.toFixed(2)}
     </span>
