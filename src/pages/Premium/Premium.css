@@ -18,7 +18,7 @@
 }
 
 .premium-thanks .fa-heart {
-  color: #f87171;
+  color: var(--color-red);
 }
 
 .premium-thanks b {
@@ -41,11 +41,6 @@
   margin-top: 2rem;
   font-style: italic;
   text-align: center;
-}
-
-/* Links in a text are underlined, so that they don't differ only by their colour. */
-.premium-main .info-card p a {
-  text-decoration: underline;
 }
 
 @media (max-width: 1000px) {

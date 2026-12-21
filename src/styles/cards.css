@@ -53,6 +53,11 @@
   color: var(--home-text);
 }
 
+/* Links in a text are underlined, so that they don't differ only by their colour. */
+:is(.hero-content, .homepage-main) :is(p, li) a {
+  text-decoration: underline;
+}
+
 .info-card p {
   margin: 0;
   line-height: 1.5;

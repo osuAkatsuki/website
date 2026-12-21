@@ -24,4 +24,9 @@
   --home-text: #fff;
   --home-text-secondary: rgba(255, 255, 255, 0.7);
   --home-text-muted: rgba(255, 255, 255, 0.5);
+  /* The rows of tables, such as those of the leaderboards, and the darker cells at their ends */
+  --home-row: #1e1b2f;
+  --home-row-dark: #151223;
+  --color-green: #4ade80;
+  --color-red: #f87171;
 }

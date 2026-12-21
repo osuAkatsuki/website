@@ -7,6 +7,7 @@ import { paypalUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useFindPlayerId } from "#/queries/players";
 import { usePremium } from "#/queries/premium";
+import "#/styles/buttons.css";
 import "./Purchase.css";
 
 interface PurchaseProps {
@@ -133,7 +134,11 @@ const PayPalForm = ({ buyer, months }: PurchaseProps & { months: number }) => {
             setName(event.target.value);
           }}
         />
-        <ActionButton type="submit" className="btn-primary paypal-button" busy={findPlayerId.isPending}>
+        <ActionButton
+          type="submit"
+          className="btn-primary btn-small paypal-button"
+          busy={findPlayerId.isPending}
+        >
           <i className="fa-brands fa-paypal" aria-hidden="true" /> {t("PayPal")}
         </ActionButton>
       </div>

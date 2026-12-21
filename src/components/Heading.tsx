@@ -11,11 +11,9 @@ const files = import.meta.glob<string>("./headings/*.avif", {
 
 type HeadingPicture =
   | "friends"
-  | "leaderboard"
   | "login"
   | "matches"
   | "not-found"
-  | "premium"
   | "register"
   | "second-account"
   | "settings"
