@@ -438,6 +438,18 @@ test("the homepage only has plays of the chosen mode", async () => {
   await close();
 });
 
+describe.each(["computer", "phone"] as const)("buying Akatsuki+ on a %s", (screen) => {
+  test("shows the whole name of who gets it", async () => {
+    const { tab, close } = await openTab(screen, { player: mika });
+    await tab.goto("/premium");
+    await settle(tab);
+    const name = tab.getByLabel("User:");
+    expect(await name.inputValue()).toBe("Mika");
+    expect(await name.evaluate((field) => field.scrollWidth <= field.clientWidth)).toBe(true);
+    await close();
+  });
+});
+
 describe("links to our pages in documents and userpages", () => {
   /** Marks the page, which a link that loads the whole website again would forget. */
   const mark = (tab: Tab) =>
