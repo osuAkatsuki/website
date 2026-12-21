@@ -17,7 +17,7 @@ export type MembershipAction =
   "logIn" | "join" | "joinWithInvite" | "leave" | "disband" | "nothingClosed" | "nothingInAnotherClan";
 
 export const membershipAction = (clan: Clan, player: Player | null): MembershipAction => {
-  if (!player) return "logIn";
+  if (!player) return clan.status === joinPolicies.closed ? "nothingClosed" : "logIn";
   if (player.clan_id === clan.id) return player.id === clan.owner ? "disband" : "leave";
   if (player.clan_id !== 0) return "nothingInAnotherClan";
   if (clan.status === joinPolicies.open) return "join";

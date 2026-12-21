@@ -11,10 +11,12 @@ import {
   type ClanStatsChoice,
   createClan,
   fetchClan,
+  fetchClanPlays,
   fetchClansByFirstPlaces,
   fetchClansByPerformance,
   fetchClanStats,
   fetchOwnClan,
+  fetchRankedMembers,
   generateInvite,
   joinClan,
   kickMember,
@@ -51,6 +53,17 @@ export const clanStatsQuery = (choice: ClanStatsChoice) =>
   queryOptions({ queryKey: ["clans", "stats", choice], queryFn: () => fetchClanStats(choice) });
 
 export const useClanStats = (choice: ClanStatsChoice) => useSuspenseQuery(clanStatsQuery(choice)).data;
+
+export const rankedMembersQuery = (choice: ClanStatsChoice) =>
+  queryOptions({ queryKey: ["clans", "members", choice], queryFn: () => fetchRankedMembers(choice) });
+
+export const useRankedMembers = (choice: ClanStatsChoice) =>
+  useSuspenseQuery(rankedMembersQuery(choice)).data;
+
+export const clanPlaysQuery = (choice: ClanStatsChoice) =>
+  queryOptions({ queryKey: ["clans", "plays", choice], queryFn: () => fetchClanPlays(choice) });
+
+export const useClanPlays = (choice: ClanStatsChoice) => useSuspenseQuery(clanPlaysQuery(choice)).data;
 
 export const ownClanQuery = queryOptions({ queryKey: ["clans", "own"], queryFn: fetchOwnClan });
 

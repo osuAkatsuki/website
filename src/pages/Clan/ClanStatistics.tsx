@@ -45,7 +45,7 @@ const StatisticsFacts = ({ statistics }: StatisticsFactsProps) => {
     },
   ];
   return (
-    <dl className="stat-tiles">
+    <dl className="stat-tiles clan-numbers">
       {tiles.map(({ title, value, detail }) => (
         <StatTile key={title} name={title} value={value}>
           {detail && (

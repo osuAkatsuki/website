@@ -80,7 +80,7 @@ export const makeClans = (): Clan[] => [
     icon: "https://a.akatsuki.gg/owl.png",
     owner: mika,
     status: 2,
-    background: "",
+    background: "https://a.akatsuki.gg/owls-at-night.png",
     invite: "abcdefgh",
     members: [mika, ren],
   },

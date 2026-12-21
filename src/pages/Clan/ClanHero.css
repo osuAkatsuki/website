@@ -1,47 +1,142 @@
-/* The icon, who they are, and what one can do, next to each other */
+/* The picture, which is darker towards the bottom, so that what's on it can be read. Without one, it has the crest's colour. */
 .clan-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 300px;
+  overflow: hidden;
+  background: linear-gradient(
+      135deg,
+      hsl(var(--clan-hue) 45% 26%),
+      hsl(calc(var(--clan-hue) + 40) 45% 14%) 70%
+    )
+    padding-box;
+  border: 1px solid var(--home-border);
+  border-radius: 20px;
+}
+
+.clan-hero-picture,
+.clan-hero-picture::after {
+  position: absolute;
+  inset: 0;
+}
+
+.clan-hero-picture::after {
+  content: "";
+  background: linear-gradient(
+    180deg,
+    rgb(16 13 26 / 10%) 0%,
+    rgb(16 13 26 / 60%) 55%,
+    rgb(16 13 26 / 95%) 100%
+  );
+}
+
+.clan-background {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clan-hero-cover {
+  position: absolute;
+  inset: 0;
+  background: center / cover;
+}
+
+.clan-hero-content {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 24px;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 28px;
+  /* Darker behind the text, however high that is, as pictures can be white */
+  background: linear-gradient(180deg, transparent, rgb(16 13 26 / 45%) 56px);
 }
 
 .clan-identity {
-  flex: 1 1 260px;
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 10px;
   min-width: 0;
 }
 
-.clan-hero .page-title {
+.clan-name {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 6px 12px;
   margin: 0;
-  font-size: 2.25rem;
-}
-
-.clan-hero .page-tagline {
-  margin: 0.35rem 0 0;
-  font-size: 1rem;
-}
-
-.clan-icon {
-  display: block;
-  width: 104px;
-  height: 104px;
-  object-fit: cover;
-  border-radius: 24px;
-  box-shadow:
-    0 0 0 4px rgb(16 13 26 / 55%),
-    0 12px 32px rgb(0 0 0 / 45%);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  color: var(--home-text);
+  overflow-wrap: anywhere;
 }
 
 .clan-hero-tag {
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgb(16 13 26 / 75%);
+  padding: 5px 10px;
   font-size: 13px;
-  font-weight: 700;
+  line-height: normal;
   letter-spacing: 0.6px;
-  color: var(--home-text);
+  background: rgb(16 13 26 / 75%);
+  border-radius: 6px;
+}
+
+.clan-description {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 85%);
+  overflow-wrap: anywhere;
+}
+
+.clan-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 14px;
+  color: rgb(255 255 255 / 75%);
+}
+
+.clan-meta i {
+  margin-right: 7px;
+  font-size: 12px;
+}
+
+.clan-meta .fa-crown {
+  color: rgb(var(--medal-first));
+}
+
+@media (max-width: 640px) {
+  .clan-hero {
+    min-height: 0;
+  }
+
+  .clan-hero-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 64px 16px 20px;
+    text-align: center;
+  }
+
+  .clan-identity {
+    flex: none;
+    align-items: center;
+    width: 100%;
+  }
+
+  .clan-name,
+  .clan-meta {
+    justify-content: center;
+  }
+
+  .clan-name {
+    font-size: 32px;
+  }
 }

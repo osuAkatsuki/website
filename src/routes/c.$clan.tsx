@@ -7,7 +7,7 @@ import { chooseMode } from "#/domain/modes";
 import { addressIn } from "#/domain/languages";
 import { logoUrl, socialTags } from "#/domain/socialTags";
 import { Clan } from "#/pages/Clan/Clan";
-import { clanQuery, clanStatsQuery } from "#/queries/clans";
+import { clanPlaysQuery, clanQuery, clanStatsQuery, rankedMembersQuery } from "#/queries/clans";
 import { load, loadOrNotFound, startLoading } from "#/queries/load";
 import { sessionQuery, useSession } from "#/queries/session";
 import { languageLinks } from "./-languageLinks";
@@ -36,7 +36,10 @@ export const Route = createFileRoute("/c/$clan")({
     if (params.clan !== String(id)) {
       throw redirect({ to: "/c/$clan", params: { clan: String(id) }, search: true, replace: true });
     }
-    startLoading(queryClient, clanStatsQuery(toChoice(id, deps, user)));
+    const choice = toChoice(id, deps, user);
+    startLoading(queryClient, clanStatsQuery(choice));
+    startLoading(queryClient, rankedMembersQuery(choice));
+    startLoading(queryClient, clanPlaysQuery(choice));
     return { id, name, tag, description, icon };
   },
   head: ({ match, loaderData: clan }) => {

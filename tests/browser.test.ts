@@ -531,6 +531,21 @@ test("pinned scores are above the others, as long as there are any", async () =>
   await close();
 });
 
+test("a clan whose pictures are gone has its tag and the cover of its best play instead", async () => {
+  const { tab, close } = await openTab("computer");
+  await tab.goto("/c/1");
+  await settle(tab);
+  expect(await tab.locator(".clan-icon, .clan-background").count()).toBe(2);
+  expect(await tab.locator(".clan-hero-cover").count()).toBe(0);
+  await tab.route(/owl/, (route) => route.abort());
+  await tab.reload();
+  await tab.locator(".clan-hero-cover").waitFor();
+  await settle(tab);
+  expect(await tab.locator(".clan-icon, .clan-background").count()).toBe(0);
+  expect(await tab.locator(".clan-crest").innerText()).toBe("OWL");
+  await close();
+});
+
 test("the homepage only has plays of the chosen mode", async () => {
   const { tab, close } = await openTab("computer");
   await tab.goto("/?rx=2");
