@@ -13,7 +13,7 @@ import type { RankedScore } from "./rankedScores";
 export const ScoreRow = ({ score, choice }: { score: RankedScore; choice: BeatmapScoresChoice }) => {
   const { t } = useI18n();
   const { rank, grade, user } = score;
-  const values = { score: formatNumber(score.score), pp: `${score.pp.toFixed(0)}pp` };
+  const values = { score: formatNumber(score.score), pp: `${formatNumber(Math.round(score.pp))}pp` };
   const rankedBy = scoresRankedBy(choice.variant);
   return (
     <tr>
