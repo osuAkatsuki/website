@@ -14,7 +14,7 @@ export const Premium = () => {
   const user = useSession();
   return (
     <Content>
-      <div className="hero-section">
+      <div className="hero-section hero-tall">
         <div className="hero-content">
           <h1 className="page-title">{t("Akatsuki+ Membership")}</h1>
           <p className="page-tagline premium-lead">{t("Akatsuki is (unfortunately) not cheap to run")}</p>

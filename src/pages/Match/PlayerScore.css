@@ -106,9 +106,10 @@
 }
 
 .score-box-attribute-name {
-  padding-right: 3px;
+  padding-right: 5px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
+  color: var(--home-text-muted);
 }
 
 .score-box-attribute-value {
@@ -148,12 +149,23 @@
   }
 
   .score-box-details-right {
-    flex-direction: row;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
   }
 
   .score-box-right-top,
   .score-box-right-bottom {
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    justify-content: flex-start;
+    margin: 0;
+  }
+
+  .score-box-attribute,
+  .score-box-failed,
+  .score-box-right-mods {
+    padding: 0;
   }
 
   .score-box-attribute-value {

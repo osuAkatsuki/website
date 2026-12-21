@@ -46,7 +46,7 @@ const Hero = () => {
   const { t } = useI18n();
   const user = useSession();
   return (
-    <div className="hero-section">
+    <div className="hero-section hero-tall">
       <div className="hero-content">
         <h1 className="hero-title">
           <img

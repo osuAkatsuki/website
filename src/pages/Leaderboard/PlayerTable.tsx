@@ -4,6 +4,7 @@ import { FlagLink } from "#/components/FlagLink";
 import { Pagination } from "#/components/Pagination";
 import { RankCell } from "#/components/RankCell";
 import { formatNumber, formatPercent } from "#/domain/format";
+import { avatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useLeaderboard } from "#/queries/leaderboard";
 import { CompactScore } from "./CompactScore";
@@ -85,6 +86,7 @@ const PlayerRow = ({ player, rank, choice }: PlayerRowProps) => {
       <th scope="row" className="ranking-name">
         <div className="ranking-who">
           <FlagLink country={country} choice={choice} flagClassName="ranking-flag" />
+          <img src={avatarUrl(id)} alt="" className="ranking-avatar" width="68" height="68" loading="lazy" />
           <div>
             <Link
               to="/u/$user"

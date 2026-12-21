@@ -45,26 +45,6 @@ a.camouflaged:hover {
   opacity: 0.3 !important;
 }
 
-.right.aligned {
-  text-align: right;
-}
-
 .m-less {
   margin: 0 !important;
-}
-
-.tiny.container {
-  margin: 0 auto;
-}
-
-@media (min-width: 769px) {
-  .tiny.container {
-    width: 720px;
-  }
-}
-
-@media (max-width: 768px) {
-  .tiny.container {
-    width: auto;
-  }
 }

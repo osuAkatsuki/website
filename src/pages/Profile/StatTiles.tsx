@@ -1,14 +1,16 @@
+import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import type { HistoryKind } from "#/api/playerHistory";
 import type { PlaysChoice } from "#/api/playerScores";
 import { type Profile, statisticsOf } from "#/api/profile";
 import { ChosenPart } from "#/components/ChosenPart";
-import { linePath, placeTime, placeValues } from "#/domain/chart";
+import { countryName, isKnownCountry } from "#/domain/countries";
 import { daysHoursMinutes, formatNumber, formatPercent } from "#/domain/format";
-import { changeIn, lastDays } from "#/domain/history";
+import { changeIn } from "#/domain/history";
 import { formatMonth, recordsTimeZone } from "#/domain/time";
 import { useI18n } from "#/i18n/I18n";
 import { useHistory, usePeakRank } from "#/queries/playerHistory";
-import "./StatTiles.css";
+import "#/styles/stat-tiles.css";
 
 /** The days that the change of the rank and the pp is about. */
 const changeDays = 30;
@@ -16,47 +18,70 @@ const changeDays = 30;
 interface StatTilesProps {
   profile: Profile;
   choice: PlaysChoice;
+  /** Whose history is shown below the tiles */
+  kind: HistoryKind;
+  onChooseKind: (kind: HistoryKind) => void;
 }
 
-/** The numbers that matter the most, with how they changed. The rank is the biggest. */
-export const StatTiles = ({ profile, choice }: StatTilesProps) => {
-  const { t } = useI18n();
+/** The numbers that matter the most, with how they changed. The rank and the pp choose whose history is shown. */
+export const StatTiles = ({ profile, choice, kind, onChooseKind }: StatTilesProps) => {
+  const { t, language } = useI18n();
   const statistics = statisticsOf(profile, choice.mode, choice.variant);
   const rank = statistics.global_leaderboard_rank;
+  const countryRank = statistics.country_leaderboard_rank;
   const { days, hours } = daysHoursMinutes(statistics.playtime);
   return (
     <dl className="stat-tiles">
-      <div className="info-card stat-tile stat-tile-rank">
+      <div className={`stat-tile stat-tile-rank${kind === "rank" ? " active" : ""}`}>
         <dt>{t("Global rank")}</dt>
         <dd>
+          <ShowHistory kind="rank" name={t("Global rank")} chosen={kind} onChoose={onChooseKind} />
           <span className="stat-tile-value profile-rank">
             {rank === null ? t("N/A") : `#${formatNumber(rank)}`}
           </span>
           <ChosenPart choice={choice} placeholder={<Line />} failed={<Line />}>
             {(shown) => <RankChange choice={shown} />}
           </ChosenPart>
-          <ChosenPart choice={choice} placeholder={<Line peak />} failed={<Line peak />}>
+          <ChosenPart choice={choice} placeholder={<Line />} failed={<Line />}>
             {(shown) => <PeakRank choice={shown} />}
           </ChosenPart>
         </dd>
       </div>
-      <div className="info-card stat-tile">
+      <div className={`stat-tile${kind === "pp" ? " active" : ""}`}>
         <dt>{t("Performance")}</dt>
         <dd>
+          <ShowHistory kind="pp" name={t("Performance")} chosen={kind} onChoose={onChooseKind} />
           <span className="stat-tile-value">{formatNumber(Math.round(statistics.pp))}pp</span>
-          <ChosenPart choice={choice} placeholder={<PpPlaceholder />} failed={<PpPlaceholder />}>
+          <ChosenPart choice={choice} placeholder={<Line />} failed={<Line />}>
             {(shown) => <PpChange choice={shown} />}
           </ChosenPart>
         </dd>
       </div>
-      <div className="info-card stat-tile">
+      {isKnownCountry(profile.country) && (
+        <div className="stat-tile">
+          <dt>{t("Country rank")}</dt>
+          <dd>
+            <Link
+              to="/leaderboard"
+              search={{ mode: choice.mode, rx: choice.variant, country: profile.country.toLowerCase() }}
+              className="stat-tile-cover"
+              aria-label={countryName(profile.country, language)}
+            />
+            <span className="stat-tile-value">
+              {countryRank === null ? t("N/A") : `#${formatNumber(countryRank)}`}
+            </span>
+            <Line>{countryName(profile.country, language)}</Line>
+          </dd>
+        </div>
+      )}
+      <div className="stat-tile">
         <dt>{t("Accuracy")}</dt>
         <dd>
           <span className="stat-tile-value">{formatPercent(statistics.accuracy)}</span>
           <Line>{t("Max combo {{ combo }}", { combo: `${formatNumber(statistics.max_combo)}x` })}</Line>
         </dd>
       </div>
-      <div className="info-card stat-tile">
+      <div className="stat-tile">
         <dt>{t("Play time")}</dt>
         <dd>
           <span className="stat-tile-value">{t("{{ days }}d {{ hours }}h", { days, hours })}</span>
@@ -72,23 +97,41 @@ export const StatTiles = ({ profile, choice }: StatTilesProps) => {
   );
 };
 
+interface ShowHistoryProps {
+  kind: HistoryKind;
+  name: string;
+  chosen: HistoryKind;
+  onChoose: (kind: HistoryKind) => void;
+}
+
+/** Covers a tile, so that a click anywhere on it shows its history. */
+const ShowHistory = ({ kind, name, chosen, onChoose }: ShowHistoryProps) => (
+  <button
+    type="button"
+    className="stat-tile-cover"
+    aria-label={name}
+    aria-pressed={kind === chosen}
+    onClick={() => {
+      onChoose(kind);
+    }}
+  />
+);
+
 interface LineProps {
-  /** The peak rank's line is smaller, and further away. */
-  peak?: boolean;
   className?: string;
   children?: ReactNode;
 }
 
 /** One line of text, even without any, so that nothing moves when it arrives. What's too long is cut short. */
-const Line = ({ peak = false, className = "", children }: LineProps) => (
-  <span className={`stat-tile-line${peak ? " stat-tile-peak" : ""} ${className}`}>{children}</span>
+const Line = ({ className = "", children }: LineProps) => (
+  <span className={`stat-tile-line ${className}`}>{children}</span>
 );
 
 const PeakRank = ({ choice }: { choice: PlaysChoice }) => {
   const { t, language } = useI18n();
   const peak = usePeakRank(choice);
   return (
-    <Line peak>
+    <Line>
       {peak &&
         t("Best ever #{{ rank }}, {{ date }}", {
           rank: formatNumber(peak.rank),
@@ -121,48 +164,17 @@ const RankChange = ({ choice }: { choice: PlaysChoice }) => {
   );
 };
 
-/** How the pp changed in the last days, and a small line of them. */
+/** How the pp changed in the last days. */
 const PpChange = ({ choice }: { choice: PlaysChoice }) => {
   const { t } = useI18n();
   const history = useHistory("pp", choice);
-  const days = history ? lastDays(changeDays, history.points) : [];
   const change = history ? changeIn(changeDays, history.points) : undefined;
   const amount = change === undefined ? "" : formatNumber(Math.abs(Math.round(change)));
+  if (change === undefined) return <Line />;
+  if (change === 0) return <Line>{t("No change in {{ days }} days", { days: changeDays })}</Line>;
   return (
-    <>
-      {change === undefined || change === 0 ? (
-        <Line>{change === 0 && t("No change in {{ days }} days", { days: changeDays })}</Line>
-      ) : (
-        <Line className={`stat-tile-change ${change > 0 ? "better" : "worse"}`}>
-          {t("{{ pp }}pp in {{ days }} days", { pp: `${change > 0 ? "+" : "−"}${amount}`, days: changeDays })}
-        </Line>
-      )}
-      <Sparkline values={days} />
-    </>
-  );
-};
-
-const PpPlaceholder = () => (
-  <>
-    <Line />
-    <span className="stat-tile-sparkline" />
-  </>
-);
-
-/** The pp of the last days, as a line without anything else. */
-const Sparkline = ({ values }: { values: readonly { time: number; value: number }[] }) => {
-  const first = values[0];
-  const last = values.at(-1);
-  if (!first || !last || values.length < 2) return <span className="stat-tile-sparkline" />;
-  const { place } = placeValues(
-    values.map(({ value }) => value),
-    "pp",
-  );
-  const times = { min: first.time, max: last.time };
-  const points = values.map(({ time, value }) => ({ x: placeTime(time, times), y: place(value) }));
-  return (
-    <svg className="stat-tile-sparkline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d={linePath(points)} />
-    </svg>
+    <Line className={`stat-tile-change ${change > 0 ? "better" : "worse"}`}>
+      {t("{{ pp }}pp in {{ days }} days", { pp: `${change > 0 ? "+" : "−"}${amount}`, days: changeDays })}
+    </Line>
   );
 };

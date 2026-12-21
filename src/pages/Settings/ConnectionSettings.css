@@ -6,9 +6,9 @@
 
 .connection-card,
 .connection-add-row {
-  background: hsl(var(--base), 0%, 12%);
-  border: 1px solid hsl(var(--base), 0%, 20%);
-  border-radius: 8px;
+  background: var(--home-row-dark);
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
 }
 
 /* The services, in their own colours */
@@ -110,7 +110,7 @@
   flex: 0 0 auto;
   overflow: hidden;
   border-radius: 10px;
-  background: hsl(var(--base), 0%, 16%);
+  background: var(--home-bg-hover);
 }
 
 .connection-avatar img {

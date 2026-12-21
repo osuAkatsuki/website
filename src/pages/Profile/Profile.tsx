@@ -10,11 +10,9 @@ import { useUserpage } from "#/queries/profile";
 import { AccountNotices } from "./AccountNotices";
 import { Achievements } from "./Achievements";
 import { PlayerDetails } from "./PlayerDetails";
-import { PlayerHistory } from "./PlayerHistory";
-import { ProfileActions } from "./ProfileActions";
+import { PlayerOverview } from "./PlayerOverview";
 import { ProfileHeader } from "./ProfileHeader";
 import { Scores } from "./Scores";
-import { StatTiles } from "./StatTiles";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
 import "./Profile.css";
@@ -32,7 +30,7 @@ interface ProfileProps {
 export const Profile = ({ profile, choice }: ProfileProps) => (
   <Content>
     <div className="homepage-main profile-main">
-      <ProfileHeader profile={profile} choice={choice} />
+      <ProfileHeader profile={profile} />
       <div className="profile-mode-row">
         <ModeBar
           chosen={choice}
@@ -42,13 +40,11 @@ export const Profile = ({ profile, choice }: ProfileProps) => (
             search: { mode, rx: variant },
           })}
         />
-        <ProfileActions playerId={profile.id} followers={profile.followers} />
       </div>
       <AccountNotices profile={profile} />
-      <StatTiles profile={profile} choice={choice} />
+      <PlayerOverview profile={profile} choice={choice} />
       <div className="profile-columns">
         <div className="profile-column in-order">
-          <PlayerHistory choice={choice} />
           <Userpage playerId={profile.id} />
           <Scores choice={choice} />
         </div>

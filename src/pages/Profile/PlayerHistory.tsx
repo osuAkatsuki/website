@@ -21,10 +21,14 @@ const ranges = {
 
 type Range = keyof typeof ranges;
 
+interface PlayerHistoryProps {
+  choice: PlaysChoice;
+  kind: HistoryKind;
+}
+
 /** How a player's rank or pp changed in the last weeks or months. */
-export const PlayerHistory = ({ choice }: { choice: PlaysChoice }) => {
+export const PlayerHistory = ({ choice, kind }: PlayerHistoryProps) => {
   const { t, language } = useI18n();
-  const [kind, setKind] = useState<HistoryKind>("rank");
   const [range, setRange] = useState<Range>("90d");
   const names: Record<Range, { short: string; long: string }> = {
     "30d": { short: formatDays(30, language), long: formatDaysInFull(30, language) },
@@ -32,30 +36,11 @@ export const PlayerHistory = ({ choice }: { choice: PlaysChoice }) => {
     "1y": { short: formatYears(1, language), long: formatYearsInFull(1, language) },
     all: { short: t("All"), long: t("All") },
   };
-  const kinds = [
-    { kind: "rank", name: t("Rank") },
-    { kind: "pp", name: t("Performance") },
-  ] as const;
-
   return (
-    <section className="info-card profile-history">
+    <section className="profile-history">
       <div className="profile-card-heading">
         <h2>{t("History")}</h2>
-        <div className="choice-group choice-group-bare history-kinds" role="group" aria-label={t("History")}>
-          {kinds.map((other) => (
-            <button
-              key={other.kind}
-              type="button"
-              className={`choice${other.kind === kind ? " active" : ""}`}
-              aria-pressed={other.kind === kind}
-              onClick={() => {
-                setKind(other.kind);
-              }}
-            >
-              {other.name}
-            </button>
-          ))}
-        </div>
+        {kind === "rank" && <p className="history-note">{t("Higher on the chart is a better rank")}</p>}
         <div className="choice-group choice-group-inset history-days">
           {(Object.keys(ranges) as Range[]).map((other) => (
             <button
@@ -78,7 +63,6 @@ export const PlayerHistory = ({ choice }: { choice: PlaysChoice }) => {
           {(shown) => <Chart {...shown} />}
         </ChosenPart>
       </div>
-      {kind === "rank" && <p className="history-note">{t("Higher on the chart is a better rank")}</p>}
     </section>
   );
 };

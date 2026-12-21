@@ -31,7 +31,9 @@ export const Beatmap = ({ set, difficulty, scoresChoice }: BeatmapProps) => {
     <Content>
       <div className="hero-section beatmap-hero" style={{ "--cover": `url("${cover}")` } as CSSProperties}>
         <div className="hero-content">
-          <h1 className="page-title">{`${set.artist} - ${set.title}`}</h1>
+          <h1 className="page-title">
+            <span className="beatmap-artist">{set.artist}</span> {set.title}
+          </h1>
           <div className="hero-buttons hero-buttons-row">
             <a href={`osu://dl/${set.id}`} className="btn-primary">
               <i className="fa-solid fa-download" aria-hidden="true" />

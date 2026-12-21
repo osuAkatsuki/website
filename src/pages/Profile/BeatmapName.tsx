@@ -7,8 +7,8 @@ import "./BeatmapName.css";
 
 interface BeatmapNameProps {
   beatmap: PlayedBeatmap["beatmap"];
-  /** What's on its picture, such as a grade. */
-  onCover?: ReactNode;
+  /** What's before its picture, such as a grade. */
+  before?: ReactNode;
   /** What's below its name, such as mods. */
   children?: ReactNode;
 }
@@ -22,22 +22,21 @@ const placeholders = [
   "#41263a, #2a2a50",
 ] as const;
 
-/** A beatmap's blurred picture, and its name, which leads to it. Its difficulty is dimmer. */
-export const BeatmapName = ({ beatmap, onCover, children }: BeatmapNameProps) => {
+/** A beatmap's picture, and its name, which leads to it. Its difficulty is dimmer. */
+export const BeatmapName = ({ beatmap, before, children }: BeatmapNameProps) => {
   const { song, difficulty } = splitSongName(beatmap.song_name);
   return (
     <div className="beatmap-name-row">
+      {before}
       <span
         className="beatmap-name-cover"
         style={
           {
-            "--cover": `url("${coverUrl(beatmap.beatmapset_id, "list")}")`,
+            "--cover": `url("${coverUrl(beatmap.beatmapset_id, "card")}")`,
             "--placeholder": `linear-gradient(135deg, ${placeholders[beatmap.beatmapset_id % placeholders.length]})`,
           } as CSSProperties
         }
-      >
-        {onCover}
-      </span>
+      />
       <div className="beatmap-name">
         <Link
           to="/b/$beatmapId"

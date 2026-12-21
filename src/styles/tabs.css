@@ -26,8 +26,7 @@
 
 .tabs > .tab.active {
   color: var(--home-text);
-  background: rgba(165, 23, 247, 0.15);
-  border-color: rgba(165, 23, 247, 0.2);
+  background: rgb(255 255 255 / 10%);
 }
 
 /* One that can't be chosen, such as a page that needs Akatsuki+. Its text is dimmed, and not all of it, as its tooltip

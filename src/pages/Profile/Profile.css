@@ -47,6 +47,14 @@
   flex: 1 1 300px;
 }
 
+/* Next to a long list of scores, the narrow column stays in sight. */
+@media (min-width: 941px) and (min-height: 760px) {
+  .profile-column.profile-side {
+    position: sticky;
+    top: 20px;
+  }
+}
+
 /* A card's heading, with what chooses what the card shows next to it */
 .profile-card-heading {
   display: flex;

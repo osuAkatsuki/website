@@ -1,28 +1,68 @@
-/* How the homepage and pages like it begin: a picture with a title and buttons. What's below it fades in. */
+/* How pages begin: a low band with the title, in line with what's below it. Pages that present something, such as the
+   homepage, have a high one with everything in the middle, `hero-tall`. */
 
 .hero-section {
   position: relative;
-  min-height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 2.5rem 1.5rem;
+  padding: 1.75rem 1.5rem;
   background: #000 url("./hero.avif") center / cover;
+  border-bottom: 1px solid var(--home-border);
 }
 
 /* It's as narrow as the screen, so that long texts in it wrap. */
 .hero-content {
+  width: 100%;
   min-width: 0;
-  padding: 1rem 0;
+  max-width: 1052px;
+  animation: fade-up 0.35s ease-out backwards;
+}
+
+.hero-content > .page-title {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.hero-content > .page-tagline {
+  max-width: 44rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+}
+
+.hero-section.hero-tall {
+  min-height: 260px;
+  padding: 3.5rem 1.5rem;
+}
+
+/* In the middle, also above a form, which is in the middle itself */
+:is(.hero-tall, .hero-section:has(+ .narrow-main)) > .hero-content {
   text-align: center;
-  animation: fade-up 0.6s ease-out backwards;
+}
+
+:is(.hero-tall, .hero-section:has(+ .narrow-main)) > .hero-content > .page-tagline {
+  margin-inline: auto;
+}
+
+.hero-tall > .hero-content > .page-title {
+  margin-bottom: 0.75rem;
+  font-size: 2.5rem;
+}
+
+.hero-tall > .hero-content > .page-tagline {
+  max-width: 32rem;
+  font-size: 1.1rem;
 }
 
 .hero-buttons {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  align-items: flex-start;
+}
+
+.hero-tall .hero-buttons {
   align-items: center;
 }
 
@@ -39,6 +79,9 @@
 .hero-buttons.hero-buttons-row {
   flex-direction: row;
   flex-wrap: wrap;
+}
+
+.hero-tall .hero-buttons.hero-buttons-row {
   justify-content: center;
 }
 
@@ -49,17 +92,9 @@
   overflow: hidden;
 }
 
-/* What's in it rises after the hero's text, one part after another. */
+/* What's in it rises right after the hero's text, all at once, so that nobody waits for it. */
 .homepage-main > * {
-  animation: fade-up 0.6s ease-out 0.1s backwards;
-}
-
-.homepage-main > :nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.homepage-main > :nth-child(n + 3) {
-  animation-delay: 0.2s;
+  animation: fade-up 0.35s ease-out 0.07s backwards;
 }
 
 /* For a form or a little text, below a message about it, if there is one */
@@ -73,14 +108,25 @@
 
 @media (max-width: 768px) {
   .hero-section {
+    padding: 1.25rem 1rem;
+  }
+
+  .hero-section.hero-tall {
     min-height: auto;
-    padding: 2rem 1rem;
+    padding: 2.5rem 1rem;
+  }
+
+  .hero-tall > .hero-content > .page-title {
+    font-size: 2rem;
   }
 
   .hero-buttons {
     width: max-content;
     min-width: min(220px, 100%);
     max-width: 100%;
+  }
+
+  .hero-tall .hero-buttons {
     margin: 0 auto;
   }
 
@@ -101,6 +147,6 @@
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(14px);
   }
 }

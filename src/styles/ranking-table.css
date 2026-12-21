@@ -117,7 +117,7 @@
 }
 
 .ranking-link:hover {
-  color: #5eb3ff;
+  color: var(--color-link-hover);
 }
 
 .ranking-flag {
@@ -180,5 +180,46 @@
 
   .ranking-table > thead th {
     padding: 4px 8px 0;
+  }
+}
+
+/* 34 pixels wide. Browsers that draw with the graphics card skip pixels when they make a big picture this small at once,
+   so it's drawn twice as big, on a layer of its own, which is then halved. */
+.ranking-avatar {
+  width: 68px;
+  height: 68px;
+  margin: -17px;
+  object-fit: cover;
+  border-radius: 20px;
+  transform: scale(0.5);
+  will-change: transform;
+}
+
+/* The first three have a little of their medal's colour, which fades towards the numbers. */
+.ranking-table > tbody > tr:has([data-place]) > .ranking-name {
+  background: linear-gradient(90deg, rgb(var(--medal) / 16%), transparent 60%) var(--home-row);
+}
+
+.ranking-table > tbody > tr:has([data-place]) > .ranking-rank {
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(rgb(var(--medal) / 16%), rgb(var(--medal) / 16%)) var(--home-row-dark);
+}
+
+.ranking-table > tbody > tr:has([data-place="1"]) {
+  --medal: 245 196 81;
+}
+
+.ranking-table > tbody > tr:has([data-place="2"]) {
+  --medal: 213 220 230;
+}
+
+.ranking-table > tbody > tr:has([data-place="3"]) {
+  --medal: 224 161 115;
+}
+
+@media (max-width: 640px) {
+  .ranking-avatar {
+    display: none;
   }
 }

@@ -19,8 +19,8 @@
 
 :is(.ui.form.home-form .field > :is(input, select, textarea), .home-input):focus {
   background-color: var(--home-row-dark);
-  border-color: rgba(56, 126, 252, 0.6);
-  box-shadow: 0 0 0 3px rgba(56, 126, 252, 0.15);
+  border-color: rgb(139 124 255 / 70%);
+  box-shadow: 0 0 0 3px rgb(139 124 255 / 20%);
 }
 
 /* Semantic's own look of a select needs its JavaScript, so its arrow is a picture, with room for it. */

@@ -1,5 +1,4 @@
-import { globSync, readFileSync } from "node:fs";
-import { basename } from "node:path";
+import { globSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import {
   findStrings,
@@ -47,25 +46,6 @@ describe("public files", () => {
   });
   test.each(otherFiles)("there are files for $reason", ({ name }) => {
     expect(files.some((file) => name.test(file))).toBe(true);
-  });
-});
-
-describe("photos of headings", () => {
-  // Each has a big and a small file.
-  const names = [
-    ...new Set(
-      globSync("src/components/headings/*.avif").map((file) =>
-        basename(file, ".avif").replace(/-small$/, ""),
-      ),
-    ),
-  ];
-  const pages = globSync("src/**/*.tsx")
-    .map((file) => readFileSync(file, "utf8"))
-    .join("\n");
-
-  test.each(names)("%s is used", (name) => {
-    // As a prop, or in the props of a heading.
-    expect(pages).toMatch(new RegExp(`picture(: |=)"${name}"`));
   });
 });
 

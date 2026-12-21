@@ -61,13 +61,21 @@ const Grades = ({ grades }: { grades: Statistics["grades"] }) => {
     { grade: "A", label: "A", count: grades.a_count },
   ];
   return (
-    <ul className="profile-grade-counts">
-      {shown.map(({ grade, label, count }) => (
-        <li key={grade}>
-          <span className={`profile-grade rank-${grade}`}>{label}</span>
-          {formatNumber(count)}
-        </li>
-      ))}
-    </ul>
+    <>
+      <div className="profile-grade-bar" aria-hidden="true">
+        {shown.map(
+          ({ grade, count }) =>
+            count > 0 && <span key={grade} className={`rank-${grade}`} style={{ flexGrow: count }} />,
+        )}
+      </div>
+      <ul className="profile-grade-counts">
+        {shown.map(({ grade, label, count }) => (
+          <li key={grade}>
+            <span className={`profile-grade rank-${grade}`}>{label}</span>
+            {formatNumber(count)}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 };

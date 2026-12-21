@@ -12,7 +12,7 @@ export const Patcher = ({ available }: { available: boolean }) => {
   const { t } = useI18n();
   return (
     <Content>
-      <div className="hero-section">
+      <div className="hero-section hero-tall">
         <div className="hero-content">
           <h1 className="page-title">{t("Akatsuki Patcher")}</h1>
           <p className="page-tagline">

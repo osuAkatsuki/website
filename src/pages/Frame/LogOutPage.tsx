@@ -4,6 +4,7 @@ import { MessagePage } from "#/components/MessagePage";
 import { useI18n } from "#/i18n/I18n";
 import { useSession } from "#/queries/session";
 import { useLogOutToHome } from "./useLogOutToHome";
+import "#/styles/buttons.css";
 
 /** Asks before logging out, because other websites can link to it. */
 export const LogOutPage = () => {
@@ -15,13 +16,11 @@ export const LogOutPage = () => {
   }
   return (
     <Content>
-      <h1 className="sr-only">{t("Log out")}</h1>
-      <div className="ui tiny container">
-        <div className="ui center aligned segment">
-          <ActionButton className="ui primary button" busy={isLoggingOut} onClick={logOut}>
-            {t("Log out")}
-          </ActionButton>
-        </div>
+      <div className="message-page">
+        <h1 className="page-title">{t("Log out")}</h1>
+        <ActionButton className="btn-primary" busy={isLoggingOut} onClick={logOut}>
+          {t("Log out")}
+        </ActionButton>
       </div>
     </Content>
   );

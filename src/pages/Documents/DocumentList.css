@@ -6,7 +6,7 @@ a.info-card {
 
 a.info-card:hover {
   background: var(--home-bg-hover);
-  border-color: var(--color-blue);
+  border-color: var(--color-link);
   transform: translateY(-3px);
 }
 
@@ -15,7 +15,7 @@ a.info-card:hover {
   top: calc(1.5rem + 11px);
   right: 1.75rem;
   font-size: 18px;
-  color: var(--color-blue);
+  color: var(--color-link);
   transition: transform 0.2s ease;
 }
 

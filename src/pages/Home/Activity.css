@@ -66,13 +66,13 @@
 }
 
 .activity-player {
-  color: var(--color-blue);
+  color: var(--color-link);
   font-weight: 600;
   transition: color 0.2s ease;
 }
 
 .activity-player:hover {
-  color: #5eb3ff;
+  color: var(--color-link-hover);
 }
 
 .activity-action {

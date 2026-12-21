@@ -1,15 +1,16 @@
 /* The colours and sizes that several files use. Others are written where they're used. */
 :root {
-  /* The hue of our blues. Semantic's styles use it too. */
-  --base: 213;
+  /* The hue of our purples. Semantic's styles use it too. */
+  --base: 255;
 
   --color-purple: #a517f7;
-  --color-blue: #2c97fb;
+  /* Links, and what else can be clicked in a text */
+  --color-link: #b9a9ff;
+  --color-link-hover: #d9ccff;
 
-  --color-bg-secondary: hsl(var(--base), 0%, 10%);
-  --color-bg-elevated: hsl(var(--base), 0%, 15%);
+  --color-bg-secondary: var(--home-bg);
+  --color-bg-elevated: var(--home-bg-hover);
 
-  --color-text-primary: #f9f9f9;
   --color-text-secondary: rgba(255, 255, 255, 0.8);
   --color-text-muted: rgba(255, 255, 255, 0.6);
 

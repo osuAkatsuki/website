@@ -49,3 +49,9 @@
   background: none;
   border: 0;
 }
+
+/* Inside of cards, what's chosen is only lighter. The gradient is for the mode, which the whole page is about. */
+.info-card .choice-group > .choice.active {
+  color: var(--home-text);
+  background: rgb(255 255 255 / 10%);
+}

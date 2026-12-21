@@ -35,7 +35,7 @@ export const ScoreRow = ({ score, pinnedFor, onOpen }: ScoreRowProps) => {
       <th scope="row" className="profile-score-name">
         <BeatmapName
           beatmap={beatmap}
-          onCover={<span className={`profile-score-grade rank-${grade}`}>{grade.replace("HD", "")}</span>}
+          before={<span className={`profile-score-grade rank-${grade}`}>{grade.replace("HD", "")}</span>}
         >
           <ModBadges mods={score.mods} mode={mode} />
           <span className="profile-score-detail">

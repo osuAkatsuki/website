@@ -29,22 +29,17 @@ export const Clan = ({ choice }: { choice: ClanStatsChoice }) => {
             search: { mode, rx: variant },
           })}
         />
-        <div className="clan-cards">
-          <section className="info-card">
-            <h2>{t("Clan Statistics")}</h2>
-            <p>{t("The statistics of the clan.")}</p>
-            <ClanStatistics choice={choice} />
+        <section className="info-card clan-statistics" aria-label={t("Clan Statistics")}>
+          <ClanStatistics choice={choice} />
+        </section>
+        {owner && (
+          <section className="clan-owner">
+            <h2 className="page-heading">{t("Clan Owner")}</h2>
+            <div className="player-grid">
+              <PlayerCard player={owner} />
+            </div>
           </section>
-          <section className="info-card">
-            <h2>{t("Clan Owner")}</h2>
-            <p>{t("The leader of the clan.")}</p>
-            {owner && (
-              <div className="player-grid clan-owner">
-                <PlayerCard player={owner} />
-              </div>
-            )}
-          </section>
-        </div>
+        )}
         <section>
           <h2 className="page-heading">{t("Members")}</h2>
           {others.length === 0 ? (

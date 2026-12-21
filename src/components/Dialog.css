@@ -23,7 +23,7 @@
 .popup-dialog-content {
   position: relative;
   padding: 1.5rem;
-  background: #222;
+  background: var(--home-bg-hover);
 }
 
 /* In the look of the homepage */

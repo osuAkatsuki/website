@@ -1,0 +1,15 @@
+/* One card: the numbers in a row, and the chart of the chosen one below them */
+.profile-main .info-card.profile-overview {
+  padding: 0;
+  overflow: hidden;
+}
+
+.profile-history {
+  padding: 18px 24px 22px;
+}
+
+@media (max-width: 640px) {
+  .profile-history {
+    padding: 14px 16px 16px;
+  }
+}

@@ -1,26 +1,21 @@
-/* The mockup's chart is a picture 720 wide and 240 high, which is as wide as the card. Its plot is 56 from the left, 8
-   from the right, 14 from the top and 30 from the bottom, and its texts, lines and dots grow with it. */
+/* As wide as its card, and always as high, so that its texts and lines have the same size on every screen */
 .history-chart {
-  --unit: calc(100cqw / 720);
+  --unit: 1px;
   position: relative;
-  aspect-ratio: 720 / 240;
-  color: #8b7cff;
-}
-
-.history-chart-container {
-  container-type: inline-size;
+  height: 250px;
+  color: #a78bfa;
 }
 
 .history-chart-values,
 .history-chart-plot {
   position: absolute;
-  top: calc(14 / 240 * 100%);
-  bottom: calc(30 / 240 * 100%);
+  top: 14px;
+  bottom: 30px;
 }
 
 .history-chart-values {
   left: 0;
-  width: calc(48 / 720 * 100%);
+  width: 44px;
 }
 
 .history-chart-values > span,
@@ -38,8 +33,8 @@
 }
 
 .history-chart-plot {
-  right: calc(8 / 720 * 100%);
-  left: calc(56 / 720 * 100%);
+  right: 8px;
+  left: 56px;
 }
 
 .history-chart-plot > svg {
@@ -60,14 +55,13 @@
 }
 
 .history-chart-area {
-  fill: currentColor;
-  fill-opacity: 0.1;
+  fill: url("#history-chart-fade");
 }
 
 .history-chart-line {
   fill: none;
-  stroke: currentColor;
-  stroke-width: calc(2 * var(--unit));
+  stroke: url("#history-chart-gradient");
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -116,8 +110,9 @@
 }
 
 .history-chart-end {
-  background: currentColor;
-  border: calc(2 * var(--unit)) solid var(--home-bg);
+  background: #c940fd;
+  border: 2px solid var(--home-bg);
+  box-shadow: 0 0 0 4px rgb(201 64 253 / 25%);
 }
 
 .history-chart-point {
@@ -126,11 +121,10 @@
   border: calc(2 * var(--unit)) solid currentColor;
 }
 
-/* The first day starts where the line starts, today ends where it ends, and the others are in the middle. Their line is
-   at 234 of 240. */
+/* The first day starts where the line starts, today ends where it ends, and the others are in the middle. */
 .history-chart-days {
   position: absolute;
-  top: calc(100% + 15 / 196 * 100%);
+  top: calc(100% + 16px);
   right: 0;
   left: 0;
 }
@@ -210,4 +204,10 @@
   font-size: 15px;
   font-weight: 600;
   color: var(--home-text);
+}
+
+@media (max-width: 640px) {
+  .history-chart {
+    height: 200px;
+  }
 }

@@ -1,10 +1,31 @@
 /* The beatmapset's cover, darkened so that the title can be read on it */
 .hero-section.beatmap-hero {
-  min-height: 300px;
-  background-image: linear-gradient(rgb(12 10 22 / 55%), rgb(12 10 22 / 85%)), var(--cover);
+  align-items: flex-end;
+  min-height: 280px;
+  background-image:
+    linear-gradient(rgb(16 13 26 / 35%), rgb(16 13 26 / 70%) 45%, rgb(16 13 26 / 95%)), var(--cover);
 }
 
 /* The list of difficulties reaches below it. */
 .homepage-main.beatmap-main {
   overflow: visible;
+}
+
+.beatmap-hero > .hero-content > .page-title {
+  font-size: 2.25rem;
+}
+
+/* On a line of its own, above the title */
+.beatmap-artist {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--home-text-secondary);
+}
+
+@media (max-width: 768px) {
+  .beatmap-hero > .hero-content > .page-title {
+    font-size: 1.6rem;
+  }
 }

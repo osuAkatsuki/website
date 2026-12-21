@@ -210,6 +210,8 @@ const choices: {
   within?: string;
   resizes?: true;
   shows?: string;
+  /** The page has loaded it already, so nothing is outdated for long enough to see it. */
+  isLoaded?: boolean;
 }[] = [
   { address: "/", choice: "Relax" },
   { address: "/leaderboard", choice: "Taiko" },
@@ -222,7 +224,7 @@ const choices: {
   { address: "/b/7000002", choice: "osu! Hard 3.97", menu: ".difficulty-menu > button" },
   // Ren pinned scores in vanilla only.
   { address: `/u/${ren}`, choice: "Relax", resizes: true },
-  { address: `/u/${ren}`, choice: "Performance" },
+  { address: `/u/${ren}`, choice: "Performance", isLoaded: true },
   { address: `/u/${ren}`, choice: "All", within: ".history-days", shows: "Best ever: #5" },
   { address: `/u/${ren}`, choice: "Pinned 1", resizes: true, shows: "Night Song 20" },
   { address: `/u/${ren}`, choice: "First places 12", resizes: true, shows: "Night Song 41" },
@@ -307,7 +309,7 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
 
   test.concurrent.each(choices)(
     "$choice on $address",
-    async ({ address, choice, menu, within, resizes, shows }) => {
+    async ({ address, choice, menu, within, resizes, shows, isLoaded }) => {
       let answers = Promise.resolve(undefined);
       const { tab, errors, close } = await openTab(screen, { player: mika, before: () => answers });
       await tab.goto(address);
@@ -325,7 +327,7 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
       // The menu of difficulties has another button with the same name afterwards.
       const chosen = await link.elementHandle();
       await link.click();
-      await tab.locator("[data-shown=outdated]").first().waitFor();
+      if (!isLoaded) await tab.locator("[data-shown=outdated]").first().waitFor();
       expect(
         (await chosen.getAttribute("aria-current")) ?? (await chosen.getAttribute("aria-pressed")),
       ).toMatch(/true|page/);
