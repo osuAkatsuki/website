@@ -2,7 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import type { RenameRefusal } from "#/api/settings";
 import { Field } from "#/components/Field";
 import { Form } from "#/components/Form";
-import { useFailureMessage, useMessages } from "#/components/Messages";
+import { MessageBar, useFailureMessage, useMessages } from "#/components/Messages";
 import { SettingsLayout } from "#/components/SettingsLayout";
 import { SubmitButton } from "#/components/SubmitButton";
 import { useAccountRefusals } from "#/components/useAccountRefusals";
@@ -20,11 +20,11 @@ export const UsernameSettings = () => {
       <section className="info-card">
         <h2>{t("Username")}</h2>
         {!may(player, "renameAnytime") && (
-          <p className="settings-warning">
+          <MessageBar type="warning">
             {mayRename(player)
               ? t("Careful: this uses up your free username change!")
               : t("You have already used your free username change.")}
-          </p>
+          </MessageBar>
         )}
         {mayRename(player) && <UsernameForm playerId={player.id} />}
       </section>

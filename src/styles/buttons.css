@@ -63,3 +63,8 @@
   opacity: 0.3;
   transform: none;
 }
+
+/* For what can't be undone, such as kicking a member */
+.btn-secondary.btn-danger {
+  color: var(--color-red);
+}

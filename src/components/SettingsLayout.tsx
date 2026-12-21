@@ -1,12 +1,12 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import type { SessionUser } from "#/api/session";
 import { may } from "#/domain/privileges";
 import { useI18n } from "#/i18n/I18n";
 import { Content } from "./Content";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
-import "#/styles/fields.css";
+import "#/styles/tabs.css";
 import "./SettingsLayout.css";
 
 interface SettingsLayoutProps {
@@ -25,22 +25,32 @@ export const SettingsLayout = ({ title, player, children }: SettingsLayoutProps)
     </div>
     <div className="homepage-main settings-main">
       <SettingsMenu player={player} />
-      <div className="settings-content home-fields">{children}</div>
+      <div className="settings-content">{children}</div>
     </div>
   </Content>
 );
 
 const SettingsMenu = ({ player }: { player: SessionUser }) => {
   const { t } = useI18n();
+  const menu = useRef<HTMLElement>(null);
+  // On phones the menu is a row, which scrolls to the chosen page.
+  useEffect(() => {
+    const row = menu.current?.getBoundingClientRect();
+    const chosen = menu.current?.querySelector(".active")?.getBoundingClientRect();
+    if (!menu.current || !row || !chosen) return;
+    menu.current.scrollLeft += chosen.left - row.left - (row.width - chosen.width) / 2;
+  }, []);
   return (
-    <nav className="info-card settings-menu" aria-label={t("Settings")}>
+    <nav ref={menu} className="info-card tabs settings-menu" aria-label={t("Settings")}>
       <MenuLink to="/settings">{t("Profile")}</MenuLink>
       {player.may_have_userpage ? (
         <MenuLink to="/settings/userpage">{t("Userpage")}</MenuLink>
       ) : (
         <span
-          className="settings-link settings-locked"
-          title={t("Your userpage privileges have been revoked by an Administrator.")}
+          className="tab locked"
+          aria-disabled="true"
+          data-position="bottom left"
+          data-tooltip={t("Your userpage privileges have been revoked by an Administrator.")}
         >
           {t("Userpage")}
         </span>
@@ -60,7 +70,7 @@ const SettingsMenu = ({ player }: { player: SessionUser }) => {
 };
 
 const MenuLink = ({ to, children }: { to: NonNullable<LinkProps["to"]>; children: string }) => (
-  <Link to={to} className="settings-link" activeOptions={{ exact: true }}>
+  <Link to={to} className="tab" activeOptions={{ exact: true }}>
     {children}
   </Link>
 );

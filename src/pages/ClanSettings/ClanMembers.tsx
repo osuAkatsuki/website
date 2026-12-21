@@ -15,14 +15,14 @@ export const ClanMembers = ({ clanId }: { clanId: number }) => {
   const others = members.filter(({ id }) => id !== owner);
   if (others.length === 0) return null;
   return (
-    <>
+    <section className="info-card">
       <h2>{t("Members: {{ count }}", { count: others.length })}</h2>
       <div className="clan-members">
         {others.map((member) => (
           <Member key={member.id} member={member} />
         ))}
       </div>
-    </>
+    </section>
   );
 };
 
@@ -59,7 +59,7 @@ const Member = ({ member: { id, username, country } }: { member: Clan["members"]
           {t("Transfer Ownership")}
         </ActionButton>
         <ActionButton
-          className="btn-secondary btn-small clan-member-kick"
+          className="btn-secondary btn-small btn-danger"
           busy={busy}
           onClick={() => {
             ask(t("Do you want to kick {{ name }} from your clan?", { name: username }), kick);

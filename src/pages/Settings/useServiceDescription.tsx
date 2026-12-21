@@ -6,8 +6,6 @@ import { useI18n } from "#/i18n/I18n";
 interface ServiceDescription {
   name: string;
   logo: ReactNode;
-  /** The colour of its buttons. */
-  colour: string;
   benefit: string;
   linkText: string;
   unlinkedText: string;
@@ -25,7 +23,6 @@ export const useServiceDescription = (service: Service): ServiceDescription => {
       return {
         name: t("Discord"),
         logo: <i className="fa-brands fa-discord" />,
-        colour: "blue",
         benefit: t("Sync Discord roles and perks."),
         linkText: t("Link Discord"),
         unlinkedText: t("Your discord account has been unlinked."),
@@ -36,7 +33,6 @@ export const useServiceDescription = (service: Service): ServiceDescription => {
       return {
         name: t("Twitch"),
         logo: <i className="fa-brands fa-twitch" />,
-        colour: "purple",
         benefit: t("Forward Twitch chat map links in-game."),
         linkText: t("Link Twitch"),
         unlinkedText: t("Your Twitch account has been unlinked."),
@@ -47,7 +43,6 @@ export const useServiceDescription = (service: Service): ServiceDescription => {
       return {
         name: t("osu!"),
         logo: <img src="/static/images/logos/osu-logo.png" alt="" />,
-        colour: "osu",
         benefit: t("Verify your official osu! identity."),
         linkText: t("Link osu!"),
         unlinkedText: t("Your official osu! account has been unlinked."),

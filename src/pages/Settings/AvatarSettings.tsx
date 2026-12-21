@@ -10,6 +10,7 @@ import { usePlayer } from "#/queries/session";
 import { ImageForm } from "./ImageForm";
 import { PreviewImage } from "./PreviewImage";
 import { useImageRefusals } from "./useImageRefusals";
+import "./ImageSettings.css";
 
 export const AvatarSettings = () => {
   const { t } = useI18n();

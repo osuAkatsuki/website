@@ -14,14 +14,20 @@
 /* The services, in their own colours */
 .connection-discord {
   --connection-brand: #5865f2;
+  /* Darker, so that white text on it can be read */
+  --connection-button: #4752c4;
 }
 
 .connection-twitch {
   --connection-brand: #9146ff;
+  /* Darker, so that white text on it can be read */
+  --connection-button: #772ce8;
 }
 
 .connection-osu {
   --connection-brand: #ff66aa;
+  /* Darker, so that white text on it can be read */
+  --connection-button: #d6337f;
 }
 
 .connection-card {
@@ -160,10 +166,15 @@
   margin-top: 16px;
 }
 
-.connection-actions .ui.button,
-.connection-add-row .ui.button {
+/* In the colour of the service */
+.btn-primary.connection-button {
   flex: 0 0 auto;
-  margin: 0;
+  background: var(--connection-button);
+  box-shadow: none;
+}
+
+.btn-primary.connection-button:hover {
+  filter: brightness(1.1);
 }
 
 .connections-add-list {
@@ -173,20 +184,6 @@
 
 .connection-add-row {
   padding: 12px;
-}
-
-/* The button that links an osu! account */
-.ui.osu.button {
-  color: #fff;
-  background-color: #d6337f;
-}
-
-.ui.osu.button:is(:hover, :focus) {
-  background-color: #b92a6c;
-}
-
-.ui.osu.button:active {
-  background-color: #a0245d;
 }
 
 @media only screen and (max-width: 991px) {

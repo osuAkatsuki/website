@@ -4,6 +4,7 @@ import { useI18n } from "#/i18n/I18n";
 import { useGenerateInvite } from "#/queries/clans";
 import "#/styles/buttons.css";
 import "./ClanInvite.css";
+import "#/styles/fields.css";
 
 /** What the owner can give to players who should be able to join. */
 export const ClanInvite = ({ invite }: { invite: string }) => {
@@ -13,7 +14,7 @@ export const ClanInvite = ({ invite }: { invite: string }) => {
   return (
     <div className="clan-invite-row">
       <input
-        className={`clan-invite${isNew ? " new" : ""}`}
+        className={`home-input clan-invite${isNew ? " new" : ""}`}
         aria-label={t("Invite")}
         type="text"
         value={invite || t("No Invite")}

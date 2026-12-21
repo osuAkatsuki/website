@@ -5,6 +5,7 @@ import { iconListUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { Toggle } from "./Toggle";
 import "./CustomBadge.css";
+import { MessageBar } from "#/components/Messages";
 
 interface CustomBadgeProps {
   badge: Settings["custom_badge"];
@@ -22,9 +23,9 @@ export const CustomBadge = ({ badge }: CustomBadgeProps) => {
   return (
     <section className="info-card">
       <h2>{t("Custom badge")}</h2>
-      <div className="ui warning message badge">
+      <MessageBar type="warning">
         <RichText text="<b>Keep your badge friendly, and don't use it to look like somebody else.</b> Otherwise you'll be silenced, and can't change your badge anymore." />
-      </div>
+      </MessageBar>
       <Toggle label={t("Enable")} name="badge_shown" defaultChecked={shown} onChange={setShown} />
       <div className="badge-editor" hidden={!shown}>
         <p>

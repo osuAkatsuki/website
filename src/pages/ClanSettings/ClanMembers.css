@@ -29,7 +29,3 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-
-.btn-secondary.clan-member-kick {
-  color: var(--color-red);
-}

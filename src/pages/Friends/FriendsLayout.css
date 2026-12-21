@@ -3,14 +3,3 @@
   margin-bottom: 1rem;
   border-bottom: 1px solid var(--home-border);
 }
-
-/* The tab that only members of Akatsuki+ can open. Its text is dimmed, and not all of it, as its tooltip is part of it. */
-.tabs > .tab.friends-locked {
-  cursor: default;
-  color: rgba(255, 255, 255, 0.3);
-}
-
-.tabs > .tab.friends-locked:hover {
-  color: rgba(255, 255, 255, 0.3);
-  background: none;
-}

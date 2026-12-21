@@ -1,5 +1,6 @@
 import type { ReactNode, SubmitEvent } from "react";
 import { useEarlySubmit } from "./earlySubmits";
+import "#/styles/fields.css";
 
 interface FormProps<Text extends string, Checkbox extends string> {
   id?: string;
@@ -42,7 +43,7 @@ export const Form = <Text extends string, Checkbox extends string = never>({
       id={id}
       // Without it, browsers put what was entered into the address if scripts are turned off.
       method="post"
-      className={`ui form${busy ? " loading" : ""}`}
+      className={`ui form home-form${busy ? " loading" : ""}`}
       aria-busy={busy}
       onSubmit={submit}
     >

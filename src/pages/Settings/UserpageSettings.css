@@ -2,8 +2,3 @@ textarea.monospace {
   height: 320px;
   font-family: consolas, monospace;
 }
-
-/* While the preview of what was written is being made */
-.userpage-preview[aria-busy="true"] {
-  opacity: 0.6;
-}

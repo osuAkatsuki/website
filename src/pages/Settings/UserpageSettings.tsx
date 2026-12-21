@@ -11,6 +11,7 @@ import { useSaveUserpage, useUserpagePreview } from "#/queries/personalisation";
 import { useUserpage } from "#/queries/profile";
 import { usePlayer } from "#/queries/session";
 import "./UserpageSettings.css";
+import "#/components/useShownWhileLoading.css";
 
 /** In milliseconds. The preview waits until nothing was typed for this long. */
 const typingPause = 800;
@@ -74,7 +75,7 @@ const UserpageForm = ({ playerId }: { playerId: number }) => {
         </p>
       </section>
       {tooLong ? (
-        <section className="info-card userpage-preview" id="userpage-content">
+        <section className="info-card" id="userpage-content">
           {tooLongMessage}
         </section>
       ) : (
@@ -95,7 +96,12 @@ const Preview = ({ text, saved }: PreviewProps) => {
   const isSaved = settledText === saved.text;
   const { data: html, isFetching } = useUserpagePreview(isSaved ? undefined : settledText);
   return (
-    <section className="info-card userpage-preview" id="userpage-content" aria-busy={isFetching}>
+    <section
+      className="info-card"
+      id="userpage-content"
+      aria-busy={isFetching}
+      data-shown={isFetching ? "outdated" : "current"}
+    >
       <Bbcode html={isSaved ? saved.html : (html ?? saved.html)} />
     </section>
   );

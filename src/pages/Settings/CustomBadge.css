@@ -18,7 +18,3 @@
   display: inline-flex;
   justify-content: center;
 }
-
-.badge-editor[hidden] {
-  display: none;
-}

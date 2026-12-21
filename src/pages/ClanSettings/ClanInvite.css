@@ -5,20 +5,15 @@
   gap: 8px;
 }
 
-input.clan-invite {
+input.home-input.clan-invite {
   flex: 1;
   min-width: 12em;
   padding: 8px 12px;
   font-family: consolas, monospace;
-  font-size: 14px;
-  color: var(--home-text);
-  background: var(--home-row-dark);
-  border: 1px solid var(--home-border);
-  border-radius: 10px;
 }
 
 /* A new one is green for a moment. */
-input.clan-invite.new {
+input.home-input.clan-invite.new {
   animation: new-clan-invite 1.1s;
 }
 

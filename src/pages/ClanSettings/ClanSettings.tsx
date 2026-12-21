@@ -21,9 +21,7 @@ export const ClanSettings = () => {
             <h2>{t("Invite")}</h2>
             <ClanInvite invite={clan.invite} />
           </section>
-          <section className="info-card">
-            <ClanMembers clanId={clan.id} />
-          </section>
+          <ClanMembers clanId={clan.id} />
         </>
       ) : (
         <p className="info-card">

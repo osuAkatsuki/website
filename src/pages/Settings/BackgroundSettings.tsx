@@ -16,7 +16,7 @@ import { ImageForm } from "./ImageForm";
 import { PreviewImage } from "./PreviewImage";
 import { useImageRefusals } from "./useImageRefusals";
 import "#/styles/buttons.css";
-import "./ImageForm.css";
+import "./ImageSettings.css";
 import "./BackgroundSettings.css";
 
 const kinds = { 0: "none", 1: "image", 2: "colour", 3: "gif" } as const;
@@ -32,24 +32,21 @@ export const BackgroundSettings = () => {
   return (
     <SettingsLayout title={t("Profile background")} player={player}>
       <section className="info-card image-settings">
-        <div className="ui form">
-          <div className="field">
-            <select
-              id="background-type"
-              aria-label={t("Background type")}
-              value={kind}
-              onChange={({ target }) => {
-                setKind(isKind(target.value) ? target.value : "");
-              }}
-            >
-              <option value="">{t("Background type")}</option>
-              <option value="none">{t("None")}</option>
-              <option value="image">{t("Image")}</option>
-              <option value="colour">{t("Solid colour")}</option>
-              {may(player, "haveGifBackground") && <option value="gif">{t("Gif")}</option>}
-            </select>
-          </div>
-        </div>
+        <select
+          id="background-type"
+          className="home-input"
+          aria-label={t("Background type")}
+          value={kind}
+          onChange={({ target }) => {
+            setKind(isKind(target.value) ? target.value : "");
+          }}
+        >
+          <option value="">{t("Background type")}</option>
+          <option value="none">{t("None")}</option>
+          <option value="image">{t("Image")}</option>
+          <option value="colour">{t("Solid colour")}</option>
+          {may(player, "haveGifBackground") && <option value="gif">{t("Gif")}</option>}
+        </select>
         {kind && <BackgroundForm key={kind} kind={kind} saved={background} />}
       </section>
     </SettingsLayout>

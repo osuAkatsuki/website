@@ -6,6 +6,7 @@ import { usePlayer } from "#/queries/session";
 import { LinkedAccount } from "./LinkedAccount";
 import { useServiceDescription } from "./useServiceDescription";
 import "./ConnectionSettings.css";
+import "#/styles/buttons.css";
 
 export const ConnectionSettings = () => {
   const { t } = useI18n();
@@ -42,7 +43,7 @@ export const ConnectionSettings = () => {
 };
 
 const NewConnection = ({ service }: { service: Service }) => {
-  const { name, logo, colour, benefit, linkText } = useServiceDescription(service);
+  const { name, logo, benefit, linkText } = useServiceDescription(service);
   return (
     <div className={`connection-add-row connection-${service}`}>
       <div className="connection-provider">
@@ -52,7 +53,7 @@ const NewConnection = ({ service }: { service: Service }) => {
           <span>{benefit}</span>
         </div>
       </div>
-      <a className={`ui ${colour} button`} href={linkUrl(service)}>
+      <a className="btn-primary btn-small connection-button" href={linkUrl(service)}>
         {linkText}
       </a>
     </div>

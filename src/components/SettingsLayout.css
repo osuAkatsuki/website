@@ -6,36 +6,17 @@
   align-items: start;
 }
 
-.info-card.settings-menu {
-  display: flex;
+/* The tabs below each other */
+.info-card.tabs.settings-menu {
   flex-direction: column;
+  flex-wrap: nowrap;
   gap: 2px;
   padding: 0.75rem;
 }
 
-.settings-menu > .settings-link {
+.settings-menu > .tab {
   padding: 9px 12px;
-  border: 1px solid transparent;
-  border-radius: 8px;
   font-size: 14px;
-  color: var(--home-text-secondary);
-}
-
-.settings-menu > a.settings-link:hover {
-  color: var(--home-text);
-  background: rgba(255, 255, 255, 0.03);
-}
-
-/* The chosen one, as a chosen tab */
-.settings-menu > .settings-link.active {
-  color: var(--home-text);
-  background: rgba(165, 23, 247, 0.15);
-  border-color: rgba(165, 23, 247, 0.2);
-}
-
-.settings-menu > .settings-locked {
-  cursor: default;
-  color: var(--home-text-muted);
 }
 
 .settings-content,
@@ -62,24 +43,19 @@
   margin: 0;
 }
 
-/* What players should know before they change something */
-.info-card p.settings-warning {
-  color: #ffaa00;
-}
-
 /* On phones, the menu is a row above them, which scrolls sideways. */
 @media (max-width: 768px) {
   .homepage-main.settings-main {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .info-card.settings-menu {
+  .info-card.tabs.settings-menu {
     flex-direction: row;
     overflow-x: auto;
     padding: 0.5rem;
   }
 
-  .settings-menu > .settings-link {
+  .settings-menu > .tab {
     flex-shrink: 0;
     white-space: nowrap;
   }
