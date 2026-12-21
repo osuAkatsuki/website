@@ -102,18 +102,21 @@ export const placeValues = (values: readonly number[], scale: ValueScale): Place
 export const placeTime = (time: number, { min, max }: Range): number =>
   max === min ? 100 : roundPlace(((time - min) / (max - min)) * 100);
 
-/** Days that are more than this apart don't have a line between them, as nothing is known in between. */
-const longestStep = 1.5 * dayLength;
-
-/** Returns the points in parts, which end where nothing is known for more than a day. */
-export const partsOf = <T extends { time: number }>(points: readonly T[]): T[][] =>
-  points.reduce<T[][]>((parts, point, index) => {
+/**
+ * Returns the points in parts, which end where records are missing. Daily ones are missing where two are more than a
+ * day and a half apart. Of weekly ones, which can be a few days more than a week apart, a whole week is missing where
+ * two are more than two weeks apart.
+ */
+export const partsOf = <T extends { time: number }>(points: readonly T[], daysApart: number): T[][] => {
+  const longestStep = (daysApart === 1 ? 1.5 : 2 * daysApart) * dayLength;
+  return points.reduce<T[][]>((parts, point, index) => {
     const before = points[index - 1];
     const part = parts.at(-1);
     if (part && before && point.time - before.time <= longestStep) part.push(point);
     else parts.push([point]);
     return parts;
   }, []);
+};
 
 /** Returns which point is the closest to a place on a chart, from 0 at the left to 1 at the right. */
 export const closestPoint = (place: number, points: readonly Point[]): number => {

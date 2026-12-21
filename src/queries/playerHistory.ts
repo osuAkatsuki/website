@@ -1,19 +1,19 @@
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { fetchHistory, fetchPeakRank, type HistoryKind } from "#/api/playerHistory";
+import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { fetchHistory, fetchPeakRank, type HistoryKind, type HistorySpan } from "#/api/playerHistory";
 import type { PlaysChoice } from "#/api/playerScores";
 import { profileKey } from "./profile";
 
-export const historyQuery = (kind: HistoryKind, choice: PlaysChoice) =>
+export const historyQuery = (kind: HistoryKind, choice: PlaysChoice, span: HistorySpan = "recent") =>
   queryOptions({
-    queryKey: [...profileKey(choice.playerId), "history", kind, choice],
-    queryFn: () => fetchHistory(kind, choice),
+    queryKey: [...profileKey(choice.playerId), "history", kind, span, choice],
+    queryFn: () => fetchHistory(kind, choice, span),
     // `Loading` tries once more, which is enough for something that pages can do without.
     retry: false,
   });
 
 /** Returns how a player's rank or pp changed, or null if we don't know. */
-export const useHistory = (kind: HistoryKind, choice: PlaysChoice) =>
-  useSuspenseQuery(historyQuery(kind, choice)).data;
+export const useHistory = (kind: HistoryKind, choice: PlaysChoice, span: HistorySpan = "recent") =>
+  useSuspenseQuery(historyQuery(kind, choice, span)).data;
 
 export const peakRankQuery = (choice: PlaysChoice) =>
   queryOptions({
@@ -25,3 +25,6 @@ export const peakRankQuery = (choice: PlaysChoice) =>
 
 /** Returns a player's best rank, or null if there is none. */
 export const usePeakRank = (choice: PlaysChoice) => useSuspenseQuery(peakRankQuery(choice)).data;
+
+/** Returns a player's best rank if it's there already, and doesn't wait for it, for what can do without it. */
+export const useLoadedPeakRank = (choice: PlaysChoice) => useQuery(peakRankQuery(choice)).data ?? null;

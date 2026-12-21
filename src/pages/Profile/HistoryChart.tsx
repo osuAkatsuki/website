@@ -2,7 +2,7 @@ import { type PointerEvent, type ReactNode, useRef, useState } from "react";
 import type { HistoryKind, HistoryPoint } from "#/api/playerHistory";
 import { closestPoint, linePath, partsOf, placeTime, placeValues, type Point } from "#/domain/chart";
 import { formatNumber } from "#/domain/format";
-import { dayLength, formatDay, formatDayOfMonth, recordsTimeZone } from "#/domain/time";
+import { dayLength, formatDay, formatDayOfMonth, formatMonth, recordsTimeZone } from "#/domain/time";
 import { type I18n, useI18n } from "#/i18n/I18n";
 import "./HistoryChart.css";
 
@@ -23,16 +23,23 @@ interface HistoryChartProps {
   kind: HistoryKind;
   /** At least one, the oldest first. */
   points: readonly HistoryPoint[];
-  /** How many days it's about. */
-  days: number;
+  /** How many days it's about, or undefined for all of them. */
+  days: number | undefined;
+  /** About how many days are between two points */
+  daysApart: number;
+  /** The best rank, which has a line, or null */
+  peak: { rank: number; time: number } | null;
 }
+
+/** Over this many days, the days that have a label are months. */
+const daysWithDayLabels = 90;
 
 /**
  * A line through the values of each day, with the better ones at the top, and a dot on today. Where nothing is known for
  * days, a dashed line stands in for it. An invisible slider on top of it chooses the day that's described, so it works
  * with a mouse, a finger, the arrow keys and a screen reader.
  */
-export const HistoryChart = ({ kind, points, days }: HistoryChartProps) => {
+export const HistoryChart = ({ kind, points, days, daysApart, peak }: HistoryChartProps) => {
   const { t, language } = useI18n();
   const [chosen, setChosen] = useState<number>();
   const isPressed = useRef(false);
@@ -44,16 +51,24 @@ export const HistoryChart = ({ kind, points, days }: HistoryChartProps) => {
 
   const lastTime = points[last]?.time ?? first.time;
   // A history that's shorter than the days starts where it starts, not at the left.
-  const times = { min: Math.min(first.time, lastTime - days * dayLength), max: lastTime };
+  const times = {
+    min: days === undefined ? first.time : Math.min(first.time, lastTime - days * dayLength),
+    max: lastTime,
+  };
   const { place, ticks } = placeValues(
-    points.map(({ value }) => value),
+    [...points.map(({ value }) => value), ...(peak ? [peak.rank] : [])],
     kind,
   );
   const placed = points.map(({ time, value }) => ({ time, x: placeTime(time, times), y: place(value) }));
-  const parts = partsOf(placed);
+  const parts = partsOf(placed, daysApart);
   const end = placed[last];
   const dayName = described === last ? t("Today") : formatDay(new Date(day.time), language, recordsTimeZone);
-  const since = formatDayOfMonth(new Date(first.time), language);
+  const isLong = days === undefined || days > daysWithDayLabels;
+  const formatLabel = (time: number) =>
+    isLong
+      ? formatMonth(new Date(time), language, recordsTimeZone)
+      : formatDayOfMonth(new Date(time), language);
+  const since = formatLabel(first.time);
   /** The day that's the closest to the pointer, as days can be missing. */
   const chooseAt = ({ currentTarget, clientX }: PointerEvent<HTMLInputElement>) => {
     const { left, width } = currentTarget.getBoundingClientRect();
@@ -81,11 +96,21 @@ export const HistoryChart = ({ kind, points, days }: HistoryChartProps) => {
             <Part key={index} points={part} />
           ))}
         </svg>
+        {peak && (
+          <div className="history-chart-peak" style={{ top: `${place(peak.rank)}%` }} aria-hidden="true">
+            <span>
+              {t("Best ever: #{{ rank }} · {{ date }}", {
+                rank: formatNumber(peak.rank),
+                date: formatMonth(new Date(peak.time), language, recordsTimeZone),
+              })}
+            </span>
+          </div>
+        )}
         {end && <span className="history-chart-end" style={{ left: `${end.x}%`, top: `${end.y}%` }} />}
         <div className="history-chart-days" aria-hidden="true">
           {labelledShares.map((share) => (
             <span key={share} style={{ left: `${share * 100}%` }}>
-              {formatDayOfMonth(new Date(times.min + share * (times.max - times.min)), language)}
+              {formatLabel(times.min + share * (times.max - times.min))}
             </span>
           ))}
           <span style={{ left: "100%" }}>{t("Today")}</span>
@@ -103,7 +128,11 @@ export const HistoryChart = ({ kind, points, days }: HistoryChartProps) => {
           min={0}
           max={last}
           value={described}
-          aria-label={t("Rank and pp of the last {{ days }} days", { days })}
+          aria-label={
+            days === undefined
+              ? t("Rank and pp of all days")
+              : t("Rank and pp of the last {{ days }} days", { days })
+          }
           aria-valuetext={`${dayName}, ${formatValue[kind](day.value)}`}
           onChange={(event) => {
             // Its own idea of what's under the pointer has evenly spaced days.
