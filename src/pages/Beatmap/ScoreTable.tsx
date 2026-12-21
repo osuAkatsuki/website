@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from "react";
 import type { BeatmapScoresChoice } from "#/api/beatmaps";
+import { EmptyState } from "#/components/EmptyState";
 import { scoresRankedBy } from "#/domain/beatmaps";
 import { useI18n } from "#/i18n/I18n";
 import { useBeatmapScores } from "#/queries/beatmaps";
@@ -37,6 +38,10 @@ export const ScoreTable = ({ choice, maxCombo }: ScoreTableProps) => {
       {name}
     </SortableHeading>
   );
+
+  if (scores.length === 0) {
+    return <EmptyState title={t("No scores yet")} description={t("Be the first to set a score!")} />;
+  }
 
   return (
     // Its columns don't fit on phones, so it scrolls sideways there.
