@@ -12,12 +12,12 @@ import "./Game.css";
 
 /** A beatmap that was played in a match, and how the players did. */
 export const Game = ({ game, running }: { game: MatchGame; running: boolean }) => (
-  <div className="ui segment game-segment">
+  <section className="match-game">
     <GameHeader game={game} running={running} />
     <div className="scores-container">
       <Scores game={game} running={running} />
     </div>
-  </div>
+  </section>
 );
 
 const GameHeader = ({ game, running }: { game: MatchGame; running: boolean }) => {
@@ -70,13 +70,13 @@ const Scores = ({ game, running }: { game: MatchGame; running: boolean }) => {
   const { t } = useI18n();
   if (running) {
     return (
-      <>
-        <div className="ui active centered inline loader" />
-        <div className="loading-circle-text">{t("Game still in progress")}</div>
-      </>
+      <div className="match-progress">
+        <i className="fa-solid fa-circle-notch fa-spin" aria-hidden="true" />
+        {t("Game still in progress")}
+      </div>
     );
   }
-  if (!game.scores) return <div className="loading-circle-text">{t("No scores for this game!")}</div>;
+  if (!game.scores) return <div className="match-progress">{t("No scores for this game!")}</div>;
   return (
     <>
       {game.scores.map((score) => (
