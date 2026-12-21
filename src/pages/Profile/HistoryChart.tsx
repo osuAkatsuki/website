@@ -96,8 +96,8 @@ export const HistoryChart = ({ kind, points, days, daysApart, peak }: HistoryCha
               y1="0"
               y2="0"
             >
-              <stop offset="0" stopColor="#387efc" />
-              <stop offset="1" stopColor="#c940fd" />
+              <stop offset="0" stopColor="var(--home-gradient-start)" />
+              <stop offset="1" stopColor="var(--home-gradient-end)" />
             </linearGradient>
             <linearGradient
               id="history-chart-fade"
@@ -107,8 +107,8 @@ export const HistoryChart = ({ kind, points, days, daysApart, peak }: HistoryCha
               y1="0"
               y2="100"
             >
-              <stop offset="0" stopColor="#8b7cff" stopOpacity="0.32" />
-              <stop offset="1" stopColor="#8b7cff" stopOpacity="0" />
+              <stop offset="0" stopColor="var(--home-accent)" stopOpacity="0.32" />
+              <stop offset="1" stopColor="var(--home-accent)" stopOpacity="0" />
             </linearGradient>
           </defs>
           {ticks.map(({ value, y }) => (

@@ -44,8 +44,10 @@
   border-radius: 0 10px 10px 0;
 }
 
-.ranking-table > tbody > tr:hover > * {
-  filter: brightness(1.2);
+/* Not with a filter, as that puts each cell on a layer of its own, and the next ones cover its popups. */
+.ranking-table > tbody > tr:hover {
+  --home-row: #242038;
+  --home-row-dark: #19162a;
 }
 
 /* Wide enough for a rank such as #109,486. */
@@ -72,18 +74,6 @@
   font-weight: 600;
   color: var(--home-text-secondary);
   background: var(--home-row-dark);
-}
-
-.ranking-table > tbody .ranking-rank[data-place="1"] {
-  color: #f5c451;
-}
-
-.ranking-table > tbody .ranking-rank[data-place="2"] {
-  color: #d5dce6;
-}
-
-.ranking-table > tbody .ranking-rank[data-place="3"] {
-  color: #e0a173;
 }
 
 .ranking-table > tbody .ranking-name {
@@ -203,6 +193,7 @@
 .ranking-table > tbody > tr:has([data-place]) > .ranking-rank {
   font-size: 18px;
   font-weight: 700;
+  color: rgb(var(--medal));
   background: linear-gradient(rgb(var(--medal) / 16%), rgb(var(--medal) / 16%)) var(--home-row-dark);
 }
 

@@ -302,8 +302,16 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     const { tab, close } = await openTab(screen, { before });
     await tab.goto(`/u/${mika}`);
     await settle(tab);
-    expect(await tab.locator(".profile-rank").innerText()).toBe("#7");
+    expect(await tab.locator(".stat-tile-value").first().innerText()).toBe("#7");
     expect(await tab.getByText("Best ever").count()).toBe(0);
+    await close();
+  });
+
+  test("the link to a country's leaderboard says the rank in it", async () => {
+    const { tab, close } = await openTab(screen);
+    await tab.goto(`/u/${mika}`);
+    await settle(tab);
+    expect(await tab.getByRole("link", { name: /^Country rank #\d+ Japan$/ }).count()).toBe(1);
     await close();
   });
 
@@ -348,6 +356,37 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
       await close();
     },
   );
+});
+
+describe("what a mod is called", () => {
+  test.each([
+    ["a beatmap", "/b/7000002"],
+    ["a match", "/matches/1"],
+    ["a profile", `/u/${mika}`],
+  ])("isn't covered or cut off on the page of %s", async (_, address) => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto(address);
+    await settle(tab);
+    const mods = tab.locator(".mods :has(> .hover-popup)").filter({ visible: true });
+    const count = Math.min(await mods.count(), 5);
+    expect(count).toBeGreaterThan(0);
+    for (let index = 0; index < count; index++) {
+      const mod = mods.nth(index);
+      await mod.scrollIntoViewIfNeeded();
+      await mod.hover();
+      const onTop = await mod.locator(".hover-popup").evaluate((popup) => {
+        // The pointer goes through it, and so would the search for what's on top.
+        popup.style.pointerEvents = "auto";
+        const { left, right, top, bottom } = popup.getBoundingClientRect();
+        const inset = 4;
+        return [left + inset, (left + right) / 2, right - inset].flatMap((x) =>
+          [top + inset, bottom - inset].map((y) => popup.contains(document.elementFromPoint(x, y))),
+        );
+      });
+      expect(onTop).toEqual(Array(6).fill(true));
+    }
+    await close();
+  });
 });
 
 describe("somebody who logs out", () => {

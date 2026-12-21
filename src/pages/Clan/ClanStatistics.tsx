@@ -1,10 +1,10 @@
-import type { CSSProperties } from "react";
 import type { ClanStatsChoice, fetchClanStats } from "#/api/clans";
 import { ChosenPart } from "#/components/ChosenPart";
+import { StatTile } from "#/components/StatTile";
+import { StatTileLine } from "#/components/StatTileLine";
 import { formatNumber } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { useClanStats } from "#/queries/clans";
-import "#/styles/stat-tiles.css";
 
 export const ClanStatistics = ({ choice }: { choice: ClanStatsChoice }) => (
   <ChosenPart choice={choice} placeholder={<StatisticsFacts />}>
@@ -45,21 +45,15 @@ const StatisticsFacts = ({ statistics }: StatisticsFactsProps) => {
     },
   ];
   return (
-    <dl className="stat-tiles clan-tiles" style={{ "--tiles": tiles.length } as CSSProperties}>
-      {tiles.map(({ title, value, detail }, index) => (
-        <div key={title} className={`stat-tile${index === 0 ? " stat-tile-rank" : ""}`}>
-          <dt>{title}</dt>
-          <dd>
-            <span className="stat-tile-value">{value}</span>
-            <span className="stat-tile-line">
-              {detail && (
-                <>
-                  {detail.name} <b>{detail.value}</b>
-                </>
-              )}
-            </span>
-          </dd>
-        </div>
+    <dl className="stat-tiles">
+      {tiles.map(({ title, value, detail }) => (
+        <StatTile key={title} name={title} value={value}>
+          {detail && (
+            <StatTileLine>
+              {detail.name} <b>{detail.value}</b>
+            </StatTileLine>
+          )}
+        </StatTile>
       ))}
     </dl>
   );

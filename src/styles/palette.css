@@ -16,13 +16,25 @@
 
   --radius-md: 8px;
 
+  /* How far a page's parts rise when it opens */
+  --fade-up-distance: 14px;
+
   /* The homepage and those that look like it, such as the documents, are purple. */
   /* Behind everything */
   --home-page: #100d1a;
   --home-bg: #191527;
   --home-bg-hover: #262238;
   --home-border: rgba(255, 255, 255, 0.06);
-  --home-gradient: linear-gradient(135deg, #387efc 0%, #c940fd 100%);
+  /* Only for the mode, the main button of a page and what's switched on, so that it stays special */
+  --home-gradient-start: #387efc;
+  --home-gradient-end: #c940fd;
+  --home-gradient: linear-gradient(135deg, var(--home-gradient-start) 0%, var(--home-gradient-end) 100%);
+  /* Bars, outlines and faint backgrounds */
+  --home-accent: #8b7cff;
+  /* What's chosen inside of a card */
+  --home-chosen: rgb(255 255 255 / 10%);
+  /* The navigation bar and the footer */
+  --home-bar: #151122;
   --home-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   --home-text: #fff;
   --home-text-secondary: rgba(255, 255, 255, 0.7);

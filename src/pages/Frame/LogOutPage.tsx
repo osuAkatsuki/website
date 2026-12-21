@@ -1,10 +1,8 @@
 import { ActionButton } from "#/components/ActionButton";
-import { Content } from "#/components/Content";
 import { MessagePage } from "#/components/MessagePage";
 import { useI18n } from "#/i18n/I18n";
 import { useSession } from "#/queries/session";
 import { useLogOutToHome } from "./useLogOutToHome";
-import "#/styles/buttons.css";
 
 /** Asks before logging out, because other websites can link to it. */
 export const LogOutPage = () => {
@@ -15,13 +13,13 @@ export const LogOutPage = () => {
     return <MessagePage title={t("Log out")}>{t("You're already logged out!")}</MessagePage>;
   }
   return (
-    <Content>
-      <div className="message-page">
-        <h1 className="page-title">{t("Log out")}</h1>
+    <MessagePage
+      title={t("Log out")}
+      action={
         <ActionButton className="btn-primary" busy={isLoggingOut} onClick={logOut}>
           {t("Log out")}
         </ActionButton>
-      </div>
-    </Content>
+      }
+    />
   );
 };

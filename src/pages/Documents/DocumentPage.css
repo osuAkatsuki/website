@@ -32,7 +32,7 @@
 .docs-nav a[aria-current] {
   font-weight: 500;
   color: var(--home-text);
-  background: rgb(255 255 255 / 10%);
+  background: var(--home-chosen);
 }
 
 .docs-text a,

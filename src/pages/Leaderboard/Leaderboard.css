@@ -84,7 +84,7 @@ i.country-flag {
 }
 
 .country-list .country-choice.active {
-  background: rgb(255 255 255 / 10%);
+  background: var(--home-chosen);
   color: var(--home-text);
 }
 

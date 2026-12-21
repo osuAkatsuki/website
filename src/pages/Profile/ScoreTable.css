@@ -185,7 +185,7 @@
 
 .pin-button[aria-pressed="true"] {
   color: #c9b8ff;
-  background: rgb(139 124 255 / 18%);
+  background: color-mix(in srgb, var(--home-accent) 18%, transparent);
 }
 
 /* Phones only have the beatmap and the pp, with the rest below the beatmap's name. */

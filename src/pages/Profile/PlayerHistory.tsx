@@ -40,7 +40,10 @@ export const PlayerHistory = ({ choice, kind }: PlayerHistoryProps) => {
     <section className="profile-history">
       <div className="profile-card-heading">
         <h2>{t("History")}</h2>
-        {kind === "rank" && <p className="history-note">{t("Higher on the chart is a better rank")}</p>}
+        {/* It keeps its place, so that the chart doesn't move when the other one is chosen. */}
+        <p className={`history-note${kind === "rank" ? "" : " hidden"}`}>
+          {t("Higher on the chart is a better rank")}
+        </p>
         <div className="choice-group choice-group-inset history-days">
           {(Object.keys(ranges) as Range[]).map((other) => (
             <button
@@ -58,11 +61,9 @@ export const PlayerHistory = ({ choice, kind }: PlayerHistoryProps) => {
           ))}
         </div>
       </div>
-      <div className="history-chart-container">
-        <ChosenPart choice={{ kind, choice, range }} placeholder={<div className="history-chart" />}>
-          {(shown) => <Chart {...shown} />}
-        </ChosenPart>
-      </div>
+      <ChosenPart choice={{ kind, choice, range }} placeholder={<div className="history-chart" />}>
+        {(shown) => <Chart {...shown} />}
+      </ChosenPart>
     </section>
   );
 };

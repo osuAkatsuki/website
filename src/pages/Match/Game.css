@@ -1,7 +1,6 @@
-/* A card whose picture reaches its edges */
+/* A card whose picture reaches its edges. It has no `overflow: hidden`, as what the mods are called pops up above it. */
 .info-card.match-game {
   padding: 0;
-  overflow: hidden;
 }
 
 .game-header {
@@ -12,6 +11,7 @@
   height: 150px;
   text-decoration: none;
   background-color: var(--home-row-dark);
+  border-radius: 15px 15px 0 0;
 }
 
 .game-header,
@@ -26,6 +26,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: inherit;
   filter: brightness(0.5);
 }
 
@@ -49,6 +50,14 @@
   display: flex;
   padding: 14px 18px;
   font-size: 25px;
+}
+
+/* They're at the right edge of the screen. */
+.game-header-mods .hover-popup {
+  right: 0;
+  left: auto;
+  text-shadow: none;
+  transform: none;
 }
 
 .game-header-map-text {

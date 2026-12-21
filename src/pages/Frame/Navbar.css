@@ -5,7 +5,7 @@
   z-index: 100;
   margin-bottom: 0;
   view-transition-name: navigation;
-  background: #151122;
+  background: var(--home-bar);
   border-bottom: 1px solid var(--home-border);
 }
 

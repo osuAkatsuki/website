@@ -2,7 +2,7 @@
 .hero-section.beatmap-hero {
   align-items: flex-end;
   min-height: 280px;
-  background-image:
+  --hero-picture:
     linear-gradient(rgb(16 13 26 / 35%), rgb(16 13 26 / 70%) 45%, rgb(16 13 26 / 95%)), var(--cover);
 }
 

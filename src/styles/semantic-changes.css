@@ -49,28 +49,28 @@ i.icon {
 /* Messages. In a form, Semantic only shows them after a check that needs its JavaScript. */
 
 .ui.message {
-  --tint: 139 124 255;
+  --tint: var(--home-accent);
   width: 100%;
   margin: 0;
   padding: 12px 18px;
   color: var(--home-text);
   text-align: center;
-  background: rgb(var(--tint) / 14%) !important;
-  border: 1px solid rgb(var(--tint) / 32%);
+  background: color-mix(in srgb, var(--tint) 14%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--tint) 32%, transparent);
   border-radius: 12px;
   box-shadow: none !important;
 }
 
 .ui.warning.message {
-  --tint: 245 196 81;
+  --tint: rgb(245 196 81);
 }
 
 .ui.error.message {
-  --tint: 248 113 113;
+  --tint: rgb(248 113 113);
 }
 
 .ui.success.message {
-  --tint: 74 222 128;
+  --tint: rgb(74 222 128);
 }
 
 /* On top of a page, as wide as the screen */

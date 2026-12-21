@@ -61,14 +61,14 @@
 .beatmap-setting-bar {
   height: 6px;
   overflow: hidden;
-  background: rgb(139 124 255 / 15%);
+  background: color-mix(in srgb, var(--home-accent) 15%, transparent);
   border-radius: 999px;
 }
 
 .beatmap-setting-bar > span {
   display: block;
   height: 100%;
-  background: #8b7cff;
+  background: var(--home-accent);
   border-radius: inherit;
 }
 

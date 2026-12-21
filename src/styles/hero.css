@@ -6,10 +6,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   padding: 1.75rem 1.5rem;
-  background: #000 url("./hero.avif") center / cover;
+  /* While its picture and its content rise, they can reach below it, but not above. */
+  clip-path: inset(0 0 calc(-1 * var(--fade-up-distance)));
+}
+
+/* The picture, with the line below it. It's higher than the band, so that there's no gap above it while it rises. */
+.hero-section::before {
+  position: absolute;
+  inset: calc(-1 * var(--fade-up-distance)) 0 0;
+  z-index: -1;
+  content: "";
+  background: #000 center / cover;
+  background-image: var(--hero-picture, url("./hero.avif"));
   border-bottom: 1px solid var(--home-border);
+  animation: fade-up 0.35s ease-out backwards;
 }
 
 /* It's as narrow as the screen, so that long texts in it wrap. */
@@ -92,7 +103,7 @@
   overflow: hidden;
 }
 
-/* What's in it rises right after the hero's text, all at once, so that nobody waits for it. */
+/* What's in it rises right after the hero, all at once, so that nobody waits for it. */
 .homepage-main > * {
   animation: fade-up 0.35s ease-out 0.07s backwards;
 }
@@ -147,6 +158,6 @@
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(var(--fade-up-distance));
   }
 }

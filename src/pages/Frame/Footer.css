@@ -3,7 +3,7 @@
   padding: 20px;
   font-size: 13px;
   color: var(--home-text-muted);
-  background: #151122;
+  background: var(--home-bar);
   border-top: 1px solid var(--home-border);
 }
 

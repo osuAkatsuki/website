@@ -1,11 +1,11 @@
-import type { CSSProperties, ReactNode } from "react";
 import type { Beatmapset, Difficulty } from "#/api/beatmaps";
 import { Fact } from "#/components/Fact";
+import { StatTile } from "#/components/StatTile";
+import { StatTileLine } from "#/components/StatTileLine";
 import { formatLength, formatNumber } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { DifficultyMenu } from "./DifficultyMenu";
 import "#/styles/cards.css";
-import "#/styles/stat-tiles.css";
 import "./BeatmapInfo.css";
 
 /** Mods can make a difficulty's settings as high as this. */
@@ -20,23 +20,20 @@ export const BeatmapInfo = ({ set, difficulty }: { set: Beatmapset; difficulty: 
         <DifficultyMenu difficulties={set.difficulties} chosen={difficulty} />
         <dl className="facts beatmap-origin">
           <Fact name={t("Creator")}>{set.creator}</Fact>
-          {set.source && <Fact name={t("Source")}>{set.source}</Fact>}
+          <Fact name={t("Source")}>{set.source || t("N/A")}</Fact>
         </dl>
       </div>
-      <dl className="stat-tiles beatmap-tiles" style={{ "--tiles": 4 } as CSSProperties}>
-        <Tile name={t("Star Difficulty")} big>
-          {difficulty.stars.toFixed(2)}
-        </Tile>
-        <Tile
-          name={t("Length")}
-          detail={t("{{ length }} drain", { length: formatLength(difficulty.hit_length) })}
-        >
-          {formatLength(difficulty.length)}
-        </Tile>
-        <Tile name={t("BPM")}>{difficulty.bpm}</Tile>
-        <Tile name={t("Passes/Plays")} detail={`/ ${formatNumber(difficulty.play_count)}`}>
-          {formatNumber(difficulty.pass_count)}
-        </Tile>
+      <dl className="stat-tiles beatmap-tiles">
+        <StatTile name={t("Star Difficulty")} value={difficulty.stars.toFixed(2)} />
+        <StatTile name={t("Length")} value={formatLength(difficulty.length)}>
+          <StatTileLine>
+            {t("{{ length }} drain", { length: formatLength(difficulty.hit_length) })}
+          </StatTileLine>
+        </StatTile>
+        <StatTile name={t("BPM")} value={difficulty.bpm} />
+        <StatTile name={t("Passes/Plays")} value={formatNumber(difficulty.pass_count)}>
+          <StatTileLine>/ {formatNumber(difficulty.play_count)}</StatTileLine>
+        </StatTile>
       </dl>
       <dl className="beatmap-settings">
         <Setting name={t("Circle Size")} value={difficulty.cs} />
@@ -47,23 +44,6 @@ export const BeatmapInfo = ({ set, difficulty }: { set: Beatmapset; difficulty: 
     </section>
   );
 };
-
-interface TileProps {
-  name: string;
-  detail?: string;
-  big?: boolean;
-  children: ReactNode;
-}
-
-const Tile = ({ name, detail, big = false, children }: TileProps) => (
-  <div className={`stat-tile${big ? " stat-tile-rank" : ""}`}>
-    <dt>{name}</dt>
-    <dd>
-      <span className="stat-tile-value">{children}</span>
-      <span className="stat-tile-line">{detail}</span>
-    </dd>
-  </div>
-);
 
 /** A number with a bar, so that difficulties can be compared at a glance. */
 const Setting = ({ name, value }: { name: string; value: number }) => (

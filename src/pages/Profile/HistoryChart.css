@@ -1,6 +1,5 @@
 /* As wide as its card, and always as high, so that its texts and lines have the same size on every screen */
 .history-chart {
-  --unit: 1px;
   position: relative;
   height: 250px;
   color: #a78bfa;
@@ -21,7 +20,7 @@
 .history-chart-values > span,
 .history-chart-days > span {
   position: absolute;
-  font-size: calc(11 * var(--unit));
+  font-size: 11px;
   line-height: 1;
   color: rgb(255 255 255 / 55%);
   white-space: nowrap;
@@ -79,15 +78,15 @@
   position: absolute;
   right: 0;
   left: 0;
-  border-top: calc(1.5 * var(--unit)) dashed rgb(255 255 255 / 60%);
+  border-top: 1.5px dashed rgb(255 255 255 / 60%);
   pointer-events: none;
 }
 
 .history-chart-peak > span {
   position: absolute;
-  top: calc(4 * var(--unit));
-  right: calc(4 * var(--unit));
-  font-size: calc(11 * var(--unit));
+  top: 4px;
+  right: 4px;
+  font-size: 11px;
   line-height: 1;
   color: rgb(255 255 255 / 75%);
   white-space: nowrap;
@@ -102,15 +101,15 @@
 /* Today, and the day that's described */
 :is(.history-chart-end, .history-chart-point) {
   position: absolute;
-  width: calc(14 * var(--unit));
-  height: calc(14 * var(--unit));
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
 .history-chart-end {
-  background: #c940fd;
+  background: var(--home-gradient-end);
   border: 2px solid var(--home-bg);
   box-shadow: 0 0 0 4px rgb(201 64 253 / 25%);
 }
@@ -118,7 +117,7 @@
 .history-chart-point {
   left: 0;
   background: #fff;
-  border: calc(2 * var(--unit)) solid currentColor;
+  border: 2px solid currentColor;
 }
 
 /* The first day starts where the line starts, today ends where it ends, and the others are in the middle. */
@@ -168,8 +167,8 @@
 
 .history-chart-day::before {
   position: absolute;
-  top: calc(-2 * var(--unit));
-  bottom: calc(-2 * var(--unit));
+  top: -2px;
+  bottom: -2px;
   left: 0;
   content: "";
   border-left: 1px solid rgb(255 255 255 / 25%);
@@ -177,7 +176,7 @@
 
 .history-chart-popup {
   position: absolute;
-  top: calc(6px - 14 * var(--unit));
+  top: -8px;
   left: 0;
   z-index: 1;
   padding: 8px 12px;

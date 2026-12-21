@@ -8,6 +8,10 @@
   justify-content: center;
 }
 
+.info-card .history-note.hidden {
+  visibility: hidden;
+}
+
 .info-card .history-note {
   margin: 0;
   line-height: normal;
