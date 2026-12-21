@@ -11,7 +11,9 @@
   background: #000 url("./hero.avif") center / cover;
 }
 
+/* It's as narrow as the screen, so that long texts in it wrap. */
 .hero-content {
+  min-width: 0;
   padding: 1rem 0;
   text-align: center;
   animation: fade-up 0.6s ease-out backwards;
