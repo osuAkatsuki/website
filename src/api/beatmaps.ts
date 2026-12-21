@@ -51,7 +51,7 @@ const score = z.object({
   count_50: z.number(),
   count_miss: z.number(),
   time: z.string(),
-  user: z.object({ id: z.number(), username: z.string(), country: z.string() }),
+  user: z.object({ id: z.number(), username: z.string(), country: z.string(), privileges: z.number() }),
 });
 
 export type BeatmapScore = z.infer<typeof score>;

@@ -1,0 +1,124 @@
+.premium-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+  gap: 48px;
+  align-items: center;
+  padding: 52px 48px;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 90% at 88% 0%, rgb(201 64 253 / 34%), transparent 70%),
+    radial-gradient(55% 90% at 55% 110%, rgb(56 126 252 / 30%), transparent 70%),
+    radial-gradient(40% 70% at 0% 0%, rgb(165 23 247 / 20%), transparent 70%), var(--home-bg);
+  background-clip: padding-box;
+  border: 1px solid var(--home-border);
+  border-radius: 20px;
+}
+
+.premium-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.premium-title {
+  margin: 0;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  color: var(--home-text);
+}
+
+.premium-title > sup {
+  position: static;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: 0.3em;
+  color: transparent;
+  background: var(--home-gradient);
+  background-clip: text;
+}
+
+.premium-tagline {
+  margin: 14px 0 26px;
+  font-size: 19px;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 85%);
+}
+
+.premium-price {
+  margin: 0 0 20px;
+  font-size: 15px;
+  color: var(--home-text-secondary);
+}
+
+.premium-price > b {
+  margin-right: 4px;
+  font-size: 40px;
+  letter-spacing: -1px;
+  color: var(--home-text);
+}
+
+.premium-membership {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 85%);
+}
+
+.premium-membership > .fa-heart {
+  color: var(--color-red);
+}
+
+.premium-once {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 65%);
+}
+
+@media (max-width: 1000px) {
+  .premium-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .premium-hero {
+    gap: 28px;
+    padding: 32px 16px 16px;
+  }
+
+  .premium-intro {
+    align-items: center;
+    text-align: center;
+  }
+
+  .premium-title {
+    font-size: 46px;
+  }
+
+  .premium-tagline {
+    margin: 12px 0 20px;
+    font-size: 17px;
+  }
+
+  .premium-membership {
+    display: block;
+  }
+
+  .premium-membership > .fa-heart {
+    margin-right: 6px;
+  }
+
+  .premium-intro > .btn-primary {
+    width: 100%;
+  }
+}

@@ -187,7 +187,7 @@
 }
 
 .profile-score-pin > .pin-button[aria-pressed="true"] {
-  color: #c9b8ff;
+  color: oklch(from var(--home-accent) max(0.8, l) c h);
   background: color-mix(in srgb, var(--home-accent) 18%, transparent);
 }
 

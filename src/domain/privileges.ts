@@ -25,6 +25,8 @@ const neededPrivileges = {
   haveProfileBackground: "supporter",
   haveGifBackground: "premium",
   haveClanBackground: "premium",
+  haveAccentColour: "premium",
+  havePlusMark: "premium",
   chooseLeaderboardSize: "premium",
   seeFollowers: "premium",
   openAdminPanel: "adminPanel",

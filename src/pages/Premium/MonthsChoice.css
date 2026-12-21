@@ -1,0 +1,48 @@
+.months-usual > .choice {
+  flex: 1;
+  padding-block: 9px;
+  font-size: 15px;
+}
+
+.months-slider {
+  --thumb: 22px;
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin: 20px 0 6px;
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--color-purple) calc(var(--thumb) / 2 + var(--chosen) * (100% - var(--thumb))),
+    rgba(255, 255, 255, 0.12) 0
+  );
+  border: none;
+  border-radius: 999px;
+}
+
+.months-slider:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 8px;
+}
+
+/* Browsers ignore a rule that has a part they don't know, so there are two. */
+.months-slider::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  appearance: none;
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(165, 23, 247, 0.5);
+}
+
+.months-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(165, 23, 247, 0.5);
+}

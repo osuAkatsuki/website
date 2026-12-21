@@ -23,7 +23,7 @@ import {
 
 /** What's sent to change something. Each address gets some of these. */
 type Changes = Partial<
-  Record<"username" | "email" | "user_title" | "data" | "text" | "colour", string> &
+  Record<"username" | "email" | "user_title" | "data" | "text" | "colour" | "accent_colour", string> &
     Record<"name" | "tag" | "desc" | "description" | "icon" | "invite" | "bg", string> &
     Record<"favourite_mode" | "play_style" | "status" | "user" | "new_owner_user_id" | "clan_id", number> &
     Pick<Player, "custom_badge"> & { id: number | string; disband: boolean }
@@ -107,9 +107,9 @@ export const createApi = (loggedInAs?: number): Api => {
     Number(query.get("mode")) < 4 ? { status: "success", data } : { status: "error" };
 
   const settings = () => {
-    const { id, username, user_title, favourite_mode, play_style, custom_badge } = me();
+    const { id, username, user_title, favourite_mode, play_style, custom_badge, accent_colour } = me();
     return {
-      ...{ id, username, user_title, favourite_mode, play_style, custom_badge, email },
+      ...{ id, username, user_title, favourite_mode, play_style, custom_badge, accent_colour, email },
       eligible_titles: [premiumTitle],
       vanilla_pp_leaderboards: false,
       leaderboard_size: null,
@@ -271,16 +271,22 @@ export const createApi = (loggedInAs?: number): Api => {
     "/users/full": (query) => {
       const player = playerWith(Number(query.get("id")));
       const { id, favourite_mode, play_style, background, custom_badge } = player;
+      const { accent_colour, akatsuki_plus_months } = player;
       const clan = clanOf(id);
       return {
         ...inShort(player),
-        ...{ favourite_mode, play_style, background },
+        ...{ favourite_mode, play_style, background, accent_colour, akatsuki_plus_months },
         stats: [
           { std: statistics(7), taiko: statistics(42), ctb: noStatistics, mania: noStatistics },
           { std: statistics(123), taiko: noStatistics, ctb: noStatistics, mania: noStatistics },
           { std: noStatistics, taiko: noStatistics, ctb: noStatistics, mania: noStatistics },
         ],
-        badges: [{ id: 67, name: "Night Shift", icon: "fa-moon", colour: "#41f8d5" }],
+        badges: [
+          { id: 67, name: "Night Shift", icon: "fa-moon", colour: "#41f8d5" },
+          ...(akatsuki_plus_months
+            ? [{ id: 59, name: "Akatsuki+", icon: "fa-heart", colour: "#c940fd" }]
+            : []),
+        ],
         custom_badge: custom_badge.show ? custom_badge : null,
         tbadges: null,
         clan: clan ? { id: clan.id, name: clan.name, tag: clan.tag } : { id: 0, name: "", tag: "" },
@@ -366,9 +372,10 @@ export const createApi = (loggedInAs?: number): Api => {
       session = undefined;
       return undefined;
     },
-    "/users/self/settings": ({ favourite_mode, play_style, custom_badge, user_title }) => {
+    "/users/self/settings": ({ favourite_mode, play_style, custom_badge, user_title, accent_colour }) => {
       const player = me();
       Object.assign(player, { favourite_mode, play_style, user_title: user_title ? premiumTitle : noTitle });
+      player.accent_colour = accent_colour ?? player.accent_colour;
       Object.assign(player.custom_badge, custom_badge);
       return settings();
     },

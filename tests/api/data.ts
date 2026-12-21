@@ -10,6 +10,8 @@ export interface Player {
   custom_badge: { name: string; icon: string; colour: string; show: boolean };
   play_style: number;
   background: { type: number; value: string; time: number } | null;
+  accent_colour: string;
+  akatsuki_plus_months: number;
   userpage: string;
 }
 
@@ -51,6 +53,8 @@ const makePlayer = (id: number, username: string, country = "DE"): Player => ({
   custom_badge: { name: "", icon: "", colour: "", show: false },
   play_style: 0,
   background: null,
+  accent_colour: "",
+  akatsuki_plus_months: 0,
   userpage: "",
 });
 
@@ -62,6 +66,8 @@ export const makePlayers = (): Player[] => [
     privileges: 3 | (1 << 2) | (1 << 23),
     user_title: premiumTitle,
     background: { type: 2, value: "#336699", time: 1_700_000_000 },
+    accent_colour: "#ff66aa",
+    akatsuki_plus_months: 14,
     userpage: "I only play at night",
   },
   { ...makePlayer(ren, "[ Ren ]"), userpage: "I wake up when others sleep" },

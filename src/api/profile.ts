@@ -30,7 +30,12 @@ export type Statistics = z.infer<typeof statistics>;
 
 const statisticsByMode = z.object({ std: statistics, taiko: statistics, ctb: statistics, mania: statistics });
 
-const badge = z.object({ name: z.string(), icon: z.string(), colour: z.string() });
+const badge = z.object({
+  id: z.optional(z.number()),
+  name: z.string(),
+  icon: z.string(),
+  colour: z.string(),
+});
 
 export type Badge = z.infer<typeof badge>;
 
@@ -66,6 +71,10 @@ const profile = z.object({
   tbadges: z.nullable(z.array(tournamentBadge)),
   silence_info: z.object({ reason: z.string(), end: z.string() }),
   background: z.nullish(background),
+  /** A colour such as "#ff66aa", or empty without one. Only with Akatsuki+, as the months. */
+  accent_colour: z.optional(z.string()),
+  /** How many months of Akatsuki+ the player had in total. */
+  akatsuki_plus_months: z.optional(z.number()),
   /** Of vanilla, relax and autopilot. */
   stats: z.tuple([statisticsByMode, statisticsByMode, statisticsByMode]),
 });

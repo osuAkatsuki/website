@@ -82,6 +82,7 @@ const changes: Record<string, Change[]> = {
       play_style: 3,
       vanilla_pp_leaderboards: true,
       custom_badge: { name: "Sleepy", icon: "fa-bed", show: true },
+      accent_colour: "#00aaff",
     }),
   ],
   useSaveCredentials: [

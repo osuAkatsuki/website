@@ -560,12 +560,30 @@ test("the homepage only has plays of the chosen mode", async () => {
   await close();
 });
 
+test("the colour that a player chose is on their profile", async () => {
+  const { tab, close } = await openTab("computer", { player: mika });
+  const colourOfChart = async (path: string) => {
+    await tab.goto(path);
+    await settle(tab);
+    return tab.locator(".history-chart").evaluate((chart) => getComputedStyle(chart).color);
+  };
+  const [own, others] = [await colourOfChart(`/u/${mika}`), await colourOfChart(`/u/${ren}`)];
+  expect(own).not.toBe(others);
+  await tab.goto("/settings");
+  await settle(tab);
+  await tab.locator("section", { hasText: "Profile colour" }).getByText("Enable").click();
+  await tab.getByRole("button", { name: "Save" }).click();
+  await tab.getByText("Your new settings have been saved.").waitFor();
+  expect(await colourOfChart(`/u/${mika}`)).toBe(others);
+  await close();
+});
+
 describe.each(["computer", "phone"] as const)("buying Akatsuki+ on a %s", (screen) => {
   test("shows the whole name of who gets it", async () => {
     const { tab, close } = await openTab(screen, { player: mika });
     await tab.goto("/premium");
     await settle(tab);
-    const name = tab.getByLabel("User:");
+    const name = tab.getByLabel("Who gets it?");
     expect(await name.inputValue()).toBe("Mika");
     expect(await name.evaluate((field) => field.scrollWidth <= field.clientWidth)).toBe(true);
     await close();

@@ -14,6 +14,7 @@ import { may } from "#/domain/privileges";
 import { useI18n } from "#/i18n/I18n";
 import { usePlayer } from "#/queries/session";
 import { useSaveSettings, useSettings } from "#/queries/settings";
+import { AccentColour } from "./AccentColour";
 import { CustomBadge } from "./CustomBadge";
 import { PlayStyles } from "./PlayStyles";
 import { Toggle } from "./Toggle";
@@ -26,13 +27,21 @@ export const ProfileSettings = () => {
   const settings = useSettings();
   const save = useSaveSettings();
   const [playStyle, setPlayStyle] = useState(settings.play_style);
+  const mayHaveAccent = may(player, "haveAccentColour");
   const mayHaveBadge = may(player, "haveCustomBadge");
 
   return (
     <SettingsLayout title={t("Settings")} player={player}>
       <Form
-        fields={["favourite_mode", "user_title", "leaderboard_size", "badge_icon", "badge_name"]}
-        checkboxes={["vanilla_pp_leaderboards", "badge_shown"]}
+        fields={[
+          "favourite_mode",
+          "user_title",
+          "leaderboard_size",
+          "badge_icon",
+          "badge_name",
+          "accent_colour",
+        ]}
+        checkboxes={["vanilla_pp_leaderboards", "badge_shown", "accent_shown"]}
         busy={save.isPending}
         onSubmit={(entered) => {
           const badge = { show: entered.badge_shown, icon: entered.badge_icon, name: entered.badge_name };
@@ -44,6 +53,7 @@ export const ProfileSettings = () => {
             ...(may(player, "chooseLeaderboardSize") && {
               leaderboard_size: Number(entered.leaderboard_size) || usualLeaderboardSize,
             }),
+            ...(mayHaveAccent && { accent_colour: entered.accent_shown ? entered.accent_colour : "" }),
             ...(mayHaveBadge && { custom_badge: badge }),
           };
           save.mutate(changed, {
@@ -55,6 +65,7 @@ export const ProfileSettings = () => {
         }}
       >
         <General player={player} settings={settings} />
+        {mayHaveAccent && <AccentColour saved={settings.accent_colour ?? ""} />}
         {mayHaveBadge && <CustomBadge badge={settings.custom_badge} />}
         <section className="info-card">
           <h2>{t("Playstyle")}</h2>

@@ -17,6 +17,8 @@ const settings = z.object({
   vanilla_pp_leaderboards: z.boolean(),
   /** How many scores the game shows. It's null until the player chooses, which means `usualLeaderboardSize`. */
   leaderboard_size: z.nullable(z.number()),
+  /** The colour of the player's profile, or empty without one. */
+  accent_colour: z.optional(z.string()),
 });
 
 export type Settings = z.infer<typeof settings>;
@@ -31,6 +33,7 @@ export interface ChangedSettings {
   vanilla_pp_leaderboards: boolean;
   custom_badge?: Settings["custom_badge"];
   leaderboard_size?: number;
+  accent_colour?: string;
 }
 
 /** Saves settings, and returns all of them. */

@@ -1,0 +1,21 @@
+.ui.form .accent-field:not([hidden]) {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 1rem;
+  cursor: pointer;
+  color: var(--home-text-secondary);
+}
+
+.ui.form .accent-field > input[type="color"] {
+  flex-shrink: 0;
+  width: 52px;
+  height: 38px;
+  padding: 3px;
+  cursor: pointer;
+  background: var(--home-row-dark);
+  border: 1px solid var(--home-border);
+  border-radius: 10px;
+}

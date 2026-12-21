@@ -3,6 +3,7 @@ import type { LeaderboardPlayer } from "#/api/leaderboard";
 import { ChosenPart } from "#/components/ChosenPart";
 import { Flag } from "#/components/Flag";
 import { LoadingRows } from "#/components/Loading";
+import { PlusMark } from "#/components/PlusMark";
 import { formatNumber } from "#/domain/format";
 import type { ModeChoice } from "#/domain/modes";
 import { avatarUrl } from "#/domain/urls";
@@ -56,20 +57,26 @@ interface TopPlayerProps {
   choice: ModeChoice;
 }
 
-const TopPlayer = ({ player: { id, username, country, chosen_mode }, rank, choice }: TopPlayerProps) => (
-  <li>
-    <Link
-      to="/u/$user"
-      params={{ user: String(id) }}
-      search={{ mode: choice.mode, rx: choice.variant }}
-      className="top-player"
-      data-place={rank <= 3 ? rank : undefined}
-    >
-      <span className="top-player-rank">{rank}</span>
-      <img src={avatarUrl(id)} className="top-player-avatar" loading="lazy" alt="" />
-      <span className="top-player-name">{username}</span>
-      <Flag country={country} className="top-player-flag" />
-      <span className="top-player-pp">{formatNumber(chosen_mode.pp)}pp</span>
-    </Link>
-  </li>
-);
+const TopPlayer = ({ player, rank, choice }: TopPlayerProps) => {
+  const { id, username, country, chosen_mode } = player;
+  return (
+    <li>
+      <Link
+        to="/u/$user"
+        params={{ user: String(id) }}
+        search={{ mode: choice.mode, rx: choice.variant }}
+        className="top-player"
+        data-place={rank <= 3 ? rank : undefined}
+      >
+        <span className="top-player-rank">{rank}</span>
+        <img src={avatarUrl(id)} className="top-player-avatar" loading="lazy" alt="" />
+        <span className="top-player-name">
+          <span>{username}</span>
+          <PlusMark player={player} />
+        </span>
+        <Flag country={country} className="top-player-flag" />
+        <span className="top-player-pp">{formatNumber(chosen_mode.pp)}pp</span>
+      </Link>
+    </li>
+  );
+};
