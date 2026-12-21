@@ -1,26 +1,14 @@
-/* The statistics and the owner, next to each other, and below each other on phones */
-.clan-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+/* One card with the numbers, up to its edges */
+.homepage-main .info-card.clan-statistics {
   margin-bottom: 2rem;
+  padding: 0;
+  overflow: hidden;
 }
 
-.facts.clan-facts {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 1.25rem;
-}
-
-.player-grid.clan-owner {
-  margin-top: 1.25rem;
+.clan-owner {
+  margin-bottom: 2rem;
 }
 
 .clan-empty {
   color: var(--home-text-secondary);
-}
-
-@media (max-width: 768px) {
-  .clan-cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

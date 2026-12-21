@@ -1,7 +1,3 @@
-.history-kinds {
-  margin-left: 8px;
-}
-
 .choice-group.history-days {
   margin-left: auto;
 }
@@ -12,8 +8,12 @@
   justify-content: center;
 }
 
+.info-card .history-note.hidden {
+  visibility: hidden;
+}
+
 .info-card .history-note {
-  margin: 14px 0 0;
+  margin: 0;
   line-height: normal;
   font-size: 12px;
   color: rgb(255 255 255 / 60%);

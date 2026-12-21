@@ -67,7 +67,7 @@
 }
 
 button.profile-medals-all:hover {
-  color: #c9dbff;
+  color: var(--color-link-hover);
 }
 
 /* As high as two rows of medals in the narrow column */

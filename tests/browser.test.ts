@@ -210,6 +210,8 @@ const choices: {
   within?: string;
   resizes?: true;
   shows?: string;
+  /** The page has loaded it already, so nothing is outdated for long enough to see it. */
+  isLoaded?: boolean;
 }[] = [
   { address: "/", choice: "Relax" },
   { address: "/leaderboard", choice: "Taiko" },
@@ -222,10 +224,10 @@ const choices: {
   { address: "/b/7000002", choice: "osu! Hard 3.97", menu: ".difficulty-menu > button" },
   // Ren pinned scores in vanilla only.
   { address: `/u/${ren}`, choice: "Relax", resizes: true },
-  { address: `/u/${ren}`, choice: "Performance" },
+  { address: `/u/${ren}`, choice: "Performance", isLoaded: true },
   { address: `/u/${ren}`, choice: "All", within: ".history-days", shows: "Best ever: #5" },
-  { address: `/u/${ren}`, choice: "Pinned 1", resizes: true, shows: "Night Song 20" },
-  { address: `/u/${ren}`, choice: "First places 12", resizes: true, shows: "Night Song 41" },
+  { address: `/u/${ren}`, choice: "Pinned 1", resizes: true, isLoaded: true, shows: "Night Song 20" },
+  { address: `/u/${ren}`, choice: "First places 12", resizes: true, isLoaded: true, shows: "Night Song 41" },
   { address: `/u/${ren}`, choice: "Recent", resizes: true, shows: "Night Song 61" },
   { address: `/u/${ren}`, choice: "Most played", resizes: true, shows: "Night Song 81" },
 ];
@@ -300,14 +302,22 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     const { tab, close } = await openTab(screen, { before });
     await tab.goto(`/u/${mika}`);
     await settle(tab);
-    expect(await tab.locator(".profile-rank").innerText()).toBe("#7");
+    expect(await tab.locator(".stat-tile-value").first().innerText()).toBe("#7");
     expect(await tab.getByText("Best ever").count()).toBe(0);
+    await close();
+  });
+
+  test("the link to a country's leaderboard says the rank in it", async () => {
+    const { tab, close } = await openTab(screen);
+    await tab.goto(`/u/${mika}`);
+    await settle(tab);
+    expect(await tab.getByRole("link", { name: /^Country rank #\d+ Japan$/ }).count()).toBe(1);
     await close();
   });
 
   test.concurrent.each(choices)(
     "$choice on $address",
-    async ({ address, choice, menu, within, resizes, shows }) => {
+    async ({ address, choice, menu, within, resizes, shows, isLoaded }) => {
       let answers = Promise.resolve(undefined);
       const { tab, errors, close } = await openTab(screen, { player: mika, before: () => answers });
       await tab.goto(address);
@@ -325,7 +335,7 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
       // The menu of difficulties has another button with the same name afterwards.
       const chosen = await link.elementHandle();
       await link.click();
-      await tab.locator("[data-shown=outdated]").first().waitFor();
+      if (!isLoaded) await tab.locator("[data-shown=outdated]").first().waitFor();
       expect(
         (await chosen.getAttribute("aria-current")) ?? (await chosen.getAttribute("aria-pressed")),
       ).toMatch(/true|page/);
@@ -346,6 +356,37 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
       await close();
     },
   );
+});
+
+describe("what a mod is called", () => {
+  test.each([
+    ["a beatmap", "/b/7000002"],
+    ["a match", "/matches/1"],
+    ["a profile", `/u/${mika}`],
+  ])("isn't covered or cut off on the page of %s", async (_, address) => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto(address);
+    await settle(tab);
+    const mods = tab.locator(".mods :has(> .hover-popup)").filter({ visible: true });
+    const count = Math.min(await mods.count(), 5);
+    expect(count).toBeGreaterThan(0);
+    for (let index = 0; index < count; index++) {
+      const mod = mods.nth(index);
+      await mod.scrollIntoViewIfNeeded();
+      await mod.hover();
+      const onTop = await mod.locator(".hover-popup").evaluate((popup) => {
+        // The pointer goes through it, and so would the search for what's on top.
+        popup.style.pointerEvents = "auto";
+        const { left, right, top, bottom } = popup.getBoundingClientRect();
+        const inset = 4;
+        return [left + inset, (left + right) / 2, right - inset].flatMap((x) =>
+          [top + inset, bottom - inset].map((y) => popup.contains(document.elementFromPoint(x, y))),
+        );
+      });
+      expect(onTop).toEqual(Array(6).fill(true));
+    }
+    await close();
+  });
 });
 
 describe("somebody who logs out", () => {

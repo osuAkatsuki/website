@@ -1,14 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { type CSSProperties, Suspense } from "react";
 import { preload } from "react-dom";
-import type { PlaysChoice } from "#/api/playerScores";
-import { type Background, type Profile, statisticsOf } from "#/api/profile";
+import type { Background, Profile } from "#/api/profile";
 import { Flag } from "#/components/Flag";
 import { TimeAgo } from "#/components/TimeAgo";
 import { useTimeZone } from "#/components/useTimeZone";
 import { isColour } from "#/domain/colours";
-import { countryName, isKnownCountry } from "#/domain/countries";
-import { formatNumber } from "#/domain/format";
+import { countryName } from "#/domain/countries";
 import { nameWidth } from "#/domain/names";
 import { may } from "#/domain/privileges";
 import { formatExactTime, formatMonth } from "#/domain/time";
@@ -16,30 +14,30 @@ import { avatarUrl, profileBackgroundUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useIsOnline } from "#/queries/profile";
 import { Badges } from "./Badges";
+import { ProfileActions } from "./ProfileActions";
 import "./ProfileHeader.css";
 import "./UserTitle.css";
 
 interface ProfileHeaderProps {
   profile: Profile;
-  choice: PlaysChoice;
 }
 
-/** Who a player is, on the background that supporters can choose, with their ranks in the chosen mode. */
-export const ProfileHeader = ({ profile, choice }: ProfileHeaderProps) => {
+/** Who a player is, on the background that supporters can choose, or else on their blurred avatar. */
+export const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
   const { id, background } = profile;
   const shownBackground = background && may(profile, "haveProfileBackground") ? background : undefined;
   const picture = shownBackground && pictureOf(shownBackground);
+  const colour = shownBackground && colourOf(shownBackground);
   // It's the biggest thing on the page, and browsers would only find it after the styles.
   if (picture) preload(picture, { as: "image", fetchPriority: "high" });
   return (
     <section
       className={`profile-hero${picture ? " profile-hero-picture" : ""}`}
-      style={
-        picture
-          ? customProperty("--user-bg", `url("${picture}")`)
-          : shownBackground && colourOf(shownBackground)
-      }
+      style={picture ? customProperty("--user-bg", `url("${picture}")`) : colour}
     >
+      {!picture && !colour && (
+        <img src={avatarUrl(id)} alt="" className="profile-hero-backdrop" aria-hidden="true" />
+      )}
       <div className="profile-hero-content">
         <img src={avatarUrl(id)} alt="" className="profile-avatar" width="138" height="138" />
         <div className="profile-identity">
@@ -58,7 +56,7 @@ export const ProfileHeader = ({ profile, choice }: ProfileHeaderProps) => {
             tournamentBadges={profile.tbadges ?? []}
           />
         </div>
-        <Ranks profile={profile} choice={choice} />
+        <ProfileActions playerId={id} followers={profile.followers} />
       </div>
     </section>
   );
@@ -145,30 +143,5 @@ const OnlineStatus = ({ online, lastSeen }: { online: boolean | null; lastSeen: 
         <RichText text="Last seen {{ time }}" values={{ time: <TimeAgo date={new Date(lastSeen)} /> }} />
       )}
     </span>
-  );
-};
-
-/** The player's global rank and the one in their country, which leads to their country's leaderboard. */
-const Ranks = ({ profile, choice }: ProfileHeaderProps) => {
-  const { t, language } = useI18n();
-  const statistics = statisticsOf(profile, choice.mode, choice.variant);
-  const rank = (value: number | null) => (value === null ? t("N/A") : `#${formatNumber(value)}`);
-  return (
-    <div className="profile-hero-ranks">
-      <div className="profile-hero-rank">
-        <span>{t("Global")}</span>
-        <b>{rank(statistics.global_leaderboard_rank)}</b>
-      </div>
-      {isKnownCountry(profile.country) && (
-        <Link
-          to="/leaderboard"
-          search={{ mode: choice.mode, rx: choice.variant, country: profile.country.toLowerCase() }}
-          className="profile-hero-rank"
-        >
-          <span>{countryName(profile.country, language)}</span>
-          <b>{rank(statistics.country_leaderboard_rank)}</b>
-        </Link>
-      )}
-    </div>
   );
 };

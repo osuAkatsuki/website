@@ -1,6 +1,7 @@
 import type { ClanStatsChoice, fetchClanStats } from "#/api/clans";
 import { ChosenPart } from "#/components/ChosenPart";
-import { Fact } from "#/components/Fact";
+import { StatTile } from "#/components/StatTile";
+import { StatTileLine } from "#/components/StatTileLine";
 import { formatNumber } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { useClanStats } from "#/queries/clans";
@@ -22,21 +23,37 @@ interface StatisticsFactsProps {
 
 const StatisticsFacts = ({ statistics }: StatisticsFactsProps) => {
   const { t } = useI18n();
-  const rows = [
-    { title: t("Global Rank"), value: statistics?.global_leaderboard_rank },
-    { title: t("Performance"), value: statistics?.pp, unit: "pp" },
-    { title: t("Ranked Score"), value: statistics?.ranked_score },
-    { title: t("Total Score"), value: statistics?.total_score },
-    { title: t("Total Playcount"), value: statistics?.playcount },
-    { title: t("Total Replays Watched"), value: statistics?.replays_watched },
-    { title: t("Total Hits"), value: statistics?.total_hits },
+  const show = (value: number | undefined, unit = "") =>
+    value === undefined ? "…" : `${formatNumber(value)}${unit}`;
+  const rank = statistics?.global_leaderboard_rank;
+  const tiles = [
+    { title: t("Global Rank"), value: rank === undefined ? "…" : `#${formatNumber(rank)}` },
+    {
+      title: t("Performance"),
+      value: show(statistics?.pp, "pp"),
+      detail: { name: t("Total Replays Watched"), value: show(statistics?.replays_watched) },
+    },
+    {
+      title: t("Ranked Score"),
+      value: show(statistics?.ranked_score),
+      detail: { name: t("Total Score"), value: show(statistics?.total_score) },
+    },
+    {
+      title: t("Total Playcount"),
+      value: show(statistics?.playcount),
+      detail: { name: t("Total Hits"), value: show(statistics?.total_hits) },
+    },
   ];
   return (
-    <dl className="facts clan-facts">
-      {rows.map(({ title, value, unit = "" }) => (
-        <Fact key={title} name={title}>
-          {value === undefined ? "…" : `${formatNumber(value)}${unit}`}
-        </Fact>
+    <dl className="stat-tiles">
+      {tiles.map(({ title, value, detail }) => (
+        <StatTile key={title} name={title} value={value}>
+          {detail && (
+            <StatTileLine>
+              {detail.name} <b>{detail.value}</b>
+            </StatTileLine>
+          )}
+        </StatTile>
       ))}
     </dl>
   );

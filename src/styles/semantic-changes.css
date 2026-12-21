@@ -23,12 +23,10 @@ i.icon {
 }
 
 /* Dark enough for white text: at least 4.5:1, as the WCAG guidelines ask for */
-.ui.primary.button,
 .ui.blue.button {
   background-color: #1c78bd;
 }
 
-.ui.primary.button:is(:hover, :focus),
 .ui.blue.button:is(:hover, :focus) {
   background-color: #17669f;
 }
@@ -51,22 +49,48 @@ i.icon {
 /* Messages. In a form, Semantic only shows them after a check that needs its JavaScript. */
 
 .ui.message {
+  --tint: var(--home-accent);
   width: 100%;
   margin: 0;
+  padding: 12px 18px;
+  color: var(--home-text);
   text-align: center;
-  border-radius: 0;
+  background: color-mix(in srgb, var(--tint) 14%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--tint) 32%, transparent);
+  border-radius: 12px;
   box-shadow: none !important;
+}
+
+.ui.warning.message {
+  --tint: rgb(245 196 81);
+}
+
+.ui.error.message {
+  --tint: rgb(248 113 113);
+}
+
+.ui.success.message {
+  --tint: rgb(74 222 128);
+}
+
+/* On top of a page, as wide as the screen */
+#messages-container > .ui.message {
+  padding: 9px 16px;
+  font-size: 13px;
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+
+/* Room for the button that closes it */
+#messages-container > .ui.message:has(.message-close) {
+  padding-inline: 44px;
 }
 
 .ui.form :is(.error, .success, .warning).message {
   display: block;
 }
 
-/* Segments and cards */
-
-.ui.segment {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
-}
+/* Cards */
 
 .ui.card {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
@@ -84,7 +108,81 @@ i.icon {
 
 /* Lists and links in texts */
 
-.ui.segment p a:not(.button),
 .ui.message a:not(.button) {
   text-decoration: underline;
+}
+
+/* The ones of the navigation bar, and tooltips */
+
+.ui.dropdown > .menu,
+#navbar .ui.dropdown > .menu {
+  background: var(--home-bg-hover) !important;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 12px;
+}
+
+[data-tooltip]::before {
+  background: var(--home-bg-hover) !important;
+}
+
+[data-tooltip]::after {
+  color: var(--home-text) !important;
+  background: var(--home-bg-hover) !important;
+  border-radius: 8px !important;
+}
+
+i.blue.icon {
+  color: var(--color-link) !important;
+}
+
+.ui.icon.button:not(.green, .blue) {
+  color: var(--home-text);
+  background: rgb(255 255 255 / 8%);
+}
+
+/* Checkboxes and switches. Their edges can be seen on a card before they're chosen. */
+
+.ui.checkbox:not(.toggle) label::before,
+.ui.checkbox:not(.toggle) label:hover::before,
+.ui.checkbox:not(.toggle) input:focus ~ label::before {
+  background: var(--home-row-dark);
+  border-color: #7d7699;
+  border-radius: 5px;
+}
+
+.ui.checkbox:not(.toggle) label:hover::before {
+  border-color: var(--color-link);
+}
+
+.ui.checkbox:not(.toggle) input:checked ~ label::before,
+.ui.checkbox:not(.toggle) input:checked:focus ~ label::before {
+  background: var(--home-gradient) border-box;
+  border-color: transparent;
+}
+
+.ui.toggle.checkbox label::before {
+  background: #4a4366;
+}
+
+.ui.toggle.checkbox label:hover::before,
+.ui.toggle.checkbox input:focus ~ label::before {
+  background: #5a5279;
+}
+
+.ui.toggle.checkbox input:checked ~ label::before,
+.ui.toggle.checkbox input:focus:checked ~ label::before {
+  background: var(--home-gradient) !important;
+}
+
+/* A round knob inside of the track */
+.ui.toggle.checkbox input ~ label::after {
+  top: 3px;
+  left: 3px;
+  width: calc(1.5rem - 6px);
+  height: calc(1.5rem - 6px);
+  background: #fff;
+}
+
+.ui.toggle.checkbox input:checked ~ label::after {
+  left: calc(2rem + 3px);
 }

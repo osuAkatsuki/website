@@ -1,8 +1,8 @@
+/* It has no `overflow: hidden`, as what the mods are called pops up above it. */
 .score-box {
   display: flex;
   width: auto;
   height: 80px;
-  overflow: hidden;
   text-align: initial;
   background-color: var(--home-row);
   border-radius: 10px;
@@ -16,6 +16,7 @@
   width: 6px;
   height: 100%;
   background: #2299bb;
+  border-radius: 10px 0 0 10px;
 }
 
 .team-no-team {
@@ -106,9 +107,10 @@
 }
 
 .score-box-attribute-name {
-  padding-right: 3px;
+  padding-right: 5px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
+  color: var(--home-text-muted);
 }
 
 .score-box-attribute-value {
@@ -148,12 +150,23 @@
   }
 
   .score-box-details-right {
-    flex-direction: row;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
   }
 
   .score-box-right-top,
   .score-box-right-bottom {
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    justify-content: flex-start;
+    margin: 0;
+  }
+
+  .score-box-attribute,
+  .score-box-failed,
+  .score-box-right-mods {
+    padding: 0;
   }
 
   .score-box-attribute-value {
@@ -176,6 +189,12 @@
 
   .score-box-right-mods {
     flex-shrink: 1;
+  }
+
+  /* The mods are at the left edge of the screen. */
+  .score-box-right-mods .hover-popup {
+    left: 0;
+    transform: none;
   }
 
   .score-box-right-mods .mods {

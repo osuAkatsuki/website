@@ -1,7 +1,84 @@
-.info-card.beatmap-info {
+/* It has no `overflow: hidden`, as the list of difficulties reaches below it. */
+.homepage-main .info-card.beatmap-info {
+  position: relative;
+  z-index: 2;
   margin-bottom: 1.5rem;
+  padding: 0;
 }
 
-.facts.beatmap-facts {
-  margin-top: 1.25rem;
+.beatmap-info-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 32px;
+  padding: 16px 24px;
+}
+
+.facts.beatmap-origin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.stat-tiles.beatmap-tiles {
+  border-top: 1px solid var(--home-border);
+}
+
+.beatmap-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 40px;
+  margin: 0;
+  padding: 18px 24px 20px;
+}
+
+.beatmap-setting {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.beatmap-setting > dt {
+  font-weight: 400;
+  color: var(--home-text-secondary);
+}
+
+.beatmap-setting > dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  color: var(--home-text);
+}
+
+.beatmap-setting-bar {
+  height: 6px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--home-accent) 15%, transparent);
+  border-radius: 999px;
+}
+
+.beatmap-setting-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--home-accent);
+  border-radius: inherit;
+}
+
+@media (max-width: 768px) {
+  .beatmap-info-head {
+    padding: 14px 16px;
+  }
+
+  .beatmap-settings {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
 }

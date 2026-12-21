@@ -23,7 +23,7 @@ export const Match = ({ id }: { id: number }) => {
 
   return (
     <Content>
-      <div className="hero-section match-hero">
+      <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{match.name}</h1>
         </div>

@@ -21,7 +21,14 @@
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  text-align: center;
+}
+
+/* An icon instead of a flag, in the middle of its box */
+i.country-flag {
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  line-height: 1;
 }
 
 .country-list {
@@ -33,7 +40,7 @@
   list-style: none;
 }
 
-.country-choice {
+.country-list .country-choice {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -41,9 +48,10 @@
   border-radius: 8px;
   color: var(--home-text-secondary);
   font-size: 13px;
+  text-decoration: none;
 }
 
-.country-choice:hover {
+.country-list .country-choice:hover {
   background: rgba(255, 255, 255, 0.06);
   color: var(--home-text);
 }
@@ -75,8 +83,8 @@
   }
 }
 
-.country-choice.active {
-  background: rgba(165, 23, 247, 0.2);
+.country-list .country-choice.active {
+  background: var(--home-chosen);
   color: var(--home-text);
 }
 

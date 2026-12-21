@@ -1,12 +1,3 @@
-.hero-section.docs-hero {
-  min-height: 0;
-  padding: 1.5rem;
-}
-
-.docs-hero .page-title {
-  margin: 0;
-}
-
 /* The list of documents beside a document stays in view while it scrolls. */
 .homepage-main.docs-main {
   display: grid;
@@ -40,13 +31,13 @@
 
 .docs-nav a[aria-current] {
   font-weight: 500;
-  color: #fff;
-  background: var(--home-gradient);
+  color: var(--home-text);
+  background: var(--home-chosen);
 }
 
 .docs-text a,
 .docs-notice a {
-  color: var(--color-blue);
+  color: var(--color-link);
   text-decoration: underline;
 }
 

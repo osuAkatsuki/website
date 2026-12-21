@@ -110,19 +110,22 @@ or renaming a route, before `pnpm check`, and commit it with the route. Never ch
 The look comes from Semantic UI's CSS (`src/styles/semantic.css`, without its JavaScript) and ours.
 
 - New and changed pages take the look of the homepage, and are built from its parts: `hero.css`, `buttons.css`,
-  `cards.css`, `facts.css`, `fields.css` (which `Form` has), `tabs.css`, `choice-group.css`, `player-cards.css` and
-  `ranking-table.css` in `src/styles`, `ModeBar`, `Pagination`, `Fact` and `RankCell`, and the `--home-*` colours.
+  `cards.css`, `facts.css`, `stat-tiles.css`, `fields.css` (which `Form` has), `tabs.css`, `choice-group.css`, `player-cards.css` and
+  `ranking-table.css` in `src/styles`, `ModeBar`, `Pagination`, `Fact`, `StatTile`, `MessagePage` and `RankCell`, and the `--home-*` colours.
   `src/pages/Leaderboard` is the example to follow. Semantic's look, with its menus and tables, is for the pages that
   don't have the new one yet.
+- The gradient is for the mode, the main button of a page and what's switched on. What's chosen inside of a card is
+  `--home-chosen` instead. A page's title band is slim, except with `hero-tall`, which is for pages that introduce
+  something, such as the homepage.
 - A component's styles are next to it, in a file with its name, which it imports: `import "./Dialog.css"`. That's all it
   takes. The router loads them with the page, before it shows up.
 - What several components share is in `src/styles`, such as `hero.css`, and each of them imports it. What every page has,
   such as the palette and our changes to Semantic's look, is imported in `src/routes/__root.tsx`.
 - Styles stay when people go to another page, and the order of the files isn't certain, except that those of every page
   come first. So name or nest selectors such that they only fit what they're for, never just `td` or `.row`. A rule that
-  changes what another file says has to be more specific, such as `.hero-section.docs-hero`.
+  changes what another file says has to be more specific, such as `.hero-section.beatmap-hero`.
 - Use `!important` only where Semantic does, or where its selector is too specific.
-- `scripts/unused.test.ts` fails if nothing uses a class, a variable, a file in `public/` or a photo of a heading. What others use is listed
+- `scripts/unused.test.ts` fails if nothing uses a class, a variable or a file in `public/`. What others use is listed
   there, with the reason.
 
 ## Tests

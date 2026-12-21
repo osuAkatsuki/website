@@ -65,13 +65,11 @@ a.player:hover {
   color: var(--home-text-muted);
 }
 
-/* Players next to each other, as many as fit. */
-/* As many columns of at least 240px as fit, up to four. A row that isn't full is centred. */
+/* As many columns of at least 240px as fit, up to four. */
 .player-grid {
   container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
 }
 

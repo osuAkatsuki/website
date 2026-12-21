@@ -144,7 +144,7 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
     title: "Log in",
     guests: ["Username (or email)"],
   },
-  "/logout": { title: "Log out", guests: ["You're already logged out!"], players: ["ui primary button"] },
+  "/logout": { title: "Log out", guests: ["You're already logged out!"], players: ["btn-primary"] },
   "/matches/$matchId": {
     address: "/matches/1",
     title: "Mika's night shift",

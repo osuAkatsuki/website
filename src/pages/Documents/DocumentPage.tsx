@@ -53,7 +53,7 @@ const DocumentFrame = ({ title, language, documents, children }: DocumentFramePr
   const { t } = useI18n();
   return (
     <Content>
-      <div className="hero-section docs-hero">
+      <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title" lang={language}>
             {title}

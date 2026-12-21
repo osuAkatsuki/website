@@ -86,6 +86,31 @@ export const HistoryChart = ({ kind, points, days, daysApart, peak }: HistoryCha
       </div>
       <div className="history-chart-plot">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            {/* Over the whole plot, as a line that's level has no height of its own to have a gradient in */}
+            <linearGradient
+              id="history-chart-gradient"
+              gradientUnits="userSpaceOnUse"
+              x1="0"
+              x2="100"
+              y1="0"
+              y2="0"
+            >
+              <stop offset="0" stopColor="var(--home-gradient-start)" />
+              <stop offset="1" stopColor="var(--home-gradient-end)" />
+            </linearGradient>
+            <linearGradient
+              id="history-chart-fade"
+              gradientUnits="userSpaceOnUse"
+              x1="0"
+              x2="0"
+              y1="0"
+              y2="100"
+            >
+              <stop offset="0" stopColor="var(--home-accent)" stopOpacity="0.32" />
+              <stop offset="1" stopColor="var(--home-accent)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
           {ticks.map(({ value, y }) => (
             <line key={value} className="history-chart-grid" x1="0" x2="100" y1={y} y2={y} />
           ))}

@@ -1,5 +1,4 @@
 import { ActionButton } from "#/components/ActionButton";
-import { Content } from "#/components/Content";
 import { MessagePage } from "#/components/MessagePage";
 import { useI18n } from "#/i18n/I18n";
 import { useSession } from "#/queries/session";
@@ -14,15 +13,13 @@ export const LogOutPage = () => {
     return <MessagePage title={t("Log out")}>{t("You're already logged out!")}</MessagePage>;
   }
   return (
-    <Content>
-      <h1 className="sr-only">{t("Log out")}</h1>
-      <div className="ui tiny container">
-        <div className="ui center aligned segment">
-          <ActionButton className="ui primary button" busy={isLoggingOut} onClick={logOut}>
-            {t("Log out")}
-          </ActionButton>
-        </div>
-      </div>
-    </Content>
+    <MessagePage
+      title={t("Log out")}
+      action={
+        <ActionButton className="btn-primary" busy={isLoggingOut} onClick={logOut}>
+          {t("Log out")}
+        </ActionButton>
+      }
+    />
   );
 };

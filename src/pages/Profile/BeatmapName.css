@@ -1,5 +1,5 @@
-/* A beatmap's picture, blurred and darker so that what's on it can be read, and its name next to it. Below the picture
-   are the mockup's colours, which are what's seen if it can't be loaded. */
+/* A beatmap's picture, and its name next to it. Below the picture are the mockup's colours, which are what's seen if it
+   can't be loaded. */
 .beatmap-name-row {
   display: flex;
   align-items: center;
@@ -10,8 +10,8 @@
   position: relative;
   display: block;
   flex-shrink: 0;
-  width: 72px;
-  height: 44px;
+  width: 88px;
+  height: 48px;
   overflow: hidden;
   background: var(--placeholder);
   border-radius: 8px;
@@ -22,9 +22,6 @@
   inset: 0;
   content: "";
   background: var(--cover) 50% / cover;
-  filter: blur(1.5px) brightness(0.6);
-  /* So that the blur's edges are outside */
-  transform: scale(1.1);
 }
 
 .beatmap-name {
@@ -50,7 +47,7 @@
 }
 
 .beatmap-name-link:hover {
-  color: #c9dbff;
+  color: var(--color-link-hover);
 }
 
 .beatmap-name-difficulty {
@@ -59,7 +56,7 @@
 
 @media (max-width: 640px) {
   .beatmap-name-cover {
-    width: 52px;
-    height: 38px;
+    width: 48px;
+    height: 42px;
   }
 }

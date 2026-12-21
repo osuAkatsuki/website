@@ -5,12 +5,8 @@
   z-index: 100;
   margin-bottom: 0;
   view-transition-name: navigation;
-  background: linear-gradient(90deg, hsl(280, 20%, 15%) 0%, hsl(213, 25%, 18%) 100%);
-}
-
-/* Pages without a big heading start right below it. */
-#app:not(:has(.huge.heading)) #navbar {
-  box-shadow: 0 4px 10px 0 rgb(0 0 0 / 21%);
+  background: var(--home-bar);
+  border-bottom: 1px solid var(--home-border);
 }
 
 .navbar-logo {

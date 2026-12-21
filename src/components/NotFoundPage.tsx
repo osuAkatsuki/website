@@ -17,11 +17,7 @@ export const NotFoundPage = ({ what = "page" }: NotFoundPageProps) => {
     case "beatmap":
       return <MessagePage title={t("Beatmap not found.")}>{t("Beatmap could not be found.")}</MessagePage>;
     case "match":
-      return (
-        <MessagePage title={t("Match not found.")} picture="matches">
-          {t("Match could not be found.")}
-        </MessagePage>
-      );
+      return <MessagePage title={t("Match not found.")}>{t("Match could not be found.")}</MessagePage>;
     case "recovery":
       return (
         <MessagePage title={t("Reset password")}>
@@ -30,7 +26,7 @@ export const NotFoundPage = ({ what = "page" }: NotFoundPageProps) => {
       );
     case "page":
       return (
-        <MessagePage title={t("Not Found")} picture="not-found">
+        <MessagePage title={t("Not Found")}>
           {t("We're sorry, but we were unable to find the content you were looking for!")}
         </MessagePage>
       );

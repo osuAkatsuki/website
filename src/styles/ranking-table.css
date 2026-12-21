@@ -44,8 +44,10 @@
   border-radius: 0 10px 10px 0;
 }
 
-.ranking-table > tbody > tr:hover > * {
-  filter: brightness(1.2);
+/* Not with a filter, as that puts each cell on a layer of its own, and the next ones cover its popups. */
+.ranking-table > tbody > tr:hover {
+  --home-row: #242038;
+  --home-row-dark: #19162a;
 }
 
 /* Wide enough for a rank such as #109,486. */
@@ -72,18 +74,6 @@
   font-weight: 600;
   color: var(--home-text-secondary);
   background: var(--home-row-dark);
-}
-
-.ranking-table > tbody .ranking-rank[data-place="1"] {
-  color: #f5c451;
-}
-
-.ranking-table > tbody .ranking-rank[data-place="2"] {
-  color: #d5dce6;
-}
-
-.ranking-table > tbody .ranking-rank[data-place="3"] {
-  color: #e0a173;
 }
 
 .ranking-table > tbody .ranking-name {
@@ -117,7 +107,7 @@
 }
 
 .ranking-link:hover {
-  color: #5eb3ff;
+  color: var(--color-link-hover);
 }
 
 .ranking-flag {
@@ -180,5 +170,47 @@
 
   .ranking-table > thead th {
     padding: 4px 8px 0;
+  }
+}
+
+/* 34 pixels wide. Browsers that draw with the graphics card skip pixels when they make a big picture this small at once,
+   so it's drawn twice as big, on a layer of its own, which is then halved. */
+.ranking-avatar {
+  width: 68px;
+  height: 68px;
+  margin: -17px;
+  object-fit: cover;
+  border-radius: 20px;
+  transform: scale(0.5);
+  will-change: transform;
+}
+
+/* The first three have a little of their medal's colour, which fades towards the numbers. */
+.ranking-table > tbody > tr:has([data-place]) > .ranking-name {
+  background: linear-gradient(90deg, rgb(var(--medal) / 16%), transparent 60%) var(--home-row);
+}
+
+.ranking-table > tbody > tr:has([data-place]) > .ranking-rank {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgb(var(--medal));
+  background: linear-gradient(rgb(var(--medal) / 16%), rgb(var(--medal) / 16%)) var(--home-row-dark);
+}
+
+.ranking-table > tbody > tr:has([data-place="1"]) {
+  --medal: 245 196 81;
+}
+
+.ranking-table > tbody > tr:has([data-place="2"]) {
+  --medal: 213 220 230;
+}
+
+.ranking-table > tbody > tr:has([data-place="3"]) {
+  --medal: 224 161 115;
+}
+
+@media (max-width: 640px) {
+  .ranking-avatar {
+    display: none;
   }
 }
