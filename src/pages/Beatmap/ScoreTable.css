@@ -1,32 +1,22 @@
-/* Ten columns instead of the leaderboard's six, and ranks only up to #50, so the others are narrower. Below its
-   smallest width, it scrolls sideways. */
+/* Ten columns instead of the leaderboard's six. The numbers, the replay and the headings are as wide as they are in each
+   language, and the name gets what's left. Below its smallest width, it scrolls sideways. */
 .beatmap-scores-scroll {
   overflow-x: auto;
 }
 
 .ranking-table.beatmap-score-table {
-  min-width: 860px;
+  min-width: 960px;
+  table-layout: auto;
 }
 
-.ranking-table.beatmap-score-table .ranking-rank {
-  width: 64px;
-}
-
-.ranking-table.beatmap-score-table .beatmap-column {
-  width: 8%;
+.ranking-table.beatmap-score-table :is(.ranking-rank, .beatmap-column, .ranking-sorted) {
+  width: 1%;
   white-space: nowrap;
 }
 
-.ranking-table.beatmap-score-table :is(.beatmap-grade, .beatmap-replay) {
-  width: 64px;
-}
-
-.ranking-table.beatmap-score-table .beatmap-mods {
-  width: 12%;
-}
-
-.ranking-table.beatmap-score-table .ranking-sorted {
-  width: 13%;
+/* Long names are cut short. */
+.ranking-table.beatmap-score-table .ranking-name {
+  max-width: 0;
 }
 
 .ranking-table.beatmap-score-table > tbody .beatmap-grade {
@@ -81,14 +71,5 @@
 @media (max-width: 640px) {
   .homepage-main .beatmap-scores {
     padding: 1rem;
-  }
-
-  /* As on computers, not as in the leaderboard's narrow columns */
-  .ranking-table.beatmap-score-table .ranking-rank {
-    width: 64px;
-  }
-
-  .ranking-table.beatmap-score-table .ranking-sorted {
-    width: 13%;
   }
 }
