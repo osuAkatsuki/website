@@ -121,7 +121,7 @@ The look comes from Semantic UI's CSS (`src/styles/semantic.css`, without its Ja
   come first. So name or nest selectors such that they only fit what they're for, never just `td` or `.row`. A rule that
   changes what another file says has to be more specific, such as `.hero-section.docs-hero`.
 - Use `!important` only where Semantic does, or where its selector is too specific.
-- `scripts/unused.test.ts` fails if nothing uses a class, a variable or a file in `public/`. What others use is listed
+- `scripts/unused.test.ts` fails if nothing uses a class, a variable, a file in `public/` or a photo of a heading. What others use is listed
   there, with the reason.
 
 ## Tests

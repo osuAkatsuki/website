@@ -6,6 +6,7 @@
 
 .team-score-container {
   display: flex;
+  text-align: center;
   flex-direction: column;
   gap: 5px;
   margin-top: 20px;
@@ -22,6 +23,7 @@
 
 .team-difference-win {
   margin-block: 10px;
+  text-align: center;
   font-size: 20px;
   font-weight: normal;
 }

@@ -20,10 +20,6 @@
   justify-content: center;
 }
 
-.match-older > .btn-secondary {
-  min-width: 0;
-}
-
 .match-events {
   display: grid;
   gap: 6px;
@@ -37,7 +33,9 @@
   border-radius: 12px;
 }
 
-.match-progress {
+/* In a card, or below a game's picture */
+.match-progress,
+.info-card.match-progress {
   display: flex;
   gap: 10px;
   align-items: center;

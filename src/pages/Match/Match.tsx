@@ -7,6 +7,7 @@ import { useI18n } from "#/i18n/I18n";
 import { useLoadOlderEvents, useMatch } from "#/queries/matches";
 import { EventRow } from "./EventRow";
 import { Game } from "./Game";
+import "#/styles/buttons.css";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
 import "./Match.css";
@@ -31,7 +32,7 @@ export const Match = ({ id }: { id: number }) => {
         {firstId !== undefined && firstId !== match.first_event_id && (
           <div className="match-older">
             <ActionButton
-              className="btn-secondary"
+              className="btn-secondary btn-small"
               busy={loadingOlder}
               onClick={() => {
                 loadOlder(firstId, { onError: showFailure });

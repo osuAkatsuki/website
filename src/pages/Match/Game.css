@@ -1,9 +1,7 @@
-.match-game {
+/* A card whose picture reaches its edges */
+.info-card.match-game {
+  padding: 0;
   overflow: hidden;
-  background: var(--home-bg);
-  border: 1px solid var(--home-border);
-  border-radius: 16px;
-  box-shadow: var(--home-shadow);
   animation: fade-up 0.6s ease-out backwards;
 }
 
@@ -14,7 +12,7 @@
   width: 100%;
   height: 150px;
   text-decoration: none;
-  background-color: #151223;
+  background-color: var(--home-row-dark);
 }
 
 .game-header,

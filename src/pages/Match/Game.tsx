@@ -8,11 +8,12 @@ import { useI18n } from "#/i18n/I18n";
 import { Clock } from "./Clock";
 import { PlayerScore } from "./PlayerScore";
 import { TeamResult } from "./TeamResult";
+import "#/styles/cards.css";
 import "./Game.css";
 
 /** A beatmap that was played in a match, and how the players did. */
 export const Game = ({ game, running }: { game: MatchGame; running: boolean }) => (
-  <section className="match-game">
+  <section className="info-card match-game">
     <GameHeader game={game} running={running} />
     <div className="scores-container">
       <Scores game={game} running={running} />
