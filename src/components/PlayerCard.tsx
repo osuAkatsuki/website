@@ -17,12 +17,15 @@ export const PlayerCard = ({ player: { id, username, country, registered_on } }:
       <Link className="player" to="/u/$user" params={{ user: String(id) }}>
         <div className="front">
           <img className="user-avatar" src={avatarUrl(id)} loading="lazy" alt="" />
-          <h2 className="header">
-            <Flag country={country} className="new-flag fixed--flag--cards" /> {username}
-          </h2>
-        </div>
-        <div className="sub-header" title={t("Registered")}>
-          <i className="sign in icon notlock-icon" /> <TimeAgo date={new Date(registered_on)} />
+          <div>
+            <span className="header">
+              <Flag country={country} className="new-flag fixed--flag--cards" /> <span>{username}</span>
+            </span>
+            <div className="sub-header" title={t("Registered")}>
+              <i className="fa-solid fa-right-to-bracket" aria-hidden="true" />{" "}
+              <TimeAgo date={new Date(registered_on)} />
+            </div>
+          </div>
         </div>
       </Link>
     </div>

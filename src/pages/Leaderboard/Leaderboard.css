@@ -42,11 +42,6 @@
   text-align: center;
 }
 
-.popup-dialog-content.country-dialog {
-  background: var(--home-bg-hover);
-  border-radius: 16px;
-}
-
 .country-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));

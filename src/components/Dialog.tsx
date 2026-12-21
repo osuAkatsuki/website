@@ -4,7 +4,7 @@ import "./Dialog.css";
 
 interface DialogProps {
   label: string;
-  /** Gives it another look, such as that of the homepage. */
+  /** Gives it another look, such as `home-look`, which is that of the homepage. */
   className?: string;
   onClose: () => void;
   children: ReactNode;
