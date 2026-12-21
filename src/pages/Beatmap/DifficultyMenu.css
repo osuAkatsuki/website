@@ -57,12 +57,11 @@
   white-space: nowrap;
 }
 
+/* In the colour that osu! gives the star rating */
 .difficulty-stars {
   flex-shrink: 0;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
   font-size: 12px;
-  font-weight: 600;
-  color: #f5c451;
+  font-weight: 700;
 }
