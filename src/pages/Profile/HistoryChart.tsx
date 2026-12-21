@@ -10,7 +10,7 @@ import {
   smoothPath,
 } from "#/domain/chart";
 import { formatNumber } from "#/domain/format";
-import { formatDay, formatDayOfMonth } from "#/domain/time";
+import { formatDay, formatDayOfMonth, recordsTimeZone } from "#/domain/time";
 import { type I18n, useI18n } from "#/i18n/I18n";
 import "./HistoryChart.css";
 
@@ -50,7 +50,7 @@ export const HistoryChart = ({ kind, points, days }: HistoryChartProps) => {
   const placed = points.map(({ time, value }) => ({ time, x: placeTime(time, times), y: place(value) }));
   const parts = partsOf(placed);
   const facts = factsAbout(day, kind, t);
-  const dayName = described === last ? t("Today") : formatDay(new Date(day.time), language, "UTC");
+  const dayName = described === last ? t("Today") : formatDay(new Date(day.time), language, recordsTimeZone);
 
   return (
     <div className={`history-chart history-chart-${kind}`}>

@@ -1,7 +1,6 @@
 import { expect, test } from "vitest";
 import { daysHoursMinutes, formatLength } from "./format";
 import {
-  daysAgo,
   formatClock,
   formatDay,
   formatDayAndClock,
@@ -40,7 +39,7 @@ test.each([
 });
 
 test("days are written out or short", () => {
-  expect(daysAgo(30, "en")).toBe("30 days ago");
+  expect(formatDaysInFull(30, "en")).toBe("30 days");
   expect(formatDays(30, "en")).toBe("30d");
 });
 
@@ -70,8 +69,7 @@ test.each([
   expect(new Date(utcTime(text)).toISOString()).toBe(time);
 });
 
-test("amounts of days and days of a month", () => {
-  expect(formatDaysInFull(30, "en")).toBe("30 days");
+test("days of a month", () => {
   expect(formatDayOfMonth(new Date("2026-10-01T00:00:00Z"), "en")).toBe("1 Oct");
   expect(formatDayOfMonth(new Date("2026-10-01T00:00:00Z"), "de")).toBe("1. Okt.");
 });

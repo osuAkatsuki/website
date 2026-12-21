@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import type { PlayedBeatmap } from "#/api/playerScores";
 import { splitSongName } from "#/domain/beatmaps";
 import { coverUrl } from "#/domain/urls";
+import "#/styles/ranking-table.css";
+import "./BeatmapName.css";
 
 interface BeatmapNameProps {
   beatmap: PlayedBeatmap["beatmap"];
@@ -17,18 +19,18 @@ export const BeatmapName = ({ beatmap, onCover, children }: BeatmapNameProps) =>
   const { song, difficulty } = splitSongName(beatmap.song_name);
   return (
     <div className="ranking-who">
-      <span className="profile-score-cover">
+      <span className="beatmap-name-cover">
         <img src={coverUrl(beatmap.beatmapset_id, "list")} alt="" width="72" height="44" loading="lazy" />
         {onCover}
       </span>
-      <div className="profile-score-beatmap">
+      <div className="beatmap-name">
         <Link
           to="/b/$beatmapId"
           params={{ beatmapId: String(beatmap.beatmap_id) }}
           className="ranking-link"
           title={beatmap.song_name}
         >
-          {song} {difficulty && <span className="profile-score-difficulty">[{difficulty}]</span>}
+          {song} {difficulty && <span className="beatmap-name-difficulty">[{difficulty}]</span>}
         </Link>
         {children}
       </div>

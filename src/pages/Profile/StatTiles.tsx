@@ -2,11 +2,10 @@ import type { HistoryKind } from "#/api/playerHistory";
 import type { PlaysChoice } from "#/api/playerScores";
 import { type Profile, statisticsOf } from "#/api/profile";
 import { ChosenPart } from "#/components/ChosenPart";
-import { Flag } from "#/components/Flag";
-import { useTimeZone } from "#/components/useTimeZone";
-import { changeIn } from "#/domain/chart";
+import { FlagLink } from "#/components/FlagLink";
+import { changeIn } from "#/domain/history";
 import { daysHoursMinutes, formatNumber, formatPercent } from "#/domain/format";
-import { formatDay } from "#/domain/time";
+import { formatDay, recordsTimeZone } from "#/domain/time";
 import { useI18n } from "#/i18n/I18n";
 import { useHistory, usePeakRank } from "#/queries/playerHistory";
 import "./StatTiles.css";
@@ -31,7 +30,7 @@ export const StatTiles = ({ profile, choice }: StatTilesProps) => {
         <dd>
           <span className="stat-tile-value profile-rank">{rank(statistics.global_leaderboard_rank)}</span>
           <span className="stat-tile-line">
-            <Flag country={profile.country} className="stat-tile-flag" />
+            <FlagLink country={profile.country} choice={choice} flagClassName="stat-tile-flag" />
             {t("Country rank")} <b>{rank(statistics.country_leaderboard_rank)}</b>
           </span>
           <Change kind="rank" choice={choice} />
@@ -82,13 +81,12 @@ export const StatTiles = ({ profile, choice }: StatTilesProps) => {
 
 const PeakRank = ({ choice }: { choice: PlaysChoice }) => {
   const { t, language } = useI18n();
-  const timeZone = useTimeZone();
   const peak = usePeakRank(choice);
   return (
     <span className="stat-tile-line peak-rank">
       {peak ? (
         <>
-          <b>#{formatNumber(peak.rank)}</b> {formatDay(new Date(peak.time), language, timeZone)}
+          <b>#{formatNumber(peak.rank)}</b> {formatDay(new Date(peak.time), language, recordsTimeZone)}
         </>
       ) : (
         <b>{t("N/A")}</b>

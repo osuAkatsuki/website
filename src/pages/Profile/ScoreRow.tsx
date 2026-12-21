@@ -24,7 +24,7 @@ export const ScoreRow = ({ score, place, onOpen }: ScoreRowProps) => {
     onOpen(score);
   };
   return (
-    // Its last button does the same, also with a keyboard.
+    // Its last button does the same, also with a keyboard and on phones.
     <tr
       className="profile-score"
       onClick={(event) => {

@@ -1,5 +1,8 @@
 import type { LanguageCode } from "./languages";
 
+/** In milliseconds */
+export const dayLength = 86_400_000;
+
 const units = [
   ["year", 31_536_000],
   ["month", 2_592_000],
@@ -49,17 +52,16 @@ export const formatDays = (days: number, language: LanguageCode): string =>
 export const formatDaysInFull = (days: number, language: LanguageCode): string =>
   new Intl.NumberFormat(language, { style: "unit", unit: "day", unitDisplay: "long" }).format(days);
 
-/** Returns a day in UTC without its year, such as "1 Oct". English ones start with the day too. */
+/** profile-history-service records each player once a day, at midnight in this zone. Their days are the same for everybody. */
+export const recordsTimeZone = "UTC";
+
+/** Returns a day of the records without its year, such as "1 Oct". English ones start with the day too. */
 export const formatDayOfMonth = (date: Date, language: LanguageCode): string =>
   new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
     day: "numeric",
     month: "short",
-    timeZone: "UTC",
+    timeZone: recordsTimeZone,
   }).format(date);
-
-/** Returns a day such as "30 days ago". */
-export const daysAgo = (days: number, language: LanguageCode): string =>
-  new Intl.RelativeTimeFormat(language).format(-days, "day");
 
 /** Returns a day such as "9 Mar 2022". English ones start with the day too. */
 export const formatDay = (date: Date, language: LanguageCode, timeZone: string): string =>

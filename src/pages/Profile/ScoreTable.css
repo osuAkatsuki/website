@@ -23,21 +23,8 @@
   cursor: pointer;
 }
 
-.profile-score-cover {
-  position: relative;
-  display: block;
-  width: 72px;
-  height: 44px;
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-.profile-score-cover > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.55);
+.profile-score .mods {
+  top: 0;
 }
 
 .profile-score-grade {
@@ -48,32 +35,6 @@
   font-weight: 800;
   text-shadow: 0 1px 4px rgb(0 0 0 / 70%);
   transform: translate(-50%, -50%);
-}
-
-.profile-score-beatmap {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-}
-
-/* Names that are too long have two lines. */
-.profile-score-beatmap > .ranking-link {
-  display: -webkit-box;
-  max-width: 100%;
-  font-size: 14px;
-  line-height: 1.3;
-  white-space: normal;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.profile-score-difficulty {
-  color: var(--home-text-muted);
-}
-
-.profile-score-beatmap > .mods {
-  top: 0;
 }
 
 .profile-score-fc {
@@ -129,14 +90,9 @@
   background: var(--home-row-dark);
 }
 
-/* Phones only have the beatmap and the pp. A tap on a score opens everything about it. */
+/* Phones only have the beatmap, the pp and the button that opens the rest, which a tap anywhere on a score does too. */
 @media (max-width: 640px) {
-  .profile-score-cover {
-    width: 52px;
-    height: 38px;
-  }
-
-  .ranking-table.profile-score-table :is(.ranking-rank, .profile-score-more) {
+  .ranking-table.profile-score-table .ranking-rank {
     display: none;
   }
 
@@ -144,11 +100,12 @@
     border-radius: 10px 0 0 10px;
   }
 
-  .ranking-table.profile-score-table > tbody > tr > .ranking-sorted {
-    border-radius: 0 10px 10px 0;
-  }
-
   .ranking-table.profile-score-table .ranking-sorted {
     width: 76px;
+  }
+
+  .ranking-table .profile-score-more {
+    width: 36px;
+    padding: 0 4px 0 0;
   }
 }

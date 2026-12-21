@@ -216,6 +216,8 @@ const choices: { address: string; choice: string; menu?: string; within?: string
   // Ren pinned scores in vanilla only.
   { address: `/u/${ren}`, choice: "Relax", resizes: true },
   { address: `/u/${ren}`, choice: "PP" },
+  { address: `/u/${ren}`, choice: "Recent", resizes: true },
+  { address: `/u/${ren}`, choice: "Most played", resizes: true },
 ];
 
 describe.each(["computer", "phone"] as const)("on a %s", (screen) => {

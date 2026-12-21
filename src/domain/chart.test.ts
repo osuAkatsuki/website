@@ -1,8 +1,6 @@
 import { expect, test } from "vitest";
 import {
-  changeIn,
   closestPoint,
-  dayLength,
   labelledDays,
   logarithmicTicks,
   partsOf,
@@ -11,6 +9,7 @@ import {
   roundTicks,
   smoothPath,
 } from "./chart";
+import { dayLength } from "./time";
 
 test.each([
   [{ min: 628, max: 799 }, [650, 700, 750]],
@@ -91,17 +90,18 @@ test.each([
   expect(closestPoint(place, points)).toBe(point);
 });
 
-test("a change is from the last value that's old enough", () => {
-  const values = [100, 90, 80, 70].map((value, day) => ({ time: day * dayLength, value }));
-  expect(changeIn(2, values)).toBe(-20);
-  expect(changeIn(3, values)).toBe(-30);
-  expect(changeIn(4, values)).toBeUndefined();
-});
-
 test("a curve starts and ends level at each point", () => {
   const points = [
     { x: 0, y: 5 },
     { x: 10, y: 20 },
   ];
   expect(smoothPath(points)).toBe("M0 5C3.5 5 6.5 20 10 20");
+});
+
+test.each([
+  [[0, 100], "rank"],
+  [[Number.NaN, 5], "pp"],
+  [[-1, 5], "pp"],
+] as const)("%o can't be placed as %s", (values, scale) => {
+  expect(() => placeValues(values, scale)).toThrow(RangeError);
 });

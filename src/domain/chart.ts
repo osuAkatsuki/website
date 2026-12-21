@@ -1,3 +1,5 @@
+import { dayLength } from "./time";
+
 /** The values at the bottom and the top of a chart, or the other way around. */
 export interface Range {
   min: number;
@@ -9,14 +11,6 @@ export interface Point {
   x: number;
   y: number;
 }
-
-/** A value at a time, in milliseconds since 1970. */
-export interface TimedValue {
-  time: number;
-  value: number;
-}
-
-export const dayLength = 86_400_000;
 
 /**
  * Ranks are on a logarithmic scale, with the best at the top, so that climbing from #2,000 to #1,000 looks as big as from
@@ -51,11 +45,13 @@ export const roundTicks = ({ min, max }: Range, count: number): number[] => {
 
 /** Returns 1, 2 and 5 times the powers of ten that are in a range, or only 1 times them if those are too many. */
 export const logarithmicTicks = ({ min, max }: Range): number[] => {
-  const all = [];
-  for (let power = 10 ** Math.floor(Math.log10(min)); power <= max; power *= 10) {
-    all.push(power, 2 * power, 5 * power);
-  }
-  const inRange = all.filter((value) => value >= min && value <= max);
+  const powers = Array.from(
+    { length: Math.floor(Math.log10(max)) - Math.floor(Math.log10(min)) + 1 },
+    (_, index) => 10 ** (Math.floor(Math.log10(min)) + index),
+  );
+  const inRange = powers
+    .flatMap((power) => [power, 2 * power, 5 * power])
+    .filter((value) => value >= min && value <= max);
   return inRange.length > 2 * wantedTicks
     ? inRange.filter((value) => Number.isInteger(Math.log10(value)))
     : inRange;
@@ -71,6 +67,9 @@ interface Placed {
 export const placeValues = (values: readonly number[], scale: ValueScale): Placed => {
   const lowest = Math.min(...values);
   const highest = Math.max(...values);
+  if (!Number.isFinite(lowest) || !Number.isFinite(highest) || lowest < (scale === "rank" ? 1 : 0)) {
+    throw new RangeError(`There's no place for ${scale} from ${lowest} to ${highest}.`);
+  }
   if (scale === "pp") {
     const room = Math.max(5, (highest - lowest) / 10);
     const range = { min: Math.max(0, lowest - room), max: highest + room };
@@ -131,17 +130,6 @@ export const closestPoint = (place: number, points: readonly Point[]): number =>
     },
     { index: 0, distance: Infinity },
   ).index;
-};
-
-/**
- * Returns how much a value changed in some days, up to the last one: compared to the last value that's at least as old.
- * It's undefined if there's none.
- */
-export const changeIn = (days: number, values: readonly TimedValue[]): number | undefined => {
-  const last = values.at(-1);
-  if (!last) return undefined;
-  const before = values.findLast(({ time }) => time <= last.time - days * dayLength);
-  return before && last.value - before.value;
 };
 
 /** How far a curve stays level next to a point, compared to the distance to the next one. */

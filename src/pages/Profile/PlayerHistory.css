@@ -1,14 +1,3 @@
-/* 30 and 90 days are a choice of their own, in a box. */
-.tabs.history-days {
-  padding: 3px;
-  background: var(--home-row-dark);
-  border-radius: 10px;
-}
-
-.history-days > .tab {
-  padding: 4px 10px;
-}
-
 .history-chart.no-history {
   display: flex;
   align-items: center;

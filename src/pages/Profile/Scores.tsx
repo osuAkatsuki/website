@@ -30,7 +30,7 @@ export const Scores = ({ choice }: { choice: PlaysChoice }) => {
   const [opened, setOpened] = useState<PlayerScore>();
   const names: Record<Tab, string> = {
     best: t("Best"),
-    first: t("First places"),
+    first: t("First Places"),
     recent: t("Recent"),
     "most played": t("Most played"),
   };
@@ -42,7 +42,7 @@ export const Scores = ({ choice }: { choice: PlaysChoice }) => {
       <section className="info-card profile-scores">
         <div className="profile-card-heading">
           <h2>{t("Scores")}</h2>
-          <div className="tabs">
+          <div className="tabs" role="group" aria-label={t("Scores")}>
             {tabs.map((other) => (
               <button
                 key={other}

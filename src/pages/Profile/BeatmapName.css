@@ -1,0 +1,46 @@
+/* A beatmap's picture, darker so that what's on it can be read, and its name next to it */
+.beatmap-name-cover {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.beatmap-name-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+}
+
+.beatmap-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+/* Names that are too long have two lines. */
+.beatmap-name > .ranking-link {
+  display: -webkit-box;
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.beatmap-name-difficulty {
+  color: var(--home-text-muted);
+}
+
+@media (max-width: 640px) {
+  .beatmap-name-cover {
+    width: 52px;
+    height: 38px;
+  }
+}

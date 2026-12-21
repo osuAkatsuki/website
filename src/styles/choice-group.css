@@ -30,3 +30,14 @@
   color: #fff;
   box-shadow: 0 2px 10px rgba(56, 126, 252, 0.3);
 }
+
+/* For inside a card */
+.choice-group.choice-group-small {
+  padding: 3px;
+  border-radius: 8px;
+}
+
+.choice-group-small > .choice {
+  padding: 4px 10px;
+  font-size: 12px;
+}

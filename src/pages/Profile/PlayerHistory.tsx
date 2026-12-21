@@ -3,11 +3,12 @@ import type { HistoryKind } from "#/api/playerHistory";
 import type { PlaysChoice } from "#/api/playerScores";
 import { ChosenPart } from "#/components/ChosenPart";
 import { EmptyState } from "#/components/EmptyState";
-import { dayLength } from "#/domain/chart";
+import { lastDays } from "#/domain/history";
 import { formatDays, formatDaysInFull } from "#/domain/time";
 import { useI18n } from "#/i18n/I18n";
 import { useHistory } from "#/queries/playerHistory";
 import { HistoryChart } from "./HistoryChart";
+import "#/styles/choice-group.css";
 import "#/styles/tabs.css";
 import "./PlayerHistory.css";
 
@@ -30,7 +31,7 @@ export const PlayerHistory = ({ choice }: { choice: PlaysChoice }) => {
     <section className="info-card profile-history">
       <div className="profile-card-heading">
         <h2>{t("History")}</h2>
-        <div className="tabs">
+        <div className="tabs" role="group" aria-label={t("History")}>
           {kinds.map((other) => (
             <button
               key={other.kind}
@@ -45,12 +46,12 @@ export const PlayerHistory = ({ choice }: { choice: PlaysChoice }) => {
             </button>
           ))}
         </div>
-        <div className="tabs history-days">
+        <div className="choice-group choice-group-small">
           {dayChoices.map((other) => (
             <button
               key={other}
               type="button"
-              className={`tab${other === days ? " active" : ""}`}
+              className={`choice${other === days ? " active" : ""}`}
               aria-pressed={other === days}
               onClick={() => {
                 setDays(other);
@@ -77,10 +78,8 @@ interface ChartProps {
 
 const Chart = ({ kind, choice, days }: ChartProps) => {
   const history = useHistory(kind, choice);
-  const last = history?.points.at(-1);
-  if (!history || !last) return <NoHistory />;
-  const points = history.points.filter(({ time }) => time >= last.time - days * dayLength);
-  return <HistoryChart kind={kind} points={points} days={days} />;
+  const points = history ? lastDays(days, history.points) : [];
+  return points.length > 0 ? <HistoryChart kind={kind} points={points} days={days} /> : <NoHistory />;
 };
 
 const NoHistory = () => {
