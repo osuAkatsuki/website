@@ -30,6 +30,7 @@
 }
 
 .beatmap-score-table .mods {
+  flex-wrap: nowrap;
   justify-content: center;
 }
 
