@@ -18,7 +18,8 @@
   inset: calc(-1 * var(--fade-up-distance)) 0 0;
   z-index: -1;
   content: "";
-  background: #000 center / cover;
+  /* Not below the line, where a picture that gets darker would begin again, at its brightest */
+  background: #000 center / cover padding-box;
   background-image: var(--hero-picture, url("./hero.avif"));
   border-bottom: 1px solid var(--home-border);
   animation: fade-up 0.35s ease-out backwards;
