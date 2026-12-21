@@ -26,6 +26,12 @@
   background: #222;
 }
 
+/* In the look of the homepage */
+.popup-dialog-content.home-look {
+  background: var(--home-bg-hover);
+  border-radius: 16px;
+}
+
 .modal-close {
   position: absolute;
   top: 8px;
