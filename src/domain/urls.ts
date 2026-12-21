@@ -10,14 +10,16 @@ const notPages = /^\/(discord$|api\/|static\/|web\/replays\/|d\/)/;
 
 /**
  * Returns the page of this website that a link in a text or in HTML leads to, such as /doc/tos for
- * "https://akatsuki.gg/doc/tos". `from` is the path of the page that shows the link, for links such as "?lang=en".
+ * "https://akatsuki.gg/doc/tos". `from` is the path of the page that shows the link, for links such as "?p=2".
  * The browser's own parser reads the address, so this finds what clicking the link would open. It's undefined for
- * other websites, for what other programs answer here, and for links within the same page.
+ * other websites, for what other programs answer here, for links within the same page, and for addresses with a
+ * language, such as "?lang=en": the website gets its language when it loads, so the browser loads it again.
  */
 export const ownPage = (address: string, from: string): URL | undefined => {
   if (address.startsWith("#")) return undefined;
   const url = parsed(address, new URL(from, websiteUrl));
   if (!url || !ownOrigins.has(url.origin) || notPages.test(url.pathname)) return undefined;
+  if (url.searchParams.has("lang")) return undefined;
   // The router would read a path such as "//example.com" as the address of another website.
   if (url.pathname.startsWith("//")) return undefined;
   return url;

@@ -12,7 +12,7 @@ describe("ownPage", () => {
     ["/", "/"],
     ["/doc/tos", "/doc/tos"],
     ["/login?redir=/settings", "/login?redir=/settings"],
-    ["?lang=en", "/doc/faq?lang=en"],
+    ["?p=2", "/doc/faq?p=2"],
     ["connection_guide", "/doc/connection_guide"],
     ["/doc/faq#login", "/doc/faq#login"],
     ["/./doc/tos", "/doc/tos"],
@@ -25,6 +25,8 @@ describe("ownPage", () => {
   });
   test.each([
     "https://example.com",
+    "?lang=en",
+    "/u/1001?mode=0&lang=de",
     "https://akatsuki.gg.example.com/u/1",
     "https://a.akatsuki.gg/1001",
     "http://akatsuki.gg/u/1",

@@ -1,6 +1,13 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import {
+  createRootRouteWithContext,
+  HeadContent,
+  Outlet,
+  retainSearchParams,
+  Scripts,
+} from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
+import { z } from "zod/mini";
 import { earlySubmitsScript } from "#/components/earlySubmits";
 import { ForbiddenPage } from "#/components/ForbiddenPage";
 import { MessagesProvider } from "#/components/Messages";
@@ -19,6 +26,7 @@ import semantic from "#/styles/semantic.css?url";
 import { obstacleOf } from "./-access";
 import { contentSecurityPolicy } from "./-contentSecurity";
 import { pageTitle } from "./-pageTitle";
+import { languageParam } from "./-searchParams";
 import "#/styles/palette.css";
 import "#/styles/fonts.css";
 import "#/styles/base.css";
@@ -55,6 +63,18 @@ const googleFont = (family: string) => [
 ];
 
 export const Route = createRootRouteWithContext<RouterContext>()({
+  validateSearch: z.object({ lang: languageParam }),
+  // A page in a language leads to the others in it, as do its redirects.
+  search: { middlewares: [retainSearchParams(["lang"])] },
+  beforeLoad: ({ search, context: { i18n } }) => {
+    // The website gets its language when it loads, so links to another one are plain ones that load it again, as those
+    // that `ownPage` leaves to the browser.
+    if (search.lang !== undefined && search.lang !== i18n.language) {
+      throw new Error(
+        `The website is in ${i18n.language}, and only loading it again can show ${search.lang}.`,
+      );
+    }
+  },
   loader: async ({ context: { queryClient } }) => {
     await Promise.all([load(queryClient, sessionQuery), load(queryClient, websiteQuery)]);
   },

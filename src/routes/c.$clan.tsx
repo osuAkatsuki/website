@@ -4,12 +4,13 @@ import type { ClanStatsChoice } from "#/api/clans";
 import type { SessionUser } from "#/api/session";
 import { NotFoundPage } from "#/components/NotFoundPage";
 import { chooseMode } from "#/domain/modes";
-import { socialTags } from "#/domain/socialTags";
+import { addressIn } from "#/domain/languages";
+import { logoUrl, socialTags } from "#/domain/socialTags";
 import { Clan } from "#/pages/Clan/Clan";
 import { clanQuery, clanStatsQuery } from "#/queries/clans";
 import { load, loadOrNotFound, startLoading } from "#/queries/load";
 import { sessionQuery, useSession } from "#/queries/session";
-import { canonicalLink } from "./-canonical";
+import { languageLinks } from "./-languageLinks";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
 import { modeParam, variantParam } from "./-searchParams";
@@ -39,23 +40,21 @@ export const Route = createFileRoute("/c/$clan")({
     return { id, name, tag, description, icon };
   },
   head: ({ match, loaderData: clan }) => {
-    const { t } = match.context.i18n;
+    const { t, language } = match.context.i18n;
+    if (!clan) return { meta: match.status === "notFound" ? [pageTitle(t("Clan not found"))] : [] };
+    // Without the mode, which only changes the statistics that are shown.
+    const path = `/c/${clan.id}`;
     return {
-      meta: clan
-        ? [
-            pageTitle(t("{{ clan }}'s Clan Page", { clan: clan.name })),
-            ...socialTags({
-              title: `[${clan.tag}] ${clan.name}`,
-              description: clan.description || "A clan on Akatsuki",
-              image: clan.icon,
-              path: `/c/${clan.id}`,
-            }),
-          ]
-        : match.status === "notFound"
-          ? [pageTitle(t("Clan not found"))]
-          : [],
-      // Without the mode, which only changes the statistics that are shown.
-      links: clan ? [canonicalLink(`/c/${clan.id}`)] : [],
+      meta: [
+        pageTitle(t("{{ clan }}'s Clan Page", { clan: clan.name })),
+        ...socialTags({
+          title: `[${clan.tag}] ${clan.name}`,
+          description: clan.description || t("A clan on Akatsuki"),
+          image: clan.icon || logoUrl,
+          path: addressIn(path, language),
+        }),
+      ],
+      links: languageLinks(path, language),
     };
   },
   component: ClanRoute,
