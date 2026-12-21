@@ -252,6 +252,11 @@
     display: block;
   }
 
+  /* The clan's name needs the room more. */
+  .ranking-table .clan-tag {
+    display: none;
+  }
+
   .ranking-table > tbody > tr > * {
     padding: 0 10px;
   }
