@@ -511,6 +511,23 @@ describe.each(["computer", "phone"] as const)("the leaderboard of a country, on 
 describe("the leaderboards", () => {
   const currentIn = (tab: Tab, place: string) => tab.locator(`${place} [aria-current]`).allTextContents();
 
+  test("by score ask for the players with the most score", async () => {
+    const { tab, errors, asked, close } = await openTab("computer");
+    await tab.goto("/leaderboard");
+    await settle(tab);
+    await tab.locator(".tabs").getByRole("link", { name: "Score", exact: true }).click();
+    await settle(tab);
+    expect(asked.filter((path) => path.startsWith("/api/v1/leaderboard?"))).toEqual([
+      "/api/v1/leaderboard?mode=0&rx=0&sort=score&p=1&l=50",
+    ]);
+    const scores = await tab.locator("tbody .ranking-sorted .sr-only").allTextContents();
+    const numbers = scores.map((score) => Number(score.replaceAll(",", "")));
+    expect(numbers.length).toBeGreaterThan(1);
+    expect(numbers).toEqual(numbers.toSorted((a, b) => b - a));
+    expect(errors).toEqual([]);
+    await close();
+  });
+
   test.each([
     ["/leaderboard?mode=0&rx=0&sort=score&p=2", ["Vanilla", "osu!", "Score"]],
     ["/leaderboard?of=clans&mode=0&rx=0&sort=pp", ["Vanilla", "osu!", "Clans", "Performance"]],
