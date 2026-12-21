@@ -424,6 +424,21 @@ test("data that was asked for is saved, also from another page", async () => {
   await close();
 });
 
+test("a beatmap for taiko only has the leaderboards of taiko", async () => {
+  const { tab, close } = await openTab("computer");
+  await tab.goto("/b/7000006?rx=1");
+  await settle(tab);
+  const bar = tab.locator(".mode-bar");
+  expect(await bar.getByRole("link", { name: "Vanilla", exact: true }).getAttribute("href")).toBe(
+    "/b/7000006?mode=1&rx=0",
+  );
+  expect(await bar.getByRole("link", { name: "Autopilot", exact: true }).getAttribute("aria-disabled")).toBe(
+    "true",
+  );
+  expect(await bar.getByRole("group", { name: "Mode" }).count()).toBe(0);
+  await close();
+});
+
 test("the homepage only has plays of the chosen mode", async () => {
   const { tab, close } = await openTab("computer");
   await tab.goto("/?rx=2");

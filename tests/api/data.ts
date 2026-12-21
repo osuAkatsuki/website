@@ -101,6 +101,23 @@ export const makeClans = (): Clan[] => [
 
 const difficultyNames = ["Easy", "Normal", "Hard", "Insane", "Nobody 7's extraordinarily difficult Extra"];
 
+const difficulty = (index: number, name: string, mode: number) => ({
+  beatmap_id: 7_000_001 + index,
+  name,
+  mode,
+  stars: 1.5 + index * 1.234,
+  bpm: 168,
+  ar: 3 + index,
+  od: 4 + index,
+  cs: 4,
+  hp: 5,
+  length: 188,
+  hit_length: 180,
+  max_combo: 300 + index * 100,
+  play_count: 1234 * index,
+  pass_count: 321 * index,
+});
+
 export const beatmapset = {
   id: 6_000_001,
   artist: "The Imaginary Band",
@@ -110,22 +127,11 @@ export const beatmapset = {
   source: "",
   has_video: false,
   updated_at: "2020-01-02T03:04:05Z",
-  difficulties: difficultyNames.map((name, index) => ({
-    beatmap_id: 7_000_001 + index,
-    name,
-    mode: 0,
-    stars: 1.5 + index * 1.234,
-    bpm: 168,
-    ar: 3 + index,
-    od: 4 + index,
-    cs: 4,
-    hp: 5,
-    length: 188,
-    hit_length: 180,
-    max_combo: 300 + index * 100,
-    play_count: 1234 * index,
-    pass_count: 321 * index,
-  })),
+  difficulties: [
+    ...difficultyNames.map((name, index) => difficulty(index, name, 0)),
+    // A set can have difficulties of other modes, whose leaderboards are only in their own.
+    difficulty(difficultyNames.length, "Oni", 1),
+  ],
 };
 
 /** Returns something that was played, and how. Each number stands for another song. */

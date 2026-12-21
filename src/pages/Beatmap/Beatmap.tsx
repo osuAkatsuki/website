@@ -5,7 +5,7 @@ import { ChosenPart } from "#/components/ChosenPart";
 import { Content } from "#/components/Content";
 import { LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
-import { hasOtherModes } from "#/domain/beatmaps";
+import { leaderboardModes } from "#/domain/beatmaps";
 import { beatmapsetUrl, coverUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { BeatmapInfo } from "./BeatmapInfo";
@@ -32,7 +32,7 @@ export const Beatmap = ({ set, difficulty, scoresChoice }: BeatmapProps) => {
       <div className="hero-section beatmap-hero" style={{ "--cover": `url("${cover}")` } as CSSProperties}>
         <div className="hero-content">
           <h1 className="page-title">{`${set.artist} - ${set.title}`}</h1>
-          <div className="hero-buttons beatmap-buttons">
+          <div className="hero-buttons hero-buttons-row">
             <a href={`osu://dl/${set.id}`} className="btn-primary">
               <i className="fa-solid fa-download" aria-hidden="true" />
               {t("osu!direct")}
@@ -45,13 +45,13 @@ export const Beatmap = ({ set, difficulty, scoresChoice }: BeatmapProps) => {
           </div>
         </div>
       </div>
-      <div className="homepage-main">
+      <div className="homepage-main beatmap-main">
         <BeatmapInfo set={set} difficulty={difficulty} />
         {/* Beatmaps for mania are only played in mania, and only in vanilla. */}
         {difficulty.mode !== 3 && (
           <ModeBar
             chosen={scoresChoice}
-            onlyVariants={!hasOtherModes(difficulty.mode)}
+            modes={leaderboardModes(difficulty.mode)}
             linkTo={({ mode, variant }) => ({
               to: "/b/$beatmapId",
               params: { beatmapId: String(scoresChoice.beatmapId) },

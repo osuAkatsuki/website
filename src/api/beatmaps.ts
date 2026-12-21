@@ -56,6 +56,9 @@ const score = z.object({
 
 export type BeatmapScore = z.infer<typeof score>;
 
+/** The API's names of what scores are ranked by. */
+const sortFields = { score: "score", pp: "pp" } as const;
+
 export interface BeatmapScoresChoice extends ModeChoice {
   beatmapId: number;
 }
@@ -64,7 +67,7 @@ export interface BeatmapScoresChoice extends ModeChoice {
 export const fetchBeatmapScores = async ({ beatmapId, mode, variant }: BeatmapScoresChoice) => {
   const { scores } = await get(
     "/scores",
-    { b: beatmapId, m: mode, relax: variant, sort: `${scoresRankedBy(variant)},desc`, l: 50 },
+    { b: beatmapId, m: mode, relax: variant, sort: `${sortFields[scoresRankedBy(variant)]},desc`, l: 50 },
     z.object({ scores: z.nullable(z.array(score)) }),
   );
   return scores ?? [];

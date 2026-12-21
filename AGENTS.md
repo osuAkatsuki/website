@@ -109,8 +109,9 @@ or renaming a route, before `pnpm check`, and commit it with the route. Never ch
 
 The look comes from Semantic UI's CSS (`src/styles/semantic.css`, without its JavaScript) and ours.
 
-- New and changed pages take the look of the homepage, and are built from its parts: `hero.css`, `cards.css`,
-  `tabs.css` and `choice-group.css` in `src/styles`, `ModeBar` and `Pagination`, and the `--home-*` colours.
+- New and changed pages take the look of the homepage, and are built from its parts: `hero.css`, `buttons.css`,
+  `cards.css`, `tabs.css`, `choice-group.css`, `player-cards.css` and `ranking-table.css` in `src/styles`, `ModeBar`,
+  `Pagination` and `RankCell`, and the `--home-*` colours.
   `src/pages/Leaderboard` is the example to follow. Semantic's look, with `ModeMenus` and its tables, is for the pages
   that don't have the new one yet.
 - A component's styles are next to it, in a file with its name, which it imports: `import "./Dialog.css"`. That's all it
