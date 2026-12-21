@@ -16,10 +16,6 @@
   overflow: visible;
 }
 
-.docs-main > * {
-  animation: fade-up 0.6s ease-out 0.1s backwards;
-}
-
 .docs-nav {
   position: sticky;
   top: 1.5rem;

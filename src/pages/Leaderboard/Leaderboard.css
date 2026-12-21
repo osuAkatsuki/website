@@ -1,9 +1,5 @@
 /* The leaderboards: a card with tabs, and a table whose rows are strips in three shades. */
 
-.leaderboard-card {
-  animation: fade-up 0.6s ease-out 0.2s backwards;
-}
-
 .leaderboard-head {
   display: flex;
   flex-wrap: wrap;

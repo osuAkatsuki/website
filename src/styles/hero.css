@@ -49,6 +49,19 @@
   overflow: hidden;
 }
 
+/* What's in it rises after the hero's text, one part after another. */
+.homepage-main > * {
+  animation: fade-up 0.6s ease-out 0.1s backwards;
+}
+
+.homepage-main > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.homepage-main > :nth-child(n + 3) {
+  animation-delay: 0.2s;
+}
+
 /* For a form or a little text, below a message about it, if there is one */
 .homepage-main.narrow-main {
   max-width: 560px;
