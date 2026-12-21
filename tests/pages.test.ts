@@ -203,6 +203,11 @@ test("pages don't need the game's server", async () => {
   delete website.gameServer.before;
 });
 
+test("the game's server says who is online", async () => {
+  const opened = await open(`/u/${mika}`);
+  expect(opened.lacks(['class="green circle icon"'])).toEqual([]);
+});
+
 test("what isn't a page doesn't exist", async () => {
   const opened = await open("/nothing");
   expect(opened).toMatchObject({ status: 404, title: "Not Found - Akatsuki", headings: 1 });

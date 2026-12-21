@@ -1,49 +1,95 @@
 /* A player in a list, with their picture */
 .player {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
   width: 100%;
-  padding: 1rem;
-  background: #2f2f2f;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  transition: 0.1s ease;
+  padding: 12px 14px;
+  color: var(--home-text);
+  background: var(--home-bg);
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
+  transition: background 0.2s ease;
 }
 
-.player:hover {
-  transform: scale(0.98);
+a.player:hover {
+  color: var(--home-text);
+  background: var(--home-bg-hover);
 }
 
 .player .front {
   display: flex;
-  gap: 1rem;
+  gap: 12px;
   align-items: center;
+  min-width: 0;
+}
+
+/* Long names are cut short, so that they stay in the card. */
+.player .front > :last-child,
+.player .header {
+  min-width: 0;
+}
+
+.player .header > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .player .user-avatar {
-  width: 5rem;
-  height: 5rem;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
   object-fit: cover;
-  border-radius: 500px;
+  border-radius: 12px;
 }
 
 .player .header {
-  font-size: 1.1rem;
-}
-
-.player .front > .header {
-  margin-top: 0.2rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .player .sub-header {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  margin-top: 0.1rem;
-  font-size: 0.9rem;
-  font-weight: 500;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--home-text-muted);
 }
 
-.player .notlock-icon {
-  height: auto;
+/* Players next to each other, as many as fit. */
+/* As many columns of at least 240px as fit, up to four. A row that isn't full is centred. */
+.player-grid {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.player-grid > * {
+  --columns: 1;
+  flex: 0 0 calc((100% - (var(--columns) - 1) * 12px) / var(--columns));
+  min-width: 0;
+}
+
+@container (min-width: 492px) {
+  .player-grid > * {
+    --columns: 2;
+  }
+}
+
+@container (min-width: 744px) {
+  .player-grid > * {
+    --columns: 3;
+  }
+}
+
+@container (min-width: 996px) {
+  .player-grid > * {
+    --columns: 4;
+  }
 }

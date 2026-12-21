@@ -5,6 +5,9 @@ import { teamBadges } from "#/domain/badges";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useBadgeMembers } from "#/queries/badges";
 import { PremiumMembers } from "./PremiumMembers";
+import "#/styles/hero.css";
+import "#/styles/cards.css";
+import "#/styles/player-cards.css";
 import "./Team.css";
 
 /** The people behind Akatsuki, and whom it thanks. */
@@ -13,77 +16,78 @@ export const Team = () => {
   const [showsMembers, setShowsMembers] = useState(false);
 
   return (
-    <Content heading={{ title: t("Team"), picture: "team" }}>
-      <div className="ui container">
-        <div className="ui segments">
-          <div className="ui center aligned segment">
-            <p className="team-intro">
-              {t(
-                "A list of wonderful people who keep Akatsuki running smoothly, and take pride in its community.",
-              )}
-            </p>
-          </div>
-          <Group badge={teamBadges.productManagement} title={t("Product Management Team")}>
-            {t("They decide where Akatsuki is heading, and come up with ideas for the server.")}
-          </Group>
-          <Group badge={teamBadges.productDevelopment} title={t("Product Development Team")}>
-            {t("They build and maintain everything that Akatsuki runs on, and keep the server online.")}
-          </Group>
-          <Group badge={teamBadges.communityManagement} title={t("Community Management Team")}>
-            {t("They're in charge of the community, and of the management team too.")}
-          </Group>
-          <Group badge={teamBadges.communitySupport} title={t("Community Support Team")}>
-            {t("They answer players' questions, and make sure that everybody feels at home.")}
-          </Group>
-          <Group badge={teamBadges.nominationQuality} title={t("Nomination Quality Assurance Team")}>
+    <Content>
+      <div className="hero-section">
+        <div className="hero-content">
+          <h1 className="page-title">{t("Team")}</h1>
+          <p className="page-tagline">
             {t(
-              "They help the Beatmap Nomination Team to do its best, and suggest changes to the Ranking Criteria when it needs them.",
+              "A list of wonderful people who keep Akatsuki running smoothly, and take pride in its community.",
             )}
-          </Group>
-          <Group badge={teamBadges.beatmapNomination} title={t("Beatmap Nomination Team")}>
-            {t("They take care of everything about beatmaps, such as requests to change a beatmap's status.")}
-          </Group>
-          <Group badge={teamBadges.socialMedia} title={t("Social Media Management Team")}>
-            <RichText text="They run Akatsuki's social media, such as our <a href='https://youtube.com/@akatsuki_osu'>YouTube</a> and <a href='https://twitter.com/@akatsuki_osu'>Twitter</a> accounts." />
-          </Group>
+          </p>
         </div>
-        <div className="ui segments">
-          <Group badge={teamBadges.specialThanks} title={t("Special thanks")}>
-            {t("Here's an additional list of some people who helped us out along the way.")}
-          </Group>
-          <div className="ui segment">
-            <ul className="ui list">
-              <li>
-                <RichText text="<b>Franc[e]sco/lolisamurai</b>, for <a href='https://github.com/Francesco149/oppai-ng'>oppai-ng</a>, used as our osu & taiko pp calculator." />
-                <br />
-                <RichText text="oppai is licensed under GPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/blob/main/pp/rippoppai.py'>here</a>." />
-              </li>
-              <li>
-                <RichText text="<b>Tom94</b>, for <a href='https://github.com/ppy/osu-performance'>osu-performance</a>, used as a reference for our mania pp calculator." />
-                <br />
-                <RichText text="osu-performance is licensed under AGPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/blob/main/pp/wifipiano2.py'>here</a>." />
-              </li>
-              <li>
-                <RichText text="<b><a href='https://ripple.moe'>Ripple</a></b>, for a stable base to build off of - we would not exist without your work." />
-              </li>
-              <li>
-                <RichText text="<b><a href='/u/1776'>Mempler</a></b>, for <b><a href='https://pisstau.be'>pisstau.be</a></b>, and for taking care of the server." />
-              </li>
-              <li>
-                <RichText text="<b><a href='/u/1317'>Ewick</a></b>, for designing Akatsuki's logo." />
-              </li>
-              <li>
-                <RichText
-                  text="<b><button id='everyone' class='plain clickable'>Everyone</button></b> who has supported Akatsuki with donations."
-                  onClick={() => {
-                    setShowsMembers(true);
-                  }}
-                />
-              </li>
-            </ul>
-          </div>
-        </div>
-        <RichText text="Looking for a means of contacting the team? We have a public <a href='/discord'>Discord</a> for support!" />
+      </div>
+      <div className="homepage-main">
+        <Group badge={teamBadges.productManagement} title={t("Product Management Team")}>
+          {t("They decide where Akatsuki is heading, and come up with ideas for the server.")}
+        </Group>
+        <Group badge={teamBadges.productDevelopment} title={t("Product Development Team")}>
+          {t("They build and maintain everything that Akatsuki runs on, and keep the server online.")}
+        </Group>
+        <Group badge={teamBadges.communityManagement} title={t("Community Management Team")}>
+          {t("They're in charge of the community, and of the management team too.")}
+        </Group>
+        <Group badge={teamBadges.communitySupport} title={t("Community Support Team")}>
+          {t("They answer players' questions, and make sure that everybody feels at home.")}
+        </Group>
+        <Group badge={teamBadges.nominationQuality} title={t("Nomination Quality Assurance Team")}>
+          {t(
+            "They help the Beatmap Nomination Team to do its best, and suggest changes to the Ranking Criteria when it needs them.",
+          )}
+        </Group>
+        <Group badge={teamBadges.beatmapNomination} title={t("Beatmap Nomination Team")}>
+          {t("They take care of everything about beatmaps, such as requests to change a beatmap's status.")}
+        </Group>
+        <Group badge={teamBadges.socialMedia} title={t("Social Media Management Team")}>
+          <RichText text="They run Akatsuki's social media, such as our <a href='https://youtube.com/@akatsuki_osu'>YouTube</a> and <a href='https://twitter.com/@akatsuki_osu'>Twitter</a> accounts." />
+        </Group>
+        <section className="info-card team-thanks">
+          <h2>{t("Special thanks")}</h2>
+          <p>{t("Here's an additional list of some people who helped us out along the way.")}</p>
+          <ul>
+            <li>
+              <RichText text="<b>Franc[e]sco/lolisamurai</b>, for <a href='https://github.com/Francesco149/oppai-ng'>oppai-ng</a>, used as our osu & taiko pp calculator." />
+              <br />
+              <RichText text="oppai is licensed under GPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/blob/main/pp/rippoppai.py'>here</a>." />
+            </li>
+            <li>
+              <RichText text="<b>Tom94</b>, for <a href='https://github.com/ppy/osu-performance'>osu-performance</a>, used as a reference for our mania pp calculator." />
+              <br />
+              <RichText text="osu-performance is licensed under AGPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/blob/main/pp/wifipiano2.py'>here</a>." />
+            </li>
+            <li>
+              <RichText text="<b><a href='https://ripple.moe'>Ripple</a></b>, for a stable base to build off of - we would not exist without your work." />
+            </li>
+            <li>
+              <RichText text="<b><a href='/u/1776'>Mempler</a></b>, for <b><a href='https://pisstau.be'>pisstau.be</a></b>, and for taking care of the server." />
+            </li>
+            <li>
+              <RichText text="<b><a href='/u/1317'>Ewick</a></b>, for designing Akatsuki's logo." />
+            </li>
+            <li>
+              <RichText
+                text="<b><button id='everyone' class='plain clickable'>Everyone</button></b> who has supported Akatsuki with donations."
+                onClick={() => {
+                  setShowsMembers(true);
+                }}
+              />
+            </li>
+          </ul>
+          <Thanked />
+        </section>
+        <p className="team-contact">
+          <RichText text="Looking for a means of contacting the team? We have a public <a href='/discord'>Discord</a> for support!" />
+        </p>
         {showsMembers && (
           <PremiumMembers
             onClose={() => {
@@ -106,16 +110,29 @@ interface GroupProps {
 const Group = ({ badge, title, children }: GroupProps) => {
   const members = useBadgeMembers(badge);
   return (
-    <div className="ui center aligned segment">
-      <h2 className="ui heading big">{title}</h2>
-      <p>{children}</p>
+    <section className="team-group">
+      <h2 className="page-heading">{title}</h2>
+      <p className="team-about">{children}</p>
       {members.length > 0 && (
-        <div className="ui two column center aligned stackable grid">
+        <div className="player-grid">
           {members.map((member) => (
             <PlayerCard key={member.id} player={member} />
           ))}
         </div>
       )}
+    </section>
+  );
+};
+
+/** Players with the badge of special thanks, if anybody has it. */
+const Thanked = () => {
+  const members = useBadgeMembers(teamBadges.specialThanks);
+  if (members.length === 0) return null;
+  return (
+    <div className="player-grid team-thanked">
+      {members.map((member) => (
+        <PlayerCard key={member.id} player={member} />
+      ))}
     </div>
   );
 };
