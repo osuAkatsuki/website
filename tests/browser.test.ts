@@ -212,7 +212,7 @@ const choices: { address: string; choice: string; menu?: string; within?: string
   { address: "/leaderboard?of=clans", choice: "Performance", within: "[aria-label='Ranked by']" },
   { address: "/c/1", choice: "Taiko" },
   { address: "/b/7000002", choice: "Relax" },
-  { address: "/b/7000002", choice: "osu! Hard ( 3.97)", menu: ".difficulty-menu > button" },
+  { address: "/b/7000002", choice: "osu! Hard 3.97", menu: ".difficulty-menu > button" },
   { address: `/u/${ren}`, choice: "Relax" },
   { address: `/u/${ren}`, choice: "PP" },
 ];
