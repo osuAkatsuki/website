@@ -33,7 +33,10 @@ export const Dialog = ({ label, className = "", onClose, children }: DialogProps
       ref={dialog}
       className="popup-dialog"
       aria-label={label}
-      onClose={onClose}
+      onClose={(event) => {
+        // The close of a cleanup arrives later. In development, React runs effects twice, so it's open again by then.
+        if (!event.currentTarget.open) onClose();
+      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

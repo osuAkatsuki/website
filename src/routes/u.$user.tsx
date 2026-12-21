@@ -22,6 +22,7 @@ import { sessionQuery } from "#/queries/session";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
 import { modeParam, variantParam } from "./-searchParams";
+import { connectToCovers } from "./-connectToCovers";
 
 const searchSchema = z.object({ mode: modeParam, rx: variantParam });
 
@@ -101,6 +102,7 @@ export const Route = createFileRoute("/u/$user")({
         : match.status === "notFound"
           ? [pageTitle(t("User not found"))]
           : [],
+      links: [connectToCovers],
     };
   },
   component: ProfileRoute,

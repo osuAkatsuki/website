@@ -1,6 +1,8 @@
 // Asks the website that `vite build` made for every page, and reads the HTML, which is what people see first.
+import http from "node:http";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { defaultLanguage, languages } from "#/domain/languages";
+import { osuAssetsUrl } from "#/domain/urls";
 import { createI18n } from "#/i18n/I18n";
 import { loadTexts } from "#/i18n/loadTexts";
 import { mika, nobody, ren } from "./api/data.ts";
@@ -52,6 +54,7 @@ const open = async (address: string, options: VisitorOptions = {}, onPart?: (htm
     /** React leaves one of these where it couldn't show something. The browser tries it again. */
     brokenParts: html.split(/<!--\$!-->|\$RX\(/).length - 1,
     asked: new Set(visitor.asked),
+    preconnects: [...html.matchAll(/<link rel="preconnect" href="([^"]+)"/g)].map(([, href]) => href),
     lacks: (texts: readonly string[]) => texts.filter((text) => !content.includes(text)),
   };
 };
@@ -62,6 +65,26 @@ const titleOf = ({ title, values }: Page, { t } = english) =>
 
 /** Who sees more of a page. */
 const visitorOf = ({ players }: Page) => (players ? { player: mika } : {});
+
+test("keeps idle connections open for longer than Node does by default", async () => {
+  const agent = new http.Agent({ keepAlive: true, maxSockets: 1 });
+  /** Says whether the request went over the connection of the one before it. */
+  const ask = () =>
+    new Promise<boolean>((resolve, reject) => {
+      const request = http.get(`${website.origin}/favicon.ico`, { agent }, (response) => {
+        response.resume();
+        response.on("end", () => {
+          resolve(request.reusedSocket);
+        });
+      });
+      request.on("error", reject);
+    });
+  await ask();
+  // Node closes idle connections after 5 seconds, which is shorter than nginx keeps them.
+  await new Promise((resolve) => setTimeout(resolve, 6000));
+  expect(await ask()).toBe(true);
+  agent.destroy();
+}, 10_000);
 
 describe.each(pages)("$address", (page) => {
   const { address, guests, players, parts = {}, missing } = page;
@@ -189,4 +212,15 @@ test("the website says that it runs", async () => {
   const response = await fetch(`${website.origin}/_health`);
   expect(response.status).toBe(200);
   expect(await response.text()).toBe("ok");
+});
+
+test.each(["/", `/u/${ren}`, "/b/7000002", "/matches/1"])(
+  "%s connects to the covers' server early",
+  async (address) => {
+    expect((await open(address)).preconnects).toContain(osuAssetsUrl);
+  },
+);
+
+test("pages without covers don't", async () => {
+  expect((await open("/doc/tos?lang=en")).preconnects).not.toContain(osuAssetsUrl);
 });
