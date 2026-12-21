@@ -10,6 +10,7 @@ import type { Mode, ModeChoice } from "#/domain/modes";
 import { avatarUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useActivity } from "#/queries/homepage";
+import "#/styles/tabs.css";
 import "./Activity.css";
 
 type Tab = "firstPlaces" | "highPp";
@@ -22,7 +23,7 @@ export const Activity = ({ choice }: { choice: ModeChoice }) => {
   return (
     <div className="activity-column">
       <div className="activity-card">
-        <div className="activity-tabs">
+        <div className="tabs activity-tabs">
           <TabButton
             name={t("First Places")}
             chosen={tab === "firstPlaces"}
@@ -73,12 +74,7 @@ interface TabButtonProps {
 }
 
 const TabButton = ({ name, chosen, onChoose }: TabButtonProps) => (
-  <button
-    type="button"
-    className={`activity-tab${chosen ? " active" : ""}`}
-    aria-pressed={chosen}
-    onClick={onChoose}
-  >
+  <button type="button" className={`tab${chosen ? " active" : ""}`} aria-pressed={chosen} onClick={onChoose}>
     {name}
   </button>
 );

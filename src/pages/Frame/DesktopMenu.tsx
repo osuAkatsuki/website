@@ -16,9 +16,10 @@ export const DesktopMenu = () => {
   const { t } = useI18n();
   const user = useSession();
   const { logOut } = useLogOutToHome();
-  const { menus, account } = useNavigation();
+  const { pages, menus, account } = useNavigation();
   return (
     <div className="desktop-menu">
+      <NavigationLinks links={pages} className="item" />
       {menus.map(({ title, links }) => (
         <Menu key={title} title={title}>
           <NavigationLinks links={links} className="item" />

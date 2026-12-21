@@ -2,6 +2,7 @@ import type { ModeChoice } from "#/domain/modes";
 import { Link } from "@tanstack/react-router";
 import { Content } from "#/components/Content";
 import { Loading } from "#/components/Loading";
+import { ModeBar } from "#/components/ModeBar";
 import { TrustedHtml } from "#/components/TrustedHtml";
 import { formatNumber } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
@@ -9,7 +10,6 @@ import { useHomepage, useOnlineCount } from "#/queries/homepage";
 import { useSession } from "#/queries/session";
 import { useWebsite } from "#/queries/website";
 import { Activity } from "./Activity";
-import { ActivityModes } from "./ActivityModes";
 import { Trending } from "./Trending";
 import "#/styles/hero.css";
 import "./Home.css";
@@ -28,7 +28,10 @@ export const Home = ({ activity }: { activity: ModeChoice }) => {
         </div>
       )}
       <div className="homepage-main">
-        <ActivityModes {...activity} />
+        <ModeBar
+          chosen={activity}
+          linkTo={({ mode, variant }) => ({ to: "/", search: { mode, rx: variant } })}
+        />
         <div className="content-grid">
           <Activity choice={activity} />
           <Trending beatmaps={trending} />

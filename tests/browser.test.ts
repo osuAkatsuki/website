@@ -122,6 +122,14 @@ const settle = async (tab: Tab) => {
   await tab.waitForFunction(
     () => !document.querySelector(".loading-rows, .navigation-progress.running, [data-shown=outdated]"),
   );
+  // What fades in is too faint to read until it's there, and accessibility checks would say so.
+  await tab.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every(
+        ({ playState, effect }) => playState !== "running" || effect?.getTiming().iterations === Infinity,
+      ),
+  );
   // Shifts are known a frame later.
   await tab.waitForTimeout(100);
 };
@@ -191,13 +199,17 @@ const partsFromTheEnd = ({ parts = {} }: Page) => {
   return (path: string) => wait(paths.indexOf(path) * 250);
 };
 
-/** Something to choose on a page, and the menu that it's in. */
-const choices: { address: string; choice: string; menu?: string }[] = [
+/**
+ * Something to choose on a page, the menu that it's in, and where it is if its name is there twice. `resizes` says that
+ * it shows a list of another length, which moves what's below it.
+ */
+const choices: { address: string; choice: string; menu?: string; within?: string; resizes?: true }[] = [
   { address: "/", choice: "Relax" },
   { address: "/leaderboard", choice: "Taiko" },
-  { address: "/leaderboard", choice: "Brazil" },
-  { address: "/clans", choice: "Taiko" },
-  { address: "/clans", choice: "Performance Rankings" },
+  { address: "/leaderboard", choice: "Score" },
+  { address: "/leaderboard", choice: "Clans", resizes: true },
+  { address: "/leaderboard?of=clans", choice: "Taiko" },
+  { address: "/leaderboard?of=clans", choice: "Performance", within: "[aria-label='Ranked by']" },
   { address: "/c/1", choice: "Taiko" },
   { address: "/b/7000002", choice: "Relax" },
   { address: "/b/7000002", choice: "osu! Hard ( 3.97)", menu: ".difficulty-menu > button" },
@@ -280,7 +292,7 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     await close();
   });
 
-  test.concurrent.each(choices)("$choice on $address", async ({ address, choice, menu }) => {
+  test.concurrent.each(choices)("$choice on $address", async ({ address, choice, menu, within, resizes }) => {
     let answers = Promise.resolve(undefined);
     const { tab, errors, close } = await openTab(screen, { player: mika, before: () => answers });
     await tab.goto(address);
@@ -293,7 +305,8 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
 
     if (menu) await tab.click(menu);
     const named = { name: choice, exact: true };
-    const link = tab.getByRole("link", named).or(tab.getByRole("button", named)).first();
+    const place = within ? tab.locator(within) : tab;
+    const link = place.getByRole("link", named).or(place.getByRole("button", named)).first();
     // The menu of difficulties has another button with the same name afterwards.
     const chosen = await link.elementHandle();
     await link.click();
@@ -301,12 +314,18 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     expect(
       (await chosen.getAttribute("aria-current")) ?? (await chosen.getAttribute("aria-pressed")),
     ).toMatch(/true|page/);
+    // Only it says so, among those next to it.
+    const marked = await chosen.evaluate(
+      (element) =>
+        element.closest("[role=group], ul")?.querySelectorAll("[aria-current], [aria-pressed=true]").length,
+    );
+    expect(marked ?? 1).toBe(1);
     expect(await tab.locator(".loading-rows, .navigation-progress").count()).toBe(0);
 
     letAnswer(undefined);
     await settle(tab);
     expect(await tab.evaluate(() => window.notes.transitions)).toBe(0);
-    expect(await shiftsOn(tab)).toEqual([]);
+    if (!resizes) expect(await shiftsOn(tab)).toEqual([]);
     expect(errors).toEqual([]);
     await close();
   });
@@ -459,6 +478,67 @@ describe("links to our pages in documents and userpages", () => {
     await tab.waitForURL(`**/u/${ren}**`);
     await settle(tab);
     expect(await isMarked(tab)).toBe(true);
+    expect(errors).toEqual([]);
+    await close();
+  });
+});
+
+describe.each(["computer", "phone"] as const)("the leaderboard of a country, on a %s", (screen) => {
+  test("is chosen in the list of countries", async () => {
+    const { tab, errors, asked, close } = await openTab(screen);
+    await tab.goto("/leaderboard");
+    await settle(tab);
+    const button = tab.getByRole("button", { name: "All countries" });
+    // The list starts loading before the click.
+    await button.hover();
+    await expect
+      .poll(() => asked.some((path) => path.startsWith("/api/v1/leaderboard/countries")))
+      .toBe(true);
+    await button.click();
+    const countries = tab.getByRole("dialog", { name: "All countries" });
+    await countries.getByRole("link", { name: "Brazil", exact: true }).click();
+    await tab.waitForURL(/[?&]country=br(&|$)/);
+    await settle(tab);
+    expect(await countries.count()).toBe(0);
+    await tab.getByRole("button", { name: "Brazil" }).click();
+    const chosen = tab.getByRole("dialog").getByRole("link", { name: "Brazil", exact: true });
+    expect(await chosen.getAttribute("aria-current")).toMatch(/true|page/);
+    expect(errors).toEqual([]);
+    await close();
+  });
+});
+
+describe("the leaderboards", () => {
+  const currentIn = (tab: Tab, place: string) => tab.locator(`${place} [aria-current]`).allTextContents();
+
+  test("by score ask for the players with the most score", async () => {
+    const { tab, errors, asked, close } = await openTab("computer");
+    await tab.goto("/leaderboard");
+    await settle(tab);
+    await tab.locator(".tabs").getByRole("link", { name: "Score", exact: true }).click();
+    await settle(tab);
+    expect(asked.filter((path) => path.startsWith("/api/v1/leaderboard?"))).toEqual([
+      "/api/v1/leaderboard?mode=0&rx=0&sort=score&p=1&l=50",
+    ]);
+    const scores = await tab.locator("tbody .ranking-sorted .sr-only").allTextContents();
+    const numbers = scores.map((score) => Number(score.replaceAll(",", "")));
+    expect(numbers.length).toBeGreaterThan(1);
+    expect(numbers).toEqual(numbers.toSorted((a, b) => b - a));
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test.each([
+    ["/leaderboard?mode=0&rx=0&sort=score&p=2", ["Vanilla", "osu!", "Score"]],
+    ["/leaderboard?of=clans&mode=0&rx=0&sort=pp", ["Vanilla", "osu!", "Clans", "Performance"]],
+    // A sort that clans don't have counts as missing.
+    ["/leaderboard?of=clans&sort=score", ["Vanilla", "osu!", "Clans", "First Places"]],
+  ])("on %s say only what's chosen is current", async (address, chosen) => {
+    const { tab, errors, close } = await openTab("computer");
+    await tab.goto(address);
+    await settle(tab);
+    expect(await currentIn(tab, "main")).toEqual(chosen);
+    expect(await currentIn(tab, "#navbar")).toEqual(["Leaderboards"]);
     expect(errors).toEqual([]);
     await close();
   });

@@ -22,6 +22,8 @@ export const ChoiceLink = ({ chosen, available = true, className, ...link }: Cho
     resetScroll={false}
     {...link}
     disabled={!available}
+    // The router would mark it as current if its address were only a part of the page's.
+    activeOptions={{ exact: true }}
     activeProps={{}}
     aria-current={chosen ? "true" : undefined}
     className={`${className}${chosen ? " active" : ""}${available ? "" : " disabled"}`}

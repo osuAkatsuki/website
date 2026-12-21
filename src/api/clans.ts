@@ -9,6 +9,9 @@ export interface ClanLeaderboardChoice extends ModeChoice {
 
 export const clansPerPage = 50;
 
+// The database has a space where nothing was entered.
+const enteredText = z.string().check(z.trim());
+
 const listOptions = ({ mode, variant, page }: ClanLeaderboardChoice) => ({
   m: mode,
   rx: variant,
@@ -16,7 +19,7 @@ const listOptions = ({ mode, variant, page }: ClanLeaderboardChoice) => ({
   l: clansPerPage,
 });
 
-const firstPlaces = z.object({ clan: z.number(), name: z.string(), tag: z.string(), count: z.number() });
+const firstPlaces = z.object({ clan: z.number(), name: z.string(), tag: enteredText, count: z.number() });
 
 /** Returns the clans whose members have the most first places. */
 export const fetchClansByFirstPlaces = async (choice: ClanLeaderboardChoice) => {
@@ -31,6 +34,7 @@ export const fetchClansByFirstPlaces = async (choice: ClanLeaderboardChoice) => 
 const performance = z.object({
   id: z.number(),
   name: z.string(),
+  tag: enteredText,
   chosen_mode: z.object({
     ranked_score: z.number(),
     pp: z.number(),
@@ -48,9 +52,6 @@ export const fetchClansByPerformance = async (choice: ClanLeaderboardChoice) => 
   return clans ?? [];
 };
 
-// The database has a space where nothing was entered.
-const enteredText = z.string().check(z.trim());
-
 const member = z.object({
   id: z.number(),
   username: z.string(),
@@ -61,7 +62,7 @@ const member = z.object({
 const clan = z.object({
   id: z.number(),
   name: z.string(),
-  tag: z.string(),
+  tag: enteredText,
   description: enteredText,
   icon: enteredText,
   owner: z.number(),
@@ -127,7 +128,7 @@ export const leaveClan = ({ id, disband }: { id: number; disband: boolean }) =>
 const ownClan = z.object({
   id: z.number(),
   name: z.string(),
-  tag: z.string(),
+  tag: enteredText,
   description: enteredText,
   background: enteredText,
   status: z.number(),

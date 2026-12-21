@@ -1,0 +1,31 @@
+/* Tabs that choose what a card shows, such as the homepage's plays or a leaderboard */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tabs > .tab {
+  padding: 8px 16px;
+  background: transparent;
+  /* So that the chosen one, which has a border, is as big as the others. */
+  border: 1px solid transparent;
+  color: var(--home-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.tabs > .tab:hover {
+  color: var(--home-text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tabs > .tab.active {
+  color: var(--home-text);
+  background: rgba(165, 23, 247, 0.15);
+  border-color: rgba(165, 23, 247, 0.2);
+}

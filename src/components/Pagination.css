@@ -1,0 +1,29 @@
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--home-border);
+}
+
+.pagination-arrow {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--home-text-secondary);
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.pagination-arrow:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--home-text);
+}
+
+.pagination-page {
+  font-size: 13px;
+  color: var(--home-text-secondary);
+}

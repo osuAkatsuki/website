@@ -176,7 +176,12 @@ export const createApi = (loggedInAs?: number): Api => {
         country: country ?? player.country,
         chosen_mode: statistics(index + 1),
       }));
-      return { users: pageOf(users, query) };
+      // By pp, as they are, or by score if it's asked for, as the real one does.
+      const byScore = query.get("sort") === "score";
+      const sorted = byScore
+        ? users.toSorted((a, b) => b.chosen_mode.ranked_score - a.chosen_mode.ranked_score)
+        : users;
+      return { users: pageOf(sorted, query) };
     },
     "/leaderboard/countries": () => ({ countries }),
     "/beatmapset": (query) => {
@@ -215,7 +220,7 @@ export const createApi = (loggedInAs?: number): Api => {
       return { clans: pageOf(listed, query) };
     },
     "/clans/stats/all": (query) => {
-      const listed = clans.map(({ id, name }) => ({ id, name, chosen_mode: statistics(id) }));
+      const listed = clans.map(({ id, name, tag }) => ({ id, name, tag, chosen_mode: statistics(id) }));
       return { clans: pageOf(listed, query) };
     },
     "/clans/stats": (query) => {
