@@ -1,8 +1,8 @@
 /* Below the hero of hero.css: titles and a grid of cards. */
 
 .page-title {
-  margin: 0 0 0.75rem;
-  font-size: 2.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--home-text);
@@ -11,7 +11,7 @@
 .page-tagline {
   max-width: 32rem;
   margin: 0 auto;
-  font-size: 1.1rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--home-text-secondary);
 }
@@ -31,17 +31,17 @@
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .info-card {
-  padding: 1.5rem;
+  padding: 1rem;
   background: var(--home-bg);
   border: 1px solid var(--home-border);
-  border-radius: 16px;
+  border-radius: 10px;
   box-shadow: var(--home-shadow);
 }
 
@@ -81,7 +81,7 @@
 
 @media (max-width: 768px) {
   .page-title {
-    font-size: 2rem;
+    font-size: 1.75rem;
   }
 
   .card-grid {

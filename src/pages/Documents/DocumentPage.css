@@ -29,11 +29,11 @@
 }
 
 .docs-nav a {
-  padding: 10px 14px;
+  padding: 7px 12px;
   font-size: 14px;
   line-height: 1.4;
   color: var(--home-text-secondary);
-  border-radius: 10px;
+  border-radius: 6px;
   transition: all 0.2s ease;
 }
 
@@ -68,7 +68,7 @@
 
 /* The document itself, whose HTML has no classes */
 .info-card.docs-text {
-  padding: 2rem 2.5rem;
+  padding: 1.5rem 1.75rem;
   font-size: 15px;
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.8);

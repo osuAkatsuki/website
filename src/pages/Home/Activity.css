@@ -5,8 +5,8 @@
 .activity-card {
   min-width: 0;
   background: var(--home-bg);
-  border-radius: 16px;
-  padding: 1.25rem;
+  border-radius: 10px;
+  padding: 1rem;
   border: 1px solid var(--home-border);
   box-shadow: var(--home-shadow);
   animation: fade-up 0.6s ease-out 0.2s backwards;
@@ -22,9 +22,9 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px;
+  padding: 8px 12px;
   margin: 0 -12px;
-  border-radius: 10px;
+  border-radius: 6px;
   transition: background 0.2s ease;
 }
 
@@ -33,9 +33,9 @@
 }
 
 .activity-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   object-fit: cover;
   flex-shrink: 0;
   border: 2px solid var(--home-border);
@@ -121,12 +121,12 @@
 
 @media (max-width: 480px) {
   .activity-item {
-    padding: 10px 8px;
+    padding: 8px;
     margin: 0 -8px;
   }
 
   .activity-avatar {
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
   }
 }

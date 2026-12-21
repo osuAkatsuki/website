@@ -44,7 +44,7 @@
 
 .popup-dialog-content.country-dialog {
   background: var(--home-bg-hover);
-  border-radius: 16px;
+  border-radius: 10px;
 }
 
 .country-list {
@@ -108,7 +108,7 @@
   width: 100%;
   table-layout: fixed;
   border-collapse: separate;
-  border-spacing: 0 6px;
+  border-spacing: 0 3px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -130,7 +130,7 @@
 }
 
 .ranking-table > tbody > tr > * {
-  height: 52px;
+  height: 38px;
   padding: 0 14px;
   font-size: 13px;
   font-weight: 400;
@@ -140,11 +140,11 @@
 }
 
 .ranking-table > tbody > tr > :first-child {
-  border-radius: 10px 0 0 10px;
+  border-radius: 6px 0 0 6px;
 }
 
 .ranking-table > tbody > tr > :last-child {
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 6px 6px 0;
 }
 
 .ranking-table > tbody > tr:hover > * {

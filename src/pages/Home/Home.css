@@ -6,7 +6,7 @@
 
 .hero-wordmark {
   width: auto;
-  height: 60px;
+  height: 48px;
   margin-bottom: 0.75rem;
 }
 
@@ -132,7 +132,7 @@
 
 @media (max-width: 768px) {
   .hero-wordmark {
-    height: 48px;
+    height: 40px;
   }
 
   .stats-strip {

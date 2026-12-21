@@ -113,6 +113,8 @@ The look comes from Semantic UI's CSS (`src/styles/semantic.css`, without its Ja
   `tabs.css` and `choice-group.css` in `src/styles`, `ModeBar` and `Pagination`, and the `--home-*` colours.
   `src/pages/Leaderboard` is the example to follow. Semantic's look, with `ModeMenus` and its tables, is for the pages
   that don't have the new one yet.
+- That look is compact: rounded, but with small corners and little room. Cards have corners of 10px and 1rem of padding,
+  buttons, tabs and choices corners of 5 to 8px, and the rows of a table are about 38px high. Prefer less room to more.
 - A component's styles are next to it, in a file with its name, which it imports: `import "./Dialog.css"`. That's all it
   takes. The router loads them with the page, before it shows up.
 - What several components share is in `src/styles`, such as `hero.css`, and each of them imports it. What every page has,

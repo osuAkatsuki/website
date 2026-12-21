@@ -7,7 +7,7 @@
 }
 
 .tabs > .tab {
-  padding: 8px 16px;
+  padding: 5px 12px;
   background: transparent;
   /* So that the chosen one, which has a border, is as big as the others. */
   border: 1px solid transparent;
@@ -15,7 +15,7 @@
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  border-radius: 8px;
+  border-radius: 6px;
   transition: all 0.2s ease;
 }
 
