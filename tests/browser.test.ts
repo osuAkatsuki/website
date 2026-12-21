@@ -424,6 +424,19 @@ test("data that was asked for is saved, also from another page", async () => {
   await close();
 });
 
+test("the settings' menu shows the chosen page on a phone", async () => {
+  const { tab, close } = await openTab("phone", { player: mika });
+  await tab.goto("/settings/profbackground");
+  await settle(tab);
+  const shown = await tab.evaluate(() => {
+    const menu = document.querySelector(".settings-menu")?.getBoundingClientRect();
+    const chosen = document.querySelector('.settings-menu [aria-current="page"]')?.getBoundingClientRect();
+    return menu && chosen && chosen.left >= menu.left && chosen.right <= menu.right;
+  });
+  expect(shown).toBe(true);
+  await close();
+});
+
 test("a beatmap for taiko only has the leaderboards of taiko", async () => {
   const { tab, close } = await openTab("computer");
   await tab.goto("/b/7000006?rx=1");

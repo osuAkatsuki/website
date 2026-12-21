@@ -37,3 +37,12 @@
 :is(.ui.form.home-form .field > select, select.home-input):has(option[value=""]:checked) {
   color: rgba(255, 255, 255, 0.65);
 }
+
+/* While it's saved, what's in it is dimmed, below Semantic's spinner, instead of covered by its box. */
+.ui.loading.form.home-form::before {
+  display: none;
+}
+
+.ui.loading.form.home-form > * {
+  opacity: 0.5;
+}
