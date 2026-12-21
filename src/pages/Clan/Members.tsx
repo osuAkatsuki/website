@@ -26,53 +26,61 @@ export const Members = ({ clan, choice }: MembersProps) => {
       <ChosenPart
         choice={choice}
         placeholder={<LoadingRows rows={clan.members.length} className="loading-clan-members" />}
+        failed={<MemberList members={clan.members} owner={clan.owner} choice={choice} />}
       >
-        {(shown) => <RankedMembers clan={clan} choice={shown} />}
+        {(shown) => <RankedMembers owner={clan.owner} choice={shown} />}
       </ChosenPart>
-      {clan.members.length < 2 && (
-        <p className="clan-empty">{t("No members in this clan. Maybe invite someone?")}</p>
-      )}
     </section>
   );
 };
 
-const RankedMembers = ({ clan, choice }: MembersProps) => {
-  const members = useRankedMembers(choice);
-  const most = members[0]?.chosen_mode.pp ?? 0;
+const RankedMembers = ({ owner, choice }: { owner: number; choice: ClanStatsChoice }) => (
+  <MemberList members={useRankedMembers(choice)} owner={owner} choice={choice} />
+);
+
+/** Their statistics are missing if they couldn't be loaded. */
+type ShownMember = Pick<RankedMember, "id" | "username" | "country"> & Partial<RankedMember>;
+
+interface MemberListProps {
+  members: readonly ShownMember[];
+  /** The owner's ID */
+  owner: number;
+  choice: ClanStatsChoice;
+}
+
+const MemberList = ({ members, owner, choice }: MemberListProps) => {
+  const most = members[0]?.chosen_mode?.pp ?? 0;
   return (
     <ol className="clan-members">
       {members.map((player) => (
-        <Member
-          key={player.id}
-          player={player}
-          share={most > 0 ? player.chosen_mode.pp / most : 0}
-          isOwner={player.id === clan.owner}
-          choice={choice}
-        />
+        <Member key={player.id} player={player} isOwner={player.id === owner} choice={choice} mostPp={most} />
       ))}
     </ol>
   );
 };
 
 interface MemberProps {
-  player: RankedMember;
-  /** How much pp they have compared to the first, up to 1 */
-  share: number;
+  player: ShownMember;
   isOwner: boolean;
   choice: ClanStatsChoice;
+  /** What the first member has */
+  mostPp: number;
 }
 
-const Member = ({ player: { id, username, country, chosen_mode }, share, isOwner, choice }: MemberProps) => {
+const Member = ({
+  player: { id, username, country, chosen_mode: statistics },
+  isOwner,
+  choice,
+  mostPp,
+}: MemberProps) => {
   const { t } = useI18n();
-  const { pp, accuracy, global_leaderboard_rank: rank } = chosen_mode;
   return (
     <li>
       <Link
         to="/u/$user"
         params={{ user: String(id) }}
         search={{ mode: choice.mode, rx: choice.variant }}
-        className={`clan-member${pp > 0 ? "" : " clan-member-idle"}`}
-        style={{ "--share": share } as CSSProperties}
+        className={`clan-member${statistics?.pp === 0 ? " clan-member-idle" : ""}`}
       >
         <img
           src={avatarUrl(id)}
@@ -95,16 +103,29 @@ const Member = ({ player: { id, username, country, chosen_mode }, share, isOwner
               />
             )}
           </span>
-          <span className="clan-member-details">
-            <span>{accuracy > 0 ? formatPercent(accuracy) : "–"}</span>
-            {rank !== null && <span title={t("Global Rank")}>#{formatNumber(rank)}</span>}
+          {statistics && <MemberDetails statistics={statistics} />}
+        </span>
+        {statistics && (
+          <span className="clan-member-pp">
+            {formatNumber(statistics.pp)}pp
+            <span
+              className="clan-member-share"
+              style={{ "--share": mostPp > 0 ? statistics.pp / mostPp : 0 } as CSSProperties}
+            />
           </span>
-        </span>
-        <span className="clan-member-pp">
-          {formatNumber(pp)}pp
-          <span className="clan-member-share" />
-        </span>
+        )}
       </Link>
     </li>
+  );
+};
+
+const MemberDetails = ({ statistics }: { statistics: RankedMember["chosen_mode"] }) => {
+  const { t } = useI18n();
+  const { accuracy, global_leaderboard_rank: rank } = statistics;
+  return (
+    <span className="clan-member-details">
+      <span>{accuracy > 0 ? formatPercent(accuracy) : "–"}</span>
+      {rank !== null && <span title={t("Global Rank")}>#{formatNumber(rank)}</span>}
+    </span>
   );
 };

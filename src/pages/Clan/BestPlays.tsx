@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { type ClanPlay, type ClanStatsChoice, playsPerClan } from "#/api/clans";
+import { type Clan, type ClanPlay, type ClanStatsChoice, playsPerClan } from "#/api/clans";
 import { ChosenPart } from "#/components/ChosenPart";
 import { LoadingRows } from "#/components/Loading";
 import { ModBadges } from "#/components/ModBadges";
@@ -11,14 +11,16 @@ import { useClanPlays } from "#/queries/clans";
 import "./BestPlays.css";
 
 /** The best play of each member, up to a few. Otherwise, the best member would often have all of them. */
-export const BestPlays = ({ choice }: { choice: ClanStatsChoice }) => {
+export const BestPlays = ({ clan, choice }: { clan: Clan; choice: ClanStatsChoice }) => {
   const { t } = useI18n();
   return (
     <section className="info-card">
       <h2>{t("Members' best plays")}</h2>
       <ChosenPart
         choice={choice}
-        placeholder={<LoadingRows rows={playsPerClan} className="loading-clan-plays" />}
+        placeholder={
+          <LoadingRows rows={Math.min(clan.members.length, playsPerClan)} className="loading-clan-plays" />
+        }
       >
         {(shown) => <Plays choice={shown} />}
       </ChosenPart>

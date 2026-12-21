@@ -12,13 +12,20 @@ export const ClanCrest = ({ clan: { id, name, tag, icon } }: { clan: Clan }) => 
   return (
     <div
       className="clan-crest"
-      style={{ "--clan-hue": clanHue(id), "--letters": Array.from(letters).length } as CSSProperties}
+      style={{ "--clan-hue": clanHue(id), "--letters": widthInLetters(letters) } as CSSProperties}
     >
       <span aria-hidden="true">{letters}</span>
       <ClanPicture address={icon} className="clan-icon" />
     </div>
   );
 };
+
+/** Emoji are wider than all letters. */
+const widthInLetters = (text: string): number =>
+  Array.from(text, (letter) => (/\p{Extended_Pictographic}/u.test(letter) ? 1.4 : 1)).reduce<number>(
+    (total, width) => total + width,
+    0,
+  );
 
 /** Neighbouring ids get colours that are far apart, between blue and red, which fit the website's. */
 export const clanHue = (id: number): number => 190 + ((id * 61) % 170);

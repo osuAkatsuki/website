@@ -44,8 +44,9 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
   min-width: 0;
+  /* High enough for the links to be tapped */
+  line-height: 24px;
 }
 
 .wide-main .clan-plays .clan-play-map {
@@ -108,7 +109,7 @@
   .clan-play-by {
     flex-direction: column;
     align-items: flex-start;
-    gap: 5px;
+    gap: 2px;
   }
 
   .clan-play-by > a {

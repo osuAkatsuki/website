@@ -51,6 +51,8 @@
   align-items: flex-end;
   gap: 24px;
   padding: 28px;
+  /* Darker behind the text, however high that is, as pictures can be white */
+  background: linear-gradient(180deg, transparent, rgb(16 13 26 / 45%) 56px);
 }
 
 .clan-identity {

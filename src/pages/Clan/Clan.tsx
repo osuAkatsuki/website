@@ -31,7 +31,7 @@ export const Clan = ({ choice }: { choice: ClanStatsChoice }) => {
         </section>
         <div className="clan-columns">
           <Members clan={clan} choice={choice} />
-          <BestPlays choice={choice} />
+          <BestPlays clan={clan} choice={choice} />
         </div>
       </div>
     </Content>
