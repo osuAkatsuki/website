@@ -8,35 +8,33 @@ import { adminPanelUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useJoinClan, useLeaveClan } from "#/queries/clans";
 import { useSession } from "#/queries/session";
+import "#/styles/buttons.css";
+import "./Membership.css";
 
 /** Lets people join or leave the clan, or says why they can't. */
 export const Membership = ({ clan }: { clan: Clan }) => {
   const { t } = useI18n();
   const user = useSession();
   return (
-    <>
-      <div className="ui one item menu">
-        <MembershipItem clan={clan} />
-      </div>
+    <div className="hero-buttons clan-buttons">
+      <MembershipAction clan={clan} />
       {may(user, "manageUsers") && (
-        <div className="ui one item menu">
-          <a
-            className="item"
-            href={adminPanelUrl("clan", clan.id)}
-            target="_blank"
-            rel="noreferrer"
-            title={t("View clan in admin panel")}
-            style={{ backgroundColor: "rgb(128 0 255 / 30%)" }}
-          >
-            <i className="fa-solid fa-folder-open" /> &nbsp;{t("View on Admin Panel")}
-          </a>
-        </div>
+        <a
+          className="btn-secondary"
+          href={adminPanelUrl("clan", clan.id)}
+          target="_blank"
+          rel="noreferrer"
+          title={t("View clan in admin panel")}
+        >
+          <i className="fa-solid fa-folder-open" aria-hidden="true" />
+          {t("View on Admin Panel")}
+        </a>
       )}
-    </>
+    </div>
   );
 };
 
-const MembershipItem = ({ clan }: { clan: Clan }) => {
+const MembershipAction = ({ clan }: { clan: Clan }) => {
   const { t } = useI18n();
   const user = useSession();
   const navigate = useNavigate();
@@ -69,15 +67,14 @@ const MembershipItem = ({ clan }: { clan: Clan }) => {
   switch (membershipAction(clan, user)) {
     case "logIn":
       return (
-        <Link className="item" to="/login" style={{ backgroundColor: "rgb(0 128 255 / 30%)" }}>
+        <Link className="btn-primary" to="/login">
           {t("Please login to join a clan")}
         </Link>
       );
     case "join":
       return (
         <ActionButton
-          className="plain item"
-          style={{ backgroundColor: "rgb(0 255 128 / 30%)" }}
+          className="btn-primary"
           busy={busy}
           onClick={() => {
             joinWith({ id: clan.id });
@@ -88,20 +85,14 @@ const MembershipItem = ({ clan }: { clan: Clan }) => {
       );
     case "joinWithInvite":
       return (
-        <ActionButton
-          className="plain item"
-          style={{ backgroundColor: "rgb(255 64 64 / 30%)" }}
-          busy={busy}
-          onClick={askForInvite}
-        >
+        <ActionButton className="btn-primary" busy={busy} onClick={askForInvite}>
           {t("Ask for Invite")}
         </ActionButton>
       );
     case "leave":
       return (
         <ActionButton
-          className="plain item"
-          style={{ backgroundColor: "rgb(255 0 0 / 30%)" }}
+          className="btn-secondary"
           busy={busy}
           onClick={() => {
             leave(
@@ -121,8 +112,7 @@ const MembershipItem = ({ clan }: { clan: Clan }) => {
     case "disband":
       return (
         <ActionButton
-          className="plain item"
-          style={{ backgroundColor: "rgb(255 0 0 / 50%)" }}
+          className="btn-secondary clan-disband"
           busy={busy}
           onClick={() => {
             if (!window.confirm(t("Do you want to disband your clan? This can't be undone."))) return;
@@ -142,16 +132,8 @@ const MembershipItem = ({ clan }: { clan: Clan }) => {
         </ActionButton>
       );
     case "nothingInAnotherClan":
-      return (
-        <div className="item" style={{ backgroundColor: "rgb(255 0 0 / 30%)" }}>
-          {t("Already in another Clan")}
-        </div>
-      );
+      return <p className="clan-status">{t("Already in another Clan")}</p>;
     case "nothingClosed":
-      return (
-        <div className="item" style={{ backgroundColor: "rgb(255 0 64 / 30%)" }}>
-          {t("Closed.")}
-        </div>
-      );
+      return <p className="clan-status">{t("Closed.")}</p>;
   }
 };
