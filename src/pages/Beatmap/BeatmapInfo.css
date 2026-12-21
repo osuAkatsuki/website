@@ -1,6 +1,32 @@
-/* The buttons, next to the facts */
-.ui.grid > .row > .full-centered.column {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.info-card.beatmap-info {
+  margin-bottom: 1.5rem;
+}
+
+.beatmap-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 1.25rem 0 0;
+}
+
+.beatmap-fact > dt {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--home-text-muted);
+}
+
+.beatmap-fact > dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--home-text);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .beatmap-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

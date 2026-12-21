@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { type ClanLeaderboardChoice, clansPerPage } from "#/api/clans";
 import { Pagination } from "#/components/Pagination";
+import { RankCell } from "#/components/RankCell";
 import { formatNumber, formatPercent } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { useClansByFirstPlaces, useClansByPerformance } from "#/queries/clans";
 import { CompactScore } from "./CompactScore";
-import { RankCell } from "./RankCell";
 import type { ClanSort } from "#/domain/rankings";
 import type { RankingTableProps } from "./ranking";
+import "#/styles/ranking-table.css";
 
 interface ClanTableProps extends RankingTableProps<ClanLeaderboardChoice> {
   sort: ClanSort;

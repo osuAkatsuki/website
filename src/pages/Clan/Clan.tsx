@@ -1,6 +1,6 @@
 import type { ClanStatsChoice } from "#/api/clans";
 import { Content } from "#/components/Content";
-import { ModeMenus } from "#/components/ModeMenus";
+import { ModeMenus } from "./ModeMenus";
 import { PlayerCard } from "#/components/PlayerCard";
 import { useI18n } from "#/i18n/I18n";
 import { useClan } from "#/queries/clans";

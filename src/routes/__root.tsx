@@ -76,6 +76,8 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { name: "description", content: t("The home of relaxed osu! gameplay") },
+        // The website is dark already. Dark Reader would hide pictures in the backgrounds, and change the colours.
+        { name: "darkreader-lock" },
         nothingToShow ? pageTitle(problem) : { title: "Akatsuki" },
       ],
       scripts: [{ children: earlySubmitsScript }],

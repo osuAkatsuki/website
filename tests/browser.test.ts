@@ -212,7 +212,7 @@ const choices: { address: string; choice: string; menu?: string; within?: string
   { address: "/leaderboard?of=clans", choice: "Performance", within: "[aria-label='Ranked by']" },
   { address: "/c/1", choice: "Taiko" },
   { address: "/b/7000002", choice: "Relax" },
-  { address: "/b/7000002", choice: "osu! Hard ( 3.97)", menu: ".difficulty-menu > button" },
+  { address: "/b/7000002", choice: "osu! Hard 3.97", menu: ".difficulty-menu > button" },
   { address: `/u/${ren}`, choice: "Relax" },
   { address: `/u/${ren}`, choice: "PP" },
 ];
@@ -421,6 +421,21 @@ test("data that was asked for is saved, also from another page", async () => {
   const download = tab.waitForEvent("download");
   letAnswer(undefined);
   expect((await download).suggestedFilename()).toBe(`akatsuki-data-${mika}.zip`);
+  await close();
+});
+
+test("a beatmap for taiko only has the leaderboards of taiko", async () => {
+  const { tab, close } = await openTab("computer");
+  await tab.goto("/b/7000006?rx=1");
+  await settle(tab);
+  const bar = tab.locator(".mode-bar");
+  expect(await bar.getByRole("link", { name: "Vanilla", exact: true }).getAttribute("href")).toBe(
+    "/b/7000006?mode=1&rx=0",
+  );
+  expect(await bar.getByRole("link", { name: "Autopilot", exact: true }).getAttribute("aria-disabled")).toBe(
+    "true",
+  );
+  expect(await bar.getByRole("group", { name: "Mode" }).count()).toBe(0);
   await close();
 });
 
