@@ -9,6 +9,7 @@ import { useI18n } from "#/i18n/I18n";
 import { useUserpage } from "#/queries/profile";
 import { AccountNotices } from "./AccountNotices";
 import { Achievements } from "./Achievements";
+import { DanRanks } from "./DanRanks";
 import { PinnedScores } from "./PinnedScores";
 import { PlayerDetails } from "./PlayerDetails";
 import { PlayerOverview } from "./PlayerOverview";
@@ -52,6 +53,7 @@ export const Profile = ({ profile, choice }: ProfileProps) => (
         </div>
         <div className="profile-column profile-side in-order">
           <PlayerDetails profile={profile} choice={choice} />
+          <DanRanks choice={choice} />
           <Achievements choice={choice} />
         </div>
       </div>

@@ -115,3 +115,21 @@ export const fetchAchievements = async ({ playerId, all, ...choice }: Achievemen
   );
   return achievements;
 };
+
+const dan = z.object({
+  /** For how many keys the courses are, and whether they are about long notes. */
+  ladder: z.literal(["4k", "4k_ln", "7k", "7k_ln"]),
+  name: z.string(),
+  /** What a dan beyond the numbered ones is known by, such as a Greek letter. */
+  symbol: z.nullable(z.string()),
+  /** Whether staff gave it to the player, who proved it elsewhere. */
+  granted: z.boolean(),
+});
+
+export type Dan = z.infer<typeof dan>;
+
+/** Returns the highest dan that a player has in each ladder. Ladders without one are left out. */
+export const fetchDans = async (playerId: number) => {
+  const { dans } = await get("/users/dans", { id: playerId }, z.object({ dans: z.array(dan) }));
+  return dans;
+};

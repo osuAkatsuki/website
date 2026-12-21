@@ -308,6 +308,13 @@ export const createApi = (loggedInAs?: number): Api => {
     "/users/achievements": (query) => ({
       achievements: achievements.filter(({ achieved }) => achieved || query.has("all")),
     }),
+    "/users/dans": () => ({
+      dans: [
+        { ladder: "4k", name: "7th Dan", symbol: null, granted: false },
+        { ladder: "7k", name: "Azimuth", symbol: "Ψ", granted: true },
+        { ladder: "7k_ln", name: "Gamma", symbol: "γ", granted: false },
+      ],
+    }),
     "/profile-history/rank": (query) => historyOf(query, { captures: history }),
     "/profile-history/pp": (query) => historyOf(query, { captures: history }),
     "/profile-history/peak-rank": (query) =>

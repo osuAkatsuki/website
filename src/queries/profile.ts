@@ -1,6 +1,12 @@
 import { type QueryClient, queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { fetchIsOnline } from "#/api/bancho";
-import { type AchievementsChoice, fetchAchievements, fetchProfile, fetchUserpage } from "#/api/profile";
+import {
+  type AchievementsChoice,
+  fetchAchievements,
+  fetchDans,
+  fetchProfile,
+  fetchUserpage,
+} from "#/api/profile";
 import type { LanguageCode } from "#/domain/languages";
 import { loadMedalTexts } from "#/i18n/loadTexts";
 
@@ -48,3 +54,8 @@ export const achievementsQuery = (choice: AchievementsChoice, language: Language
 
 export const useAchievements = (choice: AchievementsChoice, language: LanguageCode) =>
   useSuspenseQuery(achievementsQuery(choice, language)).data;
+
+export const dansQuery = (playerId: number) =>
+  queryOptions({ queryKey: [...profileKey(playerId), "dans"], queryFn: () => fetchDans(playerId) });
+
+export const useDans = (playerId: number) => useSuspenseQuery(dansQuery(playerId)).data;

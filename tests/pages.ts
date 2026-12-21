@@ -205,6 +205,13 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
       ...everybody("#336699", "AKATSUKI+"),
       parts: profileParts,
     },
+    {
+      address: `/u/${mika}?mode=3`,
+      title: "{{ player }}'s profile",
+      values: { player: "Mika" },
+      ...everybody("Dan ranks"),
+      parts: { ...profileParts, "/users/dans": "Azimuth" },
+    },
     { address: "/u/Mika?mode=1", leadsTo: `/u/${mika}?mode=1` },
   ],
 };
