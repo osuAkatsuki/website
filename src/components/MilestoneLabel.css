@@ -1,0 +1,19 @@
+/* In the colours of the medals, with gold for the longest */
+.milestone-label {
+  --medal: var(--medal-third);
+  padding: 1px 7px;
+  margin-right: -4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgb(var(--medal));
+  background: rgb(var(--medal) / 18%);
+  border-radius: 999px;
+}
+
+.milestone-label[data-months="12"] {
+  --medal: var(--medal-second);
+}
+
+.milestone-label[data-months="24"] {
+  --medal: var(--medal-first);
+}

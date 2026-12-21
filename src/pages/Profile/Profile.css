@@ -99,3 +99,12 @@
     gap: 16px;
   }
 }
+
+/* The player's own colour, instead of our purples. It's as light as ours, because any colour can be chosen, and it has to
+   be readable on the cards. */
+.profile-main[data-accent] :is(.profile-overview, .profile-columns) {
+  --home-accent: oklch(from var(--chosen-accent) clamp(0.7, l, 0.9) c h);
+  --home-gradient-start: var(--home-accent);
+  --home-gradient-end: oklch(from var(--chosen-accent) clamp(0.76, l + 0.06, 0.94) c calc(h + 30));
+  --home-gradient: linear-gradient(135deg, var(--home-gradient-start), var(--home-gradient-end));
+}

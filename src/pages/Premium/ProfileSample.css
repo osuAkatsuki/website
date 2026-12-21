@@ -1,0 +1,181 @@
+.premium-sample {
+  min-width: 0;
+  margin: 0;
+}
+
+/* As the top of a profile, but smaller */
+.sample-profile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  height: 260px;
+  padding: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #221d33;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
+}
+
+/* The background, which moves as an animated one does */
+.sample-profile::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(180deg, transparent 35%, rgb(16 13 26 / 85%)),
+    radial-gradient(38% 62% at 72% 34%, #ffd9a0, #ff8f7a 42%, transparent 72%),
+    linear-gradient(160deg, #3b2a8c 0%, #a13fb8 48%, #ff7a8a 100%);
+  background-size:
+    100% 100%,
+    170% 100%,
+    170% 170%;
+  background-position:
+    0 0,
+    60% 0,
+    50% 50%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  animation: sample-drift 14s ease-in-out infinite alternate;
+}
+
+.sample-profile-plus::before {
+  opacity: 1;
+}
+
+@keyframes sample-drift {
+  from {
+    background-position:
+      0 0,
+      30% 0,
+      0% 0%;
+  }
+
+  to {
+    background-position:
+      0 0,
+      90% 0,
+      100% 100%;
+  }
+}
+
+.sample-avatar {
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 0 0 4px rgb(16 13 26 / 45%);
+}
+
+.sample-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sample-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--home-text);
+  overflow-wrap: anywhere;
+}
+
+.sample-title {
+  text-transform: uppercase;
+  padding: 5px 9px;
+  font-size: 10px;
+  line-height: normal;
+  letter-spacing: 0.6px;
+  background: var(--home-gradient);
+  border-radius: 6px;
+}
+
+.sample-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 90%);
+}
+
+.sample-badges > span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  padding: 5px 10px;
+  background: rgb(16 13 26 / 45%);
+  border-radius: 999px;
+}
+
+.sample-badges .fa-heart {
+  color: #e06bf5;
+}
+
+.sample-badges .fa-moon {
+  color: #9fd0ff;
+}
+
+/* What only members have. It keeps its place, so that nothing else moves. */
+.sample-extra {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.35s ease;
+}
+
+.sample-profile-plus .sample-extra {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.premium-sample > figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 75%);
+}
+
+.premium-sample .choice-group > .choice.active {
+  color: var(--home-text);
+  background: var(--home-chosen);
+}
+
+@media (max-width: 640px) {
+  .sample-profile {
+    gap: 14px;
+    height: 220px;
+    padding: 16px;
+  }
+
+  .sample-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+  }
+
+  .sample-name {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sample-profile::before {
+    animation: none;
+  }
+}

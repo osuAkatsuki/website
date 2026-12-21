@@ -51,7 +51,7 @@
   font-weight: 600;
 }
 
-.clan-member-name > span {
+.clan-member-name > :first-child {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

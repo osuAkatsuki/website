@@ -2,7 +2,7 @@
 .history-chart {
   position: relative;
   height: 250px;
-  color: #a78bfa;
+  color: var(--home-accent);
 }
 
 .history-chart-values,
@@ -111,7 +111,7 @@
 .history-chart-end {
   background: var(--home-gradient-end);
   border: 2px solid var(--home-bg);
-  box-shadow: 0 0 0 4px rgb(201 64 253 / 25%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--home-gradient-end) 25%, transparent);
 }
 
 .history-chart-point {

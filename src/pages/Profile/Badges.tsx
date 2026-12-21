@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Badge, TournamentBadge } from "#/api/profile";
-import { iconClasses } from "#/domain/badges";
+import { MilestoneLabel } from "#/components/MilestoneLabel";
+import { iconClasses, premiumBadge } from "#/domain/badges";
 import { isColour } from "#/domain/colours";
 import { useI18n } from "#/i18n/I18n";
 import "./Badges.css";
@@ -10,6 +11,8 @@ const shownAtFirst = 4;
 
 interface BadgesProps {
   badges: readonly Badge[];
+  /** How many months of Akatsuki+ were bought for the player in total, which its badge shows */
+  monthsOfPremium: number;
   /** The one that a supporter made for themselves. */
   customBadge: Badge | null;
   tournamentBadges: readonly TournamentBadge[];
@@ -19,11 +22,11 @@ interface BadgesProps {
  * What a player was given: badges with their names, and the pictures of tournaments that they won. Four of them at first,
  * and a button with how many more there are, which shows them.
  */
-export const Badges = ({ badges, customBadge, tournamentBadges }: BadgesProps) => {
+export const Badges = ({ badges, monthsOfPremium, customBadge, tournamentBadges }: BadgesProps) => {
   const { t } = useI18n();
   const [showAll, setShowAll] = useState(false);
   const all = [
-    ...(customBadge ? [...badges, customBadge] : badges).map(({ name, icon, colour }, index) => (
+    ...(customBadge ? [...badges, customBadge] : badges).map(({ id, name, icon, colour }, index) => (
       <li key={`badge ${index}`} className="profile-badge">
         <i
           className={`${iconClasses(icon)} icon`}
@@ -31,6 +34,7 @@ export const Badges = ({ badges, customBadge, tournamentBadges }: BadgesProps) =
           style={isColour(colour) ? { color: colour } : undefined}
         />
         {name}
+        {id === premiumBadge && <MilestoneLabel months={monthsOfPremium} />}
       </li>
     )),
     ...tournamentBadges.map(({ name, icon }) => (

@@ -1,0 +1,13 @@
+.plus-mark {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  background: var(--home-gradient);
+  border-radius: 5px;
+}

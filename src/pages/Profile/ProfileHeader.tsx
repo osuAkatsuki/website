@@ -52,6 +52,7 @@ export const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
           </div>
           <Badges
             badges={profile.badges ?? []}
+            monthsOfPremium={profile.akatsuki_plus_months ?? 0}
             customBadge={profile.custom_badge}
             tournamentBadges={profile.tbadges ?? []}
           />

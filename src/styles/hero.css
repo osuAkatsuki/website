@@ -1,6 +1,6 @@
 /* How pages begin: a low band with the title, in line with what's below it. Pages that present something, such as
-   Akatsuki+, have a high one with everything in the middle, `hero-tall`. The homepage and the profile begin with a picture of their
-   own instead, in a `wide-main`. */
+   the patcher, have a high one with everything in the middle, `hero-tall`. The homepage, the profile, clans and
+   Akatsuki+ begin with a picture of their own instead, in a `wide-main`. */
 
 .hero-section {
   position: relative;
