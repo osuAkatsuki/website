@@ -54,6 +54,12 @@ const openAs = async (visitor: Visitor, address: string, onPart?: (html: string)
   expect(html.includes("throw 1</script>"), "what people write is a part of the page").toBe(false);
   expect(/\{\{ \w+ \}\}|\bundefined\b|\bNaN\b|\[object \w+\]/.exec(content)).toBeNull();
 
+  const aboutUs = content.match(/<title>.*?<\/title>|<meta (?:property|name)="[^"]*" content="[^"]*"/g) ?? [];
+  expect(
+    aboutUs.filter((text) => text.includes("osu!")),
+    "titles and descriptions are about Akatsuki, not the game",
+  ).toEqual([]);
+
   return {
     status: response.status,
     leadsTo: response.headers.get("location"),
@@ -293,8 +299,8 @@ test("a leaderboard without a mode in its address is of the player's favourite o
 test.each([
   [
     "/leaderboard?mode=0&rx=1",
-    "osu! Relax leaderboard - Akatsuki",
-    "The best osu! Relax players on Akatsuki, ranked by pp and by score.",
+    "Standard Relax leaderboard - Akatsuki",
+    "The best Standard Relax players on Akatsuki, ranked by pp and by score.",
   ],
   [
     "/leaderboard?of=clans&mode=1&rx=0",
@@ -304,7 +310,7 @@ test.each([
   [
     `/u/${ren}`,
     "[ Ren ]'s profile - Akatsuki",
-    "[ Ren ] is #7 in osu! Vanilla, with 11,993pp and 98.77% accuracy. A player from Germany.",
+    "[ Ren ] is #7 in Standard Vanilla, with 11,993pp and 98.77% accuracy. A player from Germany.",
   ],
   [
     `/u/${ren}?mode=3`,
@@ -321,7 +327,7 @@ describe("an address with a language", () => {
     const opened = await open("/leaderboard?lang=de", { language: "fr" });
     expect(opened).toMatchObject({
       language: "de",
-      title: `${german.t("{{ mode }} {{ variant }} leaderboard", { mode: "osu!", variant: "Vanilla" })} - Akatsuki`,
+      title: `${german.t("{{ mode }} {{ variant }} leaderboard", { mode: "Standard", variant: "Vanilla" })} - Akatsuki`,
       canonical: "https://akatsuki.gg/leaderboard?mode=0&rx=0&lang=de",
     });
     expect(opened.lacks([german.t("All countries")])).toEqual([]);

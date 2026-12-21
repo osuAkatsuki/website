@@ -1,6 +1,6 @@
 import { countryName, isKnownCountry } from "#/domain/countries";
 import { formatNumber, formatPercent } from "#/domain/format";
-import { type ModeChoice, modeNames, variantNames } from "#/domain/modes";
+import { type ModeChoice, modeNamesInTitles, variantNames } from "#/domain/modes";
 import type { I18n } from "#/i18n/I18n";
 
 interface Described {
@@ -18,7 +18,7 @@ export const describePlayer = (
   const { rank, pp, accuracy, playcount } = shown;
   const values = {
     player,
-    mode: modeNames[shown.mode],
+    mode: modeNamesInTitles[shown.mode],
     variant: variantNames[shown.variant],
     pp: formatNumber(pp),
     accuracy: formatPercent(accuracy),

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/mini";
 import type { SessionUser } from "#/api/session";
 import { addressIn } from "#/domain/languages";
-import { chooseMode, modeNames, variantNames } from "#/domain/modes";
+import { chooseMode, modeNamesInTitles, variantNames } from "#/domain/modes";
 import { boardOf, clanSortOf } from "#/domain/rankings";
 import { logoUrl, socialTags } from "#/domain/socialTags";
 import { Leaderboard } from "#/pages/Leaderboard/Leaderboard";
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/leaderboard")({
     if (!loaderData) return {};
     const { t, language } = match.context.i18n;
     const { of, mode, variant } = loaderData;
-    const values = { mode: modeNames[mode], variant: variantNames[variant] };
+    const values = { mode: modeNamesInTitles[mode], variant: variantNames[variant] };
     const [title, description] =
       of === "clans"
         ? [

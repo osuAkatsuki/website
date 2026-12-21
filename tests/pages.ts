@@ -38,7 +38,7 @@ type Entry = Page | Redirect;
 const everybody = (...texts: string[]) => ({ guests: texts, players: texts });
 
 /** What the leaderboards show without a mode in the address, to visitors and to Mika, whose favourite mode it is. */
-const osuVanilla = { mode: "osu!", variant: "Vanilla" };
+const standardVanilla = { mode: "Standard", variant: "Vanilla" };
 
 const profileParts = {
   "/profile-history/rank": "Up 300 in 30 days",
@@ -53,7 +53,7 @@ const profileParts = {
 
 const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">, Entry | Entry[]> = {
   "/": {
-    title: "osu! Relax and Autopilot private server",
+    title: "Relax and Autopilot private server",
     ...everybody("Trending This Week", "109,486", "online-count"),
     parts: { "/homepage/activity": "activity-item" },
   },
@@ -110,7 +110,7 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
   "/leaderboard": [
     {
       title: "{{ mode }} {{ variant }} leaderboard",
-      values: osuVanilla,
+      values: standardVanilla,
       ...everybody("Autopilot", "All countries"),
       parts: { "/leaderboard": "Nobody 40" },
     },
@@ -118,7 +118,7 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
     {
       address: "/leaderboard?country=ps",
       title: "{{ mode }} {{ variant }} leaderboard",
-      values: osuVanilla,
+      values: standardVanilla,
       // Its flag, which the country's button shows.
       ...everybody("1f1f5-1f1f8.svg"),
       parts: { "/leaderboard": "Nobody 40" },
@@ -127,14 +127,14 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
     {
       address: "/leaderboard?of=clans",
       title: "{{ mode }} {{ variant }} clan leaderboard",
-      values: osuVanilla,
+      values: standardVanilla,
       ...everybody("Ranked by"),
       parts: { "/clans/stats/first": "Early Birds" },
     },
     {
       address: "/leaderboard?of=clans&sort=pp",
       title: "{{ mode }} {{ variant }} clan leaderboard",
-      values: osuVanilla,
+      values: standardVanilla,
       ...everybody("Ranked by"),
       parts: { "/clans/stats/all": "早起き" },
     },

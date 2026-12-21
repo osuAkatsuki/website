@@ -62,7 +62,7 @@ const Hero = () => {
             <OnlineCount />
           </Loading>
         </div>
-        <p className="hero-tagline">{t("The home of relaxed osu! gameplay")}</p>
+        <p className="hero-tagline">{t("The home of relaxed gameplay")}</p>
         <div className="hero-buttons">
           {user ? (
             <>
