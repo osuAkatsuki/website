@@ -1,18 +1,3 @@
-/* Joining or leaving, and the admin panel for staff */
-.hero-buttons.clan-buttons {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 1.75rem;
-}
-
-.clan-buttons > .btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
 .btn-secondary.clan-disband {
   color: var(--color-red);
 }
@@ -25,11 +10,4 @@
   border-radius: 14px;
   font-size: 14px;
   color: var(--home-text-secondary);
-}
-
-@media (max-width: 768px) {
-  .hero-buttons.clan-buttons {
-    flex-direction: column;
-    flex-wrap: nowrap;
-  }
 }

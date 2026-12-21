@@ -30,27 +30,22 @@ export const ScoreRow = ({ score, choice }: { score: RankedScore; choice: Beatma
             >
               {user.username}
             </Link>
-            {/* Phones have no room for the columns. */}
-            <span className="ranking-detail">
-              <span className={`rank-${grade}`}>{grade.replace("HD", "+")}</span>{" "}
-              {formatPercent(score.accuracy)}
-            </span>
           </div>
         </div>
       </th>
-      <td className="ranking-wide beatmap-grade">
+      <td className="beatmap-column beatmap-grade">
         <span className={`rank-${grade}`}>{grade.replace("HD", "+")}</span>
       </td>
-      <td className="ranking-wide">{rankedBy === "pp" ? values.score : values.pp}</td>
-      <td className="ranking-wide">{formatPercent(score.accuracy)}</td>
-      <td className="ranking-wide">{formatNumber(score.max_combo)}x</td>
-      <td className="ranking-wide">
+      <td className="beatmap-column">{rankedBy === "pp" ? values.score : values.pp}</td>
+      <td className="beatmap-column">{formatPercent(score.accuracy)}</td>
+      <td className="beatmap-column">{formatNumber(score.max_combo)}x</td>
+      <td className="beatmap-column">
         <ModBadges mods={score.mods} mode={choice.mode} />
       </td>
-      <td className="ranking-wide">
+      <td className="beatmap-column">
         <TimeAgo date={new Date(score.time)} short />
       </td>
-      <td className="ranking-wide">
+      <td className="beatmap-column">
         <a href={replayUrl(score.id)} className="beatmap-replay-link" title={t("Download Replay")}>
           <i className="fa-solid fa-download" aria-hidden="true" />
           {t("Get")}

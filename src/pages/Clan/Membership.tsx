@@ -16,7 +16,7 @@ export const Membership = ({ clan }: { clan: Clan }) => {
   const { t } = useI18n();
   const user = useSession();
   return (
-    <div className="hero-buttons clan-buttons">
+    <div className="hero-buttons hero-buttons-row">
       <MembershipAction clan={clan} />
       {may(user, "manageUsers") && (
         <a

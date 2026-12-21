@@ -2,11 +2,12 @@ import type { LinkProps } from "@tanstack/react-router";
 import {
   chooseMode,
   isPlayable,
+  type Mode,
   modeNames,
-  modes,
+  modes as allModes,
+  type ModeChoice,
   variantNames,
   variants,
-  type ModeChoice,
 } from "#/domain/modes";
 import { useI18n } from "#/i18n/I18n";
 import { ChoiceLink } from "./ChoiceLink";
@@ -17,29 +18,36 @@ interface ModeBarProps {
   chosen: ModeChoice;
   /** Returns where the page shows a mode of a variant. */
   linkTo: (choice: ModeChoice) => LinkProps;
-  /** Leaves out the modes, for what only has one, such as a beatmap for taiko. */
-  onlyVariants?: boolean;
+  /**
+   * The modes that there are to choose from, such as only taiko for a beatmap for taiko. With only one, there's no choice
+   * of the mode, and the variants that it doesn't have can't be chosen.
+   */
+  modes?: readonly Mode[];
 }
 
 /** The choice of a variant, such as Relax, and of a mode, on pages in the style of the homepage. */
-export const ModeBar = ({ chosen: { mode, variant }, linkTo, onlyVariants = false }: ModeBarProps) => {
+export const ModeBar = ({ chosen: { mode, variant }, linkTo, modes = allModes }: ModeBarProps) => {
   const { t } = useI18n();
   return (
     <div className="mode-bar">
       <div className="choice-group" role="group" aria-label={t("Mods")}>
-        {variants.map((other) => (
-          <ChoiceLink
-            key={other}
-            // With another mode if the variant doesn't have this one.
-            {...linkTo(chooseMode({ variant: other }, mode))}
-            chosen={other === variant}
-            className="choice"
-          >
-            {variantNames[other]}
-          </ChoiceLink>
-        ))}
+        {variants.map((other) => {
+          // With another mode if the variant doesn't have this one.
+          const choice = chooseMode({ variant: other }, mode);
+          return (
+            <ChoiceLink
+              key={other}
+              {...linkTo(choice)}
+              chosen={other === variant}
+              available={choice.variant === other && modes.includes(choice.mode)}
+              className="choice"
+            >
+              {variantNames[other]}
+            </ChoiceLink>
+          );
+        })}
       </div>
-      {!onlyVariants && (
+      {modes.length > 1 && (
         <div className="choice-group" role="group" aria-label={t("Mode")}>
           {modes.map((other) => (
             <ChoiceLink
