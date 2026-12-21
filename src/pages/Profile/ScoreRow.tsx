@@ -24,7 +24,7 @@ export const ScoreRow = ({ score, place, onOpen }: ScoreRowProps) => {
     onOpen(score);
   };
   return (
-    // Its last button does the same, also with a keyboard and on phones.
+    // Keyboards have a button for it in the first cell, which only shows up when it has the focus.
     <tr
       className="profile-score"
       onClick={(event) => {
@@ -33,7 +33,7 @@ export const ScoreRow = ({ score, place, onOpen }: ScoreRowProps) => {
       }}
     >
       {place !== undefined && <RankCell rank={place} />}
-      <th scope="row" className="ranking-name">
+      <th scope="row" className="ranking-name profile-score-name">
         <BeatmapName
           beatmap={beatmap}
           onCover={<span className={`profile-score-grade rank-${grade}`}>{grade.replace("HD", "")}</span>}
@@ -45,6 +45,9 @@ export const ScoreRow = ({ score, place, onOpen }: ScoreRowProps) => {
             <TimeAgo date={new Date(score.time)} short />
           </span>
         </BeatmapName>
+        <button type="button" className="profile-score-open" onClick={open}>
+          {t("Score details")}
+        </button>
       </th>
       <td className="ranking-wide">
         {formatPercent(score.accuracy)}
@@ -60,11 +63,6 @@ export const ScoreRow = ({ score, place, onOpen }: ScoreRowProps) => {
         <span className="ranking-value">
           {score.pp === 0 ? formatNumber(score.score) : `${formatNumber(Math.round(score.pp))}pp`}
         </span>
-      </td>
-      <td className="profile-score-more">
-        <button type="button" className="plain" aria-label={t("Score details")} onClick={open}>
-          <i className="fa-solid fa-ellipsis" aria-hidden="true" />
-        </button>
       </td>
     </tr>
   );

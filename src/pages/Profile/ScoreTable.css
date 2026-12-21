@@ -69,28 +69,35 @@
   padding: 0 6px;
 }
 
-.ranking-table .profile-score-more {
-  width: 44px;
-  padding: 0 8px 0 0;
+/* For keyboards, as a click anywhere on a score opens its details. It only shows up when it has the focus. */
+.profile-score-name {
+  position: relative;
 }
 
-.profile-score-more > button {
-  width: 32px;
-  height: 32px;
-  color: var(--home-text-muted);
-  border-radius: 8px;
+.profile-score-open:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.profile-score-more > button:hover {
+.profile-score-open:focus-visible {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12px;
   color: var(--home-text);
-  background: rgb(255 255 255 / 8%);
+  background: var(--home-bg-hover);
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 8px;
+  transform: translateY(-50%);
 }
 
-.ranking-table > tbody .profile-score-more {
-  background: var(--home-row-dark);
-}
-
-/* Phones only have the beatmap, the pp and the button that opens the rest, which a tap anywhere on a score does too. */
+/* Phones only have the beatmap and the pp. */
 @media (max-width: 640px) {
   .ranking-table.profile-score-table .ranking-rank {
     display: none;
@@ -102,10 +109,5 @@
 
   .ranking-table.profile-score-table .ranking-sorted {
     width: 76px;
-  }
-
-  .ranking-table .profile-score-more {
-    width: 36px;
-    padding: 0 4px 0 0;
   }
 }

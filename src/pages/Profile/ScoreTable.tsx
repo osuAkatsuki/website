@@ -39,9 +39,6 @@ export const ScoreTable = ({ scores, numbered, onOpen }: ScoreTableProps) => {
           <th scope="col" className="ranking-sorted">
             {t("PP")}
           </th>
-          <th scope="col" className="profile-score-more">
-            <span className="sr-only">{t("Score details")}</span>
-          </th>
         </tr>
       </thead>
       <tbody>
