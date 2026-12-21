@@ -18,6 +18,8 @@ const akatsukiPlus: Permission[] = [
   "haveProfileBackground",
   "haveGifBackground",
   "haveClanBackground",
+  "haveAccentColour",
+  "havePlusMark",
   "chooseLeaderboardSize",
   "seeFollowers",
 ];

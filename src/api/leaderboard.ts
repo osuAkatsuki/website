@@ -6,6 +6,7 @@ const player = z.object({
   id: z.number(),
   username: z.string(),
   country: z.string(),
+  privileges: z.number(),
   chosen_mode: z.object({
     ranked_score: z.number(),
     pp: z.number(),

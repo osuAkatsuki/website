@@ -4,6 +4,7 @@ import type { Clan, ClanStatsChoice, RankedMember } from "#/api/clans";
 import { ChosenPart } from "#/components/ChosenPart";
 import { Flag } from "#/components/Flag";
 import { LoadingRows } from "#/components/Loading";
+import { PlusMark } from "#/components/PlusMark";
 import { formatNumber, formatPercent } from "#/domain/format";
 import { avatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
@@ -28,18 +29,24 @@ export const Members = ({ clan, choice }: MembersProps) => {
         placeholder={<LoadingRows rows={clan.members.length} className="loading-clan-members" />}
         failed={<MemberList members={clan.members} owner={clan.owner} choice={choice} />}
       >
-        {(shown) => <RankedMembers owner={clan.owner} choice={shown} />}
+        {(shown) => <RankedMembers clan={clan} choice={shown} />}
       </ChosenPart>
     </section>
   );
 };
 
-const RankedMembers = ({ owner, choice }: { owner: number; choice: ClanStatsChoice }) => (
-  <MemberList members={useRankedMembers(choice)} owner={owner} choice={choice} />
-);
+const RankedMembers = ({ clan, choice }: MembersProps) => {
+  const privileges = new Map(clan.members.map((member) => [member.id, member.privileges]));
+  const members = useRankedMembers(choice).map((member) => ({
+    ...member,
+    privileges: privileges.get(member.id) ?? 0,
+  }));
+  return <MemberList members={members} owner={clan.owner} choice={choice} />;
+};
 
 /** Their statistics are missing if they couldn't be loaded. */
-type ShownMember = Pick<RankedMember, "id" | "username" | "country"> & Partial<RankedMember>;
+type ShownMember = Pick<Clan["members"][number], "id" | "username" | "country" | "privileges"> &
+  Partial<Pick<RankedMember, "chosen_mode">>;
 
 interface MemberListProps {
   members: readonly ShownMember[];
@@ -67,12 +74,8 @@ interface MemberProps {
   mostPp: number;
 }
 
-const Member = ({
-  player: { id, username, country, chosen_mode: statistics },
-  isOwner,
-  choice,
-  mostPp,
-}: MemberProps) => {
+const Member = ({ player, isOwner, choice, mostPp }: MemberProps) => {
+  const { id, username, country, chosen_mode: statistics } = player;
   const { t } = useI18n();
   return (
     <li>
@@ -93,6 +96,7 @@ const Member = ({
         <span className="clan-member-player">
           <span className="clan-member-name">
             <span>{username}</span>
+            <PlusMark player={player} />
             <Flag country={country} className="clan-member-flag" />
             {isOwner && (
               <i

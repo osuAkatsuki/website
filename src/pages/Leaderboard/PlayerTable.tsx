@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { type LeaderboardChoice, type LeaderboardPlayer, playersPerPage } from "#/api/leaderboard";
 import { FlagLink } from "#/components/FlagLink";
 import { Pagination } from "#/components/Pagination";
+import { PlusMark } from "#/components/PlusMark";
 import { RankCell } from "#/components/RankCell";
 import { formatNumber, formatPercent } from "#/domain/format";
 import { avatarUrl } from "#/domain/urls";
@@ -88,14 +89,17 @@ const PlayerRow = ({ player, rank, choice }: PlayerRowProps) => {
           <FlagLink country={country} choice={choice} flagClassName="ranking-flag" />
           <img src={avatarUrl(id)} alt="" className="ranking-avatar" width="68" height="68" loading="lazy" />
           <div>
-            <Link
-              to="/u/$user"
-              params={{ user: String(id) }}
-              search={{ mode: choice.mode, rx: choice.variant }}
-              className="ranking-link"
-            >
-              {username}
-            </Link>
+            <div className="ranking-player">
+              <Link
+                to="/u/$user"
+                params={{ user: String(id) }}
+                search={{ mode: choice.mode, rx: choice.variant }}
+                className="ranking-link"
+              >
+                {username}
+              </Link>
+              <PlusMark player={player} />
+            </div>
             {/* Phones have no room for the column. */}
             <span className="ranking-detail">{formatPercent(stats.accuracy)}</span>
           </div>

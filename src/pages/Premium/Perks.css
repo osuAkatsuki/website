@@ -1,0 +1,46 @@
+.wide-main .info-card.premium-more > h2 {
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+
+.premium-perks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 40px;
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.premium-perks > li {
+  display: flex;
+  gap: 14px;
+}
+
+.premium-perks > li > i {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
+  color: var(--color-link);
+  background: rgb(139 124 255 / 14%);
+  border-radius: 11px;
+}
+
+.premium-perks h3 {
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+.premium-perks p {
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .premium-perks {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}

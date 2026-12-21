@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { PlaysChoice } from "#/api/playerScores";
 import type { Profile as ProfileOfPlayer } from "#/api/profile";
 import { Bbcode } from "#/components/Bbcode";
@@ -5,6 +6,7 @@ import { Content } from "#/components/Content";
 import { EmptyState } from "#/components/EmptyState";
 import { Loading, LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
+import { isColour } from "#/domain/colours";
 import { useI18n } from "#/i18n/I18n";
 import { useUserpage } from "#/queries/profile";
 import { AccountNotices } from "./AccountNotices";
@@ -30,7 +32,7 @@ interface ProfileProps {
  */
 export const Profile = ({ profile, choice }: ProfileProps) => (
   <Content>
-    <div className="homepage-main wide-main profile-main">
+    <div className="homepage-main wide-main profile-main" {...accentOf(profile)}>
       <ProfileHeader profile={profile} />
       <div className="profile-mode-row">
         <ModeBar
@@ -58,6 +60,10 @@ export const Profile = ({ profile, choice }: ProfileProps) => (
     </div>
   </Content>
 );
+
+/** The colour that the player chose. What isn't one must not get into the styles. */
+const accentOf = ({ accent_colour: colour = "" }: ProfileOfPlayer) =>
+  isColour(colour) ? { "data-accent": "", style: { "--chosen-accent": colour } as CSSProperties } : {};
 
 const Userpage = ({ playerId }: { playerId: number }) => {
   const { t } = useI18n();

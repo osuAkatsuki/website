@@ -96,7 +96,15 @@
   flex-shrink: 1;
 }
 
+/* The name, which gets shorter if it has to, and what follows it */
+.ranking-player {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
 .ranking-link {
+  min-width: 0;
   display: block;
   overflow: hidden;
   font-size: 15px;

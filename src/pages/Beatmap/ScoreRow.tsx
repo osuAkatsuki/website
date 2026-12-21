@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { BeatmapScoresChoice } from "#/api/beatmaps";
 import { Flag } from "#/components/Flag";
 import { ModBadges } from "#/components/ModBadges";
+import { PlusMark } from "#/components/PlusMark";
 import { RankCell } from "#/components/RankCell";
 import { TimeAgo } from "#/components/TimeAgo";
 import { scoresRankedBy } from "#/domain/beatmaps";
@@ -22,14 +23,17 @@ export const ScoreRow = ({ score, choice }: { score: RankedScore; choice: Beatma
         <div className="ranking-who">
           <Flag country={user.country} className="ranking-flag" />
           <div>
-            <Link
-              to="/u/$user"
-              params={{ user: String(user.id) }}
-              search={{ mode: choice.mode, rx: choice.variant }}
-              className="ranking-link"
-            >
-              {user.username}
-            </Link>
+            <div className="ranking-player">
+              <Link
+                to="/u/$user"
+                params={{ user: String(user.id) }}
+                search={{ mode: choice.mode, rx: choice.variant }}
+                className="ranking-link"
+              >
+                {user.username}
+              </Link>
+              <PlusMark player={user} />
+            </div>
           </div>
         </div>
       </th>

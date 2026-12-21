@@ -1,56 +1,20 @@
-.page-tagline.premium-lead {
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-  color: var(--home-text);
+.premium-small-print {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.premium-main > .page-heading {
-  margin-top: 2rem;
+.premium-small-print p {
+  font-size: 14px;
 }
 
-.info-card.premium-thanks {
-  margin-bottom: 1rem;
-  text-align: center;
+.premium-small-print p + p {
+  margin-top: 10px;
 }
 
-.info-card.premium-thanks h2 {
-  font-size: 1.25rem;
-}
-
-.premium-thanks .fa-heart {
-  color: var(--color-red);
-}
-
-.premium-thanks b {
-  color: var(--home-text);
-}
-
-.info-card.premium-note {
-  text-align: center;
-}
-
-.card-grid.premium-benefits {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.info-card.premium-text p + p {
-  margin-top: 0.75rem;
-}
-
-.info-card.premium-sign-in {
-  margin-top: 2rem;
-  font-style: italic;
-  text-align: center;
-}
-
-@media (max-width: 1000px) {
-  .card-grid.premium-benefits {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .card-grid.premium-benefits {
-    grid-template-columns: 1fr;
+@media (max-width: 768px) {
+  .premium-small-print {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 }

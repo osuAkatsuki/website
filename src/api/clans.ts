@@ -56,6 +56,7 @@ const member = z.object({
   id: z.number(),
   username: z.string(),
   country: z.string(),
+  privileges: z.number(),
   registered_on: z.string(),
 });
 
