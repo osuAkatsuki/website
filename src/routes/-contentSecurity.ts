@@ -1,4 +1,5 @@
 import { createIsomorphicFn } from "@tanstack/react-start";
+import { gameServerUrl } from "#/domain/urls";
 
 /** Returns what marks our own scripts in a page. It's new for every request. Browsers don't need one. */
 export const createNonce = createIsomorphicFn()
@@ -22,7 +23,7 @@ export const contentSecurityPolicy = (nonce: string): string =>
     "font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com",
     "img-src * data: blob:",
     "media-src *",
-    "connect-src 'self' https://c.akatsuki.gg https://cloudflareinsights.com",
+    `connect-src 'self' ${gameServerUrl} https://cloudflareinsights.com`,
     `frame-src https://www.youtube.com https://clips.twitch.tv https://recaptcha.google.com/recaptcha/ ${captcha}`,
     "form-action 'self' https://www.paypal.com",
     "base-uri 'none'",

@@ -61,8 +61,8 @@ export const previewUrl = (beatmapsetId: number): string => `https://b.ppy.sh/pr
 export const beatmapsetUrl = (beatmapsetId: number): string =>
   `https://beatmaps.akatsuki.gg/api/d/${beatmapsetId}`;
 
-/** Where the game's server says who is online. */
-export const gameServerUrl = "https://c.akatsuki.gg/api/v1";
+/** Where browsers reach the game's server, which says who is online. */
+export const gameServerUrl = "https://c.akatsuki.gg";
 
 export const patcherUrl = "https://air_conditioning.akatsuki.gg/loader";
 
