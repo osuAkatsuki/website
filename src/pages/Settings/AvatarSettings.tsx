@@ -10,6 +10,7 @@ import { usePlayer } from "#/queries/session";
 import { ImageForm } from "./ImageForm";
 import { PreviewImage } from "./PreviewImage";
 import { useImageRefusals } from "./useImageRefusals";
+import "./ImageSettings.css";
 
 export const AvatarSettings = () => {
   const { t } = useI18n();
@@ -20,8 +21,8 @@ export const AvatarSettings = () => {
   const [preview, setPreview] = useState(avatarUrl(player.id));
   return (
     <SettingsLayout title={t("Avatar")} player={player}>
-      <div className="ui center aligned segment">
-        <div className="ui compact segment" style={{ margin: "0 auto" }}>
+      <section className="info-card image-settings">
+        <div className="image-preview">
           <PreviewImage url={preview} side={256} />
         </div>
         <ImageForm
@@ -42,7 +43,7 @@ export const AvatarSettings = () => {
             });
           }}
         />
-      </div>
+      </section>
     </SettingsLayout>
   );
 };

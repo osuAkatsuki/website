@@ -112,7 +112,7 @@ const MembershipAction = ({ clan }: { clan: Clan }) => {
     case "disband":
       return (
         <ActionButton
-          className="btn-secondary clan-disband"
+          className="btn-secondary btn-danger"
           busy={busy}
           onClick={() => {
             if (!window.confirm(t("Do you want to disband your clan? This can't be undone."))) return;

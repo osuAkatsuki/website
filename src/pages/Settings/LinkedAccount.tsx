@@ -4,6 +4,7 @@ import { useFailureMessage, useMessages } from "#/components/Messages";
 import { useI18n } from "#/i18n/I18n";
 import { useUnlink } from "#/queries/connections";
 import { useServiceDescription } from "./useServiceDescription";
+import "#/styles/buttons.css";
 
 interface LinkedAccountProps {
   service: Service;
@@ -15,8 +16,7 @@ export const LinkedAccount = ({ service, account }: LinkedAccountProps) => {
   const { show } = useMessages();
   const showFailure = useFailureMessage({});
   const unlink = useUnlink();
-  const { name, logo, colour, unlinkedText, accountNames, profileUrl, pictureUrl } =
-    useServiceDescription(service);
+  const { name, logo, unlinkedText, accountNames, profileUrl, pictureUrl } = useServiceDescription(service);
   const [title, subtitle] = accountNames(account);
   return (
     <div className={`connection-card connection-${service}`}>
@@ -41,11 +41,16 @@ export const LinkedAccount = ({ service, account }: LinkedAccountProps) => {
         </div>
       </div>
       <div className="connection-actions">
-        <a className={`ui ${colour} button`} href={profileUrl(account)} rel="noreferrer" target="_blank">
+        <a
+          className="btn-primary btn-small connection-button"
+          href={profileUrl(account)}
+          rel="noreferrer"
+          target="_blank"
+        >
           {t("View profile")}
         </a>
         <ActionButton
-          className="ui button"
+          className="btn-secondary btn-small"
           busy={unlink.isPending}
           onClick={() => {
             unlink.mutate(service, {

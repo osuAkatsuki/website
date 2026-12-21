@@ -29,3 +29,12 @@
   background: rgba(165, 23, 247, 0.15);
   border-color: rgba(165, 23, 247, 0.2);
 }
+
+/* One that can't be chosen, such as a page that needs Akatsuki+. Its text is dimmed, and not all of it, as its tooltip
+   is a part of it. */
+.tabs > .tab.locked,
+.tabs > .tab.locked:hover {
+  cursor: default;
+  color: rgba(255, 255, 255, 0.3);
+  background: none;
+}

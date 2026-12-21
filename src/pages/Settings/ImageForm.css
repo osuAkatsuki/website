@@ -1,5 +1,5 @@
 /* The keyboard chooses a file with the input, which only shows its label. */
-input[type="file"].sr-only:focus-visible + .ui.buttons label {
+input[type="file"].sr-only:focus-visible + .image-buttons > label {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }

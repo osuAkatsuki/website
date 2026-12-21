@@ -15,6 +15,8 @@ import { usePlayer } from "#/queries/session";
 import { ImageForm } from "./ImageForm";
 import { PreviewImage } from "./PreviewImage";
 import { useImageRefusals } from "./useImageRefusals";
+import "#/styles/buttons.css";
+import "./ImageSettings.css";
 import "./BackgroundSettings.css";
 
 const kinds = { 0: "none", 1: "image", 2: "colour", 3: "gif" } as const;
@@ -29,25 +31,24 @@ export const BackgroundSettings = () => {
   const [kind, setKind] = useState<Kind | "">(background ? kinds[background.type] : "");
   return (
     <SettingsLayout title={t("Profile background")} player={player}>
-      <div className="ui center aligned segment">
-        <p>
-          <select
-            id="background-type"
-            aria-label={t("Background type")}
-            value={kind}
-            onChange={({ target }) => {
-              setKind(isKind(target.value) ? target.value : "");
-            }}
-          >
-            <option value="">{t("Background type")}</option>
-            <option value="none">{t("None")}</option>
-            <option value="image">{t("Image")}</option>
-            <option value="colour">{t("Solid colour")}</option>
-            {may(player, "haveGifBackground") && <option value="gif">{t("Gif")}</option>}
-          </select>
-        </p>
+      <section className="info-card image-settings">
+        <select
+          id="background-type"
+          className="home-input"
+          aria-label={t("Background type")}
+          value={kind}
+          onChange={({ target }) => {
+            setKind(isKind(target.value) ? target.value : "");
+          }}
+        >
+          <option value="">{t("Background type")}</option>
+          <option value="none">{t("None")}</option>
+          <option value="image">{t("Image")}</option>
+          <option value="colour">{t("Solid colour")}</option>
+          {may(player, "haveGifBackground") && <option value="gif">{t("Gif")}</option>}
+        </select>
         {kind && <BackgroundForm key={kind} kind={kind} saved={background} />}
-      </div>
+      </section>
     </SettingsLayout>
   );
 };
@@ -88,7 +89,7 @@ const BackgroundForm = ({ kind, saved }: BackgroundFormProps) => {
     case "colour":
       return (
         <ColourForm busy={busy} onSave={handleSave}>
-          <label className="ui compact segment colour-field">
+          <label className="colour-field">
             <input type="color" name="colour" defaultValue={withSixDigits(current?.value ?? "#000000")} />
             {t("Choose a colour")}
           </label>
@@ -110,21 +111,21 @@ interface ColourFormProps {
 const ColourForm = ({ busy, onSave, children }: ColourFormProps) => {
   const { t } = useI18n();
   return (
-    <div className="little top margin">
-      <Form
-        fields={["colour"]}
-        busy={busy}
-        onSubmit={({ colour }) => {
-          onSave(colour);
-        }}
-      >
-        {children}
-        <button type="submit" className="ui right labeled blue icon button">
-          <i className="save icon" />
+    <Form
+      fields={["colour"]}
+      busy={busy}
+      onSubmit={({ colour }) => {
+        onSave(colour);
+      }}
+    >
+      {children}
+      <div className="image-buttons">
+        <button type="submit" className="btn-primary btn-small">
+          <i className="fa-solid fa-floppy-disk" aria-hidden="true" />
           {t("Save")}
         </button>
-      </Form>
-    </div>
+      </div>
+    </Form>
   );
 };
 
@@ -140,10 +141,7 @@ const PictureForm = ({ types, current, busy, onSave }: PictureFormProps) => {
   const [preview, setPreview] = useState(current && profileBackgroundUrl(current.value, current.time));
   return (
     <>
-      <div
-        className="ui compact segment"
-        style={{ margin: "0 auto", maxWidth: 400, maxHeight: 700, overflow: "hidden" }}
-      >
+      <div className="image-preview background-preview">
         {preview ? <PreviewImage url={preview} /> : t("No image selected")}
       </div>
       <ImageForm types={types} onPreview={setPreview} busy={busy} onSave={onSave} />

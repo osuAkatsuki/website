@@ -32,8 +32,8 @@ export const DataSettings = () => {
 
   return (
     <SettingsLayout title={t("Your data")} player={player}>
-      <div className="ui segment">
-        <h2 className="ui medium header">{t("Download your data")}</h2>
+      <section className="info-card">
+        <h2>{t("Download your data")}</h2>
         <p>
           {t(
             "Get a copy of what we store about your account, such as your scores, statistics and messages. It's a zip file that also explains what's in it and what isn't.",
@@ -60,13 +60,13 @@ export const DataSettings = () => {
           />
           <SubmitButton>{t("Download")}</SubmitButton>
         </Form>
-      </div>
-      <div className="ui segment">
-        <h2 className="ui medium header">{t("Delete your account")}</h2>
+      </section>
+      <section className="info-card">
+        <h2>{t("Delete your account")}</h2>
         <p>
           <RichText text="Write to support@akatsuki.gg or open a ticket on our <a href='/discord'>Discord server</a>. Our <a href='/doc/privacy'>privacy policy</a> explains what we delete and what we keep." />
         </p>
-      </div>
+      </section>
     </SettingsLayout>
   );
 };

@@ -5,6 +5,7 @@ import { iconListUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { Toggle } from "./Toggle";
 import "./CustomBadge.css";
+import { MessageBar } from "#/components/Messages";
 
 interface CustomBadgeProps {
   badge: Settings["custom_badge"];
@@ -20,27 +21,23 @@ export const CustomBadge = ({ badge }: CustomBadgeProps) => {
   const [icon, setIcon] = useState(badge.icon);
   const [name, setName] = useState(badge.name);
   return (
-    <>
-      <h2 className="ui medium header">{t("Custom badge")}</h2>
-      <div className="ui warning message badge">
+    <section className="info-card">
+      <h2>{t("Custom badge")}</h2>
+      <MessageBar type="warning">
         <RichText text="<b>Keep your badge friendly, and don't use it to look like somebody else.</b> Otherwise you'll be silenced, and can't change your badge anymore." />
-      </div>
+      </MessageBar>
       <Toggle label={t("Enable")} name="badge_shown" defaultChecked={shown} onChange={setShown} />
-      <div className="little top margin" hidden={!shown}>
+      <div className="badge-editor" hidden={!shown}>
         <p>
           <a href={iconListUrl}>{t("Icon reference")}</a>
         </p>
-        <div className="ui two column center aligned grid" style={{ marginTop: 0 }}>
-          <div className="column">
-            <i
-              className={`circular ${iconClasses(icon)} big icon`}
-              style={{ justifyContent: "center", display: "inline-flex" }}
-            />
-            <br />
+        <div className="badge-fields">
+          <div className="badge-preview">
+            <i className={`circular ${iconClasses(icon)} big icon`} />
             <b>{name}</b>
           </div>
-          <div className="column">
-            <p>
+          <div>
+            <div className="field">
               <input
                 aria-label={t("Icon")}
                 type="text"
@@ -51,8 +48,8 @@ export const CustomBadge = ({ badge }: CustomBadgeProps) => {
                   setIcon(event.target.value);
                 }}
               />
-            </p>
-            <p>
+            </div>
+            <div className="field">
               <input
                 aria-label={t("Name")}
                 type="text"
@@ -63,10 +60,10 @@ export const CustomBadge = ({ badge }: CustomBadgeProps) => {
                   setName(event.target.value);
                 }}
               />
-            </p>
+            </div>
           </div>
         </div>
       </div>
-    </>
+    </section>
   );
 };

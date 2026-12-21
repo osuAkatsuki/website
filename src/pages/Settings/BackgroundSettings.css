@@ -3,10 +3,18 @@
 }
 
 .ui.form .colour-field {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   width: max-content;
-  margin: 0 auto 8px;
+  margin: 0 auto 1rem;
+  padding: 10px;
   cursor: pointer;
+  color: var(--home-text-secondary);
+  background: var(--home-row-dark);
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
 }
 
 .ui.form input[type="color"] {
@@ -17,4 +25,10 @@
   cursor: pointer;
   background: none;
   border: 0;
+}
+
+/* Tall pictures are cut off. */
+.image-preview.background-preview {
+  max-width: 400px;
+  max-height: 700px;
 }
