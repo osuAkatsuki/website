@@ -1,0 +1,117 @@
+.loading-clan-plays {
+  --row-height: 64px;
+}
+
+.clan-plays {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clan-play {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 64px;
+}
+
+/* The beatmap's picture, with the player on its corner */
+.clan-play-pictures {
+  position: relative;
+  flex-shrink: 0;
+  width: 80px;
+  height: 46px;
+  background: center / cover;
+  border-radius: 9px;
+}
+
+.clan-play-avatar {
+  position: absolute;
+  right: -9px;
+  bottom: -4px;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  background: var(--home-bg);
+  border-radius: 9px;
+  box-shadow: 0 0 0 3px var(--home-bg);
+}
+
+.clan-play-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wide-main .clan-plays .clan-play-map {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--home-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.wide-main .clan-plays .clan-play-map:hover {
+  color: var(--color-link-hover);
+}
+
+.clan-play-by {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.wide-main .clan-play-by > a {
+  overflow: hidden;
+  font-weight: 600;
+  color: var(--color-link);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clan-play-by > .mods {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.clan-play-pp {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The mods are below the player, as there's no room next to them. */
+@media (max-width: 480px) {
+  .loading-clan-plays {
+    --row-height: 84px;
+  }
+
+  .clan-play {
+    gap: 18px;
+    height: 84px;
+  }
+
+  .clan-play-pictures {
+    width: 64px;
+  }
+
+  .clan-play-by {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .clan-play-by > a {
+    max-width: 100%;
+  }
+}

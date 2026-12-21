@@ -1,14 +1,52 @@
+.clan-main > .mode-bar {
+  margin-bottom: 0;
+}
+
 /* One card with the numbers, up to its edges */
-.homepage-main .info-card.clan-statistics {
-  margin-bottom: 2rem;
+.wide-main .info-card.clan-statistics {
   padding: 0;
   overflow: hidden;
 }
 
-.clan-owner {
-  margin-bottom: 2rem;
+.clan-numbers > .stat-tile > dd {
+  container-type: inline-size;
+}
+
+/* A clan's scores have up to 14 characters, which never break. They get smaller where there's no room. */
+.clan-numbers > .stat-tile:not(:first-child) > dd > .stat-tile-value {
+  font-size: min(26px, 12.4cqi);
+  white-space: nowrap;
+}
+
+.clan-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: 20px;
+  align-items: start;
+}
+
+.clan-count {
+  margin-left: 4px;
+  font-weight: 500;
+  color: var(--home-text-muted);
 }
 
 .clan-empty {
-  color: var(--home-text-secondary);
+  margin: 0;
+  padding: 1.25rem 0 0.5rem;
+  font-size: 13px;
+  text-align: center;
+  color: var(--home-text-muted);
+}
+
+@media (max-width: 1000px) {
+  .clan-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .clan-columns {
+    gap: 16px;
+  }
 }

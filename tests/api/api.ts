@@ -241,6 +241,25 @@ export const createApi = (loggedInAs?: number): Api => {
         },
       };
     },
+    "/clans/members/stats": (query) => {
+      const { members } = found(clans.find((clan) => String(clan.id) === query.get("id")));
+      return {
+        members: members.map((member, index) => {
+          const { id, username, country } = playerWith(member);
+          const chosen_mode = query.get("rx") === "2" ? noStatistics : statistics(7 + 3000 * index);
+          return { id, username, country, chosen_mode };
+        }),
+      };
+    },
+    "/clans/scores/best": (query) => {
+      const { members } = found(clans.find((clan) => String(clan.id) === query.get("id")));
+      const best = members.flatMap((member, index) => {
+        const { id, username } = playerWith(member);
+        const ofMember = new URLSearchParams({ id: String(id), rx: query.get("rx") ?? "" });
+        return scores(ofMember, index, 1).map((score) => ({ ...score, user: { id, username } }));
+      });
+      return { scores: pageOf(best, query) };
+    },
     "/clans/self": () => ({ clan: clans.find(({ owner }) => owner === me().id) ?? null }),
     "/users": (query) => inShort(playerCalled(query.get("name"))),
     "/users/whatid": (query) => ({ id: playerCalled(query.get("name")).id }),

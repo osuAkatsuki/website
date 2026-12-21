@@ -105,6 +105,53 @@ export const fetchClanStats = async ({ clanId, mode, variant }: ClanStatsChoice)
   return found.chosen_mode;
 };
 
+const rankedMember = z.object({
+  id: z.number(),
+  username: z.string(),
+  country: z.string(),
+  chosen_mode: z.object({
+    pp: z.number(),
+    accuracy: z.number(),
+    /** Null if they aren't on the leaderboard, for example because they haven't played for a while. */
+    global_leaderboard_rank: z.nullable(z.number()),
+  }),
+});
+
+export type RankedMember = z.infer<typeof rankedMember>;
+
+/** Returns a clan's members with their statistics in a mode. Who has the most pp is the first. */
+export const fetchRankedMembers = async ({ clanId, mode, variant }: ClanStatsChoice) => {
+  const { members } = await get(
+    "/clans/members/stats",
+    { id: clanId, m: mode, rx: variant },
+    z.object({ members: z.nullable(z.array(rankedMember)) }),
+  );
+  return members ?? [];
+};
+
+const clanPlay = z.object({
+  id: z.string(),
+  pp: z.number(),
+  /** The bits of the mods. */
+  mods: z.number(),
+  user: z.object({ id: z.number(), username: z.string() }),
+  beatmap: z.object({ beatmap_id: z.number(), beatmapset_id: z.number(), song_name: z.string() }),
+});
+
+export type ClanPlay = z.infer<typeof clanPlay>;
+
+export const playsPerClan = 8;
+
+/** Returns the play of each member that gave the most pp in a mode, and the best of those first. */
+export const fetchClanPlays = async ({ clanId, mode, variant }: ClanStatsChoice) => {
+  const { scores } = await get(
+    "/clans/scores/best",
+    { id: clanId, m: mode, rx: variant, l: playsPerClan },
+    z.object({ scores: z.nullable(z.array(clanPlay)) }),
+  );
+  return scores ?? [];
+};
+
 /** Open clans can be joined by their id, and all others that aren't closed with an invite. */
 export type WayToJoin = { id: number } | { invite: string };
 
