@@ -9,6 +9,7 @@ import { useI18n } from "#/i18n/I18n";
 import { countriesQuery, useCountries } from "#/queries/leaderboard";
 import { startLoading } from "#/queries/load";
 import { addressOf, type PlayerRanking } from "./ranking";
+import "#/styles/buttons.css";
 
 /** Says whose leaderboard it is, everybody's or a country's, and opens the list of countries to choose another. */
 export const CountryPicker = ({ ranking }: { ranking: PlayerRanking }) => {

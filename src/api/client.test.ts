@@ -6,6 +6,7 @@ import { fetchPeakRank } from "./playerHistory";
 
 vi.mock("./environment", () => ({
   apiTransport: () => ({ origin: "http://internal.example:1234", headers: {} }),
+  gameServerOrigin: () => "http://game.internal.example:5678",
 }));
 
 afterEach(() => {

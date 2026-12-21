@@ -3,6 +3,9 @@ import { Content } from "#/components/Content";
 import { useFailureMessage, useMessages } from "#/components/Messages";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useMakeIrcToken } from "#/queries/settings";
+import "#/styles/buttons.css";
+import "#/styles/hero.css";
+import "#/styles/cards.css";
 
 export const IrcToken = () => {
   const { t } = useI18n();
@@ -11,17 +14,17 @@ export const IrcToken = () => {
   const makeToken = useMakeIrcToken();
   return (
     <Content>
-      <h1 className="sr-only">{t("IRC token")}</h1>
-      <div className="ui container">
-        <div className="ui segments">
-          <div className="ui segment">
+      <div className="hero-section">
+        <div className="hero-content">
+          <h1 className="page-title">{t("IRC token")}</h1>
+          <p className="page-tagline">
             {t(
               "With an IRC token, you can use Akatsuki's chat from an IRC program. Treat it like a password, and never give it to anybody.",
             )}
-          </div>
-          <div className="ui right aligned segment">
+          </p>
+          <div className="hero-buttons">
             <ActionButton
-              className="ui right blue button"
+              className="btn-primary"
               busy={makeToken.isPending}
               onClick={() => {
                 makeToken.mutate(undefined, {
