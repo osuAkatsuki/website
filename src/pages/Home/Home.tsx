@@ -11,6 +11,7 @@ import { useSession } from "#/queries/session";
 import { useWebsite } from "#/queries/website";
 import { Activity } from "./Activity";
 import { Trending } from "./Trending";
+import "#/styles/buttons.css";
 import "#/styles/hero.css";
 import "./Home.css";
 

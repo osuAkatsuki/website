@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Content } from "#/components/Content";
 import { patcherUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
+import "#/styles/buttons.css";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
 import "./Patcher.css";

@@ -7,6 +7,7 @@ import { useBadgeMembers } from "#/queries/badges";
 import { PremiumMembers } from "./PremiumMembers";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
+import "#/styles/player-cards.css";
 import "./Team.css";
 
 /** The people behind Akatsuki, and whom it thanks. */
@@ -82,6 +83,7 @@ export const Team = () => {
               />
             </li>
           </ul>
+          <Thanked />
         </section>
         <p className="team-contact">
           <RichText text="Looking for a means of contacting the team? We have a public <a href='/discord'>Discord</a> for support!" />
@@ -119,5 +121,18 @@ const Group = ({ badge, title, children }: GroupProps) => {
         </div>
       )}
     </section>
+  );
+};
+
+/** Players with the badge of special thanks, if anybody has it. */
+const Thanked = () => {
+  const members = useBadgeMembers(teamBadges.specialThanks);
+  if (members.length === 0) return null;
+  return (
+    <div className="player-grid team-thanked">
+      {members.map((member) => (
+        <PlayerCard key={member.id} player={member} />
+      ))}
+    </div>
   );
 };

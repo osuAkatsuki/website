@@ -19,7 +19,7 @@ export const PlayerCard = ({ player: { id, username, country, registered_on } }:
           <img className="user-avatar" src={avatarUrl(id)} loading="lazy" alt="" />
           <div>
             <span className="header">
-              <Flag country={country} className="new-flag fixed--flag--cards" /> <span>{username}</span>
+              <Flag country={country} /> <span title={username}>{username}</span>
             </span>
             <div className="sub-header" title={t("Registered")}>
               <i className="fa-solid fa-right-to-bracket" aria-hidden="true" />{" "}

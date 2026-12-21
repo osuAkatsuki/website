@@ -3,7 +3,7 @@
   width: max-content;
   min-width: min(250px, 100%);
   max-width: 100%;
-  margin: 1.75rem auto 0;
+  margin-inline: auto;
 }
 
 .patcher-privacy {
