@@ -19,9 +19,9 @@ export const FriendCard = ({ player, isFollower }: FriendCardProps) => {
         <div className="front">
           <img className="user-avatar" src={avatarUrl(id)} loading="lazy" alt="" />
           <Link to="/u/$user" params={{ user: String(id) }}>
-            <h2 className="header">
+            <span className="header">
               <Flag country={country} className="new-flag fixed--flag--cards" /> <span>{username}</span>
-            </h2>
+            </span>
           </Link>
         </div>
         <div className="sub-header">

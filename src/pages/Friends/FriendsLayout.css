@@ -1,11 +1,20 @@
-/* The tab that only members can open */
-.ui.button.btn-disabled {
+.friends-tabs {
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--home-border);
+}
+
+/* The tab that only members of Akatsuki+ can open */
+.tabs > .tab.friends-locked {
   cursor: default;
-  background-image: none;
-  box-shadow: none;
   opacity: 0.45;
 }
 
-.ui.button.btn-disabled:hover {
-  background: hsl(0, 0%, 15%);
+.tabs > .tab.friends-locked:hover {
+  background: none;
+}
+
+/* Wider than elsewhere, as each card has a button next to the name. */
+.friends-card > .player-grid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }

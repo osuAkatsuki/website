@@ -17,19 +17,21 @@ export const FriendButton = ({ player: { id, friendship }, isFollower }: FriendB
   const { mutate: changeFriendship, isPending } = useChangeFriendship(id);
   const showFailure = useFailureMessage({});
   const { icon, text } = {
-    none: isFollower ? { icon: "green plus", text: t("Mutual") } : { icon: "blue plus", text: t("Befriend") },
-    friend: { icon: "green minus", text: t("Remove") },
-    mutual: { icon: "red heart", text: t("Unmutual") },
+    none: isFollower
+      ? { icon: "fa-plus friend-mutual", text: t("Mutual") }
+      : { icon: "fa-plus friend-add", text: t("Befriend") },
+    friend: { icon: "fa-minus friend-mutual", text: t("Remove") },
+    mutual: { icon: "fa-heart friend-unmutual", text: t("Unmutual") },
   }[friendship];
   return (
     <ActionButton
-      className="plain ui compact labeled button small-text-btn"
+      className="plain friend-button"
       busy={isPending}
       onClick={() => {
         changeFriendship(friendship, { onError: showFailure });
       }}
     >
-      <i className={`${icon} icon`} />
+      <i className={`fa-solid ${icon}`} aria-hidden="true" />
       <span>{text}</span>
     </ActionButton>
   );

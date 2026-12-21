@@ -1,4 +1,31 @@
-.small-text-btn {
-  font-size: 0.9rem !important;
+button.plain.friend-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
   white-space: nowrap;
+  color: var(--home-text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+button.plain.friend-button:hover {
+  color: var(--home-text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.friend-button .friend-add {
+  color: var(--color-blue);
+}
+
+.friend-button .friend-mutual {
+  color: #4ade80;
+}
+
+.friend-button .friend-unmutual {
+  color: #f87171;
 }
