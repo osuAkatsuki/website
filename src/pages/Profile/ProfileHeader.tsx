@@ -11,7 +11,7 @@ import { countryName, isKnownCountry } from "#/domain/countries";
 import { formatNumber } from "#/domain/format";
 import { nameWidth } from "#/domain/names";
 import { may } from "#/domain/privileges";
-import { formatMonth } from "#/domain/time";
+import { formatExactTime, formatMonth } from "#/domain/time";
 import { avatarUrl, profileBackgroundUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useIsOnline } from "#/queries/profile";
@@ -26,8 +26,6 @@ interface ProfileHeaderProps {
 
 /** Who a player is, on the background that supporters can choose, with their ranks in the chosen mode. */
 export const ProfileHeader = ({ profile, choice }: ProfileHeaderProps) => {
-  const { t, language } = useI18n();
-  const timeZone = useTimeZone();
   const { id, background } = profile;
   const shownBackground = background && may(profile, "haveProfileBackground") ? background : undefined;
   const picture = shownBackground && pictureOf(shownBackground);
@@ -52,11 +50,7 @@ export const ProfileHeader = ({ profile, choice }: ProfileHeaderProps) => {
             <Suspense fallback={<OnlineStatus online={null} lastSeen={profile.latest_activity} />}>
               <LoadedOnlineStatus playerId={id} lastSeen={profile.latest_activity} />
             </Suspense>
-            <span>
-              {t("Joined {{ date }}", {
-                date: formatMonth(new Date(profile.registered_on), language, timeZone),
-              })}
-            </span>
+            <Joined date={new Date(profile.registered_on)} />
           </div>
           <Badges
             badges={profile.badges ?? []}
@@ -107,6 +101,22 @@ const Country = ({ code }: { code: string }) => {
       <Flag country={code} className="profile-flag" decorative />
       {name}
     </span>
+  );
+};
+
+/** The month, and everything about the time when somebody points at it, as with `TimeAgo`. */
+const Joined = ({ date }: { date: Date }) => {
+  const { t, language } = useI18n();
+  const timeZone = useTimeZone();
+  return (
+    // The server doesn't know the visitor's time zone.
+    <time
+      dateTime={date.toISOString()}
+      title={formatExactTime(date, language, timeZone)}
+      suppressHydrationWarning
+    >
+      {t("Joined {{ date }}", { date: formatMonth(date, language, timeZone) })}
+    </time>
   );
 };
 
