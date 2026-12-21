@@ -24,6 +24,10 @@
   align-items: center;
 }
 
+.page-tagline + .hero-buttons {
+  margin-top: 1.75rem;
+}
+
 .btn-primary,
 .btn-secondary {
   padding: 14px 36px;
@@ -35,6 +39,8 @@
   cursor: pointer;
   transition: all 0.25s ease;
   text-decoration: none;
+  /* Buttons don't take the page's font by themselves. */
+  font-family: inherit;
   min-width: 180px;
   text-align: center;
 }
