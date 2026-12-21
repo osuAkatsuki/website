@@ -5,9 +5,5 @@
 }
 
 .btn-primary.second-account-back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   margin-top: 1.25rem;
 }

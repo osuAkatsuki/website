@@ -120,13 +120,7 @@ h2.ui.heading.big {
 
 /* Lists and links in texts */
 
-/* Links below each other need some space, so that fingers don't hit the wrong one. */
-.ui.list > li {
-  line-height: 1.5 !important;
-}
-
 .ui.segment p a:not(.button),
-.ui.message a:not(.button),
-.ui.list > li a {
+.ui.message a:not(.button) {
   text-decoration: underline;
 }

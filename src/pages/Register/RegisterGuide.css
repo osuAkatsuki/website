@@ -16,10 +16,6 @@
   color: var(--home-text-secondary);
 }
 
-.register-guide li a {
-  text-decoration: underline;
-}
-
 .info-card .register-guide-lead {
   font-weight: 500;
   color: var(--home-text);

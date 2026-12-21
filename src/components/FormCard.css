@@ -27,11 +27,6 @@
   box-shadow: 0 0 0 3px rgba(56, 126, 252, 0.15);
 }
 
-/* Links in a label are underlined, so that they don't differ only by their colour. */
-.form-card .field > label a {
-  text-decoration: underline;
-}
-
 .btn-primary.form-card-submit {
   width: 100%;
 }

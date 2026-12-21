@@ -28,7 +28,7 @@ export const FormCard = <Name extends string>({
   const id = useId();
   return (
     <section className="info-card form-card">
-      {introduction && <p className="form-card-introduction">{introduction}</p>}
+      {introduction && <p>{introduction}</p>}
       <Form id={id} busy={busy} {...form} />
       <ActionButton
         type="submit"
