@@ -1,5 +1,4 @@
-import { type LinkProps, useRouterState } from "@tanstack/react-router";
-import { boardOf } from "#/domain/rankings";
+import type { LinkProps } from "@tanstack/react-router";
 import { youtubeUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useSession } from "#/queries/session";
@@ -10,6 +9,8 @@ export type NavigationLink = { name: string } & (
 );
 
 interface Navigation {
+  /** Pages that are a link of their own. */
+  pages: readonly NavigationLink[];
   menus: readonly { title: string; links: readonly NavigationLink[] }[];
   /** What players find besides their profile, or how visitors become players. */
   account: readonly NavigationLink[];
@@ -19,23 +20,9 @@ interface Navigation {
 export const useNavigation = (): Navigation => {
   const { t } = useI18n();
   const user = useSession();
-  const board = useRouterState({ select: ({ location }) => boardOf(location.search) });
   return {
+    pages: [{ name: t("Leaderboards"), to: "/leaderboard" }],
     menus: [
-      {
-        title: t("Leaderboard"),
-        links: [
-          // Each address is a part of other leaderboards' addresses, which would mark it as current with them.
-          { name: t("Performance"), to: "/leaderboard", activeOptions: { exact: board !== "pp" } },
-          {
-            name: t("Score"),
-            to: "/leaderboard",
-            search: { sort: "score" },
-            activeOptions: { exact: board === "clans" },
-          },
-          { name: t("Clans"), to: "/leaderboard", search: { of: "clans" } },
-        ],
-      },
       {
         title: t("Information"),
         links: [

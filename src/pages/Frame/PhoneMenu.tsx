@@ -41,7 +41,7 @@ const Panel = ({ onLeave }: { onLeave: () => void }) => {
   const { t } = useI18n();
   const user = useSession();
   const { logOut } = useLogOutToHome();
-  const { menus, account } = useNavigation();
+  const { pages, menus, account } = useNavigation();
   const links = <NavigationLinks links={account} className="single" />;
 
   const closeAfterLink = ({ target }: MouseEvent) => {
@@ -75,6 +75,7 @@ const Panel = ({ onLeave }: { onLeave: () => void }) => {
       </div>
       <div className="phone-menu-links">
         {user && links}
+        <NavigationLinks links={pages} className="single" />
         {menus.map(({ title, links }) => (
           <Submenu key={title} title={title}>
             <NavigationLinks links={links} className="single" />

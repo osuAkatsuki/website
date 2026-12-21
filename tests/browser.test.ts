@@ -506,16 +506,16 @@ describe("the leaderboards", () => {
   const currentIn = (tab: Tab, place: string) => tab.locator(`${place} [aria-current]`).allTextContents();
 
   test.each([
-    ["/leaderboard?mode=0&rx=0&sort=score&p=2", ["Vanilla", "osu!", "Score"], "Score"],
-    ["/leaderboard?of=clans&mode=0&rx=0&sort=pp", ["Vanilla", "osu!", "Clans", "Performance"], "Clans"],
+    ["/leaderboard?mode=0&rx=0&sort=score&p=2", ["Vanilla", "osu!", "Score"]],
+    ["/leaderboard?of=clans&mode=0&rx=0&sort=pp", ["Vanilla", "osu!", "Clans", "Performance"]],
     // A sort that clans don't have counts as missing.
-    ["/leaderboard?of=clans&sort=score", ["Vanilla", "osu!", "Clans", "First Places"], "Clans"],
-  ])("on %s say only what's chosen is current, also in the menu", async (address, chosen, inMenu) => {
+    ["/leaderboard?of=clans&sort=score", ["Vanilla", "osu!", "Clans", "First Places"]],
+  ])("on %s say only what's chosen is current", async (address, chosen) => {
     const { tab, errors, close } = await openTab("computer");
     await tab.goto(address);
     await settle(tab);
     expect(await currentIn(tab, "main")).toEqual(chosen);
-    expect(await currentIn(tab, "#navbar")).toEqual([inMenu]);
+    expect(await currentIn(tab, "#navbar")).toEqual(["Leaderboards"]);
     expect(errors).toEqual([]);
     await close();
   });
