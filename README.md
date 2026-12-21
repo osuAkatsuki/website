@@ -11,7 +11,7 @@ You need Node 24 and pnpm.
 ```sh
 pnpm install
 pnpm api   # in another terminal: an API with players who don't exist, where you're logged in as one of them
-export API_URL=http://127.0.0.1:40001 PROFILE_HISTORY_URL=http://127.0.0.1:40001
+export API_URL=http://127.0.0.1:40001 PROFILE_HISTORY_URL=http://127.0.0.1:40001 GAME_SERVER_URL=http://127.0.0.1:40001
 pnpm dev   # http://localhost:3000
 ```
 
@@ -72,6 +72,7 @@ and starts it as the service `website`. `/_health` answers when the website runs
 | --------------------- | ---------------------------------------------------------------- |
 | `API_URL`             | Where the server reaches akatsuki-api, without a path            |
 | `PROFILE_HISTORY_URL` | Where the server reaches profile-history-service, without a path |
+| `GAME_SERVER_URL`     | Where the server reaches bancho-service-rs, without a path       |
 | `PORT`                | The port to listen on, 3000 if it's missing                      |
 
 In production, nginx sends `/api/` to akatsuki-api and everything else here, so browsers find both at the same
