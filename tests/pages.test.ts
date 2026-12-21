@@ -23,9 +23,14 @@ const entities: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"'
 const decode = (html: string) =>
   html.replaceAll(/&(amp|lt|gt|quot|#x27);/g, (_, name: string) => entities[name] ?? "");
 
+type Visitor = ReturnType<typeof website.visit>;
+
 /** Opens an address as a new visitor, and checks what's true for all of them. `onPart` gets the HTML as it arrives. */
-const open = async (address: string, options: VisitorOptions = {}, onPart?: (html: string) => void) => {
-  const visitor = website.visit(options);
+const open = (address: string, options: VisitorOptions = {}, onPart?: (html: string) => void) =>
+  openAs(website.visit(options), address, onPart);
+
+/** Like `open`, for a visitor who may have changed something before. */
+const openAs = async (visitor: Visitor, address: string, onPart?: (html: string) => void) => {
   const { session, language } = visitor.cookies;
   const headers = {
     cookie: `session=${session}; language=${language}`,
@@ -256,6 +261,20 @@ test.each([
   expect((await open(address)).canonical).toBe(`https://akatsuki.gg${canonical}`);
 });
 
+test("a leaderboard without a mode in its address is of the player's favourite one", async () => {
+  const visitor = website.visit({ player: mika });
+  const settings = {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ favourite_mode: 1 }),
+  };
+  await visitor.api(new Request(`${website.api}/api/v1/users/self/settings`, settings));
+  expect(await openAs(visitor, "/leaderboard?of=clans")).toMatchObject({
+    title: "Taiko Vanilla clan leaderboard - Akatsuki",
+    canonical: "https://akatsuki.gg/leaderboard?of=clans&mode=1&rx=0",
+  });
+});
+
 test.each([
   [
     "/leaderboard?mode=0&rx=1",
@@ -282,6 +301,7 @@ test.each([
 });
 
 test("the sitemap lists the pages that search engines should know", async () => {
+  const { asked } = website.gameServer;
   const response = await fetch(`${website.origin}/sitemap.xml`);
   expect(response.headers.get("content-type")).toBe("application/xml; charset=utf-8");
   const addresses = [...(await response.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(([, loc]) =>
@@ -296,7 +316,8 @@ test("the sitemap lists the pages that search engines should know", async () => 
         "/leaderboard?of=clans&mode=3&rx=0",
         "/doc/tos",
         `/u/${mika}`,
-        `/u/${nobody}`,
+        // The last of the stand-in's 63 players.
+        `/u/${nobody + 59}`,
         "/c/2",
       ].map((path) => `https://akatsuki.gg${path}`),
     ),
@@ -304,6 +325,11 @@ test("the sitemap lists the pages that search engines should know", async () => 
   // 8 modes with a leaderboard of players and one of clans, and nothing twice.
   expect(addresses.filter((address) => address.includes("/leaderboard"))).toHaveLength(16);
   expect(new Set(addresses).size).toBe(addresses.length);
+
+  // It's made once an hour, not for every crawler.
+  const askedBefore = asked.length;
+  expect((await fetch(`${website.origin}/sitemap.xml`)).status).toBe(200);
+  expect(asked.length).toBe(askedBefore);
 });
 
 test("pages without covers don't", async () => {
