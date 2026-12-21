@@ -12,7 +12,7 @@ const searchSchema = z.object({
 /** The old address of the leaderboards of clans, which are next to those of players now. */
 export const Route = createFileRoute("/clans/")({
   validateSearch: searchSchema,
-  beforeLoad: ({ search }) => {
-    throw redirect({ to: "/leaderboard", search: { of: "clans", ...search }, statusCode: 301 });
+  beforeLoad: ({ search: { mode, rx, sort, p } }) => {
+    throw redirect({ to: "/leaderboard", search: { of: "clans", mode, rx, sort, p }, statusCode: 301 });
   },
 });

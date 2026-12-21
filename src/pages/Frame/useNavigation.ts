@@ -1,4 +1,5 @@
 import { type LinkProps, useRouterState } from "@tanstack/react-router";
+import { boardOf } from "#/domain/rankings";
 import { youtubeUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useSession } from "#/queries/session";
@@ -18,17 +19,20 @@ interface Navigation {
 export const useNavigation = (): Navigation => {
   const { t } = useI18n();
   const user = useSession();
-  const isOtherLeaderboard = useRouterState({
-    select: ({ location: { search } }) => search.sort === "score" || search.of === "clans",
-  });
+  const board = useRouterState({ select: ({ location }) => boardOf(location.search) });
   return {
     menus: [
       {
         title: t("Leaderboard"),
         links: [
-          // Its address is the beginning of the others', so it would be marked as the current page with them.
-          { name: t("Performance"), to: "/leaderboard", activeOptions: { exact: isOtherLeaderboard } },
-          { name: t("Score"), to: "/leaderboard", search: { sort: "score" } },
+          // Each address is a part of other leaderboards' addresses, which would mark it as current with them.
+          { name: t("Performance"), to: "/leaderboard", activeOptions: { exact: board !== "pp" } },
+          {
+            name: t("Score"),
+            to: "/leaderboard",
+            search: { sort: "score" },
+            activeOptions: { exact: board === "clans" },
+          },
           { name: t("Clans"), to: "/leaderboard", search: { of: "clans" } },
         ],
       },

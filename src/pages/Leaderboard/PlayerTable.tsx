@@ -26,7 +26,7 @@ export const PlayerTable = ({
         <thead>
           <tr>
             <th scope="col" className="ranking-rank">
-              <span className="sr-only">{t("Rank")}</span>
+              {t("Rank")}
             </th>
             <th scope="col" className="ranking-name">
               {t("Player")}
@@ -75,7 +75,7 @@ const PlayerRow = ({ player, rank, choice }: PlayerRowProps) => {
   const score = <CompactScore score={stats.ranked_score} />;
   // It comes from the score, so it's under it.
   const level = (
-    <span className="ranking-level">{t("lv. {{ level }}", { level: stats.level.toFixed(0) })}</span>
+    <span className="ranking-level">{t("lv. {{ level }}", { level: String(Math.floor(stats.level)) })}</span>
   );
   const byScore = choice.sort === "score";
   return (

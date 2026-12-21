@@ -11,7 +11,8 @@ export const ClanHeading = ({ clan }: { clan: Clan }) => {
               {clan.icon && <img src={clan.icon} alt="" className="user avatar" />}
               <div className="top-side">
                 <div className="username">
-                  [{clan.tag}]<h1>{clan.name}</h1>
+                  {clan.tag && `[${clan.tag}]`}
+                  <h1>{clan.name}</h1>
                 </div>
                 <div className="flex">
                   <div className="flex2">{clan.description}</div>

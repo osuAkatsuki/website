@@ -124,8 +124,9 @@
   filter: brightness(1.2);
 }
 
+/* Wide enough for a rank such as #109,486. */
 .ranking-table .ranking-rank {
-  width: 8%;
+  width: 96px;
 }
 
 .ranking-table .ranking-wide {
@@ -256,7 +257,12 @@
   }
 
   .ranking-table .ranking-rank {
-    width: 52px;
+    width: 72px;
+  }
+
+  .ranking-table > tbody .ranking-rank {
+    padding: 0 6px;
+    font-size: 13px;
   }
 
   .ranking-table .ranking-sorted {

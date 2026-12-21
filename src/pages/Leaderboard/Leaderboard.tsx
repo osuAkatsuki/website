@@ -4,6 +4,7 @@ import { Content } from "#/components/Content";
 import { Loading, LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
 import { useShownWhileLoading } from "#/components/useShownWhileLoading";
+import { defaultSorts } from "#/domain/rankings";
 import { useI18n } from "#/i18n/I18n";
 import { ClanTable } from "./ClanTable";
 import { CountryPicker } from "./CountryPicker";
@@ -65,7 +66,11 @@ const Tabs = ({ ranking }: { ranking: Ranking }) => {
       <ChoiceLink {...addressOf(playersBy(ranking, "score"))} chosen={isPlayersBy("score")} className="tab">
         {t("Score")}
       </ChoiceLink>
-      <ChoiceLink {...addressOf(clansBy(ranking, "1s"))} chosen={ranking.of === "clans"} className="tab">
+      <ChoiceLink
+        {...addressOf(clansBy(ranking, ranking.of === "clans" ? ranking.sort : defaultSorts.clans))}
+        chosen={ranking.of === "clans"}
+        className="tab"
+      >
         {t("Clans")}
       </ChoiceLink>
     </div>

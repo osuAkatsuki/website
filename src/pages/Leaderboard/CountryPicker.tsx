@@ -27,7 +27,8 @@ export const CountryPicker = ({ ranking }: { ranking: PlayerRanking }) => {
         }}
       >
         {country ? <Flag country={country} className="country-flag" decorative /> : <Globe />}
-        <span>{country ? countryName(country, language) : t("All countries")}</span>
+        {/* Browsers can name a country otherwise than the server, such as Palestine. */}
+        <span suppressHydrationWarning>{country ? countryName(country, language) : t("All countries")}</span>
         <i className="fa-solid fa-chevron-down" aria-hidden="true" />
       </button>
       {open && (

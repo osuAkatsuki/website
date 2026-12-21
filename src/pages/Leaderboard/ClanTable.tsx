@@ -6,7 +6,8 @@ import { useI18n } from "#/i18n/I18n";
 import { useClansByFirstPlaces, useClansByPerformance } from "#/queries/clans";
 import { CompactScore } from "./CompactScore";
 import { RankCell } from "./RankCell";
-import type { ClanSort, RankingTableProps } from "./ranking";
+import type { ClanSort } from "#/domain/rankings";
+import type { RankingTableProps } from "./ranking";
 
 interface ClanTableProps extends RankingTableProps<ClanLeaderboardChoice> {
   sort: ClanSort;
@@ -31,7 +32,7 @@ const ByFirstPlaces = ({
         <thead>
           <tr>
             <th scope="col" className="ranking-rank">
-              <span className="sr-only">{t("Rank")}</span>
+              {t("Rank")}
             </th>
             <th scope="col" className="ranking-name">
               {t("Clan")}
@@ -74,7 +75,7 @@ const ByPerformance = ({
         <thead>
           <tr>
             <th scope="col" className="ranking-rank">
-              <span className="sr-only">{t("Rank")}</span>
+              {t("Rank")}
             </th>
             <th scope="col" className="ranking-name">
               {t("Clan")}

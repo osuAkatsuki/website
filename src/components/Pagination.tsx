@@ -15,7 +15,7 @@ interface PaginationProps {
 export const Pagination = ({ page, hasNext, linkTo }: PaginationProps) => {
   const { t } = useI18n();
   return (
-    <div className="pagination">
+    <div className="pagination-bar">
       <Arrow link={linkTo(page - 1)} available={page > 1}>
         <i className="fa-solid fa-arrow-left" aria-hidden="true" /> {t("Previous page")}
       </Arrow>
@@ -37,6 +37,8 @@ const Arrow = ({ link, available, children }: ArrowProps) => (
   <Link
     {...link}
     disabled={!available}
+    // The first page's address is a part of the others', so the router would mark it as current.
+    activeOptions={{ exact: true }}
     activeProps={{}}
     className={`pagination-arrow${available ? "" : " disabled"}`}
   >

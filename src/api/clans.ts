@@ -62,7 +62,7 @@ const member = z.object({
 const clan = z.object({
   id: z.number(),
   name: z.string(),
-  tag: z.string(),
+  tag: enteredText,
   description: enteredText,
   icon: enteredText,
   owner: z.number(),
@@ -128,7 +128,7 @@ export const leaveClan = ({ id, disband }: { id: number; disband: boolean }) =>
 const ownClan = z.object({
   id: z.number(),
   name: z.string(),
-  tag: z.string(),
+  tag: enteredText,
   description: enteredText,
   background: enteredText,
   status: z.number(),

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/mini";
 import type { SessionUser } from "#/api/session";
 import { chooseMode } from "#/domain/modes";
+import { boardOf, clanSortOf } from "#/domain/rankings";
 import { Leaderboard } from "#/pages/Leaderboard/Leaderboard";
 import type { Ranking } from "#/pages/Leaderboard/ranking";
 import { clansByFirstPlacesQuery, clansByPerformanceQuery } from "#/queries/clans";
@@ -22,18 +23,15 @@ const searchSchema = z.object({
   p: pageParam,
 });
 
-/**
- * Without a mode in the address, players see their favourite one. A sort that the leaderboard doesn't have counts as
- * missing, and so does a country on the leaderboard of clans.
- */
+/** Without a mode in the address, players see their favourite one. Clans have no country. */
 const toRanking = (search: z.infer<typeof searchSchema>, user: SessionUser | null): Ranking => {
   const choice = {
     ...chooseMode({ mode: search.mode, variant: search.rx }, user?.favourite_mode),
     page: search.p ?? 1,
   };
-  if (search.of === "clans") return { of: "clans", sort: search.sort === "pp" ? "pp" : "1s", choice };
-  const sort = search.sort === "score" ? "score" : "pp";
-  return { of: "players", choice: { ...choice, sort, country: search.country } };
+  const board = boardOf(search);
+  if (board === "clans") return { of: "clans", sort: clanSortOf(search), choice };
+  return { of: "players", choice: { ...choice, sort: board, country: search.country } };
 };
 
 export const Route = createFileRoute("/leaderboard")({

@@ -314,6 +314,12 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     expect(
       (await chosen.getAttribute("aria-current")) ?? (await chosen.getAttribute("aria-pressed")),
     ).toMatch(/true|page/);
+    // Only it says so, among those next to it.
+    const marked = await chosen.evaluate(
+      (element) =>
+        element.closest("[role=group], ul")?.querySelectorAll("[aria-current], [aria-pressed=true]").length,
+    );
+    expect(marked ?? 1).toBe(1);
     expect(await tab.locator(".loading-rows, .navigation-progress").count()).toBe(0);
 
     letAnswer(undefined);
@@ -491,6 +497,25 @@ describe.each(["computer", "phone"] as const)("the leaderboard of a country, on 
     await tab.getByRole("button", { name: "Brazil" }).click();
     const chosen = tab.getByRole("dialog").getByRole("link", { name: "Brazil", exact: true });
     expect(await chosen.getAttribute("aria-current")).toMatch(/true|page/);
+    expect(errors).toEqual([]);
+    await close();
+  });
+});
+
+describe("the leaderboards", () => {
+  const currentIn = (tab: Tab, place: string) => tab.locator(`${place} [aria-current]`).allTextContents();
+
+  test.each([
+    ["/leaderboard?mode=0&rx=0&sort=score&p=2", ["Vanilla", "osu!", "Score"], "Score"],
+    ["/leaderboard?of=clans&mode=0&rx=0&sort=pp", ["Vanilla", "osu!", "Clans", "Performance"], "Clans"],
+    // A sort that clans don't have counts as missing.
+    ["/leaderboard?of=clans&sort=score", ["Vanilla", "osu!", "Clans", "First Places"], "Clans"],
+  ])("on %s say only what's chosen is current, also in the menu", async (address, chosen, inMenu) => {
+    const { tab, errors, close } = await openTab("computer");
+    await tab.goto(address);
+    await settle(tab);
+    expect(await currentIn(tab, "main")).toEqual(chosen);
+    expect(await currentIn(tab, "#navbar")).toEqual([inMenu]);
     expect(errors).toEqual([]);
     await close();
   });

@@ -73,11 +73,11 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health">, Entry | Entry[]>
     },
     { address: "/c/Early%20Birds?rx=1", leadsTo: "/c/2?rx=1" },
   ],
-  "/clans": {
-    address: "/clans?mode=1&sort=pp",
-    leadsTo: "/leaderboard?of=clans&mode=1&sort=pp",
-    forever: true,
-  },
+  "/clans": [
+    { address: "/clans?mode=1&sort=pp", leadsTo: "/leaderboard?of=clans&mode=1&sort=pp", forever: true },
+    // Only what the leaderboard knows goes with it.
+    { address: "/clans?of=players&utm_source=x&rx=1", leadsTo: "/leaderboard?of=clans&rx=1", forever: true },
+  ],
   "/clans/create": {
     title: "Create Clan",
     players: ["You're already in a Clan."],
@@ -102,6 +102,15 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health">, Entry | Entry[]>
       ...everybody("Autopilot", "All countries"),
       parts: { "/leaderboard": "Nobody 40" },
     },
+    // The server can name it otherwise than the browser, which says "Palestine".
+    {
+      address: "/leaderboard?country=ps",
+      title: "Leaderboard",
+      // Its flag, which the country's button shows.
+      ...everybody("1f1f5-1f1f8.svg"),
+      parts: { "/leaderboard": "Nobody 40" },
+    },
+    { address: "/leaderboard?country=xx", leadsTo: "/leaderboard" },
     {
       address: "/leaderboard?of=clans",
       title: "Clans",

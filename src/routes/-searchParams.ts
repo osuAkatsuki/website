@@ -1,4 +1,5 @@
 import { z } from "zod/mini";
+import { isKnownCountry } from "#/domain/countries";
 import { safeRedirect } from "#/domain/redirects";
 
 // Addresses can be typed or outdated, so whatever is wrong counts as missing.
@@ -11,7 +12,9 @@ export const idParam = optional(z.int().check(z.positive()));
 export const flagParam = optional(z.literal(1));
 export const textParam = optional(z.string());
 export const pageParam = optional(z.int().check(z.positive()));
-export const countryParam = optional(z.string().check(z.regex(/^[a-z]{2}$/i), z.toLowerCase()));
+export const countryParam = optional(
+  z.string().check(z.regex(/^[a-z]{2}$/i), z.refine(isKnownCountry), z.toLowerCase()),
+);
 export const oneOfParam = <const T extends string>(values: readonly T[]) => optional(z.enum(values));
 /** Where to go after logging in. */
 export const redirectParam = optional(z.pipe(z.string(), z.transform(safeRedirect)));
