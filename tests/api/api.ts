@@ -190,10 +190,13 @@ export const createApi = (loggedInAs?: number): Api => {
       return beatmapset;
     },
     "/scores": (query) => ({
-      scores: players.slice(0, query.get("relax") === "2" ? 3 : 50).map((player, index) => {
-        const { score, time } = makePlay(index);
-        return { id: String(700_000 + index), ...score, time, user: inShort(player) };
-      }),
+      // Nobody has played the difficulty for taiko.
+      scores: players
+        .slice(0, query.get("b") === "7000006" ? 0 : query.get("relax") === "2" ? 3 : 50)
+        .map((player, index) => {
+          const { score, time } = makePlay(index);
+          return { id: String(700_000 + index), ...score, time, user: inShort(player) };
+        }),
     }),
     "/match": (query) => {
       const id = Number(query.get("id"));

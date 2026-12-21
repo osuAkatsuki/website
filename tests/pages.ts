@@ -55,13 +55,21 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health">, Entry | Entry[]>
     parts: { "/homepage/activity": "activity-item" },
   },
   "/about": { leadsTo: "/team", forever: true },
-  "/b/$beatmapId": {
-    address: "/b/7000002",
-    title: "The Imaginary Band - Tom & Jerry </script><script>throw 1</script>",
-    ...everybody("Circle Size", "Nobody 5"),
-    parts: { "/scores": "WWWWWWWWWWWWWWW" },
-    missing: { address: "/b/1", title: "Beatmap not found." },
-  },
+  "/b/$beatmapId": [
+    {
+      address: "/b/7000002",
+      title: "The Imaginary Band - Tom & Jerry </script><script>throw 1</script>",
+      ...everybody("Circle Size", "Nobody 5"),
+      parts: { "/scores": "WWWWWWWWWWWWWWW" },
+      missing: { address: "/b/1", title: "Beatmap not found." },
+    },
+    {
+      address: "/b/7000006",
+      title: "The Imaginary Band - Tom & Jerry </script><script>throw 1</script>",
+      ...everybody("Oni"),
+      parts: { "/scores": "Be the first to set a score!" },
+    },
+  ],
   "/c/$clan": [
     {
       address: "/c/1",
