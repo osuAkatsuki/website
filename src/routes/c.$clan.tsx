@@ -49,7 +49,7 @@ export const Route = createFileRoute("/c/$clan")({
         pageTitle(t("{{ clan }}'s Clan Page", { clan: clan.name })),
         ...socialTags({
           title: `[${clan.tag}] ${clan.name}`,
-          description: clan.description || "A clan on Akatsuki",
+          description: clan.description || t("A clan on Akatsuki"),
           image: clan.icon || logoUrl,
           path: addressIn(path, language),
         }),
