@@ -119,6 +119,8 @@ export const fetchAchievements = async ({ playerId, all, ...choice }: Achievemen
 const dan = z.object({
   /** For how many keys the courses are, and whether they are about long notes. */
   ladder: z.literal(["4k", "4k_ln", "7k", "7k_ln"]),
+  /** Counts from the easiest dan of the ladder, which is 1. */
+  level: z.number(),
   name: z.string(),
   /** What a dan beyond the numbered ones is known by, such as a Greek letter. */
   symbol: z.nullable(z.string()),

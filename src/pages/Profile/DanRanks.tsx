@@ -47,11 +47,15 @@ const Ladders = ({ playerId }: { playerId: number }) => {
   );
 };
 
-const DanRank = ({ dan: { name, symbol, granted } }: { dan: Dan }) => {
+const DanRank = ({ dan: { ladder, level, name, symbol, granted } }: { dan: Dan }) => {
   const { t } = useI18n();
   return (
     <dd>
-      {symbol && <span aria-hidden="true">{symbol} </span>}
+      {symbol && ladder === "4k" ? (
+        <img src={`/static/images/dans/dan-4k-${level}.png`} alt="" />
+      ) : (
+        symbol && <span aria-hidden="true">{symbol}</span>
+      )}
       {name}
       {granted && (
         <>

@@ -310,9 +310,9 @@ export const createApi = (loggedInAs?: number): Api => {
     }),
     "/users/dans": () => ({
       dans: [
-        { ladder: "4k", name: "7th Dan", symbol: null, granted: false },
-        { ladder: "7k", name: "Azimuth", symbol: "Ψ", granted: true },
-        { ladder: "7k_ln", name: "Gamma", symbol: "γ", granted: false },
+        { ladder: "4k", level: 18, name: "Epsilon", symbol: "ε", granted: false },
+        { ladder: "7k", level: 13, name: "Azimuth", symbol: "Ψ", granted: true },
+        { ladder: "7k_ln", level: 12, name: "Gamma", symbol: "γ", granted: false },
       ],
     }),
     "/profile-history/rank": (query) => historyOf(query, { captures: history }),

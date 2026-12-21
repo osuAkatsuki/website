@@ -20,10 +20,21 @@
 }
 
 .profile-dan-ladders dd {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
   margin: 2px 0 0;
   font-size: 18px;
   font-weight: 700;
   color: #f5c451;
+}
+
+/* The letters that players know the highest 4K dans by. Some are too dark for the badge without a light edge. */
+.profile-dan-ladders img {
+  height: 32px;
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 70%));
 }
 
 .profile-dan-ladders .no-dan {
