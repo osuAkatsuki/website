@@ -299,8 +299,8 @@ test("a leaderboard without a mode in its address is of the player's favourite o
 test.each([
   [
     "/leaderboard?mode=0&rx=1",
-    "Standard Relax leaderboard - Akatsuki",
-    "The best Standard Relax players on Akatsuki, ranked by pp and by score.",
+    "Relax leaderboard - Akatsuki",
+    "The best Relax players on Akatsuki, ranked by pp and by score.",
   ],
   [
     "/leaderboard?of=clans&mode=1&rx=0",
@@ -310,7 +310,7 @@ test.each([
   [
     `/u/${ren}`,
     "[ Ren ]'s profile - Akatsuki",
-    "[ Ren ] is #7 in Standard Vanilla, with 11,993pp and 98.77% accuracy. A player from Germany.",
+    "[ Ren ] is #7 in Vanilla, with 11,993pp and 98.77% accuracy. A player from Germany.",
   ],
   [
     `/u/${ren}?mode=3`,
@@ -327,7 +327,7 @@ describe("an address with a language", () => {
     const opened = await open("/leaderboard?lang=de", { language: "fr" });
     expect(opened).toMatchObject({
       language: "de",
-      title: `${german.t("{{ mode }} {{ variant }} leaderboard", { mode: "Standard", variant: "Vanilla" })} - Akatsuki`,
+      title: `${german.t("{{ mode }} leaderboard", { mode: "Vanilla" })} - Akatsuki`,
       canonical: "https://akatsuki.gg/leaderboard?mode=0&rx=0&lang=de",
     });
     expect(opened.lacks([german.t("All countries")])).toEqual([]);

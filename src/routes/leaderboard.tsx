@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/mini";
 import type { SessionUser } from "#/api/session";
 import { addressIn } from "#/domain/languages";
-import { chooseMode, modeNamesInTitles, variantNames } from "#/domain/modes";
+import { chooseMode, modeInTitles } from "#/domain/modes";
 import { boardOf, clanSortOf } from "#/domain/rankings";
 import { logoUrl, socialTags } from "#/domain/socialTags";
 import { Leaderboard } from "#/pages/Leaderboard/Leaderboard";
@@ -53,19 +53,16 @@ export const Route = createFileRoute("/leaderboard")({
     if (!loaderData) return {};
     const { t, language } = match.context.i18n;
     const { of, mode, variant } = loaderData;
-    const values = { mode: modeNamesInTitles[mode], variant: variantNames[variant] };
+    const values = { mode: modeInTitles({ mode, variant }) };
     const [title, description] =
       of === "clans"
         ? [
-            t("{{ mode }} {{ variant }} clan leaderboard", values),
-            t(
-              "The best {{ mode }} {{ variant }} clans on Akatsuki, ranked by first places and by pp.",
-              values,
-            ),
+            t("{{ mode }} clan leaderboard", values),
+            t("The best {{ mode }} clans on Akatsuki, ranked by first places and by pp.", values),
           ]
         : [
-            t("{{ mode }} {{ variant }} leaderboard", values),
-            t("The best {{ mode }} {{ variant }} players on Akatsuki, ranked by pp and by score.", values),
+            t("{{ mode }} leaderboard", values),
+            t("The best {{ mode }} players on Akatsuki, ranked by pp and by score.", values),
           ];
     const path = canonicalPathOf(of, { mode, variant });
     return {
