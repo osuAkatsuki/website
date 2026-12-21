@@ -9,6 +9,7 @@ import { useI18n } from "#/i18n/I18n";
 import { useUserpage } from "#/queries/profile";
 import { AccountNotices } from "./AccountNotices";
 import { Achievements } from "./Achievements";
+import { PinnedScores } from "./PinnedScores";
 import { PlayerDetails } from "./PlayerDetails";
 import { PlayerOverview } from "./PlayerOverview";
 import { ProfileHeader } from "./ProfileHeader";
@@ -25,11 +26,11 @@ interface ProfileProps {
 
 /**
  * Who the player is, and then what they did in the chosen mode: the numbers that matter most, their history, their own
- * page and their scores, with the rest of the numbers and their medals next to them.
+ * page, the scores that they pinned and the rest, with the rest of the numbers and their medals next to them.
  */
 export const Profile = ({ profile, choice }: ProfileProps) => (
   <Content>
-    <div className="homepage-main profile-main">
+    <div className="homepage-main wide-main profile-main">
       <ProfileHeader profile={profile} />
       <div className="profile-mode-row">
         <ModeBar
@@ -46,6 +47,7 @@ export const Profile = ({ profile, choice }: ProfileProps) => (
       <div className="profile-columns">
         <div className="profile-column in-order">
           <Userpage playerId={profile.id} />
+          <PinnedScores choice={choice} />
           <Scores choice={choice} />
         </div>
         <div className="profile-column profile-side in-order">

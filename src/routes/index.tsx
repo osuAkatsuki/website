@@ -5,6 +5,7 @@ import { chooseMode, type ModeChoice } from "#/domain/modes";
 import { logoUrl, socialTags } from "#/domain/socialTags";
 import { Home } from "#/pages/Home/Home";
 import { activityQuery, homepageQuery, onlineCountQuery } from "#/queries/homepage";
+import { topPlayersQuery } from "#/queries/leaderboard";
 import { load, startLoading } from "#/queries/load";
 import { connectToCovers } from "./-connectToCovers";
 import { languageLinks } from "./-languageLinks";
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/")({
   loader: async ({ context: { queryClient }, deps }) => {
     startLoading(queryClient, onlineCountQuery);
     startLoading(queryClient, activityQuery(toChoice(deps)));
+    startLoading(queryClient, topPlayersQuery(toChoice(deps)));
     await load(queryClient, homepageQuery);
   },
   head: ({ match }) => {
@@ -34,7 +36,7 @@ export const Route = createFileRoute("/")({
         pageTitle(title),
         ...socialTags({ title, description, image: logoUrl, path: addressIn("/", language) }),
       ],
-      // The mode is only that of the recent plays below.
+      // The mode is only that of the recent plays and the best players below.
       links: [connectToCovers, ...languageLinks("/", language)],
     };
   },

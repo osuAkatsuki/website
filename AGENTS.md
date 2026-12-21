@@ -116,7 +116,7 @@ The look comes from Semantic UI's CSS (`src/styles/semantic.css`, without its Ja
   don't have the new one yet.
 - The gradient is for the mode, the main button of a page and what's switched on. What's chosen inside of a card is
   `--home-chosen` instead. A page's title band is slim, except with `hero-tall`, which is for pages that introduce
-  something, such as the homepage.
+  something, such as Akatsuki+. The homepage and the profile are a `wide-main`, and begin with a picture instead.
 - A component's styles are next to it, in a file with its name, which it imports: `import "./Dialog.css"`. That's all it
   takes. The router loads them with the page, before it shows up.
 - What several components share is in `src/styles`, such as `hero.css`, and each of them imports it. What every page has,

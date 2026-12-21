@@ -171,19 +171,22 @@
   padding: 0 0 0 4px;
 }
 
-.pin-button {
+/* More specific than what `button.plain` resets */
+.profile-score-pin > .pin-button {
+  display: grid;
+  place-items: center;
   width: 32px;
   height: 32px;
   color: rgb(255 255 255 / 45%);
   border-radius: 8px;
 }
 
-.pin-button:hover {
+.profile-score-pin > .pin-button:hover {
   color: var(--home-text);
   background: rgb(255 255 255 / 8%);
 }
 
-.pin-button[aria-pressed="true"] {
+.profile-score-pin > .pin-button[aria-pressed="true"] {
   color: #c9b8ff;
   background: color-mix(in srgb, var(--home-accent) 18%, transparent);
 }

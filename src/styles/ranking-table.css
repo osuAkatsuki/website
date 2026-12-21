@@ -198,15 +198,15 @@
 }
 
 .ranking-table > tbody > tr:has([data-place="1"]) {
-  --medal: 245 196 81;
+  --medal: var(--medal-first);
 }
 
 .ranking-table > tbody > tr:has([data-place="2"]) {
-  --medal: 213 220 230;
+  --medal: var(--medal-second);
 }
 
 .ranking-table > tbody > tr:has([data-place="3"]) {
-  --medal: 224 161 115;
+  --medal: var(--medal-third);
 }
 
 @media (max-width: 640px) {

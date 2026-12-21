@@ -226,7 +226,6 @@ const choices: {
   { address: `/u/${ren}`, choice: "Relax", resizes: true },
   { address: `/u/${ren}`, choice: "Performance", isLoaded: true },
   { address: `/u/${ren}`, choice: "All", within: ".history-days", shows: "Best ever: #5" },
-  { address: `/u/${ren}`, choice: "Pinned 1", resizes: true, isLoaded: true, shows: "Night Song 20" },
   { address: `/u/${ren}`, choice: "First places 12", resizes: true, isLoaded: true, shows: "Night Song 41" },
   { address: `/u/${ren}`, choice: "Recent", resizes: true, shows: "Night Song 61" },
   { address: `/u/${ren}`, choice: "Most played", resizes: true, shows: "Night Song 81" },
@@ -507,6 +506,28 @@ test("a beatmap for taiko only has the leaderboards of taiko", async () => {
     "true",
   );
   expect(await bar.getByRole("group", { name: "Mode" }).count()).toBe(0);
+  await close();
+});
+
+test("pinned scores are above the others, as long as there are any", async () => {
+  const { tab, close } = await openTab("computer", { player: mika });
+  await tab.goto(`/u/${mika}`);
+  await settle(tab);
+  const pinned = tab.locator(".profile-pinned");
+  expect(await pinned.locator(".profile-score").count()).toBe(1);
+  const pin = pinned.getByRole("button", { name: "Pin Score" });
+  const offCentre = await pin.evaluate((button) => {
+    const [outer, inner] = [button, button.querySelector("i") ?? button].map((element) => {
+      const { left, width } = element.getBoundingClientRect();
+      return left + width / 2;
+    });
+    return Math.abs((outer ?? 0) - (inner ?? 0));
+  });
+  expect(offCentre).toBeLessThan(1);
+  await pin.click();
+  await pinned.waitFor({ state: "detached" });
+  await tab.getByRole("button", { name: "Pin Score" }).first().click();
+  await pinned.waitFor();
   await close();
 });
 

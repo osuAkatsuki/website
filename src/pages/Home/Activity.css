@@ -1,19 +1,10 @@
-.activity-column {
-  min-width: 0;
-}
-
-.activity-card {
-  min-width: 0;
-  background: var(--home-bg);
-  border-radius: 16px;
-  padding: 1.25rem;
-  border: 1px solid var(--home-border);
-  box-shadow: var(--home-shadow);
+.loading-plays {
+  --row-height: 66px;
 }
 
 .activity-tabs {
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
+  margin-bottom: 8px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--home-border);
 }
 
@@ -21,7 +12,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px;
+  padding: 10px 12px;
   margin: 0 -12px;
   border-radius: 10px;
   transition: background 0.2s ease;
@@ -31,18 +22,38 @@
   background: rgba(255, 255, 255, 0.03);
 }
 
-.activity-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  object-fit: cover;
+/* The beatmap's picture, with the player on its corner */
+.activity-pictures {
+  position: relative;
   flex-shrink: 0;
-  border: 2px solid var(--home-border);
+  width: 92px;
+  height: 48px;
+  margin-right: 8px;
+}
+
+.activity-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--cover-placeholder);
+  border-radius: 9px;
+}
+
+.activity-avatar {
+  position: absolute;
+  right: -10px;
+  bottom: -4px;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  background: var(--home-bg);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--home-bg);
 }
 
 .activity-details {
   flex: 1;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--home-text-secondary);
   min-width: 0;
   display: flex;
@@ -80,24 +91,25 @@
 }
 
 .activity-map {
-  color: var(--home-text-secondary);
+  font-weight: 500;
+  color: var(--home-text);
   transition: color 0.2s ease;
 }
 
 .activity-map:hover {
-  color: var(--home-text);
+  color: var(--color-link-hover);
 }
 
 .activity-meta {
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .activity-accuracy {
   color: var(--home-text-muted);
-  font-size: 11px;
+  font-size: 12px;
   flex-shrink: 0;
 }
 
@@ -107,25 +119,96 @@
 
 .activity-pp {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 16px;
   flex-shrink: 0;
   background: var(--home-gradient);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.tall-letters :is(.activity-meta, .activity-accuracy) {
-  font-size: 12px;
+/* Inside of what's cut off around them */
+.activity-main a:focus-visible {
+  outline-offset: -2px;
 }
 
+/* The player and the beatmap have a line each, next to the pp and the accuracy, and the mods are below them. There's no
+   room for the words between the names, which only screen readers get. */
 @media (max-width: 480px) {
-  .activity-item {
-    padding: 10px 8px;
-    margin: 0 -8px;
+  .loading-plays {
+    --row-height: 76px;
   }
 
-  .activity-avatar {
-    width: 36px;
-    height: 36px;
+  .activity-item {
+    gap: 8px;
+    height: 76px;
+    margin: 0 -8px 2px;
+    padding: 0 8px;
+  }
+
+  .activity-pictures {
+    width: 64px;
+    height: 44px;
+  }
+
+  .activity-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 10px;
+    align-items: center;
+  }
+
+  .activity-row {
+    display: contents;
+  }
+
+  .activity-main {
+    grid-row: 1 / 3;
+  }
+
+  .activity-action {
+    display: flex;
+    flex-direction: column;
+    font-size: 0;
+    line-height: 0;
+  }
+
+  .activity-action > a {
+    overflow: hidden;
+    font-size: 13px;
+    /* High enough to be tapped */
+    line-height: 24px;
+    text-overflow: ellipsis;
+  }
+
+  .activity-player {
+    order: -1;
+  }
+
+  .activity-pp,
+  .activity-accuracy {
+    grid-column: 2;
+    line-height: 24px;
+    text-align: end;
+  }
+
+  .activity-accuracy {
+    grid-row: 2;
+  }
+
+  .activity-meta {
+    grid-column: 1 / -1;
+    min-width: 0;
+    height: 20px;
+    white-space: nowrap;
+  }
+
+  .activity-meta > .mods {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
+
+  .activity-meta > time {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
