@@ -97,6 +97,38 @@
   transform: translateY(-50%);
 }
 
+/* Failed scores are a little red. */
+.ranking-table > tbody > tr.profile-score.failed > * {
+  background-image: linear-gradient(rgb(248 113 113 / 7%), rgb(248 113 113 / 7%));
+}
+
+/* On a player's own profile */
+.ranking-table .profile-score-pin {
+  width: 48px;
+  padding: 0 8px 0 0;
+}
+
+.ranking-table > tbody .profile-score-pin {
+  background: var(--home-row-dark);
+}
+
+.pin-button {
+  width: 32px;
+  height: 32px;
+  color: var(--home-text-muted);
+  border-radius: 8px;
+}
+
+.pin-button:hover {
+  color: var(--home-text);
+  background: rgb(255 255 255 / 8%);
+}
+
+.pin-button[aria-pressed="true"] {
+  color: #c9b8ff;
+  background: rgb(139 124 255 / 18%);
+}
+
 /* Phones only have the beatmap and the pp. */
 @media (max-width: 640px) {
   .ranking-table.profile-score-table .ranking-rank {
@@ -109,5 +141,10 @@
 
   .ranking-table.profile-score-table .ranking-sorted {
     width: 76px;
+  }
+
+  .ranking-table .profile-score-pin {
+    width: 40px;
+    padding: 0 4px 0 0;
   }
 }

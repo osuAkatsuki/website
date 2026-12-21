@@ -12,3 +12,10 @@
 .loading-scores {
   --row-height: 58px;
 }
+
+/* All tabs in one row on phones */
+@media (max-width: 640px) {
+  .profile-scores .tabs > .tab {
+    padding: 6px 10px;
+  }
+}

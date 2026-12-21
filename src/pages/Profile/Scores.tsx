@@ -54,6 +54,7 @@ export const Scores = ({ choice }: { choice: PlaysChoice }) => {
                 }}
               >
                 {names[other]}
+                {other === "first" && " "}
                 {other === "first" && (
                   <Loading placeholder={null} failed={null}>
                     <FirstPlacesCount choice={choice} />
@@ -80,7 +81,6 @@ export const Scores = ({ choice }: { choice: PlaysChoice }) => {
         <Suspense>
           <ScoreDetails
             score={opened}
-            choice={choice}
             onClose={() => {
               setOpened(undefined);
             }}
@@ -105,7 +105,7 @@ const Pinned = ({ choice, onOpen }: ListProps) => {
     <section className="info-card profile-scores">
       <h2>{t("Pinned scores")}</h2>
       <LongList isEmpty={false} hasMore={hasMore} isLoadingMore={isLoadingMore} loadMore={loadMore}>
-        <ScoreTable scores={scores} numbered={false} onOpen={onOpen} />
+        <ScoreTable scores={scores} choice={choice} numbered={false} onOpen={onOpen} />
       </LongList>
     </section>
   );
@@ -120,7 +120,7 @@ const Scored = ({ list, choice, onOpen }: ListProps & { list: Exclude<ScoreList,
       isLoadingMore={isLoadingMore}
       loadMore={loadMore}
     >
-      <ScoreTable scores={scores} numbered={list === "best"} onOpen={onOpen} />
+      <ScoreTable scores={scores} choice={choice} numbered={list === "best"} onOpen={onOpen} />
     </LongList>
   );
 };

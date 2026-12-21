@@ -63,6 +63,12 @@ interface Placed {
   ticks: { value: number; y: number }[];
 }
 
+/**
+ * Places are rounded, as servers and browsers calculate logarithms differently in the last digits, and both have to
+ * show the same.
+ */
+const roundPlace = (percent: number) => Number(percent.toFixed(2));
+
 /** Returns where values are, with some room above and below them, and the round values that have a line. */
 export const placeValues = (values: readonly number[], scale: ValueScale): Placed => {
   const lowest = Math.min(...values);
@@ -73,21 +79,28 @@ export const placeValues = (values: readonly number[], scale: ValueScale): Place
   if (scale === "pp") {
     const room = Math.max(5, (highest - lowest) / 10);
     const range = { min: Math.max(0, lowest - room), max: highest + room };
-    const place = (value: number) => 100 - ((value - range.min) / (range.max - range.min)) * 100;
+    const place = (value: number) => roundPlace(100 - ((value - range.min) / (range.max - range.min)) * 100);
     return { place, ticks: roundTicks(range, wantedTicks).map((value) => ({ value, y: place(value) })) };
   }
-  // A tenth of the range, at least 2%, in both directions.
+  // A tenth of the range, at least 2%, in both directions. Even the first rank has some room above it.
   const room = Math.max(Math.log(highest / lowest) / 10, Math.log(1.02));
-  const range = { min: Math.max(1, lowest / Math.exp(room)), max: highest * Math.exp(room) };
-  const place = (value: number) => (Math.log(value / range.min) / Math.log(range.max / range.min)) * 100;
+  const range = {
+    min: Number((lowest / Math.exp(room)).toPrecision(8)),
+    max: Number((highest * Math.exp(room)).toPrecision(8)),
+  };
+  const place = (value: number) =>
+    roundPlace((Math.log(value / range.min) / Math.log(range.max / range.min)) * 100);
   const ticks =
     range.max / range.min >= logarithmicTicksFrom ? logarithmicTicks(range) : roundTicks(range, wantedTicks);
-  return { place, ticks: ticks.map((value) => ({ value, y: place(value) })) };
+  return {
+    place,
+    ticks: ticks.filter((value) => value >= 1).map((value) => ({ value, y: place(value) })),
+  };
 };
 
 /** Returns how far from the left a time is between two others, in percent. */
 export const placeTime = (time: number, { min, max }: Range): number =>
-  max === min ? 100 : ((time - min) / (max - min)) * 100;
+  max === min ? 100 : roundPlace(((time - min) / (max - min)) * 100);
 
 /** Days that are more than this apart don't have a line between them, as nothing is known in between. */
 const longestStep = 1.5 * dayLength;

@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { type PointerEvent, useId, useRef, useState } from "react";
 import type { HistoryKind, HistoryPoint } from "#/api/playerHistory";
 import {
   closestPoint,
@@ -10,7 +10,7 @@ import {
   smoothPath,
 } from "#/domain/chart";
 import { formatNumber } from "#/domain/format";
-import { formatDay, formatDayOfMonth, recordsTimeZone } from "#/domain/time";
+import { dayLength, formatDay, formatDayOfMonth, recordsTimeZone } from "#/domain/time";
 import { type I18n, useI18n } from "#/i18n/I18n";
 import "./HistoryChart.css";
 
@@ -35,6 +35,7 @@ interface HistoryChartProps {
 export const HistoryChart = ({ kind, points, days }: HistoryChartProps) => {
   const { t, language } = useI18n();
   const [chosen, setChosen] = useState<number>();
+  const isPressed = useRef(false);
   const fill = useId();
   const last = points.length - 1;
   const described = chosen ?? last;
@@ -42,7 +43,9 @@ export const HistoryChart = ({ kind, points, days }: HistoryChartProps) => {
   const day = points[described];
   if (!first || !day) return null;
 
-  const times = { min: first.time, max: points[last]?.time ?? first.time };
+  const lastTime = points[last]?.time ?? first.time;
+  // A history that's shorter than the days starts where it starts, not at the left.
+  const times = { min: Math.min(first.time, lastTime - days * dayLength), max: lastTime };
   const { place, ticks } = placeValues(
     points.map(({ value }) => value),
     kind,
@@ -50,6 +53,11 @@ export const HistoryChart = ({ kind, points, days }: HistoryChartProps) => {
   const placed = points.map(({ time, value }) => ({ time, x: placeTime(time, times), y: place(value) }));
   const parts = partsOf(placed);
   const facts = factsAbout(day, kind, t);
+  /** The day that's the closest to the pointer, as days can be missing. */
+  const chooseAt = ({ currentTarget, clientX }: PointerEvent<HTMLInputElement>) => {
+    const { left, width } = currentTarget.getBoundingClientRect();
+    setChosen(closestPoint((clientX - left) / width, placed));
+  };
   const dayName = described === last ? t("Today") : formatDay(new Date(day.time), language, recordsTimeZone);
 
   return (
@@ -93,7 +101,18 @@ export const HistoryChart = ({ kind, points, days }: HistoryChartProps) => {
           aria-label={t("Rank and pp of the last {{ days }} days", { days })}
           aria-valuetext={[dayName, ...facts.map(({ name, value }) => `${name}: ${value}`)].join(", ")}
           onChange={(event) => {
-            setChosen(event.target.valueAsNumber);
+            // Its own idea of what's under the pointer has evenly spaced days.
+            if (!isPressed.current) setChosen(event.target.valueAsNumber);
+          }}
+          onPointerDown={(event) => {
+            isPressed.current = true;
+            chooseAt(event);
+          }}
+          onPointerUp={() => {
+            isPressed.current = false;
+          }}
+          onPointerCancel={() => {
+            isPressed.current = false;
           }}
           onFocus={() => {
             setChosen(described);
@@ -101,10 +120,7 @@ export const HistoryChart = ({ kind, points, days }: HistoryChartProps) => {
           onBlur={() => {
             setChosen(undefined);
           }}
-          onPointerMove={({ currentTarget, clientX }) => {
-            const { left, width } = currentTarget.getBoundingClientRect();
-            setChosen(closestPoint((clientX - left) / width, placed));
-          }}
+          onPointerMove={chooseAt}
           onPointerLeave={() => {
             setChosen(undefined);
           }}

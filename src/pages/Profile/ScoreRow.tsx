@@ -1,4 +1,4 @@
-import type { PlayerScore } from "#/api/playerScores";
+import type { PlayerScore, PlaysChoice } from "#/api/playerScores";
 import { ModBadges } from "#/components/ModBadges";
 import { RankCell } from "#/components/RankCell";
 import { TimeAgo } from "#/components/TimeAgo";
@@ -7,16 +7,19 @@ import { gradeOf } from "#/domain/grades";
 import { isPassed } from "#/domain/scores";
 import { useI18n } from "#/i18n/I18n";
 import { BeatmapName } from "./BeatmapName";
+import { PinButton } from "./PinButton";
 
 interface ScoreRowProps {
   score: PlayerScore;
   /** Its place in the list, if it has one. */
   place: number | undefined;
+  /** The leaderboards that it can be pinned in, if the one who looks at it can pin it. */
+  pinnedFor: PlaysChoice | undefined;
   onOpen: (score: PlayerScore) => void;
 }
 
 /** A score. A click anywhere but on its links opens everything about it. */
-export const ScoreRow = ({ score, place, onOpen }: ScoreRowProps) => {
+export const ScoreRow = ({ score, place, pinnedFor, onOpen }: ScoreRowProps) => {
   const { t } = useI18n();
   const { beatmap, play_mode: mode } = score;
   const grade = gradeOf(mode, { ...score, passed: isPassed(score.completed) });
@@ -26,7 +29,7 @@ export const ScoreRow = ({ score, place, onOpen }: ScoreRowProps) => {
   return (
     // Keyboards have a button for it in the first cell, which only shows up when it has the focus.
     <tr
-      className="profile-score"
+      className={`profile-score${isPassed(score.completed) ? "" : " failed"}`}
       onClick={(event) => {
         const isOnControl = event.target instanceof Element && event.target.closest("a, button");
         if (!isOnControl) open();
@@ -60,10 +63,21 @@ export const ScoreRow = ({ score, place, onOpen }: ScoreRowProps) => {
         <TimeAgo date={new Date(score.time)} short />
       </td>
       <td className="ranking-sorted">
-        <span className="ranking-value">
-          {score.pp === 0 ? formatNumber(score.score) : `${formatNumber(Math.round(score.pp))}pp`}
-        </span>
+        {score.pp === 0 ? (
+          // Such as on beatmaps that are loved
+          <>
+            <span className="ranking-value">{formatNumber(score.score)}</span>
+            <span className="ranking-level">{t("Points")}</span>
+          </>
+        ) : (
+          <span className="ranking-value">{formatNumber(Math.round(score.pp))}pp</span>
+        )}
       </td>
+      {pinnedFor && (
+        <td className="profile-score-pin">
+          <PinButton score={score} choice={pinnedFor} />
+        </td>
+      )}
     </tr>
   );
 };

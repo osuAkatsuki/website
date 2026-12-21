@@ -49,7 +49,7 @@
   white-space: nowrap;
 }
 
-.stat-tile-line > :is(img, i) {
+.stat-tile-line :is(img, i) {
   margin-right: 6px;
   vertical-align: -3px;
 }

@@ -44,8 +44,16 @@ test("the most pp are at the top", () => {
   expect(ticks.map(({ value }) => value)).toEqual([9000, 9200, 9400, 9600, 9800]);
 });
 
-test("nothing is above the first rank", () => {
-  expect(placeValues([1, 1], "rank").ticks).toEqual([{ value: 1, y: 0 }]);
+test("the first rank has some room above it, but no tick", () => {
+  const { place, ticks } = placeValues([1, 1], "rank");
+  expect(place(1)).toBeGreaterThan(0);
+  expect(ticks.map(({ value }) => value)).toEqual([1]);
+  expect(placeValues([1, 1000], "rank").ticks.map(({ value }) => value)).toEqual([1, 10, 100, 1000]);
+});
+
+test("places are rounded, so that servers and browsers agree", () => {
+  const { place, ticks } = placeValues([21, 900], "rank");
+  for (const y of [place(23), ...ticks.map((tick) => tick.y)]) expect(y).toBe(Number(y.toFixed(2)));
 });
 
 test("a rank that never changes is in the middle", () => {

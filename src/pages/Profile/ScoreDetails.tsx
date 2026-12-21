@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { PlayerScore, PlaysChoice } from "#/api/playerScores";
+import type { PlayerScore } from "#/api/playerScores";
 import { Dialog } from "#/components/Dialog";
 import { Fact } from "#/components/Fact";
 import { ModBadges } from "#/components/ModBadges";
@@ -11,8 +11,6 @@ import { isBest } from "#/domain/scores";
 import { formatExactTime } from "#/domain/time";
 import { replayUrl } from "#/domain/urls";
 import { type I18n, useI18n } from "#/i18n/I18n";
-import { useSession } from "#/queries/session";
-import { PinButton } from "./PinButton";
 import "#/styles/buttons.css";
 import "#/styles/cards.css";
 import "#/styles/facts.css";
@@ -20,16 +18,13 @@ import "./ScoreDetails.css";
 
 interface ScoreDetailsProps {
   score: PlayerScore;
-  /** Whose score it is, and in which leaderboards. */
-  choice: PlaysChoice;
   onClose: () => void;
 }
 
-/** Everything about a score, in a popup, with its replay. Players can pin their own scores there. */
-export const ScoreDetails = ({ score, choice, onClose }: ScoreDetailsProps) => {
+/** Everything about a score, in a popup, with its replay. */
+export const ScoreDetails = ({ score, onClose }: ScoreDetailsProps) => {
   const { t, language } = useI18n();
   const timeZone = useTimeZone();
-  const viewer = useSession();
   const { beatmap, play_mode: mode } = score;
   const hits = [
     score.count_300,
@@ -75,7 +70,6 @@ export const ScoreDetails = ({ score, choice, onClose }: ScoreDetailsProps) => {
           <i className="fa-solid fa-download" aria-hidden="true" />
           {t("Download Replay")}
         </a>
-        {viewer?.id === choice.playerId && <PinButton score={score} choice={choice} onDone={onClose} />}
       </div>
     </Dialog>
   );

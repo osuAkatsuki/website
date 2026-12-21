@@ -58,8 +58,9 @@
   color: #5fd5eb;
 }
 
-.label-premium {
-  background-image: linear-gradient(to right, #dd51f6, #9828ee, #4f95f4, #2652be);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Filled, as text in a gradient can't be read on every background picture */
+.profile-label.label-premium {
+  color: #fff;
+  background: linear-gradient(135deg, #9828ee, #2652be);
+  border-color: transparent;
 }

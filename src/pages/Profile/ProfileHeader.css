@@ -7,6 +7,8 @@
   min-height: 240px;
   overflow: hidden;
   background: var(--user-bg, linear-gradient(135deg, #2a2050, #4a2a6a 55%, #1d2b55));
+  /* Not below the border, which the darkening doesn't cover */
+  background-clip: padding-box;
   border: 1px solid var(--home-border);
   border-radius: 20px;
   box-shadow: var(--home-shadow);
@@ -15,7 +17,7 @@
 /* A picture has more room than a colour. */
 .profile-hero.profile-hero-picture {
   min-height: 320px;
-  background: var(--user-bg) 50% / cover;
+  background: var(--user-bg) 50% / cover padding-box;
 }
 
 .profile-hero::before {

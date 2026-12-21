@@ -201,9 +201,16 @@ const partsFromTheEnd = ({ parts = {} }: Page) => {
 
 /**
  * Something to choose on a page, the menu that it's in, and where it is if its name is there twice. `resizes` says that
- * it shows a list of another length, which moves what's below it.
+ * it shows a list of another length, which moves what's below it. `shows` is a text that's there after the choice.
  */
-const choices: { address: string; choice: string; menu?: string; within?: string; resizes?: true }[] = [
+const choices: {
+  address: string;
+  choice: string;
+  menu?: string;
+  within?: string;
+  resizes?: true;
+  shows?: string;
+}[] = [
   { address: "/", choice: "Relax" },
   { address: "/leaderboard", choice: "Taiko" },
   { address: "/leaderboard", choice: "Score" },
@@ -216,8 +223,9 @@ const choices: { address: string; choice: string; menu?: string; within?: string
   // Ren pinned scores in vanilla only.
   { address: `/u/${ren}`, choice: "Relax", resizes: true },
   { address: `/u/${ren}`, choice: "PP" },
-  { address: `/u/${ren}`, choice: "Recent", resizes: true },
-  { address: `/u/${ren}`, choice: "Most played", resizes: true },
+  { address: `/u/${ren}`, choice: "First Places 12", resizes: true, shows: "Night Song 41" },
+  { address: `/u/${ren}`, choice: "Recent", resizes: true, shows: "Night Song 61" },
+  { address: `/u/${ren}`, choice: "Most played", resizes: true, shows: "Night Song 81" },
 ];
 
 describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
@@ -295,43 +303,47 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     await close();
   });
 
-  test.concurrent.each(choices)("$choice on $address", async ({ address, choice, menu, within, resizes }) => {
-    let answers = Promise.resolve(undefined);
-    const { tab, errors, close } = await openTab(screen, { player: mika, before: () => answers });
-    await tab.goto(address);
-    await settle(tab);
-    const { promise, resolve: letAnswer } = Promise.withResolvers<undefined>();
-    answers = promise;
-    await tab.evaluate(() => {
-      window.notes = { shifts: [], transitions: 0 };
-    });
+  test.concurrent.each(choices)(
+    "$choice on $address",
+    async ({ address, choice, menu, within, resizes, shows }) => {
+      let answers = Promise.resolve(undefined);
+      const { tab, errors, close } = await openTab(screen, { player: mika, before: () => answers });
+      await tab.goto(address);
+      await settle(tab);
+      const { promise, resolve: letAnswer } = Promise.withResolvers<undefined>();
+      answers = promise;
+      await tab.evaluate(() => {
+        window.notes = { shifts: [], transitions: 0 };
+      });
 
-    if (menu) await tab.click(menu);
-    const named = { name: choice, exact: true };
-    const place = within ? tab.locator(within) : tab;
-    const link = place.getByRole("link", named).or(place.getByRole("button", named)).first();
-    // The menu of difficulties has another button with the same name afterwards.
-    const chosen = await link.elementHandle();
-    await link.click();
-    await tab.locator("[data-shown=outdated]").first().waitFor();
-    expect(
-      (await chosen.getAttribute("aria-current")) ?? (await chosen.getAttribute("aria-pressed")),
-    ).toMatch(/true|page/);
-    // Only it says so, among those next to it.
-    const marked = await chosen.evaluate(
-      (element) =>
-        element.closest("[role=group], ul")?.querySelectorAll("[aria-current], [aria-pressed=true]").length,
-    );
-    expect(marked ?? 1).toBe(1);
-    expect(await tab.locator(".loading-rows, .navigation-progress").count()).toBe(0);
+      if (menu) await tab.click(menu);
+      const named = { name: choice, exact: true };
+      const place = within ? tab.locator(within) : tab;
+      const link = place.getByRole("link", named).or(place.getByRole("button", named)).first();
+      // The menu of difficulties has another button with the same name afterwards.
+      const chosen = await link.elementHandle();
+      await link.click();
+      await tab.locator("[data-shown=outdated]").first().waitFor();
+      expect(
+        (await chosen.getAttribute("aria-current")) ?? (await chosen.getAttribute("aria-pressed")),
+      ).toMatch(/true|page/);
+      // Only it says so, among those next to it.
+      const marked = await chosen.evaluate(
+        (element) =>
+          element.closest("[role=group], ul")?.querySelectorAll("[aria-current], [aria-pressed=true]").length,
+      );
+      expect(marked ?? 1).toBe(1);
+      expect(await tab.locator(".loading-rows, .navigation-progress").count()).toBe(0);
 
-    letAnswer(undefined);
-    await settle(tab);
-    expect(await tab.evaluate(() => window.notes.transitions)).toBe(0);
-    if (!resizes) expect(await shiftsOn(tab)).toEqual([]);
-    expect(errors).toEqual([]);
-    await close();
-  });
+      letAnswer(undefined);
+      await settle(tab);
+      expect(await tab.evaluate(() => window.notes.transitions)).toBe(0);
+      if (!resizes) expect(await shiftsOn(tab)).toEqual([]);
+      if (shows) await tab.getByText(shows).first().waitFor();
+      expect(errors).toEqual([]);
+      await close();
+    },
+  );
 });
 
 describe("somebody who logs out", () => {
