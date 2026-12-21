@@ -20,7 +20,7 @@ export const Home = ({ activity }: { activity: ModeChoice }) => {
   const { trending_beatmaps: trending } = useHomepage();
   return (
     <Content>
-      <div className="homepage-main home-main">
+      <div className="homepage-main wide-main">
         <HomeHero beatmap={trending[0]} />
         {alert && <TrustedHtml className="ui warning message" html={alert} />}
         <Numbers />

@@ -22,7 +22,7 @@ export const Activity = ({ choice }: { choice: ModeChoice }) => {
   const [tab, setTab] = useState<Tab>("firstPlaces");
 
   return (
-    <section className="info-card home-activity">
+    <section className="info-card">
       <div className="tabs activity-tabs">
         <TabButton
           name={t("First Places")}

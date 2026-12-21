@@ -35,7 +35,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: linear-gradient(135deg, #3a2448, #26324f);
+  background: var(--cover-placeholder);
   border-radius: 9px;
 }
 
@@ -126,33 +126,89 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* Inside of what's cut off around them */
+.activity-main a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The player and the beatmap have a line each, next to the pp and the accuracy, and the mods are below them. There's no
+   room for the words between the names, which only screen readers get. */
 @media (max-width: 480px) {
   .loading-plays {
-    --row-height: 71px;
-  }
-
-  /* Two lines, as there's little room for the beatmap's name */
-  .activity-main {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    font-size: 13px;
-    line-height: 1.35;
-    white-space: normal;
-  }
-
-  .activity-details > .activity-row:first-child {
-    align-items: flex-start;
+    --row-height: 76px;
   }
 
   .activity-item {
     gap: 8px;
-    padding: 10px 8px;
-    margin: 0 -8px;
+    height: 76px;
+    margin: 0 -8px 2px;
+    padding: 0 8px;
   }
 
   .activity-pictures {
     width: 64px;
     height: 44px;
+  }
+
+  .activity-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 10px;
+    align-items: center;
+  }
+
+  .activity-row {
+    display: contents;
+  }
+
+  .activity-main {
+    grid-row: 1 / 3;
+  }
+
+  .activity-action {
+    display: flex;
+    flex-direction: column;
+    font-size: 0;
+    line-height: 0;
+  }
+
+  .activity-action > a {
+    overflow: hidden;
+    font-size: 13px;
+    /* High enough to be tapped */
+    line-height: 24px;
+    text-overflow: ellipsis;
+  }
+
+  .activity-player {
+    order: -1;
+  }
+
+  .activity-pp,
+  .activity-accuracy {
+    grid-column: 2;
+    line-height: 24px;
+    text-align: end;
+  }
+
+  .activity-accuracy {
+    grid-row: 2;
+  }
+
+  .activity-meta {
+    grid-column: 1 / -1;
+    min-width: 0;
+    height: 20px;
+    white-space: nowrap;
+  }
+
+  .activity-meta > .mods {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
+
+  .activity-meta > time {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }

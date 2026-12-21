@@ -1,5 +1,6 @@
-/* How pages begin: a low band with the title, in line with what's below it. Pages that present something, such as the
-   homepage, have a high one with everything in the middle, `hero-tall`. */
+/* How pages begin: a low band with the title, in line with what's below it. Pages that present something, such as
+   Akatsuki+, have a high one with everything in the middle, `hero-tall`. The homepage and the profile begin with a picture of their
+   own instead, in a `wide-main`. */
 
 .hero-section {
   position: relative;
@@ -106,6 +107,38 @@
 /* What's in it rises right after the hero, all at once, so that nobody waits for it. */
 .homepage-main > * {
   animation: fade-up 0.35s ease-out 0.07s backwards;
+}
+
+/* For pages of cards that begin with a picture instead of a band, which are the homepage and the profile */
+.homepage-main.wide-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* 1180px inside */
+  max-width: 1228px;
+  padding: 28px 24px 64px;
+  line-height: normal;
+}
+
+.wide-main .info-card {
+  padding: 20px;
+}
+
+.wide-main .info-card h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+@media (max-width: 640px) {
+  .homepage-main.wide-main {
+    gap: 16px;
+  }
+
+  .wide-main .info-card {
+    padding: 1rem;
+  }
 }
 
 /* For a form or a little text, below a message about it, if there is one */

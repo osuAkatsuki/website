@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
         pageTitle(title),
         ...socialTags({ title, description, image: logoUrl, path: addressIn("/", language) }),
       ],
-      // The mode is only that of the recent plays below.
+      // The mode is only that of the recent plays and the best players below.
       links: [connectToCovers, ...languageLinks("/", language)],
     };
   },

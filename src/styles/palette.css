@@ -42,6 +42,12 @@
   /* The rows of tables, such as those of the leaderboards, and the darker cells at their ends */
   --home-row: #1e1b2f;
   --home-row-dark: #151223;
+  /* The first three places, for `rgb(…)` with any opacity */
+  --medal-first: 245 196 81;
+  --medal-second: 213 220 230;
+  --medal-third: 224 161 115;
+  /* Behind the picture of a beatmap, while it loads */
+  --cover-placeholder: linear-gradient(135deg, #3a2448, #26324f);
   --color-green: #4ade80;
   --color-red: #f87171;
 }

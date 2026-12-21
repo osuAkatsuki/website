@@ -1,16 +1,5 @@
 /* The player on top, the mode below them, the tiles, and then two columns: the main one, and a narrower one next to it,
    which is below it on phones. */
-.homepage-main.profile-main {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  /* 1180px inside, as in the mockup */
-  max-width: 1228px;
-  padding: 28px 24px 64px;
-  /* The mockup's, which is the font's own */
-  line-height: normal;
-}
-
 /* The mode bar, with what one can do on the profile at its right */
 .profile-mode-row {
   display: flex;
@@ -55,6 +44,13 @@
   }
 }
 
+/* Below each other, the narrow column shows up after the main one, whose height isn't known before. */
+@media (max-width: 940px) {
+  .profile-columns > :has(.loading-rows) ~ * {
+    display: none;
+  }
+}
+
 /* A card's heading, with what chooses what the card shows next to it */
 .profile-card-heading {
   display: flex;
@@ -66,18 +62,6 @@
 
 .profile-main .info-card .profile-card-heading > h2 {
   margin: 0;
-}
-
-/* The mockup's cards */
-.profile-main .info-card {
-  padding: 20px;
-}
-
-.profile-main .info-card h2 {
-  margin: 0 0 10px;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: normal;
 }
 
 .profile-notice {
@@ -110,13 +94,8 @@
 }
 
 @media (max-width: 640px) {
-  .homepage-main.profile-main,
   .profile-columns,
   .profile-column {
     gap: 16px;
-  }
-
-  .profile-main .info-card {
-    padding: 1rem;
   }
 }

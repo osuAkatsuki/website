@@ -1,3 +1,12 @@
+.home-trending {
+  margin: 16px 0;
+}
+
+.home-trending > .page-heading {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
 .trending-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -27,7 +36,7 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 2.1;
-  background: linear-gradient(135deg, #3a2448, #26324f);
+  background: var(--cover-placeholder);
 }
 
 .trending-cover {

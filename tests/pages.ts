@@ -45,7 +45,7 @@ const profileParts = {
   "/profile-history/pp": "+300pp in 30 days",
   "/profile-history/peak-rank": "Best ever #5, Feb 2026",
   "/users/userpage": "bbcode-container",
-  "/users/scores/pinned": 'choice-count">1<',
+  "/users/scores/pinned": "profile-pinned",
   "/users/scores/best": "Night Song 9",
   "/users/scores/first": 'choice-count">12<',
   "/users/achievements": "Rising Star",

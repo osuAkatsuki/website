@@ -52,7 +52,8 @@ export const medalUrl = (icon: string): string => `${osuAssetsUrl}/medals/client
 /** Returns where a score's replay can be downloaded. */
 export const replayUrl = (scoreId: string): string => `/web/replays/${scoreId}`;
 
-/** Returns the address of a beatmapset's picture. Cards are smaller, and those for lists are the smallest. */
+/** Returns the address of a beatmapset's picture. Cards are smaller, and those for lists are the smallest.
+ * `cover@2x` is twice as big, for what is as wide as the page. */
 export const coverUrl = (beatmapsetId: number, size: "cover" | "cover@2x" | "card" | "list" = "cover") =>
   `${osuAssetsUrl}/beatmaps/${beatmapsetId}/covers/${size}.jpg` as const;
 

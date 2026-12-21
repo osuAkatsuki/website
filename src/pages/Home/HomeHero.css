@@ -36,7 +36,7 @@
 
 .home-hero-intro {
   display: flex;
-  flex: 999 1 420px;
+  flex: 999 1 360px;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
@@ -143,18 +143,21 @@
   color: var(--home-text);
 }
 
-@media (max-width: 640px) {
-  .home-hero {
-    min-height: 0;
-  }
-
+/* The text reaches further across the picture, so all of it gets dark. */
+@media (max-width: 900px) {
   .home-hero::before {
     background: linear-gradient(
       180deg,
-      rgb(16 13 26 / 15%) 0%,
+      rgb(16 13 26 / 30%) 0%,
       rgb(16 13 26 / 88%) 45%,
       rgb(16 13 26 / 94%) 100%
     );
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    min-height: 0;
   }
 
   .home-hero-content {
@@ -183,7 +186,7 @@
     align-self: stretch;
   }
 
-  .home-hero-buttons > * {
+  .home-hero-buttons > :is(.btn-primary, .btn-secondary) {
     flex: 1 1 130px;
     min-width: 0;
     padding-inline: 14px;

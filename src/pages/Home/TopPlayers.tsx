@@ -37,15 +37,18 @@ export const TopPlayers = ({ choice }: { choice: ModeChoice }) => {
   );
 };
 
-const Players = ({ choice }: { choice: ModeChoice }) => (
-  <ol className="top-players">
-    {useTopPlayers(choice)
-      .slice(0, shownPlayers)
-      .map((player, index) => (
+const Players = ({ choice }: { choice: ModeChoice }) => {
+  const { t } = useI18n();
+  const players = useTopPlayers(choice).slice(0, shownPlayers);
+  if (players.length === 0) return <p className="no-activity">{t("No scores yet")}</p>;
+  return (
+    <ol className="top-players">
+      {players.map((player, index) => (
         <TopPlayer key={player.id} player={player} rank={index + 1} choice={choice} />
       ))}
-  </ol>
-);
+    </ol>
+  );
+};
 
 interface TopPlayerProps {
   player: LeaderboardPlayer;

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
+import { preload } from "react-dom";
 import type { TrendingBeatmap } from "#/api/homepage";
 import { Loading } from "#/components/Loading";
 import { splitSongName } from "#/domain/beatmaps";
@@ -14,13 +15,11 @@ import "./HomeHero.css";
 /** What Akatsuki is and how to start, on the picture of the beatmap that's played the most this week. */
 export const HomeHero = ({ beatmap }: { beatmap: TrendingBeatmap | undefined }) => {
   const { t } = useI18n();
+  const cover = beatmap && coverUrl(beatmap.beatmapset_id, "cover@2x");
+  // It's the biggest thing on the page, and browsers would only find it after the styles.
+  if (cover) preload(cover, { as: "image", fetchPriority: "high" });
   return (
-    <section
-      className="home-hero"
-      style={
-        beatmap && ({ "--cover": `url("${coverUrl(beatmap.beatmapset_id, "cover@2x")}")` } as CSSProperties)
-      }
-    >
+    <section className="home-hero" style={cover && ({ "--cover": `url("${cover}")` } as CSSProperties)}>
       <div className="home-hero-content">
         <div className="home-hero-intro">
           <div className="home-online">

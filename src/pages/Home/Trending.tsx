@@ -4,6 +4,7 @@ import { splitSongName } from "#/domain/beatmaps";
 import { formatNumber } from "#/domain/format";
 import { coverUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
+import "#/styles/cards.css";
 import "./Trending.css";
 
 /** The beatmaps that are played the most, whatever the mode. */
@@ -11,7 +12,7 @@ export const Trending = ({ beatmaps }: { beatmaps: readonly TrendingBeatmap[] })
   const { t } = useI18n();
   return (
     <section className="home-trending">
-      <h2 className="home-heading">{t("Trending This Week")}</h2>
+      <h2 className="page-heading">{t("Trending This Week")}</h2>
       {beatmaps.length === 0 && <p className="no-activity">{t("No trending maps")}</p>}
       <div className="trending-grid">
         {beatmaps.map((beatmap, index) => (
