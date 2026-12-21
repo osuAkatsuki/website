@@ -1,10 +1,16 @@
-.first-places-count {
-  font-size: medium;
+.choice-group.profile-score-tabs {
+  gap: 4px;
+  margin-bottom: 12px;
 }
 
-/* As high as scores */
-@media (width <= 767px) {
-  .loading-scores {
-    --row-height: 210px;
+/* As high as rows of scores */
+.loading-scores {
+  --row-height: 64px;
+}
+
+/* All tabs in one row on phones */
+@media (max-width: 640px) {
+  .profile-score-tabs > .choice {
+    padding: 6px 10px;
   }
 }

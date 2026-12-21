@@ -1,0 +1,96 @@
+/* The mockup's tiles: four in a row, two on smaller screens. The rank's number is the biggest on the page. */
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.stat-tile > dt {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgb(255 255 255 / 65%);
+}
+
+.stat-tile > dd {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.stat-tile-value {
+  margin-top: 10px;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--home-text);
+}
+
+.stat-tile-rank .stat-tile-value {
+  margin-top: 4px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* As high as a line of text, even without one, so that nothing moves when it arrives */
+.stat-tile-line {
+  display: block;
+  min-height: 1lh;
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: 13px;
+  color: rgb(255 255 255 / 55%);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stat-tile-line.stat-tile-peak {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.stat-tile-change.better {
+  color: var(--color-green);
+}
+
+.stat-tile-change.worse {
+  color: var(--color-red);
+}
+
+/* As in the mockup: as wide as its own shape, in the middle, with the room below it that a line of text has */
+.stat-tile-sparkline {
+  display: block;
+  width: 120px;
+  height: 28px;
+  margin: 10px auto 4px;
+  overflow: visible;
+}
+
+.stat-tile-sparkline > path {
+  fill: none;
+  stroke: #8b7cff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 1000px) {
+  .stat-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .stat-tiles {
+    gap: 12px;
+  }
+
+  .stat-tile-value {
+    font-size: 22px;
+  }
+
+  .stat-tile-rank .stat-tile-value {
+    font-size: 32px;
+  }
+}

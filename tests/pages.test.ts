@@ -238,7 +238,7 @@ test("pages don't need the game's server", async () => {
 
 test("the game's server says who is online", async () => {
   const opened = await open(`/u/${mika}`);
-  expect(opened.lacks(['class="green circle icon"'])).toEqual([]);
+  expect(opened.lacks(['class="online-status online"'])).toEqual([]);
 });
 
 test("what isn't a page doesn't exist", async () => {

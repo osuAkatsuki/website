@@ -30,7 +30,7 @@ a[data-transitioning] {
 /* Parts that arrive later. On a first visit there's no progress yet, and everything is shown at once. */
 .navigation-progress
   ~ #app
-  :is(.scores, .empty-state, .achivement-data, .history-chart > *, .bbcode-container) {
+  :is(.empty-state, .profile-score-table, .profile-medal-grid, .history-chart > *, .bbcode-container) {
   animation: appear 0.25s ease-out;
 }
 

@@ -1,5 +1,8 @@
 import type { LanguageCode } from "./languages";
 
+/** In milliseconds */
+export const dayLength = 86_400_000;
+
 const units = [
   ["year", 31_536_000],
   ["month", 2_592_000],
@@ -45,13 +48,28 @@ export const shortTimeAgo = (date: Date, now: Date, language: LanguageCode): str
 export const formatDays = (days: number, language: LanguageCode): string =>
   new Intl.NumberFormat(language, { style: "unit", unit: "day", unitDisplay: "narrow" }).format(days);
 
-/** Returns a day such as "30 days ago". */
-export const daysAgo = (days: number, language: LanguageCode): string =>
-  new Intl.RelativeTimeFormat(language).format(-days, "day");
+/** Returns an amount of days such as "30 days". */
+export const formatDaysInFull = (days: number, language: LanguageCode): string =>
+  new Intl.NumberFormat(language, { style: "unit", unit: "day", unitDisplay: "long" }).format(days);
 
-/** Returns a day such as "9 Mar 2022". English ones start with the day too. */
+/** profile-history-service records each player once a day, at midnight in this zone. Their days are the same for everybody. */
+export const recordsTimeZone = "UTC";
+
+/** Returns a day of the records without its year, such as "Oct 1". */
+export const formatDayOfMonth = (date: Date, language: LanguageCode): string =>
+  new Intl.DateTimeFormat(language, {
+    day: "numeric",
+    month: "short",
+    timeZone: recordsTimeZone,
+  }).format(date);
+
+/** Returns a month such as "Dec 2017". */
+export const formatMonth = (date: Date, language: LanguageCode, timeZone: string): string =>
+  new Intl.DateTimeFormat(language, { month: "short", year: "numeric", timeZone }).format(date);
+
+/** Returns a day such as "Mar 9, 2022". */
 export const formatDay = (date: Date, language: LanguageCode, timeZone: string): string =>
-  new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
+  new Intl.DateTimeFormat(language, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -74,3 +92,8 @@ export const formatDayAndClock = (date: Date, language: LanguageCode, timeZone: 
   });
   return `${day.format(date)} ${formatClock(date, timeZone)}`;
 };
+
+/** Returns the milliseconds since 1970 of a time in UTC that has no zone, such as "2026-12-21T18:03:54.185131". */
+export const utcTime = (text: string): number =>
+  // Browsers only have to read up to milliseconds.
+  Date.parse(`${text.replace(/(\.\d{3})\d+$/, "$1")}Z`);

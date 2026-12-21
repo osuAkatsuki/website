@@ -1,37 +1,44 @@
 import { Link } from "@tanstack/react-router";
 import { ActionButton } from "#/components/ActionButton";
 import { Loading } from "#/components/Loading";
+import { formatNumber } from "#/domain/format";
 import { may } from "#/domain/privileges";
 import { adminPanelUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useChangeFriendship, useFriendship } from "#/queries/friends";
 import { useSession } from "#/queries/session";
 import { useFailureMessage } from "#/components/Messages";
+import "#/styles/buttons.css";
 import "./ProfileActions.css";
 
-/** What whoever looks at the profile can do. */
-export const ProfileActions = ({ playerId }: { playerId: number }) => {
+interface ProfileActionsProps {
+  playerId: number;
+  followers: number;
+}
+
+/** What whoever looks at the profile can do, and how many follow the player, next to the mode bar. */
+export const ProfileActions = ({ playerId, followers }: ProfileActionsProps) => {
   const { t } = useI18n();
   const viewer = useSession();
-  if (!viewer) return null;
   return (
     <div className="profile-actions">
-      {viewer.id === playerId ? (
-        <Link
-          to="/settings"
-          className="ui teal button action-button"
-          title={t("Go to settings")}
-          aria-label={t("Go to settings")}
-        >
-          <i className="fa-solid fa-pen-to-square" />
-        </Link>
-      ) : (
-        <Loading
-          placeholder={<ActionButton className="ui button action-button" aria-label={t("Loading...")} busy />}
-        >
-          <FriendButton playerId={playerId} />
-        </Loading>
-      )}
+      {viewer &&
+        (viewer.id === playerId ? (
+          <Link to="/settings" className="btn-secondary btn-small">
+            <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
+            {t("Settings")}
+          </Link>
+        ) : (
+          <Loading
+            placeholder={
+              <ActionButton className="btn-primary btn-small" busy>
+                {t("Add friend")}
+              </ActionButton>
+            }
+          >
+            <FriendButton playerId={playerId} />
+          </Loading>
+        ))}
       {may(viewer, "manageUsers") && (
         <>
           <a
@@ -40,9 +47,9 @@ export const ProfileActions = ({ playerId }: { playerId: number }) => {
             rel="noreferrer"
             title={t("Edit user")}
             aria-label={t("Edit user")}
-            className="ui purple button action-button"
+            className="btn-secondary btn-small"
           >
-            <i className="fa-solid fa-folder-open" />
+            <i className="fa-solid fa-folder-open" aria-hidden="true" />
           </a>
           <a
             href={adminPanelUrl("username", playerId)}
@@ -50,12 +57,13 @@ export const ProfileActions = ({ playerId }: { playerId: number }) => {
             rel="noreferrer"
             title={t("Edit username")}
             aria-label={t("Edit username")}
-            className="ui red button action-button"
+            className="btn-secondary btn-small"
           >
-            <i className="fa-solid fa-book" />
+            <i className="fa-solid fa-book" aria-hidden="true" />
           </a>
         </>
       )}
+      <p className="profile-followers">{t("{{ count }} followers", { count: formatNumber(followers) })}</p>
     </div>
   );
 };
@@ -66,22 +74,37 @@ const FriendButton = ({ playerId }: { playerId: number }) => {
   const friendship = useFriendship(playerId);
   const { mutate: changeFriendship, isPending } = useChangeFriendship(playerId);
   const showFailure = useFailureMessage({});
-  const { colour, icon, title } = {
-    none: { colour: "blue", icon: "fa-user-plus", title: t("Add friend") },
-    friend: { colour: "green", icon: "fa-user-times", title: t("Remove friend") },
-    mutual: { colour: "red", icon: "fa-user-friends", title: t("Unmutual friend") },
+  // As in the mockup, adding has a plus in its text, and the others an icon.
+  const { look, content } = {
+    none: { look: "btn-primary", content: `+ ${t("Add friend")}` },
+    friend: {
+      look: "btn-secondary",
+      content: (
+        <>
+          <i className="fa-solid fa-user-check" aria-hidden="true" />
+          {t("Remove friend")}
+        </>
+      ),
+    },
+    mutual: {
+      look: "btn-secondary",
+      content: (
+        <>
+          <i className="fa-solid fa-user-group" aria-hidden="true" />
+          {t("Unmutual friend")}
+        </>
+      ),
+    },
   }[friendship];
   return (
     <ActionButton
-      className={`ui ${colour} button action-button`}
-      title={title}
-      aria-label={title}
+      className={`${look} btn-small`}
       busy={isPending}
       onClick={() => {
         changeFriendship(friendship, { onError: showFailure });
       }}
     >
-      <i className={`fas ${icon}`} />
+      {content}
     </ActionButton>
   );
 };

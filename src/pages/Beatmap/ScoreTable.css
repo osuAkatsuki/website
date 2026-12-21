@@ -24,11 +24,6 @@
   font-weight: 700;
 }
 
-/* Silver */
-.beatmap-score-table :is(.rank-SHD, .rank-SSHD) {
-  color: #acd2f9;
-}
-
 .beatmap-score-table .mods {
   flex-wrap: nowrap;
   justify-content: center;

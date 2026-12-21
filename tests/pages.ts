@@ -41,14 +41,13 @@ const everybody = (...texts: string[]) => ({ guests: texts, players: texts });
 const osuVanilla = { mode: "osu!", variant: "Vanilla" };
 
 const profileParts = {
-  "/profile-history/rank": "#6,110",
-  "/profile-history/peak-rank": "Peak rank: #5",
+  "/profile-history/rank": "Up 300 in 30 days",
+  "/profile-history/pp": "+300pp in 30 days",
+  "/profile-history/peak-rank": "Best ever #5, Feb 2026",
   "/users/userpage": "bbcode-container",
-  "/users/scores/pinned": "Night Song 20",
+  "/users/scores/pinned": 'choice-count">1<',
   "/users/scores/best": "Night Song 9",
-  "/users/most_played": "Night Song 81",
-  "/users/scores/first": "Night Song 41",
-  "/users/scores/recent": "Night Song 61",
+  "/users/scores/first": 'choice-count">12<',
   "/users/achievements": "Rising Star",
 };
 
@@ -190,8 +189,9 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
       address: `/u/${ren}`,
       title: "{{ player }}'s profile",
       values: { player: "[ Ren ]" },
-      ...everybody("864,197,523", "Night Owls"),
-      parts: { ...profileParts, "/friends/with": "fa-user-friends" },
+      // Ren is offline, so it says when they were last seen.
+      ...everybody("864,197,523", "Night Owls", 'class="online-status"'),
+      parts: { ...profileParts, "/friends/with": "Unmutual friend" },
       missing: { address: "/u/77", title: "User not found" },
     },
     {

@@ -1,80 +1,123 @@
-import { useId, useState } from "react";
-import type { History, HistoryKind, HistoryPoint } from "#/api/playerHistory";
-import { closestPoint, placeValues, type Point, smoothPath } from "#/domain/chart";
+import { type PointerEvent, type ReactNode, useRef, useState } from "react";
+import type { HistoryKind, HistoryPoint } from "#/api/playerHistory";
+import { closestPoint, linePath, partsOf, placeTime, placeValues, type Point } from "#/domain/chart";
 import { formatNumber } from "#/domain/format";
-import { daysAgo, formatDays } from "#/domain/time";
+import { dayLength, formatDay, formatDayOfMonth, recordsTimeZone } from "#/domain/time";
 import { type I18n, useI18n } from "#/i18n/I18n";
 import "./HistoryChart.css";
 
-const scales = { rank: { lowest: 1, lowIsTop: true }, pp: { lowest: 0, lowIsTop: false } } as const;
-
-/** The days that have a label, and what it says. The first of 90 days is 89 days ago. */
-const labelledDays = [
-  { day: 89, label: 90 },
-  { day: 60, label: 60 },
-  { day: 30, label: 30 },
-];
-
-const tickLabel: Record<HistoryKind, (value: number) => string> = {
-  rank: (value) => `#${formatNumber(Math.round(value))}`,
-  pp: (value) =>
-    value >= 1000 ? `${formatNumber(Math.round(value / 1000))}k` : formatNumber(Math.round(value)),
+const formatValue: Record<HistoryKind, (value: number) => string> = {
+  rank: (value) => `#${formatNumber(value)}`,
+  pp: (value) => `${formatNumber(value)}pp`,
 };
 
+const tickLabel: Record<HistoryKind, (value: number) => string> = {
+  rank: (value) => `#${formatNumber(value)}`,
+  pp: (value) => formatNumber(value),
+};
+
+/** The days with a label are the first, a third and two thirds of the way, and the last, which is today. */
+const labelledShares = [0, 1 / 3, 2 / 3] as const;
+
+interface HistoryChartProps {
+  kind: HistoryKind;
+  /** At least one, the oldest first. */
+  points: readonly HistoryPoint[];
+  /** How many days it's about. */
+  days: number;
+}
+
 /**
- * A line with a point for each day. An invisible slider on top of it chooses the day that's described, so it
- * works with a mouse, a finger, the arrow keys and a screen reader.
+ * A line through the values of each day, with the better ones at the top, and a dot on today. Where nothing is known for
+ * days, a dashed line stands in for it. An invisible slider on top of it chooses the day that's described, so it works
+ * with a mouse, a finger, the arrow keys and a screen reader.
  */
-export const HistoryChart = ({ history: { kind, points: days } }: { history: History }) => {
+export const HistoryChart = ({ kind, points, days }: HistoryChartProps) => {
   const { t, language } = useI18n();
   const [chosen, setChosen] = useState<number>();
-  const today = days.length - 1;
-  const described = chosen ?? today;
-  const day = days[described];
-  if (!day) return null;
+  const isPressed = useRef(false);
+  const last = points.length - 1;
+  const described = chosen ?? last;
+  const first = points[0];
+  const day = points[described];
+  if (!first || !day) return null;
 
-  const { points, ticks } = placeValues(
-    days.map(({ value }) => value),
-    scales[kind],
+  const lastTime = points[last]?.time ?? first.time;
+  // A history that's shorter than the days starts where it starts, not at the left.
+  const times = { min: Math.min(first.time, lastTime - days * dayLength), max: lastTime };
+  const { place, ticks } = placeValues(
+    points.map(({ value }) => value),
+    kind,
   );
-  // Several can have the same label, such as 8k. Only the highest of them is shown.
-  const labels = ticks
-    .map(({ value, y }) => ({ label: tickLabel[kind](value), y }))
-    .filter(({ label }, index, all) => label !== all[index - 1]?.label);
-  const facts = factsAbout(day, kind, t);
-  const dayName = described === today ? t("Today") : daysAgo(today - described, language);
+  const placed = points.map(({ time, value }) => ({ time, x: placeTime(time, times), y: place(value) }));
+  const parts = partsOf(placed);
+  const end = placed[last];
+  const dayName = described === last ? t("Today") : formatDay(new Date(day.time), language, recordsTimeZone);
+  const since = formatDayOfMonth(new Date(first.time), language);
+  /** The day that's the closest to the pointer, as days can be missing. */
+  const chooseAt = ({ currentTarget, clientX }: PointerEvent<HTMLInputElement>) => {
+    const { left, width } = currentTarget.getBoundingClientRect();
+    setChosen(closestPoint((clientX - left) / width, placed));
+  };
 
   return (
-    <div className={`history-chart history-chart-${kind}`}>
+    <div className="history-chart">
       <div className="history-chart-values" aria-hidden="true">
-        {labels.map(({ label, y }) => (
-          <span key={label} style={{ top: `${y}%` }}>
-            {label}
+        {ticks.map(({ value, y }) => (
+          <span key={value} style={{ top: `${y}%` }}>
+            {tickLabel[kind](value)}
           </span>
         ))}
       </div>
       <div className="history-chart-plot">
-        <Line points={points} lowIsTop={scales[kind].lowIsTop} />
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {ticks.map(({ value, y }) => (
+            <line key={value} className="history-chart-grid" x1="0" x2="100" y1={y} y2={y} />
+          ))}
+          {parts.slice(1).map((part, index) => (
+            <Gap key={index} from={parts[index]?.at(-1)} to={part[0]} />
+          ))}
+          {parts.map((part, index) => (
+            <Part key={index} points={part} />
+          ))}
+        </svg>
+        {end && <span className="history-chart-end" style={{ left: `${end.x}%`, top: `${end.y}%` }} />}
         <div className="history-chart-days" aria-hidden="true">
-          {labelledDays
-            .filter(({ day: ago }) => ago <= today)
-            .map(({ day: ago, label }) => (
-              <span key={ago} style={{ left: `${points[today - ago]?.x ?? 0}%` }}>
-                {formatDays(label, language)}
-              </span>
-            ))}
-          <span style={{ left: `${points[today]?.x ?? 0}%` }}>{t("Today")}</span>
+          {labelledShares.map((share) => (
+            <span key={share} style={{ left: `${share * 100}%` }}>
+              {formatDayOfMonth(new Date(times.min + share * (times.max - times.min)), language)}
+            </span>
+          ))}
+          <span style={{ left: "100%" }}>{t("Today")}</span>
         </div>
-        {chosen !== undefined && <ChosenDay point={points[chosen]} name={dayName} facts={facts} />}
+        {chosen !== undefined && (
+          <ChosenDay
+            point={placed[chosen]}
+            name={dayName}
+            value={formatValue[kind](day.value)}
+            change={<Change kind={kind} from={first.value} to={day.value} since={since} t={t} />}
+          />
+        )}
         <input
           type="range"
           min={0}
-          max={today}
+          max={last}
           value={described}
-          aria-label={t("Rank and pp of the last 90 days")}
-          aria-valuetext={[dayName, ...facts.map(({ name, value }) => `${name}: ${value}`)].join(", ")}
+          aria-label={t("Rank and pp of the last {{ days }} days", { days })}
+          aria-valuetext={`${dayName}, ${formatValue[kind](day.value)}`}
           onChange={(event) => {
-            setChosen(event.target.valueAsNumber);
+            // Its own idea of what's under the pointer has evenly spaced days.
+            if (!isPressed.current) setChosen(event.target.valueAsNumber);
+          }}
+          onPointerDown={(event) => {
+            isPressed.current = true;
+            chooseAt(event);
+          }}
+          onPointerUp={() => {
+            isPressed.current = false;
+          }}
+          onPointerCancel={() => {
+            isPressed.current = false;
           }}
           onFocus={() => {
             setChosen(described);
@@ -82,10 +125,7 @@ export const HistoryChart = ({ history: { kind, points: days } }: { history: His
           onBlur={() => {
             setChosen(undefined);
           }}
-          onPointerMove={({ currentTarget, clientX }) => {
-            const { left, width } = currentTarget.getBoundingClientRect();
-            setChosen(closestPoint((clientX - left) / width, days.length));
-          }}
+          onPointerMove={chooseAt}
           onPointerLeave={() => {
             setChosen(undefined);
           }}
@@ -95,62 +135,71 @@ export const HistoryChart = ({ history: { kind, points: days } }: { history: His
   );
 };
 
-interface Fact {
-  name: string;
-  value: string;
+interface ChangeProps {
+  kind: HistoryKind;
+  from: number;
+  to: number;
+  /** The first day, such as "23 Sep". */
+  since: string;
+  t: I18n["t"];
 }
 
-const factsAbout = ({ value, countryRank }: HistoryPoint, kind: HistoryKind, t: I18n["t"]): Fact[] =>
-  kind === "rank"
-    ? [
-        { name: t("Global Rank"), value: `#${formatNumber(value)}` },
-        { name: t("Country Rank"), value: `#${countryRank ? formatNumber(countryRank) : t("N/A")}` },
-      ]
-    : [{ name: t("Performance Points"), value: formatNumber(value) }];
+/** Which way a rank went, as in the mockup */
+const arrows = { better: "▲", worse: "▼" };
 
-interface LineProps {
-  points: readonly Point[];
-  lowIsTop: boolean;
-}
+/** How much better or worse a day is than the first. Ranks are better when they're lower. */
+const Change = ({ kind, from, to, since, t }: ChangeProps) => {
+  const change = kind === "rank" ? from - to : to - from;
+  if (change === 0) return t("No change since {{ date }}", { date: since });
+  const amount = formatNumber(Math.abs(Math.round(change)));
+  if (kind === "pp") {
+    return t("{{ pp }}pp since {{ date }}", { pp: `${change > 0 ? "+" : "−"}${amount}`, date: since });
+  }
+  return `${change > 0 ? arrows.better : arrows.worse} ${t("{{ count }} places since {{ date }}", { count: amount, date: since })}`;
+};
 
-/** The line, and a faint colour up to the lowest number, which is at the top for ranks. Both are stretched. */
-const Line = ({ points, lowIsTop }: LineProps) => {
-  const fill = useId();
-  const path = smoothPath(points);
+/** The line through days that follow each other, and a faint colour below it. A single day is a dot. */
+const Part = ({ points }: { points: readonly Point[] }) => {
+  const [first] = points;
+  if (!first) return null;
+  // A circle would be stretched with the chart. The round ends of a line without a length aren't.
+  if (points.length === 1) return <path d={`M${first.x} ${first.y}h0`} className="history-chart-dot" />;
+  const path = linePath(points);
   return (
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <linearGradient id={fill} x2="0" y2="1">
-        <stop stopColor="currentColor" stopOpacity="0.03" />
-        <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-      </linearGradient>
-      <path d={`${path}V${lowIsTop ? 0 : 100}H0Z`} fill={`url(#${fill})`} />
-      <path d={path} fill="none" stroke="currentColor" strokeWidth="3" vectorEffect="non-scaling-stroke" />
-    </svg>
+    <>
+      <path d={`${path}V100H${first.x}Z`} className="history-chart-area" />
+      <path d={path} className="history-chart-line" />
+    </>
   );
+};
+
+/** Days without anything known, between two that are. */
+const Gap = ({ from, to }: { from: Point | undefined; to: Point | undefined }) =>
+  from && to && <line className="history-chart-gap" x1={from.x} y1={from.y} x2={to.x} y2={to.y} />;
+
+/** Near the edges, the popup is next to the day instead of above it, so that it stays inside of the chart. */
+const popupSide = (x: number) => {
+  if (x < 15) return " start";
+  if (x > 85) return " end";
+  return "";
 };
 
 interface ChosenDayProps {
   point: Point | undefined;
   name: string;
-  facts: readonly Fact[];
+  value: string;
+  change: ReactNode;
 }
 
-/** A dot on the line, and what it stands for. */
-const ChosenDay = ({ point, name, facts }: ChosenDayProps) =>
+/** A line and a dot at the day, and what it was, above them. */
+const ChosenDay = ({ point, name, value, change }: ChosenDayProps) =>
   point && (
-    <div
-      className={`history-chart-day${point.x > 50 ? " right" : ""}`}
-      style={{ left: `${point.x}%` }}
-      aria-hidden="true"
-    >
+    <div className="history-chart-day" style={{ left: `${point.x}%` }} aria-hidden="true">
       <div className="history-chart-point" style={{ top: `${point.y}%` }} />
-      <div className="history-chart-popup">
+      <div className={`history-chart-popup${popupSide(point.x)}`}>
         <div>{name}</div>
-        {facts.map((fact) => (
-          <p key={fact.name}>
-            {fact.name}: <b>{fact.value}</b>
-          </p>
-        ))}
+        <b>{value}</b>
+        <div>{change}</div>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ import { friendshipQuery } from "#/queries/friends";
 import { load, startLoading, startLoadingList } from "#/queries/load";
 import { historyQuery, peakRankQuery } from "#/queries/playerHistory";
 import { playerIdQuery } from "#/queries/players";
-import { mostPlayedQuery, scoresQuery } from "#/queries/playerScores";
+import { scoresQuery } from "#/queries/playerScores";
 import { achievementsQuery, isOnlineQuery, profileQuery, useProfile, userpageQuery } from "#/queries/profile";
 import { sessionQuery } from "#/queries/session";
 import { languageLinks } from "./-languageLinks";
@@ -64,12 +64,12 @@ const startLoadingParts = (queryClient: QueryClient, { choice, viewerId, languag
   startLoading(queryClient, isOnlineQuery(playerId));
   if (viewerId !== undefined && !isOwn) startLoading(queryClient, friendshipQuery(playerId));
   startLoading(queryClient, historyQuery("rank", choice));
+  startLoading(queryClient, historyQuery("pp", choice));
   startLoading(queryClient, userpageQuery(playerId));
   startLoadingList(queryClient, scoresQuery("pinned", choice));
   startLoadingList(queryClient, scoresQuery("best", choice));
-  startLoadingList(queryClient, mostPlayedQuery(choice));
+  // For how many there are. The other lists are loaded when somebody chooses them.
   startLoadingList(queryClient, scoresQuery("first", choice));
-  startLoadingList(queryClient, scoresQuery("recent", choice));
   startLoading(queryClient, achievementsQuery({ ...choice, all: isOwn }, language));
 };
 

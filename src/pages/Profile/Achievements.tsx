@@ -9,23 +9,24 @@ import { medalUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useAchievements } from "#/queries/profile";
 import { useSession } from "#/queries/session";
-import { Section } from "./Section";
 import "#/styles/hover-popup.css";
+import "#/styles/buttons.css";
 import "./Achievements.css";
 
-/** As many as fit into a row. */
-const shownAtFirst = 8;
+/** Two rows of them. */
+const shownAtFirst = 10;
 
 /** The medals that a player has. On your own profile, they're followed by those that you don't have yet. */
 export const Achievements = ({ choice }: { choice: PlaysChoice }) => {
   const { t } = useI18n();
   return (
-    <Section title={t("Achievements")}>
+    <section className="info-card profile-medals">
+      <h2>{t("Medals")}</h2>
       <ChosenPart choice={choice} placeholder={<LoadingRows rows={1} className="loading-medals" />}>
         {/* With a key, all of them are only shown until somebody looks at another mode. */}
         {(shown) => <Medals key={hashKey([shown])} choice={shown} />}
       </ChosenPart>
-    </Section>
+    </section>
   );
 };
 
@@ -36,33 +37,28 @@ const Medals = ({ choice }: { choice: PlaysChoice }) => {
   const [showAll, setShowAll] = useState(false);
   const visible = showAll ? achievements : achievements.slice(0, shownAtFirst);
 
+  if (achievements.length === 0) {
+    return (
+      <EmptyState title={t("No achievements unlocked")} description={t("Keep playing to unlock medals")} />
+    );
+  }
   return (
     <>
-      <div className="ui grid achivement-data">
+      <ul className="profile-medal-grid">
         {visible.map((achievement) => (
           <Medal key={achievement.id} achievement={achievement} />
         ))}
-        {visible.length === 0 && (
-          <div className="ui sixteen wide column">
-            <EmptyState
-              title={t("No achievements unlocked")}
-              description={t("Keep playing to unlock medals")}
-            />
-          </div>
-        )}
-      </div>
+      </ul>
       {visible.length < achievements.length && (
-        <div className="extra-block">
-          <button
-            type="button"
-            className="show-button"
-            onClick={() => {
-              setShowAll(true);
-            }}
-          >
-            {t("Load more")}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="btn-secondary btn-small profile-medals-all"
+          onClick={() => {
+            setShowAll(true);
+          }}
+        >
+          {t("All {{ count }}", { count: achievements.length })}
+        </button>
       )}
     </>
   );
@@ -73,7 +69,7 @@ const Medal = ({ achievement }: { achievement: Achievement }) => {
   const { name, description, icon, achieved } = achievement;
   const text = `${name}: ${description}`;
   return (
-    <div className="ui two wide column medal">
+    <li className="medal">
       <img
         src={medalUrl(icon)}
         alt={achieved ? text : `${text} (${t("not unlocked yet")})`}
@@ -86,6 +82,6 @@ const Medal = ({ achievement }: { achievement: Achievement }) => {
         <b>{name}</b>
         <span>{description}</span>
       </div>
-    </div>
+    </li>
   );
 };

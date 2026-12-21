@@ -1,11 +1,14 @@
 import { z } from "zod/mini";
 import { statsMode } from "#/domain/modes";
+import { utcTime } from "#/domain/time";
 import { get, orNull } from "./client";
 import type { PlaysChoice } from "./playerScores";
 
 export type HistoryKind = "rank" | "pp";
 
 export interface HistoryPoint {
+  /** In milliseconds since 1970. */
+  time: number;
   value: number;
   /** Null if we don't know it, and only there for ranks. */
   countryRank?: number | null;
@@ -13,7 +16,7 @@ export interface HistoryPoint {
 
 export interface History {
   kind: HistoryKind;
-  /** One for each day. The last one is from today. */
+  /** About one for each day, the oldest first. The last one is from now. */
   points: HistoryPoint[];
 }
 
@@ -36,28 +39,40 @@ const fetchHistoryData = async <T>(path: string, choice: PlaysChoice, schema: z.
   return answer?.data ?? null;
 };
 
+/** A time in UTC, without its zone, such as "2026-12-21T18:03:54.185131". */
+const serverTime = z.string().check(z.regex(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?$/));
+
 const rankHistory = z.object({
-  captures: z.array(z.object({ overall: z.number(), country: z.nullable(z.number()) })),
+  captures: z.array(
+    z.object({ captured_at: serverTime, overall: z.number(), country: z.nullable(z.number()) }),
+  ),
 });
 
-const ppHistory = z.object({ captures: z.array(z.object({ pp: z.number() })) });
+const ppHistory = z.object({ captures: z.array(z.object({ captured_at: serverTime, pp: z.number() })) });
 
-/** Returns a player's rank or pp in the last 90 days, or null if there is nothing about it. */
 export const fetchHistory = async (kind: HistoryKind, choice: PlaysChoice): Promise<History | null> => {
   if (kind === "rank") {
     const ranks = await fetchHistoryData("rank", choice, rankHistory);
     return (
       ranks && {
         kind,
-        points: ranks.captures.map((day) => ({ value: day.overall, countryRank: day.country })),
+        // A rank of 0 is one that wasn't known.
+        points: ranks.captures
+          .filter(({ overall }) => overall > 0)
+          .map((day) => ({ time: utcTime(day.captured_at), value: day.overall, countryRank: day.country })),
       }
     );
   }
   const pp = await fetchHistoryData("pp", choice, ppHistory);
-  return pp && { kind, points: pp.captures.map((day) => ({ value: day.pp })) };
+  return (
+    pp && { kind, points: pp.captures.map((day) => ({ time: utcTime(day.captured_at), value: day.pp })) }
+  );
 };
 
-const peakRank = z.object({ rank: z.number(), captured_at: z.string() });
+const peakRank = z.object({ rank: z.number(), captured_at: serverTime });
 
-/** Returns the best global rank that a player ever had, or null. */
-export const fetchPeakRank = (choice: PlaysChoice) => fetchHistoryData("peak-rank", choice, peakRank);
+/** Returns the best global rank that a player ever had, and when, or null. */
+export const fetchPeakRank = async (choice: PlaysChoice) => {
+  const peak = await fetchHistoryData("peak-rank", choice, peakRank);
+  return peak && { rank: peak.rank, time: utcTime(peak.captured_at) };
+};

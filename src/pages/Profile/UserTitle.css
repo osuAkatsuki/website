@@ -1,10 +1,11 @@
+/* Chips next to a player's name: the clan's tag, and the title that the team gives a player, such as AKATSUKI+ */
 .profile-label {
-  padding: 0 7px;
-  font-size: 12px;
-  font-weight: 900;
-  background: #000000b8;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  background: rgb(16 13 26 / 75%);
   border-radius: 6px;
-  box-shadow: 0 1px 5px #000;
 }
 
 /* The titles, by the ids that the API gives them */
@@ -56,8 +57,8 @@
   color: #5fd5eb;
 }
 
-.label-premium {
-  background-image: linear-gradient(to right, #dd51f6, #9828ee, #4f95f4, #2652be);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Supporters have the gradient of the homepage's buttons. */
+.profile-label.label-premium {
+  color: #fff;
+  background: linear-gradient(135deg, #387efc 0%, #c940fd 100%);
 }

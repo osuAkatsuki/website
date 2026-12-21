@@ -1,96 +1,79 @@
-import { hashKey } from "@tanstack/react-query";
-import { CatchBoundary } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
-import type { PlayerScore, PlaysChoice, ScoreList as ScoreListName } from "#/api/playerScores";
+import type { PlayerScore, PlaysChoice, ScoreList } from "#/api/playerScores";
 import { ChosenPart } from "#/components/ChosenPart";
 import { Loading, LoadingRows } from "#/components/Loading";
+import { useShownWhileLoading } from "#/components/useShownWhileLoading";
+import { formatNumber } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
-import { useMostPlayed, useScores } from "#/queries/playerScores";
+import { useScores } from "#/queries/playerScores";
 import { LongList } from "./LongList";
-import { PlayedBeatmapRow } from "./PlayedBeatmapRow";
-import { ScoreRow } from "./ScoreRow";
-import { Section } from "./Section";
+import { MostPlayed } from "./MostPlayed";
+import { ScoreTable } from "./ScoreTable";
+import "#/styles/choice-group.css";
 import "./Scores.css";
 
 const ScoreDetails = lazy(() =>
   import("./ScoreDetails").then((module) => ({ default: module.ScoreDetails })),
 );
 
-/** A player's scores and the beatmaps that they played the most. */
+type Tab = ScoreList | "most played";
+
+const tabs: readonly Tab[] = ["best", "pinned", "first", "recent", "most played"];
+
+/**
+ * A player's scores and the beatmaps that they played the most, one list at a time, starting with their best scores. Only
+ * the lists that are shown are loaded, and those that say how many they have.
+ */
 export const Scores = ({ choice }: { choice: PlaysChoice }) => {
-  const [first] = useState(choice);
-  return (
-    <ChosenPart choice={choice} placeholder={<LoadingRows rows={5} className="loading-scores" />}>
-      {(shown) => (
-        <>
-          {/* At first, each list is shown as soon as possible. Those of another mode replace them all at once. */}
-          {hashKey([shown]) !== hashKey([first]) && <WaitForAll choice={shown} />}
-          <Lists key={hashKey([shown])} choice={shown} />
-        </>
-      )}
-    </ChosenPart>
-  );
-};
-
-/** Shows nothing, but what's around it waits until all lists are there. */
-const WaitForAll = ({ choice }: { choice: PlaysChoice }) => (
-  // If one of them fails, it says so itself.
-  <CatchBoundary getResetKey={() => hashKey([choice])} errorComponent={() => null}>
-    <AllScores choice={choice} />
-  </CatchBoundary>
-);
-
-const AllScores = ({ choice }: { choice: PlaysChoice }) => {
-  useScores("pinned", choice);
-  useScores("best", choice);
-  useScores("first", choice);
-  useScores("recent", choice);
-  useMostPlayed(choice);
-  return null;
-};
-
-const Lists = ({ choice }: { choice: PlaysChoice }) => {
   const { t } = useI18n();
+  const [tab, setTab] = useState<Tab>("best");
   const [opened, setOpened] = useState<PlayerScore>();
+  const names: Record<Tab, string> = {
+    best: t("Best"),
+    pinned: t("Pinned"),
+    first: t("First places"),
+    recent: t("Recent"),
+    "most played": t("Most played"),
+  };
   return (
-    <>
-      <div className="ui segments in-order">
-        <Section title={t("Pinned scores")} className="margin">
-          <Loading placeholder={<LoadingRows rows={5} className="loading-scores" />}>
-            <ScoreList list="pinned" choice={choice} onOpen={setOpened} />
-          </Loading>
-        </Section>
-        <Section title={t("Best scores")} className="margin">
-          <Loading placeholder={<LoadingRows rows={5} className="loading-scores" />}>
-            <ScoreList list="best" choice={choice} onOpen={setOpened} />
-          </Loading>
-        </Section>
-        <Section title={t("Most played beatmaps")} className="margin">
-          <Loading placeholder={<LoadingRows rows={5} className="loading-scores" />}>
-            <MostPlayed choice={choice} />
-          </Loading>
-        </Section>
-        <Section
-          title={
-            <>
-              {t("First Place Ranks")}{" "}
-              <Loading placeholder={null} failed={null}>
-                <FirstPlacesCount choice={choice} />
-              </Loading>
-            </>
-          }
-          className="margin"
-        >
-          <Loading placeholder={<LoadingRows rows={5} className="loading-scores" />}>
-            <ScoreList list="first" choice={choice} onOpen={setOpened} />
-          </Loading>
-        </Section>
-        <Section title={t("Recent scores")} className="margin">
-          <Loading placeholder={<LoadingRows rows={5} className="loading-scores" />}>
-            <ScoreList list="recent" choice={choice} onOpen={setOpened} />
-          </Loading>
-        </Section>
+    <section className="info-card profile-scores">
+      <h2 className="sr-only">{t("Scores")}</h2>
+      <div
+        className="choice-group choice-group-bare profile-score-tabs"
+        role="group"
+        aria-label={t("Scores")}
+      >
+        {tabs.map((other) => (
+          <button
+            key={other}
+            type="button"
+            className={`choice${other === tab ? " active" : ""}`}
+            aria-pressed={other === tab}
+            onClick={() => {
+              setTab(other);
+            }}
+          >
+            {names[other]}
+            {(other === "pinned" || other === "first") && (
+              <>
+                {" "}
+                <Loading placeholder={null} failed={null}>
+                  <Count list={other} choice={choice} />
+                </Loading>
+              </>
+            )}
+          </button>
+        ))}
       </div>
+      <ChosenPart choice={{ tab, choice }} placeholder={<LoadingRows rows={5} className="loading-scores" />}>
+        {(shown) =>
+          shown.tab === "most played" ? (
+            <MostPlayed choice={shown.choice} />
+          ) : (
+            <Scored list={shown.tab} choice={shown.choice} onOpen={setOpened} />
+          )
+        }
+      </ChosenPart>
       {opened && (
         <Suspense>
           <ScoreDetails
@@ -101,40 +84,35 @@ const Lists = ({ choice }: { choice: PlaysChoice }) => {
           />
         </Suspense>
       )}
-    </>
+    </section>
   );
 };
 
-interface ScoreListProps {
-  list: ScoreListName;
+interface ScoredProps {
+  list: ScoreList;
   choice: PlaysChoice;
   onOpen: (score: PlayerScore) => void;
 }
 
-const ScoreList = ({ list, choice, onOpen }: ScoreListProps) => {
-  const { scores, ...more } = useScores(list, choice);
+const Scored = ({ list, choice, onOpen }: ScoredProps) => {
+  const { scores, hasMore, isLoadingMore, loadMore } = useScores(list, choice);
   return (
-    <LongList {...more}>
-      {scores.map((score) => (
-        <ScoreRow key={score.id} score={score} choice={choice} onOpen={onOpen} />
-      ))}
+    <LongList
+      isEmpty={scores.length === 0}
+      hasMore={hasMore}
+      isLoadingMore={isLoadingMore}
+      loadMore={loadMore}
+    >
+      <ScoreTable scores={scores} choice={choice} onOpen={onOpen} />
     </LongList>
   );
 };
 
-const MostPlayed = ({ choice }: { choice: PlaysChoice }) => {
-  const { played, ...more } = useMostPlayed(choice);
-  return (
-    <LongList {...more}>
-      {played.map((one) => (
-        <PlayedBeatmapRow key={one.beatmap.beatmap_id} played={one} />
-      ))}
-    </LongList>
-  );
-};
-
-const FirstPlacesCount = ({ choice }: { choice: PlaysChoice }) => {
-  const { t } = useI18n();
-  const { total = 0 } = useScores("first", choice);
-  return <span className="first-places-count">({t("{{ total }} in total", { total })})</span>;
+/** How many pinned scores or first places a player has. It stays until that of another mode is there. */
+const Count = ({ list, choice }: { list: "pinned" | "first"; choice: PlaysChoice }) => {
+  const [shown] = useShownWhileLoading(choice);
+  const { scores, total, hasMore } = useScores(list, shown);
+  // Only first places say how many there are. The pinned ones are all there, unless there are very many.
+  const count = list === "first" ? total : hasMore ? undefined : scores.length;
+  return count === undefined ? null : <span className="choice-count">{formatNumber(count)}</span>;
 };

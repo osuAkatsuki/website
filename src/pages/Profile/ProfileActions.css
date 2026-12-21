@@ -1,9 +1,14 @@
-.action-button {
-  font-size: 0.6em !important;
+/* At the right of the mode bar, and below it on phones */
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-left: auto;
 }
 
-@media only screen and (min-width: 767px) {
-  .action-button {
-    font-size: 10px !important;
-  }
+.profile-followers {
+  margin: 0;
+  font-size: 13px;
+  color: rgb(255 255 255 / 65%);
 }

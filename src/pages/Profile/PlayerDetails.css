@@ -1,0 +1,85 @@
+/* The mockup's details: the name small above the value, in two columns */
+.facts.profile-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.profile-facts > .fact > dt {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: rgb(255 255 255 / 55%);
+}
+
+.profile-facts > .fact > dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.profile-main .info-card.profile-grades > h2 {
+  margin-bottom: 12px;
+}
+
+/* How far the next level is */
+.profile-level {
+  margin-top: 16px;
+}
+
+.profile-level-names {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgb(255 255 255 / 60%);
+}
+
+.profile-level > progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 6px;
+  appearance: none;
+  background: rgb(139 124 255 / 15%);
+  border: 0;
+  border-radius: 999px;
+}
+
+.profile-level > progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.profile-level > progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #387efc, #c940fd);
+  border-radius: 999px;
+}
+
+.profile-level > progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #387efc, #c940fd);
+  border-radius: 999px;
+}
+
+.profile-grade-counts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.profile-grade-counts > li {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  font-size: 12px;
+  color: rgb(255 255 255 / 65%);
+  background: var(--home-row-dark);
+  border-radius: 10px;
+}
+
+.profile-grade {
+  font-size: 16px;
+  font-weight: 700;
+}

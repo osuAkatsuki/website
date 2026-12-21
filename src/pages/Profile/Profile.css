@@ -1,15 +1,114 @@
-/* The numbers, with everything else next to them */
-.vark-info-grid {
-  width: 29.25% !important;
+/* The player on top, the mode below them, the tiles, and then two columns: the main one, and a narrower one next to it,
+   which is below it on phones. */
+.homepage-main.profile-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* 1180px inside, as in the mockup */
+  max-width: 1228px;
+  padding: 28px 24px 64px;
+  /* The mockup's, which is the font's own */
+  line-height: normal;
 }
 
-.vark-list-grid {
-  width: 70.75% !important;
+/* The mode bar, with what one can do on the profile at its right */
+.profile-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
-@media only screen and (max-width: 992px) {
-  .vark-info-grid,
-  .vark-list-grid {
-    width: 100% !important;
+.profile-mode-row > .mode-bar {
+  margin-bottom: 0;
+}
+
+.profile-columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.profile-column {
+  display: flex;
+  flex: 999 1 560px;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Such as the pinned scores of a player who didn't pin any */
+.profile-column > :empty {
+  display: none;
+}
+
+.profile-column.profile-side {
+  flex: 1 1 300px;
+}
+
+/* A card's heading, with what chooses what the card shows next to it */
+.profile-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+}
+
+.profile-main .info-card .profile-card-heading > h2 {
+  margin: 0;
+}
+
+/* The mockup's cards */
+.profile-main .info-card {
+  padding: 20px;
+}
+
+.profile-main .info-card h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.profile-notice {
+  margin: 0;
+  padding: 12px 16px;
+  color: var(--home-text);
+  border-radius: 12px;
+}
+
+.profile-notice-error {
+  background: rgb(248 113 113 / 12%);
+  border: 1px solid rgb(248 113 113 / 35%);
+}
+
+.profile-notice-warning {
+  background: rgb(245 196 81 / 12%);
+  border: 1px solid rgb(245 196 81 / 35%);
+}
+
+/* The player's own page. Long ones scroll inside of it. */
+.profile-main .info-card.profile-userpage > h2 {
+  margin-bottom: 12px;
+}
+
+.profile-userpage #userpage-content {
+  max-height: 420px;
+  padding: 0 4px 0 0;
+  /* As players wrote their pages for it */
+  line-height: 1.4285em;
+}
+
+@media (max-width: 640px) {
+  .homepage-main.profile-main,
+  .profile-columns,
+  .profile-column {
+    gap: 16px;
+  }
+
+  .profile-main .info-card {
+    padding: 1rem;
   }
 }

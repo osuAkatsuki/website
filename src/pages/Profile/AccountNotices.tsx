@@ -11,12 +11,12 @@ export const AccountNotices = ({ profile }: { profile: Profile }) => {
   return (
     <>
       {silenceEnd > new Date() && (
-        <div className="ui error centered message">
+        <p className="profile-notice profile-notice-error">
           <RichText
             text="User is <b>silenced</b> for {{ reason }}, expires {{ time }}."
             values={{ reason: profile.silence_info.reason, time: <TimeAgo date={silenceEnd} /> }}
           />
-        </div>
+        </p>
       )}
       {may(viewer, "seeAccountStates") && <StateNotice state={accountStateOf(profile.privileges)} />}
     </>
@@ -32,7 +32,7 @@ const stateTexts = {
 
 const StateNotice = ({ state }: { state: AccountState }) =>
   state !== "normal" && (
-    <div className={`ui ${state === "pending" ? "warning" : "error"} centered message`}>
+    <p className={`profile-notice profile-notice-${state === "pending" ? "warning" : "error"}`}>
       {stateTexts[state]}
-    </div>
+    </p>
   );

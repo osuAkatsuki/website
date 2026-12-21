@@ -1,26 +1,33 @@
-.achivement-data {
-  padding: 18px 22px !important;
+/* Five in a row. The name and what it's for are below one when somebody points at it, and stay inside the card. */
+.profile-medal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.achivement-data + .extra-block {
-  margin-top: 16px;
+.medal {
+  position: relative;
+}
+
+.medal > img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* One that the player doesn't have yet */
 .locked-achievement {
   filter: brightness(0);
-  transition: all 500ms;
+  transition: filter 500ms;
 }
 
 .locked-achievement:hover {
   filter: brightness(0.5) drop-shadow(0 5px 5px #777);
 }
 
-.medal > img {
-  height: auto;
-}
-
-/* A medal's popup is below it, and stays inside of the page. */
 .medal > .hover-popup {
   top: calc(100% - 4px);
   bottom: auto;
@@ -29,38 +36,41 @@
   white-space: normal;
 }
 
-.medal:nth-child(8n + 1) > .hover-popup {
+.medal:nth-child(5n + 1) > .hover-popup {
   left: 0;
   transform: none;
 }
 
-.medal:nth-child(8n) > .hover-popup {
+.medal:nth-child(5n) > .hover-popup {
   right: 0;
   left: auto;
   transform: none;
 }
 
-@media (max-width: 767px) {
-  .medal {
-    position: static !important;
-  }
-
-  .medal > .hover-popup {
-    top: auto;
-    right: 0;
-    left: 0;
-    margin: 4px auto;
-    transform: none;
-  }
+/* At the top right of the card */
+.profile-medals {
+  position: relative;
 }
 
-/* As high as medals */
+.profile-medals-all {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* As high as the button next to it, so that the medals are below both */
+.profile-main .info-card.profile-medals > h2 {
+  display: flex;
+  align-items: center;
+  min-height: 33px;
+  margin-bottom: 12px;
+}
+
+button.profile-medals-all:hover {
+  color: #c9dbff;
+}
+
+/* As high as two rows of medals in the narrow column */
 .loading-medals {
-  --row-height: 145px;
-}
-
-@media (width <= 767px) {
-  .loading-medals {
-    --row-height: 87px;
-  }
+  --row-height: 136px;
 }

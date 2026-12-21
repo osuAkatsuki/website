@@ -1,0 +1,207 @@
+/* The mockup's table of scores: rows with a thin line between them, the beatmap first, and the pp last. */
+.profile-score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Widths without the padding, as in the mockup */
+.profile-score-table th,
+.profile-score-table td {
+  box-sizing: content-box;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: start;
+  color: var(--home-text);
+  border-bottom: 1px solid var(--home-border);
+}
+
+.profile-score-table > thead th {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 55%);
+}
+
+/* The last score has a line below it only if a button that loads more comes after it. */
+.profile-score-table:not(:has(+ .long-list-more)) > tbody > tr:last-child > * {
+  border-bottom: 0;
+}
+
+.profile-score {
+  cursor: pointer;
+}
+
+.profile-score:hover > * {
+  background: rgb(255 255 255 / 3%);
+}
+
+/* Failed scores are a little red. */
+.profile-score.failed > * {
+  background: rgb(248 113 113 / 6%);
+}
+
+/* The mockup's widths */
+.profile-score-beatmap-column {
+  width: 54%;
+}
+
+.profile-score-accuracy-column {
+  width: 13%;
+}
+
+.profile-score-number {
+  width: 11%;
+}
+
+.profile-score-misses-column {
+  width: 9%;
+}
+
+/* On one line, which the pp next to it have room for */
+.profile-score-table .profile-score-when {
+  color: rgb(255 255 255 / 60%);
+  white-space: nowrap;
+}
+
+.profile-score-combo {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: rgb(255 255 255 / 50%);
+}
+
+.profile-score-table .profile-score-pp {
+  width: 13%;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.profile-score-value {
+  font-weight: 700;
+  background: var(--home-gradient);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.profile-score-grade {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 70%);
+  transform: translateY(-50%);
+}
+
+.profile-score .mods {
+  top: 0;
+}
+
+.profile-score-fc {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-green);
+  background: rgb(74 222 128 / 12%);
+  border-radius: 6px;
+}
+
+.profile-score-misses.missed {
+  font-weight: 600;
+  color: #fca5a5;
+}
+
+/* The cross only says what the number is where there's no heading above it. */
+.profile-score-misses > .fa-xmark {
+  display: none;
+  margin-right: 3px;
+}
+
+/* For phones, which don't have the columns */
+.profile-score-detail {
+  display: none;
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+}
+
+.profile-score-detail > * + *::before {
+  content: " · ";
+  color: rgb(255 255 255 / 55%);
+}
+
+.profile-score-detail > .profile-score-misses > .fa-xmark {
+  display: inline;
+}
+
+.profile-score-detail .profile-score-fc {
+  padding: 0 6px;
+}
+
+/* For keyboards, as a click anywhere on a score opens its details. It only shows up when it has the focus. */
+.profile-score-name {
+  position: relative;
+}
+
+.profile-score-open:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.profile-score-open:focus-visible {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--home-text);
+  background: var(--home-bg-hover);
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 8px;
+  transform: translateY(-50%);
+}
+
+/* On a player's own profile */
+.profile-score-table .profile-score-pin {
+  width: 44px;
+  padding: 0 0 0 4px;
+}
+
+.pin-button {
+  width: 32px;
+  height: 32px;
+  color: rgb(255 255 255 / 45%);
+  border-radius: 8px;
+}
+
+.pin-button:hover {
+  color: var(--home-text);
+  background: rgb(255 255 255 / 8%);
+}
+
+.pin-button[aria-pressed="true"] {
+  color: #c9b8ff;
+  background: rgb(139 124 255 / 18%);
+}
+
+/* Phones only have the beatmap and the pp, with the rest below the beatmap's name. */
+@media (max-width: 640px) {
+  .profile-score-table .profile-score-number {
+    display: none;
+  }
+
+  .profile-score-detail {
+    display: block;
+  }
+
+  .profile-score-table th,
+  .profile-score-table td {
+    padding: 10px 6px;
+  }
+}

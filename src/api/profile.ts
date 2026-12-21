@@ -34,6 +34,11 @@ const badge = z.object({ name: z.string(), icon: z.string(), colour: z.string() 
 
 export type Badge = z.infer<typeof badge>;
 
+/** For a tournament. Its icon is the address of a picture. */
+const tournamentBadge = z.object({ name: z.string(), icon: z.string() });
+
+export type TournamentBadge = z.infer<typeof tournamentBadge>;
+
 const background = z.object({
   /** Nothing, a picture, a colour or a GIF. */
   type: z.literal([0, 1, 2, 3]),
@@ -58,8 +63,7 @@ const profile = z.object({
   clan: z.object({ id: z.number(), name: z.string(), tag: z.string() }),
   badges: z.nullable(z.array(badge)),
   custom_badge: z.nullable(badge),
-  /** For tournaments. Their icons are addresses of pictures. */
-  tbadges: z.nullable(z.array(z.object({ name: z.string(), icon: z.string() }))),
+  tbadges: z.nullable(z.array(tournamentBadge)),
   silence_info: z.object({ reason: z.string(), end: z.string() }),
   background: z.nullish(background),
   /** Of vanilla, relax and autopilot. */
