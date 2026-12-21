@@ -63,14 +63,16 @@ export const startWebsite = async () => {
     }
   });
 
-  const website = spawn(
-    process.execPath,
-    ["--import", new URL("./game-server.ts", import.meta.url).href, ".output/server/index.mjs"],
-    {
-      env: { API_URL: api.origin, PROFILE_HISTORY_URL: api.origin, HOST: "127.0.0.1", PORT: "0" },
-      stdio: ["ignore", "pipe", "pipe"],
+  const website = spawn(process.execPath, [".output/server/index.mjs"], {
+    env: {
+      API_URL: api.origin,
+      PROFILE_HISTORY_URL: api.origin,
+      GAME_SERVER_URL: api.origin,
+      HOST: "127.0.0.1",
+      PORT: "0",
     },
-  );
+    stdio: ["ignore", "pipe", "pipe"],
+  });
   // It logs each failure, and the tests cause many.
   let log = "";
   website.stderr.setEncoding("utf8").on("data", (text: string) => {

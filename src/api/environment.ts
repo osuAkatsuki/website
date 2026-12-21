@@ -1,6 +1,7 @@
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod/mini";
+import { gameServerUrl } from "#/domain/urls";
 
 /** What differs between production and a developer's computer. Only the server can read it. */
 const environment = z.object({
@@ -8,6 +9,8 @@ const environment = z.object({
   API_URL: z.url(),
   /** Where the server reaches profile-history-service, without a path. Browsers find it below the API's address. */
   PROFILE_HISTORY_URL: z.url(),
+  /** Where the server reaches bancho-service-rs, without a path. Browsers reach it at its public address. */
+  GAME_SERVER_URL: z.url(),
 });
 
 let known: z.infer<typeof environment> | undefined;
@@ -31,3 +34,8 @@ export const apiTransport = createIsomorphicFn()
     return { origin, headers };
   })
   .client(() => ({ origin: "", headers: {} }));
+
+/** Returns where to reach the game's server, without a path. */
+export const gameServerOrigin = createIsomorphicFn()
+  .server(() => serverSettings().GAME_SERVER_URL)
+  .client(() => gameServerUrl);
