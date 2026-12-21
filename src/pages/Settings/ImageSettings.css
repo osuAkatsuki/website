@@ -1,0 +1,20 @@
+/* The avatar or the profile background as it would look, and below it the buttons to save it */
+.info-card.image-settings {
+  align-items: center;
+}
+
+.image-preview {
+  max-width: 100%;
+  padding: 8px;
+  overflow: hidden;
+  background: var(--home-row-dark);
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
+}
+
+.image-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}

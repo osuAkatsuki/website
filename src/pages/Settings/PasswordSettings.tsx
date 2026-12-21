@@ -29,7 +29,7 @@ export const PasswordSettings = () => {
 
   return (
     <SettingsLayout title={t("Email & Password")} player={usePlayer()}>
-      <div className="ui segment">
+      <section className="info-card">
         <Form
           fields={["email"]}
           busy={save.isPending}
@@ -83,7 +83,7 @@ export const PasswordSettings = () => {
           />
           <SubmitButton>{t("Save")}</SubmitButton>
         </Form>
-      </div>
+      </section>
     </SettingsLayout>
   );
 };

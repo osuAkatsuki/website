@@ -1,4 +1,20 @@
-.ui.message.badge {
-  margin-bottom: 1rem;
-  border-radius: 0.5rem;
+/* The badge as it looks, next to its icon and its name */
+.badge-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.badge-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--home-text);
+}
+
+.badge-preview > .icon {
+  display: inline-flex;
+  justify-content: center;
 }

@@ -2,7 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import type { RenameRefusal } from "#/api/settings";
 import { Field } from "#/components/Field";
 import { Form } from "#/components/Form";
-import { useFailureMessage, useMessages } from "#/components/Messages";
+import { MessageBar, useFailureMessage, useMessages } from "#/components/Messages";
 import { SettingsLayout } from "#/components/SettingsLayout";
 import { SubmitButton } from "#/components/SubmitButton";
 import { useAccountRefusals } from "#/components/useAccountRefusals";
@@ -17,17 +17,17 @@ export const UsernameSettings = () => {
   const player = usePlayer();
   return (
     <SettingsLayout title={t("Change Username")} player={player}>
-      <div className="ui aligned segment">
-        <h2 className="ui medium header">{t("Username")}</h2>
+      <section className="info-card">
+        <h2>{t("Username")}</h2>
         {!may(player, "renameAnytime") && (
-          <p style={{ textAlign: "center", color: "#ffaa00" }}>
+          <MessageBar type="warning">
             {mayRename(player)
               ? t("Careful: this uses up your free username change!")
               : t("You have already used your free username change.")}
-          </p>
+          </MessageBar>
         )}
         {mayRename(player) && <UsernameForm playerId={player.id} />}
-      </div>
+      </section>
     </SettingsLayout>
   );
 };
@@ -64,7 +64,6 @@ const UsernameForm = ({ playerId }: { playerId: number }) => {
         pattern={usernamePattern}
         required
       />
-      <div className="ui divider" />
       <SubmitButton>{t("Save")}</SubmitButton>
     </Form>
   );

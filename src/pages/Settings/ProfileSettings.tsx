@@ -30,40 +30,38 @@ export const ProfileSettings = () => {
 
   return (
     <SettingsLayout title={t("Settings")} player={player}>
-      <div className="ui segment">
-        <Form
-          fields={["favourite_mode", "user_title", "leaderboard_size", "badge_icon", "badge_name"]}
-          checkboxes={["vanilla_pp_leaderboards", "badge_shown"]}
-          busy={save.isPending}
-          onSubmit={(entered) => {
-            const badge = { show: entered.badge_shown, icon: entered.badge_icon, name: entered.badge_name };
-            const changed = {
-              favourite_mode: Number(entered.favourite_mode),
-              user_title: entered.user_title,
-              play_style: playStyle,
-              vanilla_pp_leaderboards: entered.vanilla_pp_leaderboards,
-              ...(may(player, "chooseLeaderboardSize") && {
-                leaderboard_size: Number(entered.leaderboard_size) || usualLeaderboardSize,
-              }),
-              ...(mayHaveBadge && { custom_badge: badge }),
-            };
-            save.mutate(changed, {
-              onSuccess: () => {
-                show("success", t("Your new settings have been saved."));
-              },
-              onError: showFailure,
-            });
-          }}
-        >
-          <General player={player} settings={settings} />
-          {mayHaveBadge && <CustomBadge badge={settings.custom_badge} />}
-          <h2 className="ui medium header">{t("Playstyle")}</h2>
+      <Form
+        fields={["favourite_mode", "user_title", "leaderboard_size", "badge_icon", "badge_name"]}
+        checkboxes={["vanilla_pp_leaderboards", "badge_shown"]}
+        busy={save.isPending}
+        onSubmit={(entered) => {
+          const badge = { show: entered.badge_shown, icon: entered.badge_icon, name: entered.badge_name };
+          const changed = {
+            favourite_mode: Number(entered.favourite_mode),
+            user_title: entered.user_title,
+            play_style: playStyle,
+            vanilla_pp_leaderboards: entered.vanilla_pp_leaderboards,
+            ...(may(player, "chooseLeaderboardSize") && {
+              leaderboard_size: Number(entered.leaderboard_size) || usualLeaderboardSize,
+            }),
+            ...(mayHaveBadge && { custom_badge: badge }),
+          };
+          save.mutate(changed, {
+            onSuccess: () => {
+              show("success", t("Your new settings have been saved."));
+            },
+            onError: showFailure,
+          });
+        }}
+      >
+        <General player={player} settings={settings} />
+        {mayHaveBadge && <CustomBadge badge={settings.custom_badge} />}
+        <section className="info-card">
+          <h2>{t("Playstyle")}</h2>
           <PlayStyles chosen={playStyle} onChange={setPlayStyle} />
-          <br />
-          <div className="ui divider" />
-          <SubmitButton>{t("Save")}</SubmitButton>
-        </Form>
-      </div>
+        </section>
+        <SubmitButton>{t("Save")}</SubmitButton>
+      </Form>
     </SettingsLayout>
   );
 };
@@ -71,8 +69,8 @@ export const ProfileSettings = () => {
 const General = ({ player, settings }: { player: SessionUser; settings: Settings }) => {
   const { t } = useI18n();
   return (
-    <>
-      <h2 className="ui medium header">{t("General")}</h2>
+    <section className="info-card">
+      <h2>{t("General")}</h2>
       <Field
         label={<Link to="/settings/username">{t("Username")}</Link>}
         name="username"
@@ -121,6 +119,6 @@ const General = ({ player, settings }: { player: SessionUser; settings: Settings
           defaultChecked={settings.vanilla_pp_leaderboards}
         />
       </div>
-    </>
+    </section>
   );
 };

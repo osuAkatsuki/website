@@ -64,7 +64,7 @@ const Tabs = () => {
         <Tab to="/followers">{t("Followers")}</Tab>
       ) : (
         <span
-          className="tab friends-locked"
+          className="tab locked"
           aria-disabled="true"
           data-position="bottom left"
           data-tooltip={t("Requires Akatsuki+")}

@@ -1,19 +1,31 @@
-.ui.segment > h2.clan-heading.members {
-  margin: 24px 0 -4px;
-  text-align: center;
+/* A row for each member: their name, and what the owner can do about them */
+.clan-members {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.clan-members .ui.card {
-  margin: 0;
+.clan-member {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  background: var(--home-row);
+  border-radius: 10px;
 }
 
-.clan-members .ui.card .header {
-  min-height: 24px;
+.clan-member-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--home-text);
 }
 
 .clan-member-actions {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  float: right;
+  flex-wrap: wrap;
+  gap: 8px;
 }
