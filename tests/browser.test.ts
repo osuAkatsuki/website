@@ -226,8 +226,8 @@ const choices: {
   { address: `/u/${ren}`, choice: "Relax", resizes: true },
   { address: `/u/${ren}`, choice: "Performance", isLoaded: true },
   { address: `/u/${ren}`, choice: "All", within: ".history-days", shows: "Best ever: #5" },
-  { address: `/u/${ren}`, choice: "Pinned 1", resizes: true, shows: "Night Song 20" },
-  { address: `/u/${ren}`, choice: "First places 12", resizes: true, shows: "Night Song 41" },
+  { address: `/u/${ren}`, choice: "Pinned 1", resizes: true, isLoaded: true, shows: "Night Song 20" },
+  { address: `/u/${ren}`, choice: "First places 12", resizes: true, isLoaded: true, shows: "Night Song 41" },
   { address: `/u/${ren}`, choice: "Recent", resizes: true, shows: "Night Song 61" },
   { address: `/u/${ren}`, choice: "Most played", resizes: true, shows: "Night Song 81" },
 ];
