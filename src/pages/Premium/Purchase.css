@@ -1,19 +1,31 @@
+.premium-price {
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+.premium-slider-label {
+  display: block;
+  margin-bottom: 1rem;
+  text-align: center;
+  color: var(--home-text-secondary);
+}
+
 .months-slider {
-  --thumb: 34px;
+  --thumb: 22px;
   display: block;
   width: 100%;
   max-width: 500px;
-  height: 18px;
+  height: 10px;
   margin: 0 auto;
   appearance: none;
   cursor: pointer;
   background: linear-gradient(
     to right,
-    hsl(var(--base) 35% 60%) calc(var(--thumb) / 2 + var(--chosen) * (100% - var(--thumb))),
-    #fafafa 0
+    var(--color-purple) calc(var(--thumb) / 2 + var(--chosen) * (100% - var(--thumb))),
+    rgba(255, 255, 255, 0.12) 0
   );
-  border: 1px solid #d3d3d3;
-  border-radius: 4px;
+  border: none;
+  border-radius: 999px;
 }
 
 .months-slider:focus-visible {
@@ -24,30 +36,72 @@
 /* Browsers ignore a rule that has a part they don't know, so there are two. */
 .months-slider::-webkit-slider-thumb {
   width: var(--thumb);
-  height: 28px;
+  height: var(--thumb);
   appearance: none;
-  background:
-    linear-gradient(#e8e7e6 0 0) 14px 6px / 1px 14px no-repeat,
-    linear-gradient(#e8e7e6 0 0) 17px 6px / 1px 14px no-repeat,
-    #fff;
-  border: 1px solid #d9d9d9;
-  border-radius: 0.28571429rem;
-  box-shadow: inset 0 1px 7px #ebebeb;
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(165, 23, 247, 0.5);
 }
 
 .months-slider::-moz-range-thumb {
   box-sizing: border-box;
   width: var(--thumb);
-  height: 28px;
-  background:
-    linear-gradient(#e8e7e6 0 0) 14px 6px / 1px 14px no-repeat,
-    linear-gradient(#e8e7e6 0 0) 17px 6px / 1px 14px no-repeat,
-    #fff;
-  border: 1px solid #d9d9d9;
-  border-radius: 0.28571429rem;
-  box-shadow: inset 0 1px 7px #ebebeb;
+  height: var(--thumb);
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(165, 23, 247, 0.5);
 }
 
-.paypal-form .ui.button .header {
-  color: #fff;
+.premium-cost {
+  display: block;
+  margin: 1.5rem 0;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.paypal-field {
+  display: flex;
+  gap: 8px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.paypal-label {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--home-text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.paypal-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--home-text);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.paypal-field input:focus {
+  border-color: var(--color-purple);
+  outline: none;
+}
+
+.btn-primary.paypal-button {
+  min-width: 0;
+  padding: 10px 22px;
+}
+
+.premium-quote {
+  margin: 1.5rem 0 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--home-text-secondary);
 }
