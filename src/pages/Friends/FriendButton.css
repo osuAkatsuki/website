@@ -1,4 +1,18 @@
-.small-text-btn {
-  font-size: 0.9rem !important;
+.friend-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   white-space: nowrap;
+}
+
+.friend-button .friend-blue {
+  color: var(--color-blue);
+}
+
+.friend-button .friend-green {
+  color: var(--color-green);
+}
+
+.friend-button .friend-red {
+  color: var(--color-red);
 }
