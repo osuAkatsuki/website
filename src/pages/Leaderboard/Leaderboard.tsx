@@ -10,7 +10,6 @@ import { ClanTable } from "./ClanTable";
 import { CountryPicker } from "./CountryPicker";
 import { PlayerTable } from "./PlayerTable";
 import { addressOf, type ClanRanking, clansBy, inMode, onPage, playersBy, type Ranking } from "./ranking";
-import "#/styles/buttons.css";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
 import "#/styles/tabs.css";
