@@ -4,8 +4,8 @@ import "./Dialog.css";
 
 interface DialogProps {
   label: string;
-  /** Gives it another look, such as `home-look`, which is that of the homepage. */
-  className?: string;
+  /** `home` is the look of the homepage. Without it, it's the old one. */
+  look?: "home";
   onClose: () => void;
   children: ReactNode;
 }
@@ -14,7 +14,7 @@ interface DialogProps {
  * A popup over the page. Mount it to open it. The browser keeps the keyboard inside, closes it with Escape,
  * and gives the focus back afterwards.
  */
-export const Dialog = ({ label, className = "", onClose, children }: DialogProps) => {
+export const Dialog = ({ label, look, onClose, children }: DialogProps) => {
   const { t } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -41,7 +41,7 @@ export const Dialog = ({ label, className = "", onClose, children }: DialogProps
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className={`popup-dialog-content ${className}`}>
+      <div className={`popup-dialog-content${look === "home" ? " home-look" : ""}`}>
         <button type="button" className="plain modal-close" aria-label={t("Close")} onClick={onClose}>
           <i className="fa-solid fa-xmark" />
         </button>

@@ -29,13 +29,6 @@
   color: var(--home-text-secondary);
 }
 
-.team-supporters {
-  margin: 1.5rem 0 0;
-  line-height: 1.6;
-  text-align: center;
-}
-
-/* Links in a text are underlined, so that they don't differ only by their colour. */
-:is(.team-about, .team-thanks, .team-contact) a {
-  text-decoration: underline;
+.player-grid.team-thanked {
+  margin-top: 1rem;
 }

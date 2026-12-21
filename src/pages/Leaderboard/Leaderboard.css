@@ -19,20 +19,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  color: var(--home-text-secondary);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.country-picker:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--home-text);
 }
 
 .country-flag {
@@ -131,7 +117,7 @@
   font-weight: 400;
   text-align: center;
   color: var(--color-text-muted);
-  background: #1e1b2f;
+  background: var(--home-row);
 }
 
 .ranking-table > tbody > tr > :first-child {
@@ -169,7 +155,7 @@
   font-size: 14px;
   font-weight: 600;
   color: var(--home-text-secondary);
-  background: #151223;
+  background: var(--home-row-dark);
 }
 
 .ranking-table > tbody .ranking-rank[data-place="1"] {
@@ -239,7 +225,7 @@
 .ranking-table > tbody .ranking-sorted {
   font-size: 15px;
   font-weight: 700;
-  background: #151223;
+  background: var(--home-row-dark);
 }
 
 .ranking-value {

@@ -4,17 +4,13 @@
   border-bottom: 1px solid var(--home-border);
 }
 
-/* The tab that only members of Akatsuki+ can open */
+/* The tab that only members of Akatsuki+ can open. Its text is dimmed, and not all of it, as its tooltip is part of it. */
 .tabs > .tab.friends-locked {
   cursor: default;
-  opacity: 0.45;
+  color: rgba(255, 255, 255, 0.3);
 }
 
 .tabs > .tab.friends-locked:hover {
+  color: rgba(255, 255, 255, 0.3);
   background: none;
-}
-
-/* Wider than elsewhere, as each card has a button next to the name. */
-.friends-card > .player-grid {
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }

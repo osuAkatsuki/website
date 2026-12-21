@@ -10,17 +10,7 @@ const files = import.meta.glob<string>("./headings/*.avif", {
 });
 
 type HeadingPicture =
-  | "friends"
-  | "leaderboard"
-  | "login"
-  | "matches"
-  | "not-found"
-  | "premium"
-  | "register"
-  | "second-account"
-  | "settings"
-  | "team"
-  | "welcome";
+  "login" | "matches" | "not-found" | "premium" | "register" | "second-account" | "settings" | "welcome";
 
 export interface HeadingProps {
   title: string;

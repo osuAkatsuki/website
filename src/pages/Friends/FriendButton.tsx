@@ -3,6 +3,7 @@ import { ActionButton } from "#/components/ActionButton";
 import { useFailureMessage } from "#/components/Messages";
 import { useI18n } from "#/i18n/I18n";
 import { useChangeFriendship } from "#/queries/friends";
+import "#/styles/buttons.css";
 import "./FriendButton.css";
 
 interface FriendButtonProps {
@@ -18,14 +19,14 @@ export const FriendButton = ({ player: { id, friendship }, isFollower }: FriendB
   const showFailure = useFailureMessage({});
   const { icon, text } = {
     none: isFollower
-      ? { icon: "fa-plus friend-mutual", text: t("Mutual") }
-      : { icon: "fa-plus friend-add", text: t("Befriend") },
-    friend: { icon: "fa-minus friend-mutual", text: t("Remove") },
-    mutual: { icon: "fa-heart friend-unmutual", text: t("Unmutual") },
+      ? { icon: "fa-plus friend-green", text: t("Mutual") }
+      : { icon: "fa-plus friend-blue", text: t("Befriend") },
+    friend: { icon: "fa-minus friend-green", text: t("Remove") },
+    mutual: { icon: "fa-heart friend-red", text: t("Unmutual") },
   }[friendship];
   return (
     <ActionButton
-      className="plain friend-button"
+      className="btn-secondary btn-small friend-button"
       busy={isPending}
       onClick={() => {
         changeFriendship(friendship, { onError: showFailure });

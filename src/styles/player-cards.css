@@ -37,6 +37,11 @@ a.player:hover {
   white-space: nowrap;
 }
 
+/* Below the name, such as a button */
+.player .player-action {
+  margin-top: 6px;
+}
+
 .player .user-avatar {
   width: 48px;
   height: 48px;

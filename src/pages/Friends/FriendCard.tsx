@@ -14,18 +14,16 @@ interface FriendCardProps {
 export const FriendCard = ({ player, isFollower }: FriendCardProps) => {
   const { id, username, country } = player;
   return (
-    <div className="column">
-      <div className="player">
-        <div className="front">
-          <img className="user-avatar" src={avatarUrl(id)} loading="lazy" alt="" />
-          <Link to="/u/$user" params={{ user: String(id) }}>
-            <span className="header">
-              <Flag country={country} className="new-flag fixed--flag--cards" /> <span>{username}</span>
-            </span>
+    <div className="player">
+      <div className="front">
+        <img className="user-avatar" src={avatarUrl(id)} loading="lazy" alt="" />
+        <div>
+          <Link className="header" to="/u/$user" params={{ user: String(id) }}>
+            <Flag country={country} /> <span title={username}>{username}</span>
           </Link>
-        </div>
-        <div className="sub-header">
-          <FriendButton player={player} isFollower={isFollower} />
+          <div className="player-action">
+            <FriendButton player={player} isFollower={isFollower} />
+          </div>
         </div>
       </div>
     </div>

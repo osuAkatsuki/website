@@ -5,13 +5,15 @@ import { premiumBadge } from "#/domain/badges";
 import { useI18n } from "#/i18n/I18n";
 import { useLaterBadgeMembers } from "#/queries/badges";
 import "#/styles/cards.css";
+import "#/styles/player-cards.css";
+import "./PremiumMembers.css";
 
 /** Some of the players with Akatsuki+. */
 export const PremiumMembers = ({ onClose }: { onClose: () => void }) => {
   const { t } = useI18n();
   const members = useLaterBadgeMembers(premiumBadge);
   return (
-    <Dialog label={t("Special thanks")} className="home-look" onClose={onClose}>
+    <Dialog label={t("Special thanks")} look="home" onClose={onClose}>
       <h2 className="page-heading">{t("These players help to keep Akatsuki running. Thank you!")}</h2>
       <div className="player-grid" aria-busy={!members}>
         {members?.map((player) => (
