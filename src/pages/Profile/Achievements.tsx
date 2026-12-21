@@ -10,6 +10,7 @@ import { useI18n } from "#/i18n/I18n";
 import { useAchievements } from "#/queries/profile";
 import { useSession } from "#/queries/session";
 import "#/styles/hover-popup.css";
+import "#/styles/buttons.css";
 import "./Achievements.css";
 
 /** Two rows of them. */
@@ -51,7 +52,7 @@ const Medals = ({ choice }: { choice: PlaysChoice }) => {
       {visible.length < achievements.length && (
         <button
           type="button"
-          className="plain profile-medals-all"
+          className="btn-secondary btn-small profile-medals-all"
           onClick={() => {
             setShowAll(true);
           }}

@@ -47,21 +47,22 @@
   transform: none;
 }
 
-/* At the top right of the card, as a link */
+/* At the top right of the card */
 .profile-medals {
   position: relative;
 }
 
-button.profile-medals-all {
+.profile-medals-all {
   position: absolute;
-  top: 21px;
-  right: 21px;
-  font-size: 13px;
-  color: #8fb4ff;
-  text-decoration: underline;
+  top: 20px;
+  right: 20px;
 }
 
+/* As high as the button next to it, so that the medals are below both */
 .profile-main .info-card.profile-medals > h2 {
+  display: flex;
+  align-items: center;
+  min-height: 33px;
   margin-bottom: 12px;
 }
 

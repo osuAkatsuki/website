@@ -39,3 +39,17 @@
     justify-content: center;
   }
 }
+
+/* As the mockup's chips, and a button */
+button.profile-badges-more {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  border: 0;
+  cursor: pointer;
+}
+
+button.profile-badges-more:hover {
+  color: var(--home-text);
+  background: rgb(255 255 255 / 12%);
+}

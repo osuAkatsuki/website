@@ -23,7 +23,8 @@
   color: rgb(255 255 255 / 55%);
 }
 
-.profile-score-table > tbody > tr:last-child > * {
+/* The last score has a line below it only if a button that loads more comes after it. */
+.profile-score-table:not(:has(+ .long-list-more)) > tbody > tr:last-child > * {
   border-bottom: 0;
 }
 
