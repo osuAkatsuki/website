@@ -346,6 +346,15 @@ describe("an address with a language", () => {
   });
 });
 
+test.each([
+  ["/about?lang=de", "/team?lang=de"],
+  ["/clans?mode=1&lang=de", "/leaderboard?of=clans&mode=1&lang=de"],
+  [`/rx/u/${ren}?lang=de`, `/u/${ren}?rx=1&lang=de`],
+  ["/settings?lang=de", "/login?redir=%2Fsettings%3Flang%3Dde&lang=de"],
+])("%s keeps its language on the way to %s", async (address, leadsTo) => {
+  expect((await open(address, { language: "fr" })).leadsTo).toBe(leadsTo);
+});
+
 test("search engines know a page in every language", async () => {
   const { canonical, alternates } = await open(`/u/${ren}?mode=1&lang=zh-TW`);
   const profile = `https://akatsuki.gg/u/${ren}`;

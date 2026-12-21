@@ -526,20 +526,37 @@ describe("links to our pages in documents and userpages", () => {
 describe("an address in another language", () => {
   const language = (tab: Tab) => tab.evaluate(() => document.documentElement.lang);
 
-  test("loads the website again in that language when it's followed, but not when it's pointed at", async () => {
+  test("loads the website again in that language, and Back leads to the page as it was", async () => {
     const { tab, errors, close } = await openTab("computer", { language: "de" });
     await tab.goto("/doc/tos");
     await settle(tab);
     await mark(tab);
-    const english = tab.locator(".docs-translated a");
-    await english.hover();
-    await settle(tab);
-    expect(await isMarked(tab)).toBe(true);
-    await english.click();
+    await tab.locator(".docs-translated a").click();
     await tab.waitForURL((url) => url.search === "?lang=en");
     await settle(tab);
     expect(await isMarked(tab)).toBe(false);
     expect(await language(tab)).toBe("en");
+    await tab.goBack();
+    await tab.waitForURL((url) => url.search === "");
+    await settle(tab);
+    expect(await language(tab)).toBe("de");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test("is kept by the links of the page", async () => {
+    const { tab, errors, close } = await openTab("computer", { language: "fr" });
+    await tab.goto("/leaderboard?lang=de");
+    await settle(tab);
+    await mark(tab);
+    await tab.getByRole("link", { name: "Taiko" }).click();
+    await tab.waitForURL((url) => url.searchParams.get("mode") === "1");
+    await settle(tab);
+    expect(await isMarked(tab)).toBe(true);
+    expect(new URL(tab.url()).searchParams.get("lang")).toBe("de");
+    await tab.reload();
+    await settle(tab);
+    expect(await language(tab)).toBe("de");
     expect(errors).toEqual([]);
     await close();
   });
