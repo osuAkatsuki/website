@@ -9,7 +9,6 @@
   padding: 1.25rem;
   border: 1px solid var(--home-border);
   box-shadow: var(--home-shadow);
-  animation: fade-up 0.6s ease-out 0.2s backwards;
 }
 
 .activity-tabs {

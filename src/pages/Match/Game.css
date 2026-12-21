@@ -2,7 +2,6 @@
 .info-card.match-game {
   padding: 0;
   overflow: hidden;
-  animation: fade-up 0.6s ease-out backwards;
 }
 
 .game-header {
