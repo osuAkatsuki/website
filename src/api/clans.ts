@@ -65,6 +65,8 @@ const clan = z.object({
   tag: enteredText,
   description: enteredText,
   icon: enteredText,
+  /** The address of a picture. It's empty without one, and while the owner doesn't have Akatsuki+. */
+  background: enteredText,
   owner: z.number(),
   /** One of joinPolicies. */
   status: z.number(),

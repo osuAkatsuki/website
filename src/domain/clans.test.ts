@@ -8,6 +8,10 @@ test("visitors have to log in before they can join", () => {
   expect(membershipAction(clan, null)).toBe("logIn");
 });
 
+test("visitors aren't asked to log in for a clan that nobody can join", () => {
+  expect(membershipAction({ ...clan, status: joinPolicies.closed }, null)).toBe("nothingClosed");
+});
+
 test.each([
   ["open", "join"],
   ["inviteOnly", "joinWithInvite"],

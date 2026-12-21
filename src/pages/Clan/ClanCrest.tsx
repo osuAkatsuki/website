@@ -1,5 +1,6 @@
-import { type CSSProperties, useState } from "react";
+import type { CSSProperties } from "react";
 import type { Clan } from "#/api/clans";
+import { ClanPicture } from "./ClanPicture";
 import "./ClanCrest.css";
 
 /**
@@ -7,7 +8,6 @@ import "./ClanCrest.css";
  * their tag behind it, in a colour of their own.
  */
 export const ClanCrest = ({ clan: { id, name, tag, icon } }: { clan: Clan }) => {
-  const [failed, setFailed] = useState(false);
   const letters = tag || name.slice(0, 2);
   return (
     <div
@@ -15,19 +15,7 @@ export const ClanCrest = ({ clan: { id, name, tag, icon } }: { clan: Clan }) => 
       style={{ "--clan-hue": clanHue(id), "--letters": Array.from(letters).length } as CSSProperties}
     >
       <span aria-hidden="true">{letters}</span>
-      {icon && !failed && (
-        <img
-          src={icon}
-          alt=""
-          // The server's page may have tried to load it before React was there to hear that it failed.
-          ref={(image) => {
-            if (image?.complete && image.naturalWidth === 0) setFailed(true);
-          }}
-          onError={() => {
-            setFailed(true);
-          }}
-        />
-      )}
+      <ClanPicture address={icon} className="clan-icon" />
     </div>
   );
 };

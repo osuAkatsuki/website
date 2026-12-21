@@ -11,7 +11,7 @@ import { useSession } from "#/queries/session";
 import "#/styles/buttons.css";
 import "./Membership.css";
 
-/** Lets people join or leave the clan, or says why they can't. */
+/** Lets people join or leave the clan. */
 export const Membership = ({ clan }: { clan: Clan }) => {
   const { t } = useI18n();
   const user = useSession();
@@ -134,6 +134,7 @@ const MembershipAction = ({ clan }: { clan: Clan }) => {
     case "nothingInAnotherClan":
       return <p className="clan-status">{t("Already in another Clan")}</p>;
     case "nothingClosed":
-      return <p className="clan-status">{t("Closed.")}</p>;
+      // The clan's header says so.
+      return null;
   }
 };

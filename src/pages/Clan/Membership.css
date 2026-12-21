@@ -7,3 +7,8 @@
   font-size: 14px;
   color: var(--home-text-secondary);
 }
+
+/* Where there's nothing to do, such as in a closed clan */
+.clan-hero .hero-buttons:empty {
+  display: none;
+}

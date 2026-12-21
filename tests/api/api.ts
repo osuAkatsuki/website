@@ -24,7 +24,7 @@ import {
 /** What's sent to change something. Each address gets some of these. */
 type Changes = Partial<
   Record<"username" | "email" | "user_title" | "data" | "text" | "colour", string> &
-    Record<"name" | "tag" | "desc" | "description" | "icon" | "invite", string> &
+    Record<"name" | "tag" | "desc" | "description" | "icon" | "invite" | "bg", string> &
     Record<"favourite_mode" | "play_style" | "status" | "user" | "new_owner_user_id" | "clan_id", number> &
     Pick<Player, "custom_badge"> & { id: number | string; disband: boolean }
 >;
@@ -231,12 +231,12 @@ export const createApi = (loggedInAs?: number): Api => {
       return { clan: { id, name, tag, chosen_mode: statistics(id) } };
     },
     "/clans/members": (query) => {
-      const { id, name, tag, description, icon, owner, status, members } = found(
+      const { id, name, tag, description, icon, background, owner, status, members } = found(
         clans.find((clan) => String(clan.id) === query.get("id") || clan.name === query.get("name")),
       );
       return {
         clan: {
-          ...{ id, name, tag, description, icon, owner, status },
+          ...{ id, name, tag, description, icon, background, owner, status },
           members: members.map((member) => inShort(playerWith(member))),
         },
       };
@@ -421,8 +421,8 @@ export const createApi = (loggedInAs?: number): Api => {
       clans.push({ id, name, tag, description, icon, ...rest });
       return { clan_id: id };
     },
-    "/clans/settings": ({ name, tag, desc: description, status }) =>
-      void Object.assign(ownClan(), { name, tag, description, status }),
+    "/clans/settings": ({ name, tag, desc: description, status, bg: background = "" }) =>
+      void Object.assign(ownClan(), { name, tag, description, status, background }),
     "/clans/invite": () => void Object.assign(ownClan(), { invite: "qrstuvwx" }),
     "/clans/kick": ({ user = 0 }) => {
       leaveClan(user);

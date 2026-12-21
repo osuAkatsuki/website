@@ -32,6 +32,12 @@
   );
 }
 
+.clan-background {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .clan-hero-cover {
   position: absolute;
   inset: 0;

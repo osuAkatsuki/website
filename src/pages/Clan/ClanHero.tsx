@@ -6,6 +6,7 @@ import { coverUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useClanPlays } from "#/queries/clans";
 import { ClanCrest, clanHue } from "./ClanCrest";
+import { ClanPicture } from "./ClanPicture";
 import { Membership } from "./Membership";
 import "./ClanHero.css";
 
@@ -14,16 +15,25 @@ interface ClanHeroProps {
   choice: ClanStatsChoice;
 }
 
-/** Who the clan is, on the picture of the beatmap that its best play is on, and what one can do about being in it. */
+/**
+ * Who the clan is, and what one can do about being in it, on the background that owners with Akatsuki+ can choose, or else
+ * on the picture of the beatmap that the clan's best play is on.
+ */
 export const ClanHero = ({ clan, choice }: ClanHeroProps) => {
   const { t } = useI18n();
   const owner = clan.members.find(({ id }) => id === clan.owner);
   return (
     <section className="clan-hero" style={{ "--clan-hue": clanHue(clan.id) } as CSSProperties}>
       <div className="clan-hero-picture">
-        <ChosenPart choice={choice} placeholder={null} failed={null}>
-          {(shown) => <BestPlayCover choice={shown} />}
-        </ChosenPart>
+        <ClanPicture
+          address={clan.background}
+          className="clan-background"
+          instead={
+            <ChosenPart choice={choice} placeholder={null} failed={null}>
+              {(shown) => <BestPlayCover choice={shown} />}
+            </ChosenPart>
+          }
+        />
       </div>
       <div className="clan-hero-content">
         <ClanCrest clan={clan} />
