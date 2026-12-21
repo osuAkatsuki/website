@@ -7,6 +7,7 @@ import { paypalUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useFindPlayerId } from "#/queries/players";
 import { usePremium } from "#/queries/premium";
+import "#/styles/buttons.css";
 import "./Purchase.css";
 
 interface PurchaseProps {
@@ -20,8 +21,7 @@ export const Purchase = ({ buyer }: PurchaseProps) => {
   return (
     <>
       <MonthsSlider months={months} onChange={setMonths} />
-      <br />
-      <output className="centered" style={{ display: "block" }}>
+      <output className="premium-cost">
         {months === 1 ? (
           <RichText
             text="The cost of <b>{{ months }}</b> month of Akatsuki<sup>+</sup> is <b>${{ amount }} USD</b>"
@@ -34,14 +34,10 @@ export const Purchase = ({ buyer }: PurchaseProps) => {
           />
         )}
       </output>
-      <div className="ui internally celled two column center aligned stackable grid">
-        <div className="column">
-          <PayPalForm buyer={buyer} months={months} />
-          <p style={{ marginTop: 40 }}>
-            <RichText text="(If the cost of Akatsuki<sup>+</sup> is outside of your price range, please feel free to apply for a personalized quote at our email <code>support@akatsuki.gg</code>)" />
-          </p>
-        </div>
-      </div>
+      <PayPalForm buyer={buyer} months={months} />
+      <p className="premium-quote">
+        <RichText text="(If the cost of Akatsuki<sup>+</sup> is outside of your price range, please feel free to apply for a personalized quote at our email <code>support@akatsuki.gg</code>)" />
+      </p>
     </>
   );
 };
@@ -57,13 +53,12 @@ const MonthsSlider = ({ months, onChange }: MonthsSliderProps) => {
   const chosen = { "--chosen": (months - 1) / (mostMonths - 1) } as CSSProperties;
   return (
     <>
-      <p className="centered" style={{ marginBottom: 0 }}>
+      <p className="premium-price">
         <RichText text="<b>The cost of Akatsuki<sup>+</sup> is a fixed USD $5 / month.</b>" />
-        <br />
-        <br />
-        <label htmlFor={id}>{t("Select your desired number of months using the slider below.")}</label>
       </p>
-      <br />
+      <label className="premium-slider-label" htmlFor={id}>
+        {t("Select your desired number of months using the slider below.")}
+      </label>
       <input
         type="range"
         id={id}
@@ -90,6 +85,7 @@ const PayPalForm = ({ buyer, months }: PurchaseProps & { months: number }) => {
   const [name, setName] = useState(buyer.username);
   const recipient = useRef<HTMLInputElement>(null);
   const canFindPlayer = useHydrated();
+  const nameId = useId();
 
   /** The account is given by its ID, which belongs to the name that was entered. */
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
@@ -122,10 +118,12 @@ const PayPalForm = ({ buyer, months }: PurchaseProps & { months: number }) => {
       <input ref={recipient} type="hidden" name="custom" defaultValue={`userid=${buyer.id}`} />
       <input type="hidden" name="on1" value="Akatsuki user to give premium:" />
       <input type="hidden" name="amount" value={premiumPrice(months)} />
-      <div className="ui fluid labeled action input">
-        <div className="ui label">{t("User:")}</div>
+      <div className="paypal-field">
+        <label className="paypal-label" htmlFor={nameId}>
+          {t("User:")}
+        </label>
         <input
-          aria-label={t("User:")}
+          id={nameId}
           name="os1"
           type="text"
           placeholder={t("Example Username")}
@@ -136,10 +134,12 @@ const PayPalForm = ({ buyer, months }: PurchaseProps & { months: number }) => {
             setName(event.target.value);
           }}
         />
-        <ActionButton type="submit" className="ui blue button" busy={findPlayerId.isPending}>
-          <span className="ui small header">
-            <i className="fa-brands fa-paypal" /> {t("PayPal")}
-          </span>
+        <ActionButton
+          type="submit"
+          className="btn-primary btn-small paypal-button"
+          busy={findPlayerId.isPending}
+        >
+          <i className="fa-brands fa-paypal" aria-hidden="true" /> {t("PayPal")}
         </ActionButton>
       </div>
       <input type="hidden" name="business" value={payee} />
