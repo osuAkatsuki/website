@@ -1,0 +1,53 @@
+/* Buttons in the look of the homepage. Without `btn-small`, they're the big ones that lead on from a hero. */
+
+.btn-primary,
+.btn-secondary {
+  padding: 14px 36px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--home-gradient);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(56, 126, 252, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(56, 126, 252, 0.4);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--home-text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--home-text);
+  transform: translateY(-3px);
+}
+
+/* For inside cards and next to lists. They stay where they are when pointed at. */
+:is(.btn-primary, .btn-secondary).btn-small {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+:is(.btn-primary, .btn-secondary).btn-small:hover {
+  transform: none;
+}

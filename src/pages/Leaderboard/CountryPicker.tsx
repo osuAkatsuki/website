@@ -9,6 +9,7 @@ import { useI18n } from "#/i18n/I18n";
 import { countriesQuery, useCountries } from "#/queries/leaderboard";
 import { startLoading } from "#/queries/load";
 import { addressOf, type PlayerRanking } from "./ranking";
+import "#/styles/buttons.css";
 
 /** Says whose leaderboard it is, everybody's or a country's, and opens the list of countries to choose another. */
 export const CountryPicker = ({ ranking }: { ranking: PlayerRanking }) => {
@@ -27,7 +28,7 @@ export const CountryPicker = ({ ranking }: { ranking: PlayerRanking }) => {
     <>
       <button
         type="button"
-        className="country-picker"
+        className="btn-secondary btn-small country-picker"
         aria-haspopup="dialog"
         onPointerEnter={prepare}
         onFocus={prepare}
@@ -41,7 +42,7 @@ export const CountryPicker = ({ ranking }: { ranking: PlayerRanking }) => {
         <i className="fa-solid fa-chevron-down" aria-hidden="true" />
       </button>
       {open && (
-        <Dialog label={t("All countries")} className="country-dialog" onClose={close}>
+        <Dialog label={t("All countries")} look="home" onClose={close}>
           <Loading placeholder={<CountriesLoading />}>
             <Countries ranking={ranking} onChoose={close} />
           </Loading>
