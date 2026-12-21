@@ -9,3 +9,6 @@ export const leaderboardOf = (
   wanted: { mode?: Mode | undefined; variant?: Variant | undefined },
 ): ModeChoice =>
   chooseMode({ mode: hasOtherModes(beatmapMode) ? wanted.mode : beatmapMode, variant: wanted.variant });
+
+/** What the scores on a beatmap are ranked by: their score in vanilla, and their pp with relax and autopilot. */
+export const scoresRankedBy = (variant: Variant): "score" | "pp" => (variant === 0 ? "score" : "pp");

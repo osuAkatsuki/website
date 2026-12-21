@@ -89,10 +89,3 @@ a.camouflaged:hover {
     width: auto;
   }
 }
-
-/* A dark box around a whole page, such as the leaderboard */
-.akat-box {
-  padding: 24px;
-  background: var(--color-bg-secondary);
-  border-radius: var(--radius-md);
-}

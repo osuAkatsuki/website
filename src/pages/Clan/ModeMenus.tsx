@@ -1,6 +1,6 @@
 import type { LinkProps } from "@tanstack/react-router";
 import { isPlayable, type ModeChoice, modeNames, modes, variantNames, variants } from "#/domain/modes";
-import { ChoiceLink } from "./ChoiceLink";
+import { ChoiceLink } from "#/components/ChoiceLink";
 
 /** The modes, or vanilla, relax and autopilot. */
 type ModeMenu = "modes" | "variants";

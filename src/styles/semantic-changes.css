@@ -41,14 +41,6 @@ i.icon {
   background-color: #116a32;
 }
 
-.ui.pink.button {
-  background-color: #d12a86;
-}
-
-.ui.pink.button:is(:hover, :focus) {
-  background-color: #b02070;
-}
-
 /* Forms */
 
 .ui.form ::placeholder,

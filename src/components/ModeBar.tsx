@@ -17,10 +17,12 @@ interface ModeBarProps {
   chosen: ModeChoice;
   /** Returns where the page shows a mode of a variant. */
   linkTo: (choice: ModeChoice) => LinkProps;
+  /** Leaves out the modes, for what only has one, such as a beatmap for taiko. */
+  onlyVariants?: boolean;
 }
 
 /** The choice of a variant, such as Relax, and of a mode, on pages in the style of the homepage. */
-export const ModeBar = ({ chosen: { mode, variant }, linkTo }: ModeBarProps) => {
+export const ModeBar = ({ chosen: { mode, variant }, linkTo, onlyVariants = false }: ModeBarProps) => {
   const { t } = useI18n();
   return (
     <div className="mode-bar">
@@ -37,19 +39,21 @@ export const ModeBar = ({ chosen: { mode, variant }, linkTo }: ModeBarProps) => 
           </ChoiceLink>
         ))}
       </div>
-      <div className="choice-group" role="group" aria-label={t("Mode")}>
-        {modes.map((other) => (
-          <ChoiceLink
-            key={other}
-            {...linkTo({ mode: other, variant })}
-            chosen={other === mode}
-            available={isPlayable(other, variant)}
-            className="choice"
-          >
-            {modeNames[other]}
-          </ChoiceLink>
-        ))}
-      </div>
+      {!onlyVariants && (
+        <div className="choice-group" role="group" aria-label={t("Mode")}>
+          {modes.map((other) => (
+            <ChoiceLink
+              key={other}
+              {...linkTo({ mode: other, variant })}
+              chosen={other === mode}
+              available={isPlayable(other, variant)}
+              className="choice"
+            >
+              {modeNames[other]}
+            </ChoiceLink>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

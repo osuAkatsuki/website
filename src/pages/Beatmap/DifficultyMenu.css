@@ -1,24 +1,65 @@
-.ui.difficulty-menu > .menu {
+/* The button with the chosen difficulty, and the list of all of them below it */
+.ui.dropdown.difficulty-menu {
+  max-width: 100%;
+}
+
+.btn-secondary.difficulty-button,
+.ui.dropdown.difficulty-menu > .menu > .item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  font-size: 14px;
+  text-align: start;
+}
+
+.difficulty-button > .fa-caret-down {
+  margin-inline-start: 4px;
+}
+
+.ui.dropdown.difficulty-menu > .menu {
   /* Some beatmapsets have hundreds of difficulties. */
   max-height: min(60vh, 500px);
+  min-width: 100%;
+  margin-top: 6px;
+  padding: 6px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  min-width: 100%;
+  background: var(--home-bg-hover);
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
+  box-shadow: var(--home-shadow);
 }
 
-.ui.difficulty-menu > .button {
-  margin-right: 0;
+.ui.dropdown.difficulty-menu > .menu > .item {
+  padding: 8px 10px !important;
+  border-radius: 8px;
+  color: var(--home-text-secondary);
 }
 
-.difficulty-menu img {
-  display: inline-block;
-  width: auto;
-  max-height: 2em;
-  margin-right: 0.78571429rem;
-  vertical-align: middle;
+.ui.dropdown.difficulty-menu > .menu > .item:is(:hover, .active) {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--home-text);
 }
 
-.modes-icons {
-  margin-top: -0.8em !important;
-  font-size: 1.2em;
+.difficulty-mode {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.difficulty-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.difficulty-stars {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  font-weight: 600;
+  color: #f5c451;
 }
