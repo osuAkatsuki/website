@@ -1,19 +1,10 @@
-.activity-column {
-  min-width: 0;
-}
-
-.activity-card {
-  min-width: 0;
-  background: var(--home-bg);
-  border-radius: 16px;
-  padding: 1.25rem;
-  border: 1px solid var(--home-border);
-  box-shadow: var(--home-shadow);
+.loading-plays {
+  --row-height: 66px;
 }
 
 .activity-tabs {
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
+  margin-bottom: 8px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--home-border);
 }
 
@@ -21,7 +12,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px;
+  padding: 10px 12px;
   margin: 0 -12px;
   border-radius: 10px;
   transition: background 0.2s ease;
@@ -31,18 +22,38 @@
   background: rgba(255, 255, 255, 0.03);
 }
 
-.activity-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  object-fit: cover;
+/* The beatmap's picture, with the player on its corner */
+.activity-pictures {
+  position: relative;
   flex-shrink: 0;
-  border: 2px solid var(--home-border);
+  width: 92px;
+  height: 48px;
+  margin-right: 8px;
+}
+
+.activity-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: linear-gradient(135deg, #3a2448, #26324f);
+  border-radius: 9px;
+}
+
+.activity-avatar {
+  position: absolute;
+  right: -10px;
+  bottom: -4px;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  background: var(--home-bg);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--home-bg);
 }
 
 .activity-details {
   flex: 1;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--home-text-secondary);
   min-width: 0;
   display: flex;
@@ -80,24 +91,25 @@
 }
 
 .activity-map {
-  color: var(--home-text-secondary);
+  font-weight: 500;
+  color: var(--home-text);
   transition: color 0.2s ease;
 }
 
 .activity-map:hover {
-  color: var(--home-text);
+  color: var(--color-link-hover);
 }
 
 .activity-meta {
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .activity-accuracy {
   color: var(--home-text-muted);
-  font-size: 11px;
+  font-size: 12px;
   flex-shrink: 0;
 }
 
@@ -107,25 +119,40 @@
 
 .activity-pp {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 16px;
   flex-shrink: 0;
   background: var(--home-gradient);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.tall-letters :is(.activity-meta, .activity-accuracy) {
-  font-size: 12px;
-}
-
 @media (max-width: 480px) {
+  .loading-plays {
+    --row-height: 71px;
+  }
+
+  /* Two lines, as there's little room for the beatmap's name */
+  .activity-main {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 13px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  .activity-details > .activity-row:first-child {
+    align-items: flex-start;
+  }
+
   .activity-item {
+    gap: 8px;
     padding: 10px 8px;
     margin: 0 -8px;
   }
 
-  .activity-avatar {
-    width: 36px;
-    height: 36px;
+  .activity-pictures {
+    width: 64px;
+    height: 44px;
   }
 }

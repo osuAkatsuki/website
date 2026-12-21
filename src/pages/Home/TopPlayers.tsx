@@ -1,0 +1,72 @@
+import { Link } from "@tanstack/react-router";
+import type { LeaderboardPlayer } from "#/api/leaderboard";
+import { ChosenPart } from "#/components/ChosenPart";
+import { Flag } from "#/components/Flag";
+import { LoadingRows } from "#/components/Loading";
+import { formatNumber } from "#/domain/format";
+import type { ModeChoice } from "#/domain/modes";
+import { avatarUrl } from "#/domain/urls";
+import { useI18n } from "#/i18n/I18n";
+import { useTopPlayers } from "#/queries/leaderboard";
+import "#/styles/buttons.css";
+import "#/styles/cards.css";
+import "./TopPlayers.css";
+
+const shownPlayers = 10;
+
+/** The first players of the leaderboard, which it leads to. */
+export const TopPlayers = ({ choice }: { choice: ModeChoice }) => {
+  const { t } = useI18n();
+  return (
+    <section className="info-card home-top">
+      <h2>{t("Leaderboards")}</h2>
+      <ChosenPart
+        choice={choice}
+        placeholder={<LoadingRows rows={shownPlayers} className="loading-top-players" />}
+      >
+        {(shown) => <Players choice={shown} />}
+      </ChosenPart>
+      <Link
+        to="/leaderboard"
+        search={{ mode: choice.mode, rx: choice.variant }}
+        className="btn-secondary btn-small home-top-more"
+      >
+        {t("Show more")}
+      </Link>
+    </section>
+  );
+};
+
+const Players = ({ choice }: { choice: ModeChoice }) => (
+  <ol className="top-players">
+    {useTopPlayers(choice)
+      .slice(0, shownPlayers)
+      .map((player, index) => (
+        <TopPlayer key={player.id} player={player} rank={index + 1} choice={choice} />
+      ))}
+  </ol>
+);
+
+interface TopPlayerProps {
+  player: LeaderboardPlayer;
+  rank: number;
+  choice: ModeChoice;
+}
+
+const TopPlayer = ({ player: { id, username, country, chosen_mode }, rank, choice }: TopPlayerProps) => (
+  <li>
+    <Link
+      to="/u/$user"
+      params={{ user: String(id) }}
+      search={{ mode: choice.mode, rx: choice.variant }}
+      className="top-player"
+      data-place={rank <= 3 ? rank : undefined}
+    >
+      <span className="top-player-rank">{rank}</span>
+      <img src={avatarUrl(id)} className="top-player-avatar" loading="lazy" alt="" />
+      <span className="top-player-name">{username}</span>
+      <Flag country={country} className="top-player-flag" />
+      <span className="top-player-pp">{formatNumber(chosen_mode.pp)}pp</span>
+    </Link>
+  </li>
+);

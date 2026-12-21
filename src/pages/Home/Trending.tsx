@@ -1,40 +1,48 @@
 import { Link } from "@tanstack/react-router";
 import type { TrendingBeatmap } from "#/api/homepage";
+import { splitSongName } from "#/domain/beatmaps";
+import { formatNumber } from "#/domain/format";
 import { coverUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import "./Trending.css";
 
+/** The beatmaps that are played the most, whatever the mode. */
 export const Trending = ({ beatmaps }: { beatmaps: readonly TrendingBeatmap[] }) => {
   const { t } = useI18n();
   return (
-    <div className="trending-column">
-      <div className="trending-card">
-        <h2 className="trending-title">{t("Trending This Week")}</h2>
-        <div className="trending-grid">
-          {beatmaps.length === 0 && <p className="no-activity">{t("No trending maps")}</p>}
-          {beatmaps.map((beatmap) => (
-            <Link
-              key={beatmap.beatmap_id}
-              to="/b/$beatmapId"
-              params={{ beatmapId: String(beatmap.beatmap_id) }}
-              className="trending-map"
-            >
-              <img
-                src={coverUrl(beatmap.beatmapset_id, "card")}
-                className="trending-bg"
-                loading="lazy"
-                alt=""
-              />
-              <div className="trending-overlay">
-                <span className="trending-name">{beatmap.song_name}</span>
-                <span className="trending-plays">
-                  {t("{{ count }} plays", { count: beatmap.play_count })}
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
+    <section className="home-trending">
+      <h2 className="home-heading">{t("Trending This Week")}</h2>
+      {beatmaps.length === 0 && <p className="no-activity">{t("No trending maps")}</p>}
+      <div className="trending-grid">
+        {beatmaps.map((beatmap, index) => (
+          <TrendingMap key={beatmap.beatmap_id} beatmap={beatmap} place={index + 1} />
+        ))}
       </div>
-    </div>
+    </section>
+  );
+};
+
+const TrendingMap = ({ beatmap, place }: { beatmap: TrendingBeatmap; place: number }) => {
+  const { t } = useI18n();
+  const { song, difficulty } = splitSongName(beatmap.song_name);
+  return (
+    <Link
+      to="/b/$beatmapId"
+      params={{ beatmapId: String(beatmap.beatmap_id) }}
+      className="trending-map"
+      title={beatmap.song_name}
+    >
+      <span className="trending-picture">
+        <img src={coverUrl(beatmap.beatmapset_id, "card")} className="trending-cover" loading="lazy" alt="" />
+        <span className="trending-place">{place}</span>
+      </span>
+      <span className="trending-text">
+        <span className="trending-name">{song}</span>
+        <span className="trending-difficulty">{difficulty}</span>
+        <span className="trending-plays">
+          {t("{{ count }} plays", { count: formatNumber(beatmap.play_count) })}
+        </span>
+      </span>
+    </Link>
   );
 };

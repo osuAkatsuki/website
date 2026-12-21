@@ -55,7 +55,7 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
   "/": {
     title: "Relax and Autopilot private server",
     ...everybody("Trending This Week", "109,486", "online-count"),
-    parts: { "/homepage/activity": "activity-item" },
+    parts: { "/homepage/activity": "activity-item", "/leaderboard": "top-player-pp" },
   },
   "/about": { leadsTo: "/team", forever: true },
   "/b/$beatmapId": [

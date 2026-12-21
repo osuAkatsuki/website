@@ -1,0 +1,191 @@
+/* As the profile's: a picture that gets darker towards what's on it, which is at the bottom left. */
+.home-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 420px;
+  overflow: hidden;
+  isolation: isolate;
+  /* Our own picture is behind the beatmap's, in case that one is missing. */
+  background:
+    var(--cover, none) center / cover padding-box,
+    url("../../styles/hero.avif") center / cover padding-box;
+  border: 1px solid var(--home-border);
+  border-radius: 20px;
+}
+
+.home-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, rgb(16 13 26 / 96%) 0%, rgb(16 13 26 / 84%) 36%, transparent 78%),
+    linear-gradient(180deg, rgb(16 13 26 / 10%) 30%, rgb(16 13 26 / 85%) 100%);
+}
+
+.home-hero-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 40px;
+}
+
+.home-hero-intro {
+  display: flex;
+  flex: 999 1 420px;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* As high as the count, so that nothing moves when it arrives */
+.home-online {
+  min-height: 30px;
+  margin-bottom: 20px;
+}
+
+.online-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--home-text);
+  background: rgb(16 13 26 / 60%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 15px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-green);
+  border-radius: 50%;
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 rgb(74 222 128 / 60%);
+  }
+
+  70%,
+  to {
+    box-shadow: 0 0 0 8px rgb(74 222 128 / 0%);
+  }
+}
+
+.home-hero-title {
+  margin: 0;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.home-wordmark {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 84px;
+}
+
+.home-tagline {
+  margin: 16px 0 28px;
+  font-size: 20px;
+  line-height: 1.35;
+  color: rgb(255 255 255 / 85%);
+}
+
+.home-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-hero-buttons > * {
+  min-width: 160px;
+}
+
+.home-most-played {
+  display: flex;
+  flex: 0 1 280px;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 14px 18px;
+  background: rgb(16 13 26 / 72%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 14px;
+  transition: background 0.2s ease;
+}
+
+.home-most-played:hover {
+  background: rgb(38 34 56 / 90%);
+}
+
+.home-most-played-label,
+.home-most-played-count {
+  font-size: 12px;
+  color: rgb(255 255 255 / 65%);
+}
+
+.home-most-played-song {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--home-text);
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    min-height: 0;
+  }
+
+  .home-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgb(16 13 26 / 15%) 0%,
+      rgb(16 13 26 / 88%) 45%,
+      rgb(16 13 26 / 94%) 100%
+    );
+  }
+
+  .home-hero-content {
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: 20px;
+    padding: 96px 20px 20px;
+  }
+
+  .home-hero-intro,
+  .home-most-played {
+    flex: none;
+  }
+
+  .home-wordmark {
+    height: auto;
+    width: min(100%, 290px);
+  }
+
+  .home-tagline {
+    margin: 14px 0 22px;
+    font-size: 17px;
+  }
+
+  .home-hero-buttons {
+    align-self: stretch;
+  }
+
+  .home-hero-buttons > * {
+    flex: 1 1 130px;
+    min-width: 0;
+    padding-inline: 14px;
+  }
+}

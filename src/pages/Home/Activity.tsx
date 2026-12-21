@@ -7,9 +7,10 @@ import { ModBadges } from "#/components/ModBadges";
 import { TimeAgo } from "#/components/TimeAgo";
 import { formatPercent } from "#/domain/format";
 import type { Mode, ModeChoice } from "#/domain/modes";
-import { avatarUrl } from "#/domain/urls";
+import { avatarUrl, coverUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useActivity } from "#/queries/homepage";
+import "#/styles/cards.css";
 import "#/styles/tabs.css";
 import "./Activity.css";
 
@@ -21,29 +22,27 @@ export const Activity = ({ choice }: { choice: ModeChoice }) => {
   const [tab, setTab] = useState<Tab>("firstPlaces");
 
   return (
-    <div className="activity-column">
-      <div className="activity-card">
-        <div className="tabs activity-tabs">
-          <TabButton
-            name={t("First Places")}
-            chosen={tab === "firstPlaces"}
-            onChoose={() => {
-              setTab("firstPlaces");
-            }}
-          />
-          <TabButton
-            name={t("High PP")}
-            chosen={tab === "highPp"}
-            onChoose={() => {
-              setTab("highPp");
-            }}
-          />
-        </div>
-        <ChosenPart choice={choice} placeholder={<LoadingRows rows={8} className="loading-plays" />}>
-          {(shown) => <PlaysOfTab tab={tab} choice={shown} />}
-        </ChosenPart>
+    <section className="info-card home-activity">
+      <div className="tabs activity-tabs">
+        <TabButton
+          name={t("First Places")}
+          chosen={tab === "firstPlaces"}
+          onChoose={() => {
+            setTab("firstPlaces");
+          }}
+        />
+        <TabButton
+          name={t("High PP")}
+          chosen={tab === "highPp"}
+          onChoose={() => {
+            setTab("highPp");
+          }}
+        />
       </div>
-    </div>
+      <ChosenPart choice={choice} placeholder={<LoadingRows rows={10} className="loading-plays" />}>
+        {(shown) => <PlaysOfTab tab={tab} choice={shown} />}
+      </ChosenPart>
+    </section>
   );
 };
 
@@ -117,7 +116,10 @@ const Play = ({ play, mode, describe }: { play: ActivityPlay; mode: Mode; descri
   );
   return (
     <div className="activity-item">
-      <img src={avatarUrl(play.userid)} className="activity-avatar" loading="lazy" alt="" />
+      <div className="activity-pictures">
+        <img src={coverUrl(play.beatmapset_id, "card")} className="activity-cover" loading="lazy" alt="" />
+        <img src={avatarUrl(play.userid)} className="activity-avatar" loading="lazy" alt="" />
+      </div>
       <div className="activity-details">
         <div className="activity-row">
           <div className="activity-main">

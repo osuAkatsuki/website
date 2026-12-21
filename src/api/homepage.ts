@@ -27,6 +27,7 @@ const play = {
   userid: z.number(),
   username: z.string(),
   beatmap_id: z.number(),
+  beatmapset_id: z.number(),
   song_name: z.string(),
   pp: z.number(),
   mods: z.number(),
