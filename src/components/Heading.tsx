@@ -18,7 +18,6 @@ type HeadingPicture =
   | "register"
   | "second-account"
   | "settings"
-  | "team"
   | "welcome";
 
 export interface HeadingProps {
