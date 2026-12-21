@@ -7,6 +7,8 @@ import {
   formatDayOfMonth,
   formatDays,
   formatMonth,
+  formatYears,
+  formatYearsInFull,
   formatDaysInFull,
   shortTimeAgo,
   timeAgo,
@@ -77,4 +79,9 @@ test("days of a month", () => {
 
 test("a month has its year", () => {
   expect(formatMonth(new Date("2017-12-04T12:00:00Z"), "en", "UTC")).toBe("Dec 2017");
+});
+
+test("years are written out or short", () => {
+  expect(formatYears(1, "en")).toBe("1y");
+  expect(formatYearsInFull(1, "en")).toBe("1 year");
 });

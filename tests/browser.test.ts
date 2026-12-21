@@ -223,6 +223,7 @@ const choices: {
   // Ren pinned scores in vanilla only.
   { address: `/u/${ren}`, choice: "Relax", resizes: true },
   { address: `/u/${ren}`, choice: "Performance" },
+  { address: `/u/${ren}`, choice: "All", within: ".history-days", shows: "Best ever: #5" },
   { address: `/u/${ren}`, choice: "Pinned 1", resizes: true, shows: "Night Song 20" },
   { address: `/u/${ren}`, choice: "First places 12", resizes: true, shows: "Night Song 41" },
   { address: `/u/${ren}`, choice: "Recent", resizes: true, shows: "Night Song 61" },

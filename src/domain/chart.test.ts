@@ -66,7 +66,12 @@ test("times are placed in percent of the range", () => {
 
 test("days without anything known split the line", () => {
   const days = [0, 1, 2, 10, 11].map((day) => ({ time: day * dayLength }));
-  expect(partsOf(days)).toEqual([days.slice(0, 3), days.slice(3)]);
+  expect(partsOf(days, 1)).toEqual([days.slice(0, 3), days.slice(3)]);
+});
+
+test("weeks only split it where a whole week is missing", () => {
+  const weeks = [0, 7, 19, 26, 41, 48].map((day) => ({ time: day * dayLength }));
+  expect(partsOf(weeks, 7)).toEqual([weeks.slice(0, 4), weeks.slice(4)]);
 });
 
 test.each([

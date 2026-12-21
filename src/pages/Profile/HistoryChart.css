@@ -80,6 +80,25 @@
   opacity: 0.5;
 }
 
+/* The best rank: a dashed line through the plot, and what it is below its right end, as in the mockup */
+.history-chart-peak {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: calc(1.5 * var(--unit)) dashed rgb(255 255 255 / 60%);
+  pointer-events: none;
+}
+
+.history-chart-peak > span {
+  position: absolute;
+  top: calc(4 * var(--unit));
+  right: calc(4 * var(--unit));
+  font-size: calc(11 * var(--unit));
+  line-height: 1;
+  color: rgb(255 255 255 / 75%);
+  white-space: nowrap;
+}
+
 .history-chart-dot {
   stroke: currentColor;
   stroke-width: 8;

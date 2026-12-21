@@ -48,6 +48,14 @@ export const shortTimeAgo = (date: Date, now: Date, language: LanguageCode): str
 export const formatDays = (days: number, language: LanguageCode): string =>
   new Intl.NumberFormat(language, { style: "unit", unit: "day", unitDisplay: "narrow" }).format(days);
 
+/** Returns an amount of years such as "1y". */
+export const formatYears = (years: number, language: LanguageCode): string =>
+  new Intl.NumberFormat(language, { style: "unit", unit: "year", unitDisplay: "narrow" }).format(years);
+
+/** Returns an amount of years such as "1 year". */
+export const formatYearsInFull = (years: number, language: LanguageCode): string =>
+  new Intl.NumberFormat(language, { style: "unit", unit: "year", unitDisplay: "long" }).format(years);
+
 /** Returns an amount of days such as "30 days". */
 export const formatDaysInFull = (days: number, language: LanguageCode): string =>
   new Intl.NumberFormat(language, { style: "unit", unit: "day", unitDisplay: "long" }).format(days);
