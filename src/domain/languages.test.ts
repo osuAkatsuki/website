@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { matchLanguage } from "./languages";
+import { addressIn, matchLanguage } from "./languages";
 
 describe("matchLanguage", () => {
   test.each([
@@ -15,5 +15,17 @@ describe("matchLanguage", () => {
     ["*", "en"],
   ])("%s is %s", (header, expected) => {
     expect(matchLanguage(header)).toBe(expected);
+  });
+});
+
+describe("addressIn", () => {
+  test.each([
+    ["/", "en", "/"],
+    ["/u/1000", "en", "/u/1000"],
+    ["/", "de", "/?lang=de"],
+    ["/u/1000", "zh-TW", "/u/1000?lang=zh-TW"],
+    ["/leaderboard?mode=0&rx=1", "ja", "/leaderboard?mode=0&rx=1&lang=ja"],
+  ] as const)("%s in %s is %s", (path, language, address) => {
+    expect(addressIn(path, language)).toBe(address);
   });
 });

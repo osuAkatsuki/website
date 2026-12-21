@@ -1,15 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/mini";
 import type { SessionUser } from "#/api/session";
+import { addressIn } from "#/domain/languages";
 import { chooseMode, modeNames, variantNames } from "#/domain/modes";
 import { boardOf, clanSortOf } from "#/domain/rankings";
+import { logoUrl, socialTags } from "#/domain/socialTags";
 import { Leaderboard } from "#/pages/Leaderboard/Leaderboard";
 import { canonicalPathOf, type Ranking } from "#/pages/Leaderboard/ranking";
 import { clansByFirstPlacesQuery, clansByPerformanceQuery } from "#/queries/clans";
 import { leaderboardQuery } from "#/queries/leaderboard";
 import { load, startLoading } from "#/queries/load";
 import { sessionQuery, useSession } from "#/queries/session";
-import { canonicalLink } from "./-canonical";
+import { languageLinks } from "./-languageLinks";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
 import { countryParam, modeParam, oneOfParam, pageParam, variantParam } from "./-searchParams";
@@ -49,7 +51,7 @@ export const Route = createFileRoute("/leaderboard")({
   },
   head: ({ match, loaderData }) => {
     if (!loaderData) return {};
-    const { t } = match.context.i18n;
+    const { t, language } = match.context.i18n;
     const { of, mode, variant } = loaderData;
     const values = { mode: modeNames[mode], variant: variantNames[variant] };
     const [title, description] =
@@ -65,9 +67,13 @@ export const Route = createFileRoute("/leaderboard")({
             t("{{ mode }} {{ variant }} leaderboard", values),
             t("The best {{ mode }} {{ variant }} players on Akatsuki, ranked by pp and by score.", values),
           ];
+    const path = canonicalPathOf(of, { mode, variant });
     return {
-      meta: [pageTitle(title), { name: "description", content: description }],
-      links: [canonicalLink(canonicalPathOf(of, { mode, variant }))],
+      meta: [
+        pageTitle(title),
+        ...socialTags({ title, description, image: logoUrl, path: addressIn(path, language) }),
+      ],
+      links: languageLinks(path, language),
     };
   },
   component: LeaderboardRoute,

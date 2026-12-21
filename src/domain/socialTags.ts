@@ -1,11 +1,14 @@
 import { websiteUrl } from "./urls";
 
+/** What previews of pages without a picture of their own show. */
+export const logoUrl = `${websiteUrl}/static/images/logos/logo.png`;
+
 interface Preview {
   /** Without our name. */
   title: string;
   description: string;
   image: string;
-  /** The address of the page on our website, such as "/b/75". */
+  /** The address of the page on our website, such as "/b/75", or "/b/75?lang=de" for a page in German. */
   path: string;
 }
 

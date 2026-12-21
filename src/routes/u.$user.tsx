@@ -6,7 +6,7 @@ import type { PlaysChoice } from "#/api/playerScores";
 import { type Profile as PlayerProfile, statisticsOf } from "#/api/profile";
 import { NotFoundPage } from "#/components/NotFoundPage";
 import { parseId } from "#/domain/ids";
-import type { LanguageCode } from "#/domain/languages";
+import { addressIn, type LanguageCode } from "#/domain/languages";
 import { chooseMode } from "#/domain/modes";
 import { socialTags } from "#/domain/socialTags";
 import { avatarUrl } from "#/domain/urls";
@@ -18,7 +18,7 @@ import { playerIdQuery } from "#/queries/players";
 import { mostPlayedQuery, scoresQuery } from "#/queries/playerScores";
 import { achievementsQuery, isOnlineQuery, profileQuery, useProfile, userpageQuery } from "#/queries/profile";
 import { sessionQuery } from "#/queries/session";
-import { canonicalLink } from "./-canonical";
+import { languageLinks } from "./-languageLinks";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
 import { describePlayer } from "./-profileDescription";
@@ -90,23 +90,27 @@ export const Route = createFileRoute("/u/$user")({
     return { id, username, country, shown: { mode, variant, rank, pp, accuracy, playcount } };
   },
   head: ({ match, loaderData }) => {
-    const { t } = match.context.i18n;
+    const { t, language } = match.context.i18n;
+    if (!loaderData) {
+      return {
+        meta: match.status === "notFound" ? [pageTitle(t("User not found"))] : [],
+        links: [connectToCovers],
+      };
+    }
+    const title = t("{{ player }}'s profile", { player: loaderData.username });
+    // Without the mode, which only changes the statistics that are shown.
+    const path = `/u/${loaderData.id}`;
     return {
-      meta: loaderData
-        ? [
-            pageTitle(t("{{ player }}'s profile", { player: loaderData.username })),
-            ...socialTags({
-              title: `${loaderData.username}'s profile`,
-              description: describePlayer(loaderData, match.context.i18n),
-              image: avatarUrl(loaderData.id),
-              path: `/u/${loaderData.id}`,
-            }),
-          ]
-        : match.status === "notFound"
-          ? [pageTitle(t("User not found"))]
-          : [],
-      // Without the mode, which only changes the statistics that are shown.
-      links: [connectToCovers, ...(loaderData ? [canonicalLink(`/u/${loaderData.id}`)] : [])],
+      meta: [
+        pageTitle(title),
+        ...socialTags({
+          title,
+          description: describePlayer(loaderData, match.context.i18n),
+          image: avatarUrl(loaderData.id),
+          path: addressIn(path, language),
+        }),
+      ],
+      links: [connectToCovers, ...languageLinks(path, language)],
     };
   },
   component: ProfileRoute,

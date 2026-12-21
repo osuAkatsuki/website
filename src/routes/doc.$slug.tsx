@@ -1,36 +1,39 @@
 import { createFileRoute, getRouteApi, notFound, redirect } from "@tanstack/react-router";
-import { z } from "zod/mini";
-import { languages } from "#/domain/languages";
+import { addressIn } from "#/domain/languages";
+import { logoUrl, socialTags } from "#/domain/socialTags";
 import { loadDocuments } from "#/i18n/documents";
 import { DocumentNotFound, DocumentPage } from "#/pages/Documents/DocumentPage";
-import { canonicalLink } from "./-canonical";
+import { languageLinks } from "./-languageLinks";
 import { pageTitle } from "./-pageTitle";
-import { oneOfParam } from "./-searchParams";
-
-const searchSchema = z.object({
-  /** Shows the document in another language than the rest of the website. */
-  lang: oneOfParam(languages.map(({ code }) => code)),
-});
 
 export const Route = createFileRoute("/doc/$slug")({
-  validateSearch: searchSchema,
-  loaderDeps: ({ search }) => search,
-  loader: async ({ context: { i18n }, params: { slug }, deps: { lang } }) => {
-    const documents = await loadDocuments(lang ?? i18n.language);
+  loader: async ({ context: { i18n }, params: { slug } }) => {
+    const documents = await loadDocuments(i18n.language);
     const document = documents.find((other) => other.slug === slug);
     if (!document) {
       const renamed = documents.find(({ oldId }) => oldId === slug);
       if (!renamed) throw notFound();
-      throw redirect({ to: "/doc/$slug", params: { slug: renamed.slug }, search: { lang }, statusCode: 301 });
+      throw redirect({ to: "/doc/$slug", params: { slug: renamed.slug }, search: true, statusCode: 301 });
     }
     const { title, language, outdated, load } = document;
     return { title, language, outdated, html: (await load()).html };
   },
   head: ({ match, loaderData, params }) => {
-    const title = loaderData?.title ?? match.context.i18n.t("Documentation file not found!");
+    const { t, language } = match.context.i18n;
+    if (!loaderData) return { meta: [pageTitle(t("Documentation file not found!"))] };
+    const { title } = loaderData;
+    const path = `/doc/${params.slug}`;
     return {
-      meta: [pageTitle(title)],
-      links: loaderData ? [canonicalLink(`/doc/${params.slug}`)] : [],
+      meta: [
+        pageTitle(title),
+        ...socialTags({
+          title,
+          description: t("The home of relaxed osu! gameplay"),
+          image: logoUrl,
+          path: addressIn(path, language),
+        }),
+      ],
+      links: languageLinks(path, language),
     };
   },
   component: DocumentRoute,

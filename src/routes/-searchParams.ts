@@ -1,5 +1,6 @@
 import { z } from "zod/mini";
 import { isKnownCountry } from "#/domain/countries";
+import { languages } from "#/domain/languages";
 import { safeRedirect } from "#/domain/redirects";
 
 // Addresses can be typed or outdated, so whatever is wrong counts as missing.
@@ -18,3 +19,5 @@ export const countryParam = optional(
 export const oneOfParam = <const T extends string>(values: readonly T[]) => optional(z.enum(values));
 /** Where to go after logging in. */
 export const redirectParam = optional(z.pipe(z.string(), z.transform(safeRedirect)));
+/** Shows the page in a language, whatever the visitor chose. Every page has it. */
+export const languageParam = oneOfParam(languages.map(({ code }) => code));

@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/mini";
+import { addressIn } from "#/domain/languages";
 import { chooseMode, type ModeChoice } from "#/domain/modes";
+import { logoUrl, socialTags } from "#/domain/socialTags";
 import { Home } from "#/pages/Home/Home";
 import { activityQuery, homepageQuery, onlineCountQuery } from "#/queries/homepage";
 import { load, startLoading } from "#/queries/load";
-import { canonicalLink } from "./-canonical";
 import { connectToCovers } from "./-connectToCovers";
+import { languageLinks } from "./-languageLinks";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
 import { modeParam, variantParam } from "./-searchParams";
@@ -23,11 +25,19 @@ export const Route = createFileRoute("/")({
     startLoading(queryClient, activityQuery(toChoice(deps)));
     await load(queryClient, homepageQuery);
   },
-  head: ({ match }) => ({
-    meta: [pageTitle(match.context.i18n.t("osu! Relax and Autopilot private server"))],
-    // The mode is only that of the recent plays below.
-    links: [connectToCovers, canonicalLink("/")],
-  }),
+  head: ({ match }) => {
+    const { t, language } = match.context.i18n;
+    const title = t("osu! Relax and Autopilot private server");
+    const description = t("The home of relaxed osu! gameplay");
+    return {
+      meta: [
+        pageTitle(title),
+        ...socialTags({ title, description, image: logoUrl, path: addressIn("/", language) }),
+      ],
+      // The mode is only that of the recent plays below.
+      links: [connectToCovers, ...languageLinks("/", language)],
+    };
+  },
   component: HomeRoute,
 });
 

@@ -39,8 +39,17 @@ export type LanguageCode = (typeof languages)[number]["code"];
 /** The language that all texts are written in. */
 export const defaultLanguage: LanguageCode = "en";
 
-export const isLanguageCode = (code: string | undefined): code is LanguageCode =>
+export const isLanguageCode = (code: unknown): code is LanguageCode =>
   languages.some((language) => language.code === code);
+
+/**
+ * Returns the address of a page in a language, which shows it in that language whatever the visitor chose, such as
+ * "/u/1000?lang=de". English has the address without a language, which is what search engines get there.
+ */
+export const addressIn = (path: string, language: LanguageCode): string => {
+  if (language === defaultLanguage) return path;
+  return `${path}${path.includes("?") ? "&" : "?"}lang=${language}`;
+};
 
 export const languageByCode = (code: LanguageCode): Language =>
   languages.find((language) => language.code === code) ?? languages[0];

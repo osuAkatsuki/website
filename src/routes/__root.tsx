@@ -1,6 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { createRootRouteWithContext, HeadContent, Outlet, redirect, Scripts } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
+import { z } from "zod/mini";
 import { earlySubmitsScript } from "#/components/earlySubmits";
 import { ForbiddenPage } from "#/components/ForbiddenPage";
 import { MessagesProvider } from "#/components/Messages";
@@ -19,6 +20,7 @@ import semantic from "#/styles/semantic.css?url";
 import { obstacleOf } from "./-access";
 import { contentSecurityPolicy } from "./-contentSecurity";
 import { pageTitle } from "./-pageTitle";
+import { languageParam } from "./-searchParams";
 import "#/styles/palette.css";
 import "#/styles/fonts.css";
 import "#/styles/base.css";
@@ -55,6 +57,14 @@ const googleFont = (family: string) => [
 ];
 
 export const Route = createRootRouteWithContext<RouterContext>()({
+  validateSearch: z.object({ lang: languageParam }),
+  beforeLoad: ({ search, location, context: { i18n } }) => {
+    // The website gets its language when it loads, so an address in another one loads it again. The router doesn't when it
+    // only preloads a link that is pointed at.
+    if (search.lang !== undefined && search.lang !== i18n.language) {
+      throw redirect({ href: location.href, reloadDocument: true });
+    }
+  },
   loader: async ({ context: { queryClient } }) => {
     await Promise.all([load(queryClient, sessionQuery), load(queryClient, websiteQuery)]);
   },

@@ -1,7 +1,7 @@
 // Asks the website that `vite build` made for every page, and reads the HTML, which is what people see first.
 import http from "node:http";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { defaultLanguage, languages } from "#/domain/languages";
+import { defaultLanguage, isLanguageCode, languages } from "#/domain/languages";
 import { osuAssetsUrl } from "#/domain/urls";
 import { createI18n } from "#/i18n/I18n";
 import { loadTexts } from "#/i18n/loadTexts";
@@ -18,6 +18,10 @@ beforeAll(async () => {
 afterAll(() => {
   website.stop();
 });
+
+/** Returns what each match of a pattern with two groups has in the first group and in the second. */
+const pairs = (html: string, pattern: RegExp): Record<string, string> =>
+  Object.fromEntries(Array.from(html.matchAll(pattern), ([, name = "", value = ""]) => [name, value]));
 
 const entities: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#x27": "'" };
 const decode = (html: string) =>
@@ -58,6 +62,10 @@ const openAs = async (visitor: Visitor, address: string, onPart?: (html: string)
     description: /<meta name="description" content="([^"]*)"/.exec(content)?.[1],
     /** The address that search engines show for the page. */
     canonical: /<link rel="canonical" href="([^"]*)"/.exec(content)?.[1],
+    /** The addresses of the same page in other languages, by their codes. */
+    alternates: pairs(content, /<link rel="alternate" hrefLang="([^"]*)" href="([^"]*)"/g),
+    /** What Discord and others show of a link to the page. */
+    preview: pairs(content, /<meta (?:property|name)="((?:og|twitter):\w+)" content="([^"]*)"/g),
     headings: html.split("<h1").length - 1,
     language: /<html lang="(.*?)"/.exec(html)?.[1],
     /** React leaves one of these where it couldn't show something. The browser tries it again. */
@@ -69,6 +77,11 @@ const openAs = async (visitor: Visitor, address: string, onPart?: (html: string)
 };
 
 const english = createI18n(defaultLanguage, {});
+
+const languageOf = (address: string) => {
+  const language = new URL(address, website.origin).searchParams.get("lang") ?? undefined;
+  return isLanguageCode(language) ? language : undefined;
+};
 const titleOf = ({ title, values }: Page, { t } = english) =>
   title === undefined ? "Akatsuki" : `${t(title, values)} - Akatsuki`;
 
@@ -178,11 +191,13 @@ describe.each(pages)("$address", (page) => {
   }
 });
 
-describe.each(languages)("$name", ({ code: language }) => {
+describe.each(languages)("$name", ({ code }) => {
   test("all pages", async () => {
-    const i18n = createI18n(language, await loadTexts(language));
     for (const page of pages) {
-      const opened = await open(page.address, { ...visitorOf(page), language });
+      // The language in an address wins over the one that the visitor chose.
+      const language = languageOf(page.address) ?? code;
+      const i18n = createI18n(language, await loadTexts(language));
+      const opened = await open(page.address, { ...visitorOf(page), language: code });
       expect(opened).toMatchObject({ status: 200, language, title: titleOf(page, i18n), headings: 1 });
       const texts = page.players ?? page.guests ?? [];
       expect(opened.lacks(texts.map((text) => i18n.t(text)))).toEqual([]);
@@ -299,6 +314,61 @@ test.each([
 ])("search engines describe %s", async (address, title, description) => {
   expect(await open(address)).toMatchObject({ title, description });
 });
+
+describe("an address with a language", () => {
+  test("shows the page in that language, whatever the visitor chose", async () => {
+    const german = createI18n("de", await loadTexts("de"));
+    const opened = await open("/leaderboard?lang=de", { language: "fr" });
+    expect(opened).toMatchObject({
+      language: "de",
+      title: `${german.t("{{ mode }} {{ variant }} leaderboard", { mode: "osu!", variant: "Vanilla" })} - Akatsuki`,
+      canonical: "https://akatsuki.gg/leaderboard?mode=0&rx=0&lang=de",
+    });
+    expect(opened.lacks([german.t("All countries")])).toEqual([]);
+  });
+
+  test("is the address without one in English, which is what search engines get there", async () => {
+    expect(await open("/doc/tos?lang=en", { language: "fr" })).toMatchObject({
+      language: "en",
+      canonical: "https://akatsuki.gg/doc/tos",
+    });
+    expect(await open("/doc/tos")).toMatchObject({
+      language: "en",
+      canonical: "https://akatsuki.gg/doc/tos",
+    });
+  });
+
+  test("of a language that we don't have leads to the address without it", async () => {
+    expect(await open(`/u/${mika}?mode=1&lang=xx`, { language: "ja" })).toMatchObject({
+      status: 307,
+      leadsTo: `/u/${mika}?mode=1`,
+    });
+  });
+});
+
+test("search engines know a page in every language", async () => {
+  const { canonical, alternates } = await open(`/u/${ren}?mode=1&lang=zh-TW`);
+  const profile = `https://akatsuki.gg/u/${ren}`;
+  expect(canonical).toBe(`${profile}?lang=zh-TW`);
+  expect(alternates).toEqual({
+    ...Object.fromEntries(languages.map(({ code }) => [code, `${profile}?lang=${code}`])),
+    en: profile,
+    "x-default": profile,
+  });
+});
+
+test.each(["/", "/leaderboard?of=clans&mode=0&rx=2&p=2", `/u/${ren}`, "/c/2", "/doc/tos"])(
+  "a link to %s shows a preview",
+  async (address) => {
+    const { canonical, preview } = await open(address, { language: "de" });
+    expect(canonical).toMatch(/lang=de$/);
+    expect(preview["og:url"]).toBe(canonical);
+    expect(preview["og:title"]).toMatch(/\S \| Akatsuki$/);
+    expect(preview["og:description"]).toMatch(/\S/);
+    expect(preview["og:image"]).toMatch(/^https:\/\/\S/);
+    expect(preview["twitter:card"]).toBe("summary_large_image");
+  },
+);
 
 test("the sitemap lists the pages that search engines should know", async () => {
   const { asked } = website.gameServer;

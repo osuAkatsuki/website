@@ -478,14 +478,14 @@ describe.each(["computer", "phone"] as const)("buying Akatsuki+ on a %s", (scree
   });
 });
 
-describe("links to our pages in documents and userpages", () => {
-  /** Marks the page, which a link that loads the whole website again would forget. */
-  const mark = (tab: Tab) =>
-    tab.evaluate(() => {
-      document.documentElement.dataset["marked"] = "";
-    });
-  const isMarked = (tab: Tab) => tab.evaluate(() => "marked" in document.documentElement.dataset);
+/** Marks the page, which a link that loads the whole website again would forget. */
+const mark = (tab: Tab) =>
+  tab.evaluate(() => {
+    document.documentElement.dataset["marked"] = "";
+  });
+const isMarked = (tab: Tab) => tab.evaluate(() => "marked" in document.documentElement.dataset);
 
+describe("links to our pages in documents and userpages", () => {
   test("keep the website when they're paths", async () => {
     const { tab, errors, close } = await openTab("computer");
     await tab.goto("/doc/faq");
@@ -518,6 +518,40 @@ describe("links to our pages in documents and userpages", () => {
     await tab.waitForURL(`**/u/${ren}**`);
     await settle(tab);
     expect(await isMarked(tab)).toBe(true);
+    expect(errors).toEqual([]);
+    await close();
+  });
+});
+
+describe("an address in another language", () => {
+  const language = (tab: Tab) => tab.evaluate(() => document.documentElement.lang);
+
+  test("loads the website again in that language when it's followed, but not when it's pointed at", async () => {
+    const { tab, errors, close } = await openTab("computer", { language: "de" });
+    await tab.goto("/doc/tos");
+    await settle(tab);
+    await mark(tab);
+    const english = tab.locator(".docs-translated a");
+    await english.hover();
+    await settle(tab);
+    expect(await isMarked(tab)).toBe(true);
+    await english.click();
+    await tab.waitForURL((url) => url.search === "?lang=en");
+    await settle(tab);
+    expect(await isMarked(tab)).toBe(false);
+    expect(await language(tab)).toBe("en");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test("gives way to the language that the visitor chooses", async () => {
+    const { tab, errors, close } = await openTab("computer");
+    await tab.goto("/leaderboard?mode=1&lang=de");
+    await settle(tab);
+    await tab.locator("#language-selector select").selectOption("fr");
+    await tab.waitForURL((url) => url.pathname === "/leaderboard" && url.search === "?mode=1");
+    await settle(tab);
+    expect(await language(tab)).toBe("fr");
     expect(errors).toEqual([]);
     await close();
   });
