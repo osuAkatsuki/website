@@ -9,6 +9,7 @@ import { Clan } from "#/pages/Clan/Clan";
 import { clanQuery, clanStatsQuery } from "#/queries/clans";
 import { load, loadOrNotFound, startLoading } from "#/queries/load";
 import { sessionQuery, useSession } from "#/queries/session";
+import { canonicalLink } from "./-canonical";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
 import { modeParam, variantParam } from "./-searchParams";
@@ -53,6 +54,8 @@ export const Route = createFileRoute("/c/$clan")({
         : match.status === "notFound"
           ? [pageTitle(t("Clan not found"))]
           : [],
+      // Without the mode, which only changes the statistics that are shown.
+      links: clan ? [canonicalLink(`/c/${clan.id}`)] : [],
     };
   },
   component: ClanRoute,

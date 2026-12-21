@@ -1,4 +1,4 @@
-import type { LinkProps } from "@tanstack/react-router";
+import { defaultStringifySearch, type LinkProps } from "@tanstack/react-router";
 import type { ClanLeaderboardChoice } from "#/api/clans";
 import type { LeaderboardChoice } from "#/api/leaderboard";
 import type { useShownWhileLoading } from "#/components/useShownWhileLoading";
@@ -61,4 +61,18 @@ export const addressOf = (ranking: Ranking) => {
     to: "/leaderboard",
     search: { mode, rx: variant, sort: sort === defaultSorts.players ? undefined : sort, country, p },
   } as const;
+};
+
+/**
+ * Returns the address that search engines show for the leaderboard of players or of clans in a mode: its first page, by
+ * its usual sort and of all countries. The other pages, sorts and countries show the same players or clans otherwise, and
+ * change daily.
+ */
+export const canonicalPathOf = (of: Ranking["of"], { mode, variant }: ModeChoice): string => {
+  const ranking: Ranking =
+    of === "clans"
+      ? { of, sort: defaultSorts.clans, choice: { mode, variant, page: 1 } }
+      : { of, choice: { mode, variant, sort: defaultSorts.players, page: 1, country: undefined } };
+  const { to, search } = addressOf(ranking);
+  return to + defaultStringifySearch(search);
 };

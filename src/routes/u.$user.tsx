@@ -3,9 +3,8 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { preload } from "react-dom";
 import { z } from "zod/mini";
 import type { PlaysChoice } from "#/api/playerScores";
-import type { Profile as PlayerProfile } from "#/api/profile";
+import { type Profile as PlayerProfile, statisticsOf } from "#/api/profile";
 import { NotFoundPage } from "#/components/NotFoundPage";
-import { countryName } from "#/domain/countries";
 import { parseId } from "#/domain/ids";
 import type { LanguageCode } from "#/domain/languages";
 import { chooseMode } from "#/domain/modes";
@@ -19,8 +18,10 @@ import { playerIdQuery } from "#/queries/players";
 import { mostPlayedQuery, scoresQuery } from "#/queries/playerScores";
 import { achievementsQuery, isOnlineQuery, profileQuery, useProfile, userpageQuery } from "#/queries/profile";
 import { sessionQuery } from "#/queries/session";
+import { canonicalLink } from "./-canonical";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
+import { describePlayer } from "./-profileDescription";
 import { modeParam, variantParam } from "./-searchParams";
 import { connectToCovers } from "./-connectToCovers";
 
@@ -84,7 +85,9 @@ export const Route = createFileRoute("/u/$user")({
     const choice = toChoice(deps, profile);
     // The rest is many requests, and nginx only allows a few at once. So pointing at a link doesn't start them.
     if (!isPreload) startLoadingParts(queryClient, { choice, viewerId: viewer?.id, language: i18n.language });
-    return { id, username, country };
+    const { mode, variant } = choice;
+    const { global_leaderboard_rank: rank, pp, accuracy, playcount } = statisticsOf(profile, mode, variant);
+    return { id, username, country, shown: { mode, variant, rank, pp, accuracy, playcount } };
   },
   head: ({ match, loaderData }) => {
     const { t } = match.context.i18n;
@@ -94,7 +97,7 @@ export const Route = createFileRoute("/u/$user")({
             pageTitle(t("{{ player }}'s profile", { player: loaderData.username })),
             ...socialTags({
               title: `${loaderData.username}'s profile`,
-              description: `${loaderData.username} is a player from ${countryName(loaderData.country, "en")}.`,
+              description: describePlayer(loaderData, match.context.i18n),
               image: avatarUrl(loaderData.id),
               path: `/u/${loaderData.id}`,
             }),
@@ -102,7 +105,8 @@ export const Route = createFileRoute("/u/$user")({
         : match.status === "notFound"
           ? [pageTitle(t("User not found"))]
           : [],
-      links: [connectToCovers],
+      // Without the mode, which only changes the statistics that are shown.
+      links: [connectToCovers, ...(loaderData ? [canonicalLink(`/u/${loaderData.id}`)] : [])],
     };
   },
   component: ProfileRoute,

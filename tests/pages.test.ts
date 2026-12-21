@@ -23,9 +23,14 @@ const entities: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"'
 const decode = (html: string) =>
   html.replaceAll(/&(amp|lt|gt|quot|#x27);/g, (_, name: string) => entities[name] ?? "");
 
+type Visitor = ReturnType<typeof website.visit>;
+
 /** Opens an address as a new visitor, and checks what's true for all of them. `onPart` gets the HTML as it arrives. */
-const open = async (address: string, options: VisitorOptions = {}, onPart?: (html: string) => void) => {
-  const visitor = website.visit(options);
+const open = (address: string, options: VisitorOptions = {}, onPart?: (html: string) => void) =>
+  openAs(website.visit(options), address, onPart);
+
+/** Like `open`, for a visitor who may have changed something before. */
+const openAs = async (visitor: Visitor, address: string, onPart?: (html: string) => void) => {
   const { session, language } = visitor.cookies;
   const headers = {
     cookie: `session=${session}; language=${language}`,
@@ -49,6 +54,10 @@ const open = async (address: string, options: VisitorOptions = {}, onPart?: (htm
     status: response.status,
     leadsTo: response.headers.get("location"),
     title: /<title>(.*?)<\/title>/.exec(content)?.[1],
+    /** What search engines show below the title. */
+    description: /<meta name="description" content="([^"]*)"/.exec(content)?.[1],
+    /** The address that search engines show for the page. */
+    canonical: /<link rel="canonical" href="([^"]*)"/.exec(content)?.[1],
     headings: html.split("<h1").length - 1,
     language: /<html lang="(.*?)"/.exec(html)?.[1],
     /** React leaves one of these where it couldn't show something. The browser tries it again. */
@@ -234,6 +243,94 @@ test.each(["/", `/u/${ren}`, "/b/7000002", "/matches/1"])(
     expect((await open(address)).preconnects).toContain(osuAssetsUrl);
   },
 );
+
+test.each([
+  // The homepage's mode is that of its recent plays.
+  ["/?mode=1&rx=1", "/"],
+  // A profile's and a clan's modes are those of their statistics.
+  [`/u/${ren}?mode=1&rx=1`, `/u/${ren}`],
+  ["/c/1?rx=1", "/c/1"],
+  ["/doc/tos", "/doc/tos"],
+  // Each mode has a leaderboard of players and one of clans, whatever they're sorted by and on any page.
+  ["/leaderboard", "/leaderboard?mode=0&rx=0"],
+  ["/leaderboard?mode=0&rx=1&sort=score&country=de&p=2", "/leaderboard?mode=0&rx=1"],
+  ["/leaderboard?of=clans&mode=1&rx=1&sort=pp&p=2", "/leaderboard?of=clans&mode=1&rx=1"],
+  // Relax has no mania, so it's that of Vanilla.
+  ["/leaderboard?mode=3&rx=1", "/leaderboard?mode=3&rx=0"],
+])("search engines show %s as %s", async (address, canonical) => {
+  expect((await open(address)).canonical).toBe(`https://akatsuki.gg${canonical}`);
+});
+
+test("a leaderboard without a mode in its address is of the player's favourite one", async () => {
+  const visitor = website.visit({ player: mika });
+  const settings = {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ favourite_mode: 1 }),
+  };
+  await visitor.api(new Request(`${website.api}/api/v1/users/self/settings`, settings));
+  expect(await openAs(visitor, "/leaderboard?of=clans")).toMatchObject({
+    title: "Taiko Vanilla clan leaderboard - Akatsuki",
+    canonical: "https://akatsuki.gg/leaderboard?of=clans&mode=1&rx=0",
+  });
+});
+
+test.each([
+  [
+    "/leaderboard?mode=0&rx=1",
+    "osu! Relax leaderboard - Akatsuki",
+    "The best osu! Relax players on Akatsuki, ranked by pp and by score.",
+  ],
+  [
+    "/leaderboard?of=clans&mode=1&rx=0",
+    "Taiko Vanilla clan leaderboard - Akatsuki",
+    "The best Taiko Vanilla clans on Akatsuki, ranked by first places and by pp.",
+  ],
+  [
+    `/u/${ren}`,
+    "[ Ren ]'s profile - Akatsuki",
+    "[ Ren ] is #7 in osu! Vanilla, with 11,993pp and 98.77% accuracy. A player from Germany.",
+  ],
+  [
+    `/u/${ren}?mode=3`,
+    "[ Ren ]'s profile - Akatsuki",
+    "[ Ren ] hasn't played Mania Vanilla yet. A player from Germany.",
+  ],
+])("search engines describe %s", async (address, title, description) => {
+  expect(await open(address)).toMatchObject({ title, description });
+});
+
+test("the sitemap lists the pages that search engines should know", async () => {
+  const { asked } = website.gameServer;
+  const response = await fetch(`${website.origin}/sitemap.xml`);
+  expect(response.headers.get("content-type")).toBe("application/xml; charset=utf-8");
+  const addresses = [...(await response.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(([, loc]) =>
+    decode(loc ?? ""),
+  );
+  expect(addresses).toEqual(
+    expect.arrayContaining(
+      [
+        "/",
+        "/leaderboard?mode=0&rx=0",
+        "/leaderboard?mode=0&rx=2",
+        "/leaderboard?of=clans&mode=3&rx=0",
+        "/doc/tos",
+        `/u/${mika}`,
+        // The last of the stand-in's 63 players.
+        `/u/${nobody + 59}`,
+        "/c/2",
+      ].map((path) => `https://akatsuki.gg${path}`),
+    ),
+  );
+  // 8 modes with a leaderboard of players and one of clans, and nothing twice.
+  expect(addresses.filter((address) => address.includes("/leaderboard"))).toHaveLength(16);
+  expect(new Set(addresses).size).toBe(addresses.length);
+
+  // It's made once an hour, not for every crawler.
+  const askedBefore = asked.length;
+  expect((await fetch(`${website.origin}/sitemap.xml`)).status).toBe(200);
+  expect(asked.length).toBe(askedBefore);
+});
 
 test("pages without covers don't", async () => {
   expect((await open("/doc/tos?lang=en")).preconnects).not.toContain(osuAssetsUrl);

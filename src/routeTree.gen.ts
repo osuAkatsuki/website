@@ -22,6 +22,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as LogoutRouteImport } from './routes/logout'
 import { Route as PatcherRouteImport } from './routes/patcher'
 import { Route as PremiumRouteImport } from './routes/premium'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as BBeatmapIdRouteImport } from './routes/b.$beatmapId'
@@ -113,6 +114,11 @@ const PatcherRoute = PatcherRouteImport.update({
 const PremiumRoute = PremiumRouteImport.update({
   id: '/premium',
   path: '/premium',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamRoute = TeamRouteImport.update({
@@ -260,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/logout': typeof LogoutRoute
   '/patcher': typeof PatcherRoute
   '/premium': typeof PremiumRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/b/$beatmapId': typeof BBeatmapIdRoute
@@ -300,6 +307,7 @@ export interface FileRoutesByTo {
   '/logout': typeof LogoutRoute
   '/patcher': typeof PatcherRoute
   '/premium': typeof PremiumRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/b/$beatmapId': typeof BBeatmapIdRoute
@@ -342,6 +350,7 @@ export interface FileRoutesById {
   '/logout': typeof LogoutRoute
   '/patcher': typeof PatcherRoute
   '/premium': typeof PremiumRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/b/$beatmapId': typeof BBeatmapIdRoute
@@ -385,6 +394,7 @@ export interface FileRouteTypes {
     | '/logout'
     | '/patcher'
     | '/premium'
+    | '/sitemap.xml'
     | '/team'
     | '/terms'
     | '/b/$beatmapId'
@@ -425,6 +435,7 @@ export interface FileRouteTypes {
     | '/logout'
     | '/patcher'
     | '/premium'
+    | '/sitemap.xml'
     | '/team'
     | '/terms'
     | '/b/$beatmapId'
@@ -466,6 +477,7 @@ export interface FileRouteTypes {
     | '/logout'
     | '/patcher'
     | '/premium'
+    | '/sitemap.xml'
     | '/team'
     | '/terms'
     | '/b/$beatmapId'
@@ -508,6 +520,7 @@ export interface RootRouteChildren {
   LogoutRoute: typeof LogoutRoute
   PatcherRoute: typeof PatcherRoute
   PremiumRoute: typeof PremiumRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
   BBeatmapIdRoute: typeof BBeatmapIdRoute
@@ -625,6 +638,13 @@ declare module '@tanstack/react-router' {
       path: '/premium'
       fullPath: '/premium'
       preLoaderRoute: typeof PremiumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -838,6 +858,7 @@ const rootRouteChildren: RootRouteChildren = {
   LogoutRoute: LogoutRoute,
   PatcherRoute: PatcherRoute,
   PremiumRoute: PremiumRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
   BBeatmapIdRoute: BBeatmapIdRoute,
