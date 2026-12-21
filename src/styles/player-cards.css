@@ -61,8 +61,35 @@ a.player:hover {
 }
 
 /* Players next to each other, as many as fit. */
+/* As many columns of at least 240px as fit, up to four. A row that isn't full is centred. */
 .player-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
+}
+
+.player-grid > * {
+  --columns: 1;
+  flex: 0 0 calc((100% - (var(--columns) - 1) * 12px) / var(--columns));
+  min-width: 0;
+}
+
+@container (min-width: 492px) {
+  .player-grid > * {
+    --columns: 2;
+  }
+}
+
+@container (min-width: 744px) {
+  .player-grid > * {
+    --columns: 3;
+  }
+}
+
+@container (min-width: 996px) {
+  .player-grid > * {
+    --columns: 4;
+  }
 }
