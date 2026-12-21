@@ -2,6 +2,7 @@ import type { Difficulty } from "#/api/beatmaps";
 import { ChoiceLink } from "#/components/ChoiceLink";
 import { Menu } from "#/components/Menu";
 import { modeNames } from "#/domain/modes";
+import { starColour, starTextColour } from "#/domain/starRatings";
 import "#/styles/buttons.css";
 import "./DifficultyMenu.css";
 
@@ -47,7 +48,10 @@ const DifficultyName = ({ difficulty: { mode, name, stars } }: { difficulty: Dif
       height="52"
     />{" "}
     <span className="difficulty-name">{name}</span>{" "}
-    <span className="difficulty-stars">
+    <span
+      className="difficulty-stars"
+      style={{ background: starColour(stars), color: starTextColour(stars) }}
+    >
       <i className="fa-solid fa-star" aria-hidden="true" /> {stars.toFixed(2)}
     </span>
   </>
