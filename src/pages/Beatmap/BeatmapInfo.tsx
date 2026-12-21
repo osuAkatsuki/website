@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
 import type { Beatmapset, Difficulty } from "#/api/beatmaps";
+import { Fact } from "#/components/Fact";
 import { formatLength, formatNumber } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { DifficultyMenu } from "./DifficultyMenu";
@@ -12,7 +12,7 @@ export const BeatmapInfo = ({ set, difficulty }: { set: Beatmapset; difficulty: 
   return (
     <section className="info-card beatmap-info">
       <DifficultyMenu difficulties={set.difficulties} chosen={difficulty} />
-      <dl className="beatmap-facts">
+      <dl className="facts beatmap-facts">
         <Fact name={t("Artist")}>{set.artist}</Fact>
         <Fact name={t("Title")}>{set.title}</Fact>
         <Fact name={t("Creator")}>{set.creator}</Fact>
@@ -34,10 +34,3 @@ export const BeatmapInfo = ({ set, difficulty }: { set: Beatmapset; difficulty: 
     </section>
   );
 };
-
-const Fact = ({ name, children }: { name: string; children: ReactNode }) => (
-  <div className="beatmap-fact">
-    <dt>{name}</dt>
-    <dd>{children}</dd>
-  </div>
-);

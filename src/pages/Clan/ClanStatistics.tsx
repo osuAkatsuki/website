@@ -1,25 +1,26 @@
 import type { ClanStatsChoice, fetchClanStats } from "#/api/clans";
 import { ChosenPart } from "#/components/ChosenPart";
+import { Fact } from "#/components/Fact";
 import { formatNumber } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { useClanStats } from "#/queries/clans";
 
 export const ClanStatistics = ({ choice }: { choice: ClanStatsChoice }) => (
-  <ChosenPart choice={choice} placeholder={<StatisticsTable />}>
+  <ChosenPart choice={choice} placeholder={<StatisticsFacts />}>
     {(shown) => <LoadedStatistics choice={shown} />}
   </ChosenPart>
 );
 
 const LoadedStatistics = ({ choice }: { choice: ClanStatsChoice }) => (
-  <StatisticsTable statistics={useClanStats(choice)} />
+  <StatisticsFacts statistics={useClanStats(choice)} />
 );
 
-interface StatisticsTableProps {
-  /** Without them, the table only shows what there will be. */
+interface StatisticsFactsProps {
+  /** Without them, it only shows what there will be. */
   statistics?: Awaited<ReturnType<typeof fetchClanStats>>;
 }
 
-const StatisticsTable = ({ statistics }: StatisticsTableProps) => {
+const StatisticsFacts = ({ statistics }: StatisticsFactsProps) => {
   const { t } = useI18n();
   const rows = [
     { title: t("Global Rank"), value: statistics?.global_leaderboard_rank },
@@ -31,17 +32,12 @@ const StatisticsTable = ({ statistics }: StatisticsTableProps) => {
     { title: t("Total Hits"), value: statistics?.total_hits },
   ];
   return (
-    <table className="ui very basic two column compact table nopad">
-      <tbody>
-        {rows.map(({ title, value, unit = "" }) => (
-          <tr key={title}>
-            <td>
-              <b>{title}</b>
-            </td>
-            <td className="right aligned">{value === undefined ? "…" : `${formatNumber(value)}${unit}`}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <dl className="facts clan-facts">
+      {rows.map(({ title, value, unit = "" }) => (
+        <Fact key={title} name={title}>
+          {value === undefined ? "…" : `${formatNumber(value)}${unit}`}
+        </Fact>
+      ))}
+    </dl>
   );
 };
