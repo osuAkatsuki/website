@@ -7,7 +7,7 @@ import { mika, nobody, ren } from "./api/data.ts";
 export interface Page {
   /** Where it is, if its route has parameters. */
   address?: string;
-  /** What's before "- Akatsuki". The homepage has nothing there. */
+  /** What's before "- Akatsuki". Pages without it are only called "Akatsuki". */
   title?: string;
   values?: Values;
   /** What's on it for visitors who aren't logged in. If it's missing, they have to log in first. */
@@ -37,6 +37,9 @@ type Entry = Page | Redirect;
 
 const everybody = (...texts: string[]) => ({ guests: texts, players: texts });
 
+/** What the leaderboards show without a mode in the address, to visitors and to Mika, whose favourite mode it is. */
+const osuVanilla = { mode: "osu!", variant: "Vanilla" };
+
 const profileParts = {
   "/profile-history/rank": "#6,110",
   "/profile-history/peak-rank": "Peak rank: #5",
@@ -49,8 +52,9 @@ const profileParts = {
   "/users/achievements": "Rising Star",
 };
 
-const routes: Record<Exclude<FileRouteTypes["to"], "/_health">, Entry | Entry[]> = {
+const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">, Entry | Entry[]> = {
   "/": {
+    title: "osu! Relax and Autopilot private server",
     ...everybody("Trending This Week", "109,486", "online-count"),
     parts: { "/homepage/activity": "activity-item" },
   },
@@ -106,14 +110,16 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health">, Entry | Entry[]>
   "/irc": { title: "IRC token", players: ["Generate a new token!"] },
   "/leaderboard": [
     {
-      title: "Leaderboard",
+      title: "{{ mode }} {{ variant }} leaderboard",
+      values: osuVanilla,
       ...everybody("Autopilot", "All countries"),
       parts: { "/leaderboard": "Nobody 40" },
     },
     // The server can name it otherwise than the browser, which says "Palestine".
     {
       address: "/leaderboard?country=ps",
-      title: "Leaderboard",
+      title: "{{ mode }} {{ variant }} leaderboard",
+      values: osuVanilla,
       // Its flag, which the country's button shows.
       ...everybody("1f1f5-1f1f8.svg"),
       parts: { "/leaderboard": "Nobody 40" },
@@ -121,13 +127,15 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health">, Entry | Entry[]>
     { address: "/leaderboard?country=xx", leadsTo: "/leaderboard" },
     {
       address: "/leaderboard?of=clans",
-      title: "Clans",
+      title: "{{ mode }} {{ variant }} clan leaderboard",
+      values: osuVanilla,
       ...everybody("Ranked by"),
       parts: { "/clans/stats/first": "Early Birds" },
     },
     {
       address: "/leaderboard?of=clans&sort=pp",
-      title: "Clans",
+      title: "{{ mode }} {{ variant }} clan leaderboard",
+      values: osuVanilla,
       ...everybody("Ranked by"),
       parts: { "/clans/stats/all": "早起き" },
     },

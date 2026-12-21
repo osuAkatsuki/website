@@ -3,6 +3,7 @@ import { z } from "zod/mini";
 import { languages } from "#/domain/languages";
 import { loadDocuments } from "#/i18n/documents";
 import { DocumentNotFound, DocumentPage } from "#/pages/Documents/DocumentPage";
+import { canonicalLink } from "./-canonical";
 import { pageTitle } from "./-pageTitle";
 import { oneOfParam } from "./-searchParams";
 
@@ -25,9 +26,12 @@ export const Route = createFileRoute("/doc/$slug")({
     const { title, language, outdated, load } = document;
     return { title, language, outdated, html: (await load()).html };
   },
-  head: ({ match, loaderData }) => {
+  head: ({ match, loaderData, params }) => {
     const title = loaderData?.title ?? match.context.i18n.t("Documentation file not found!");
-    return { meta: [pageTitle(title)] };
+    return {
+      meta: [pageTitle(title)],
+      links: loaderData ? [canonicalLink(`/doc/${params.slug}`)] : [],
+    };
   },
   component: DocumentRoute,
   notFoundComponent: DocumentNotFoundRoute,

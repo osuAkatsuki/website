@@ -25,10 +25,14 @@ export interface LeaderboardChoice extends ModeChoice {
 
 export const playersPerPage = 50;
 
-export const fetchLeaderboard = async ({ mode, variant, sort, page, country }: LeaderboardChoice) => {
+/** `perPage` can be up to 500. */
+export const fetchLeaderboard = async (
+  { mode, variant, sort, page, country }: LeaderboardChoice,
+  perPage = playersPerPage,
+) => {
   const { users } = await get(
     "/leaderboard",
-    { mode, rx: variant, sort, p: page, l: playersPerPage, country },
+    { mode, rx: variant, sort, p: page, l: perPage, country },
     z.object({ users: z.nullable(z.array(player)) }),
   );
   return users ?? [];

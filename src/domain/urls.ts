@@ -98,3 +98,6 @@ export const fontAwesomeUrl = "https://cdnjs.cloudflare.com/ajax/libs/font-aweso
 
 export const googleFontsUrl = "https://fonts.googleapis.com";
 export const googleFontFilesUrl = "https://fonts.gstatic.com";
+
+/** What a sitemap says that it is. It's the name of its format, which nobody loads. */
+export const sitemapNamespace = "http://www.sitemaps.org/schemas/sitemap/0.9";

@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/mini";
 import type { SessionUser } from "#/api/session";
-import { chooseMode } from "#/domain/modes";
+import { chooseMode, modeNames, variantNames } from "#/domain/modes";
 import { boardOf, clanSortOf } from "#/domain/rankings";
 import { Leaderboard } from "#/pages/Leaderboard/Leaderboard";
-import type { Ranking } from "#/pages/Leaderboard/ranking";
+import { canonicalPathOf, type Ranking } from "#/pages/Leaderboard/ranking";
 import { clansByFirstPlacesQuery, clansByPerformanceQuery } from "#/queries/clans";
 import { leaderboardQuery } from "#/queries/leaderboard";
 import { load, startLoading } from "#/queries/load";
 import { sessionQuery, useSession } from "#/queries/session";
+import { canonicalLink } from "./-canonical";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
 import { countryParam, modeParam, oneOfParam, pageParam, variantParam } from "./-searchParams";
@@ -42,10 +43,33 @@ export const Route = createFileRoute("/leaderboard")({
     if (ranking.of === "players") startLoading(queryClient, leaderboardQuery(ranking.choice));
     else if (ranking.sort === "1s") startLoading(queryClient, clansByFirstPlacesQuery(ranking.choice));
     else startLoading(queryClient, clansByPerformanceQuery(ranking.choice));
+    // Which mode is shown can depend on who is logged in.
+    const { mode, variant } = ranking.choice;
+    return { of: ranking.of, mode, variant };
   },
-  head: ({ match: { search, context } }) => ({
-    meta: [pageTitle(search.of === "clans" ? context.i18n.t("Clans") : context.i18n.t("Leaderboard"))],
-  }),
+  head: ({ match, loaderData }) => {
+    if (!loaderData) return {};
+    const { t } = match.context.i18n;
+    const { of, mode, variant } = loaderData;
+    const values = { mode: modeNames[mode], variant: variantNames[variant] };
+    const [title, description] =
+      of === "clans"
+        ? [
+            t("{{ mode }} {{ variant }} clan leaderboard", values),
+            t(
+              "The best {{ mode }} {{ variant }} clans on Akatsuki, ranked by first places and by pp.",
+              values,
+            ),
+          ]
+        : [
+            t("{{ mode }} {{ variant }} leaderboard", values),
+            t("The best {{ mode }} {{ variant }} players on Akatsuki, ranked by pp and by score.", values),
+          ];
+    return {
+      meta: [pageTitle(title), { name: "description", content: description }],
+      links: [canonicalLink(canonicalPathOf(of, { mode, variant }))],
+    };
+  },
   component: LeaderboardRoute,
 });
 
