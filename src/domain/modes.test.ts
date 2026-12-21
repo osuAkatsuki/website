@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { chooseMode, modeOfStatsMode, modes, statsMode, variants } from "./modes";
+import { chooseMode, modeInTitles, modeOfStatsMode, modes, statsMode, variants } from "./modes";
 
 test.each([
   ["nothing wanted", {}, { mode: 3, variant: 0 }],
@@ -18,4 +18,9 @@ test("visitors without a favourite mode see osu!", () => {
 
 test.each(variants)("the mode can be read from the number for mode and variant %d together", (variant) => {
   for (const mode of modes) expect(modeOfStatsMode(statsMode({ mode, variant }))).toBe(mode);
+});
+
+test("titles name the mode, except the first one", () => {
+  expect(modeInTitles({ mode: 0, variant: 1 })).toBe("Relax");
+  expect(modeInTitles({ mode: 1, variant: 1 })).toBe("Taiko Relax");
 });

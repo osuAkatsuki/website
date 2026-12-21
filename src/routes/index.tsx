@@ -27,8 +27,8 @@ export const Route = createFileRoute("/")({
   },
   head: ({ match }) => {
     const { t, language } = match.context.i18n;
-    const title = t("osu! Relax and Autopilot private server");
-    const description = t("The home of relaxed osu! gameplay");
+    const title = t("Relax and Autopilot private server");
+    const description = t("The home of relaxed gameplay");
     return {
       meta: [
         pageTitle(title),

@@ -28,7 +28,7 @@ export const Route = createFileRoute("/doc/$slug")({
         pageTitle(title),
         ...socialTags({
           title,
-          description: t("The home of relaxed osu! gameplay"),
+          description: t("The home of relaxed gameplay"),
           image: logoUrl,
           path: addressIn(path, language),
         }),

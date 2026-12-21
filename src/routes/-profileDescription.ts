@@ -1,6 +1,6 @@
 import { countryName, isKnownCountry } from "#/domain/countries";
 import { formatNumber, formatPercent } from "#/domain/format";
-import { type ModeChoice, modeNames, variantNames } from "#/domain/modes";
+import { type ModeChoice, modeInTitles } from "#/domain/modes";
 import type { I18n } from "#/i18n/I18n";
 
 interface Described {
@@ -18,23 +18,19 @@ export const describePlayer = (
   const { rank, pp, accuracy, playcount } = shown;
   const values = {
     player,
-    mode: modeNames[shown.mode],
-    variant: variantNames[shown.variant],
+    mode: modeInTitles(shown),
     pp: formatNumber(pp),
     accuracy: formatPercent(accuracy),
   };
   const statistics =
     rank !== null
-      ? t(
-          "{{ player }} is #{{ rank }} in {{ mode }} {{ variant }}, with {{ pp }}pp and {{ accuracy }} accuracy.",
-          {
-            ...values,
-            rank: formatNumber(rank),
-          },
-        )
+      ? t("{{ player }} is #{{ rank }} in {{ mode }}, with {{ pp }}pp and {{ accuracy }} accuracy.", {
+          ...values,
+          rank: formatNumber(rank),
+        })
       : playcount > 0
-        ? t("{{ player }} has {{ pp }}pp and {{ accuracy }} accuracy in {{ mode }} {{ variant }}.", values)
-        : t("{{ player }} hasn't played {{ mode }} {{ variant }} yet.", values);
+        ? t("{{ player }} has {{ pp }}pp and {{ accuracy }} accuracy in {{ mode }}.", values)
+        : t("{{ player }} hasn't played {{ mode }} yet.", values);
   if (!isKnownCountry(country)) return statistics;
   return `${statistics} ${t("A player from {{ country }}.", { country: countryName(country, language) })}`;
 };

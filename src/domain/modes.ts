@@ -42,3 +42,10 @@ export const modeOfStatsMode = (combined: number): Mode => (combined % 4) as Mod
 // These are names, so they're the same in every language.
 export const modeNames: Record<Mode, string> = { 0: "osu!", 1: "Taiko", 2: "Catch", 3: "Mania" };
 export const variantNames: Record<Variant, string> = { 0: "Vanilla", 1: "Relax", 2: "Autopilot" };
+
+/**
+ * Returns what titles and descriptions of our pages call a mode, such as "Taiko Relax", or only "Relax" for the first
+ * one. They're about Akatsuki, so they don't have the game's name.
+ */
+export const modeInTitles = ({ mode, variant }: ModeChoice): string =>
+  mode === 0 ? variantNames[variant] : `${modeNames[mode]} ${variantNames[variant]}`;
