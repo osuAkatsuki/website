@@ -1,0 +1,13 @@
+.btn-secondary.clan-disband {
+  color: var(--color-red);
+}
+
+/* Why one can't join */
+.clan-status {
+  margin: 0;
+  padding: 10px 20px;
+  border: 1px solid var(--home-border);
+  border-radius: 14px;
+  font-size: 14px;
+  color: var(--home-text-secondary);
+}

@@ -98,24 +98,10 @@ i.icon {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
-/* Menus and headings */
+/* Menus */
 
 .menu:not(.secondary) > .item.active {
   font-weight: 700;
-}
-
-.ui.attached.menu {
-  width: 100%;
-  max-width: 100%;
-}
-
-h2.ui.heading.big {
-  font-size: 2rem;
-}
-
-/* With something right below it that belongs to it */
-.ui.heading:has(+ :is(p, .grid)) {
-  margin-bottom: 0.1rem;
 }
 
 /* Lists and links in texts */
