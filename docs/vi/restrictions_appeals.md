@@ -1,6 +1,6 @@
 ---
 title: "Hạn chế & Kháng cáo"
-reference_version: de7eeedbc15ef731f829137b21f1db99
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Hạn chế tài khoản là gì?
@@ -43,7 +43,7 @@ Nếu bạn gửi đơn kháng cáo trước khi hết thời gian chờ, đơn 
 
 # Mình kháng cáo bằng cách nào?
 
-Nếu bạn đọc đến đây, thì hoặc là bạn tin rằng mình bị hạn chế nhầm, hoặc là thời gian chờ kháng cáo của bạn đã hết. Như đã nêu ở trên, mọi đơn kháng cáo đều được xử lý qua email (`support@akatsuki.gg`). Sau khi gửi đơn kháng cáo, bạn có thể phải chờ đến một tuần mới nhận được phản hồi. Nếu sau thời gian này bạn vẫn chưa nhận được phản hồi, bạn cứ trả lời vào chính email kháng cáo của mình để hỏi về tình hình. Nếu sau đó vẫn còn vấn đề, thì giải pháp cuối cùng là bạn có thể tạo ticket trên [Discord](/discord) để hỏi xem đơn kháng cáo của bạn đã được nhận chưa, **nhưng chúng mình sẽ không xử lý trường hợp của bạn trong ticket**.
+Nếu bạn đọc đến đây, thì hoặc là bạn tin rằng mình bị hạn chế nhầm, hoặc là thời gian chờ kháng cáo của bạn đã hết. Như đã nêu ở trên, mọi đơn kháng cáo đều được xử lý qua email (`support@akatsuki.gg`). Sau khi gửi đơn kháng cáo, bạn có thể phải chờ đến 2 tuần mới nhận được phản hồi. Nếu sau thời gian này bạn vẫn chưa nhận được phản hồi, bạn cứ trả lời vào chính email kháng cáo của mình để hỏi về tình hình. Nếu sau đó vẫn còn vấn đề, thì giải pháp cuối cùng là bạn có thể tạo ticket trên [Discord](/discord) để hỏi xem đơn kháng cáo của bạn đã được nhận chưa, **nhưng chúng mình sẽ không xử lý trường hợp của bạn trong ticket**.
 
 Kháng cáo là dịp để bạn suy ngẫm về hành động của mình, cũng như thuyết phục chúng mình rằng bạn đã tiến bộ sau những sai lầm trong quá khứ và xứng đáng có thêm một cơ hội. Vì vậy, chúng mình mong đơn kháng cáo của bạn đề cập đến những điểm sau:
 
@@ -78,13 +78,13 @@ Lưu ý là bạn không nên gửi đơn kháng cáo lần đầu đến địa
 
 # Thời gian chờ
 
-| Vi phạm                                  | Thời hạn            | Ghi chú                                                                                                                  |
-| ---------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Gian lận (vi phạm lần đầu)               | 3 tháng             | Xóa toàn bộ dữ liệu hồ sơ                                                                                                |
-| Gian lận (vi phạm lần hai)               | 12 tháng            | Xóa toàn bộ dữ liệu hồ sơ                                                                                                |
-| Tạo nhiều tài khoản                      | 2 tháng             | Thời gian chờ sẽ tăng thêm 1 tháng cho mỗi tháng mà bạn tạo tài khoản phụ                                                |
-| Dùng chung tài khoản                     | 2 tháng             | Người chơi vi phạm sẽ bị xóa toàn bộ dữ liệu hồ sơ, thời gian chờ sẽ tăng thêm 1 tháng cho mỗi tài khoản đã được truy cập |
-| Lạm dụng bộ lọc tablet/vùng tablet (area) | Từ 3 tháng trở lên | Giờ được tính là gian lận thông thường, kể từ khi danh sách tổng hợp các bộ lọc (filters masterlist) được công bố        |
+| Vi phạm                                   | Thời hạn           | Ghi chú                                                                                                                   |
+| ----------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Gian lận (vi phạm lần đầu)                | 3 tháng            | Xóa toàn bộ dữ liệu hồ sơ                                                                                                 |
+| Gian lận (vi phạm lần hai)                | 12 tháng           | Xóa toàn bộ dữ liệu hồ sơ                                                                                                 |
+| Tạo nhiều tài khoản                       | 2 tháng            | Thời gian chờ sẽ tăng thêm 1 tháng cho mỗi tháng mà bạn tạo tài khoản phụ                                                 |
+| Dùng chung tài khoản                      | 2 tháng            | Người chơi vi phạm sẽ bị xóa toàn bộ dữ liệu hồ sơ, thời gian chờ sẽ tăng thêm 1 tháng cho mỗi tài khoản đã được truy cập |
+| Lạm dụng bộ lọc tablet/vùng tablet (area) | Từ 3 tháng trở lên | Giờ được tính là gian lận thông thường, kể từ khi danh sách tổng hợp các bộ lọc (filters masterlist) được công bố         |
 
 Những trường hợp hạn chế không được nêu ở đây thường sẽ kéo dài 2 tháng, nhưng thời gian này không được đảm bảo và sẽ được xem xét theo từng trường hợp - bạn nên liên hệ với chúng mình nếu thuộc trường hợp này.
 

@@ -1,6 +1,6 @@
 ---
 title: "Kısıtlamalar ve İtirazlar"
-reference_version: de7eeedbc15ef731f829137b21f1db99
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Kısıtlama nedir?
@@ -43,7 +43,7 @@ Bununla birlikte, bu süre içinde başka soruların olursa (örneğin itiraz i�
 
 # Nasıl itiraz ederim?
 
-Buradaysan ya hatalı olarak kısıtlandığını düşünüyorsun ya da itiraz için bekleme süren doldu. Yukarıda belirtildiği gibi tüm itirazlar e-posta (`support@akatsuki.gg`) üzerinden ele alınır. İtiraz gönderdiğinde yanıt gelmesi bir haftayı bulabilir. Bu süreden sonra hâlâ yanıt almadıysan, itirazına yanıt yazıp son durumu sorabilirsin. Bundan sonra da sorun devam ederse, son çare olarak itirazının ulaşıp ulaşmadığını öğrenmek için [Discord](/discord) üzerinden ticket açabilirsin, **ancak durumunu ticket üzerinden ele almayız**.
+Buradaysan ya hatalı olarak kısıtlandığını düşünüyorsun ya da itiraz için bekleme süren doldu. Yukarıda belirtildiği gibi tüm itirazlar e-posta (`support@akatsuki.gg`) üzerinden ele alınır. İtiraz gönderdiğinde yanıt gelmesi 2 haftayı bulabilir. Bu süreden sonra hâlâ yanıt almadıysan, itirazına yanıt yazıp son durumu sorabilirsin. Bundan sonra da sorun devam ederse, son çare olarak itirazının ulaşıp ulaşmadığını öğrenmek için [Discord](/discord) üzerinden ticket açabilirsin, **ancak durumunu ticket üzerinden ele almayız**.
 
 İtirazlar, davranışlarının üzerine düşünmen ve geçmişteki hatalarından ders alıp kendini geliştirdiğine, bir şansı daha hak ettiğine bizi ikna etmen için vardır. Bu nedenle itirazında aşağıdaki noktalara değinmeni bekliyoruz:
 
@@ -58,7 +58,7 @@ Buradaysan ya hatalı olarak kısıtlandığını düşünüyorsun ya da itiraz 
 
 - **Dürüst davranmadın**. İtirazında ayrıntıları bilerek atladıysan veya durumunu tüm yönleriyle anlatmadıysan itirazın reddedilir. Unuttuğun için bazı ayrıntıları atlaman sorun değildir, ancak bunu belirtmen önemlidir. Hatırlamamak ile bilerek dürüst davranmamak arasında açık bir fark vardır ve itirazın unuttuğun şeyler yüzünden reddedilmez.
 - **Kısıtlıyken ihlallere devam ettin**. Bu gayet açık. Kısıtlıyken kuralları çiğnemeye devam edersen bekleme süren bu ihlallere göre sıfırlanır. Bunu sürekli yaparsan kalıcı olarak kısıtlanma riskiyle karşı karşıya kalırsın.
-- **Geçmişin ağır**. Herkes için artık yeter denecek bir nokta vardır. Birçok kez kısıtlandıysan, çok sayıda ihlalin varsa ve hiçbir gelişme belirtisi göstermiyorsan itirazlarını artık kabul etmeyiz. Bu her zaman kalıcı değildir; bu durumda itiraz etmeden önce uzun bir süre beklemen önerilir.
+- **Geçmişin ağır**. Herkes için artık yeter denecek bir nokta vardır. Birçok kez kısıtlandıysan, çok sayıda ihlalin varsa ve hiçbir gelişme belirtisi göstermiyorsan itirazlarını artık kabul etmeyiz. Bu kalıcı olmak zorunda değildir; bu durumda itiraz etmeden önce uzun bir süre beklemen önerilir.
 - **İtirazı çok erken gönderdin**. Bu basit. Bekleme süren dolana kadar bekle, sonra aynı itirazı yeniden gönderebilirsin. Bekleme sürenin ne zaman dolacağını bilmiyorsan aynı e-posta üzerinden bize ulaş, sana bir tarih verelim.
 
 # İtirazımın haksız yere reddedildiğini veya adil ele alınmadığını düşünüyorum, ne yapmalıyım?

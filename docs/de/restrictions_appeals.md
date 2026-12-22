@@ -1,6 +1,6 @@
 ---
 title: "Restrictions & Einsprüche"
-reference_version: de7eeedbc15ef731f829137b21f1db99
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Was ist eine Restriction?
@@ -43,7 +43,7 @@ Wenn du Einspruch einlegst, bevor deine Wartezeit abgelaufen ist, wird er einfac
 
 # Wie lege ich Einspruch ein?
 
-Wenn du hier bist, glaubst du entweder, dass du irrtümlich restricted wurdest, oder deine Wartezeit ist abgelaufen. Wie oben erwähnt, werden alle Einsprüche per E-Mail (`support@akatsuki.gg`) bearbeitet. Wenn du Einspruch einlegst, kann es bis zu einer Woche dauern, bis du eine Antwort bekommst. Wenn du danach immer noch keine Antwort hast, kannst du gerne auf deinen Einspruch antworten und nach dem aktuellen Stand fragen. Gibt es darüber hinaus weitere Probleme, kannst du als letzten Ausweg ein Ticket auf [Discord](/discord) erstellen, um herauszufinden, ob dein Einspruch angekommen ist, **aber wir werden deinen Fall nicht im Ticket bearbeiten**.
+Wenn du hier bist, glaubst du entweder, dass du irrtümlich restricted wurdest, oder deine Wartezeit ist abgelaufen. Wie oben erwähnt, werden alle Einsprüche per E-Mail (`support@akatsuki.gg`) bearbeitet. Wenn du Einspruch einlegst, kann es bis zu 2 Wochen dauern, bis du eine Antwort bekommst. Wenn du danach immer noch keine Antwort hast, kannst du gerne auf deinen Einspruch antworten und nach dem aktuellen Stand fragen. Gibt es darüber hinaus weitere Probleme, kannst du als letzten Ausweg ein Ticket auf [Discord](/discord) erstellen, um herauszufinden, ob dein Einspruch angekommen ist, **aber wir werden deinen Fall nicht im Ticket bearbeiten**.
 
 Einsprüche sind dafür da, dass du über dein Handeln nachdenkst und uns überzeugst, dass du aus deinen Fehlern gelernt hast und eine weitere Chance verdienst. Deshalb erwarten wir, dass du in deinem Einspruch auf die folgenden Punkte eingehst:
 

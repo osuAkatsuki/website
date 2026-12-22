@@ -1,6 +1,6 @@
 ---
 title: "Korlátozások és fellebbezések"
-reference_version: de7eeedbc15ef731f829137b21f1db99
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Mi az a korlátozás?
@@ -43,7 +43,7 @@ Ha a várakozási időd lejárta előtt küldesz fellebbezést, azt egyszerűen 
 
 # Hogyan fellebbezhetek?
 
-Ha idáig eljutottál, akkor vagy úgy gondolod, hogy tévedésből korlátoztak, vagy lejárt a várakozási időd. Ahogy fentebb írtuk, minden fellebbezést e-mailben (`support@akatsuki.gg`) kezelünk. A fellebbezésed elküldése után akár egy hetet is várnod kell a válaszra. Ha ennyi idő után sem kaptál választ, nyugodtan válaszolj a saját fellebbezésedre, és kérdezd meg, hol tart az ügy. Ha ezután is gond van, végső megoldásként nyithatsz egy hibajegyet a [Discordon](/discord), hogy megtudd, megkaptuk-e a fellebbezésedet, **de az ügyeddel a hibajegyben nem foglalkozunk**.
+Ha idáig eljutottál, akkor vagy úgy gondolod, hogy tévedésből korlátoztak, vagy lejárt a várakozási időd. Ahogy fentebb írtuk, minden fellebbezést e-mailben (`support@akatsuki.gg`) kezelünk. A fellebbezésed elküldése után akár 2 hetet is várnod kell a válaszra. Ha ennyi idő után sem kaptál választ, nyugodtan válaszolj a saját fellebbezésedre, és kérdezd meg, hol tart az ügy. Ha ezután is gond van, végső megoldásként nyithatsz egy hibajegyet a [Discordon](/discord), hogy megtudd, megkaptuk-e a fellebbezésedet, **de az ügyeddel a hibajegyben nem foglalkozunk**.
 
 A fellebbezés arra való, hogy átgondold a tetteidet, és meggyőzz minket arról, hogy tanultál a múltbeli hibáidból, és megérdemelsz egy újabb esélyt. Ezért azt várjuk, hogy a fellebbezésed kitérjen a következő pontokra:
 

@@ -1,6 +1,6 @@
 ---
 title: "Restrições e apelações"
-reference_version: de7eeedbc15ef731f829137b21f1db99
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # O que é uma restrição?
@@ -43,7 +43,7 @@ Se você enviar uma apelação antes do fim do seu período de espera, ela será
 
 # Como faço para apelar?
 
-Se você chegou até aqui, ou você acredita que foi restrito por engano, ou seu período de espera para apelar já terminou. Como dito acima, todas as apelações são tratadas por e-mail (`support@akatsuki.gg`). Ao enviar uma apelação, a resposta pode levar até uma semana. Se depois desse prazo você ainda não tiver recebido uma resposta, pode responder ao e-mail da sua apelação e pedir uma atualização. Se ainda houver problemas depois disso, você pode, como último recurso, criar um ticket no [Discord](/discord) para saber se sua apelação foi recebida, **mas não trataremos do seu caso no ticket**.
+Se você chegou até aqui, ou você acredita que foi restrito por engano, ou seu período de espera para apelar já terminou. Como dito acima, todas as apelações são tratadas por e-mail (`support@akatsuki.gg`). Ao enviar uma apelação, a resposta pode levar até 2 semanas. Se depois desse prazo você ainda não tiver recebido uma resposta, pode responder ao e-mail da sua apelação e pedir uma atualização. Se ainda houver problemas depois disso, você pode, como último recurso, criar um ticket no [Discord](/discord) para saber se sua apelação foi recebida, **mas não trataremos do seu caso no ticket**.
 
 As apelações existem para que você reflita sobre suas ações e também nos convença de que aprendeu com os erros do passado e merece outra chance. Por isso, esperamos que sua apelação aborde os seguintes pontos:
 
