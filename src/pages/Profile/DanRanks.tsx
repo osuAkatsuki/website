@@ -21,7 +21,7 @@ export const DanRanks = ({ choice }: { choice: PlaysChoice }) => {
   return (
     <section className="info-card profile-dans">
       <h2>{t("Dan ranks")}</h2>
-      <p>{t("Earned by passing a dan course without pausing")}</p>
+      <p>{t("Earned by passing a dan course")}</p>
       <Loading placeholder={<LoadingRows rows={2} />}>
         <Ladders playerId={choice.playerId} />
       </Loading>
