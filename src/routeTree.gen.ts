@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HealthRouteImport } from './routes/[_]health'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BeatmapsRouteImport } from './routes/beatmaps'
 import { Route as DocRouteImport } from './routes/doc'
 import { Route as FollowersRouteImport } from './routes/followers'
 import { Route as FriendsRouteImport } from './routes/friends'
@@ -63,6 +64,11 @@ const HealthRoute = HealthRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeatmapsRoute = BeatmapsRouteImport.update({
+  id: '/beatmaps',
+  path: '/beatmaps',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocRoute = DocRouteImport.update({
@@ -256,6 +262,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/_health': typeof HealthRoute
   '/about': typeof AboutRoute
+  '/beatmaps': typeof BeatmapsRoute
   '/doc': typeof DocRouteWithChildren
   '/followers': typeof FollowersRoute
   '/friends': typeof FriendsRoute
@@ -298,6 +305,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/_health': typeof HealthRoute
   '/about': typeof AboutRoute
+  '/beatmaps': typeof BeatmapsRoute
   '/followers': typeof FollowersRoute
   '/friends': typeof FriendsRoute
   '/irc': typeof IrcRoute
@@ -340,6 +348,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_health': typeof HealthRoute
   '/about': typeof AboutRoute
+  '/beatmaps': typeof BeatmapsRoute
   '/doc': typeof DocRouteWithChildren
   '/followers': typeof FollowersRoute
   '/friends': typeof FriendsRoute
@@ -384,6 +393,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_health'
     | '/about'
+    | '/beatmaps'
     | '/doc'
     | '/followers'
     | '/friends'
@@ -426,6 +436,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_health'
     | '/about'
+    | '/beatmaps'
     | '/followers'
     | '/friends'
     | '/irc'
@@ -467,6 +478,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_health'
     | '/about'
+    | '/beatmaps'
     | '/doc'
     | '/followers'
     | '/friends'
@@ -510,6 +522,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HealthRoute: typeof HealthRoute
   AboutRoute: typeof AboutRoute
+  BeatmapsRoute: typeof BeatmapsRoute
   DocRoute: typeof DocRouteWithChildren
   FollowersRoute: typeof FollowersRoute
   FriendsRoute: typeof FriendsRoute
@@ -568,6 +581,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beatmaps': {
+      id: '/beatmaps'
+      path: '/beatmaps'
+      fullPath: '/beatmaps'
+      preLoaderRoute: typeof BeatmapsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/doc': {
@@ -848,6 +868,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HealthRoute: HealthRoute,
   AboutRoute: AboutRoute,
+  BeatmapsRoute: BeatmapsRoute,
   DocRoute: DocRouteWithChildren,
   FollowersRoute: FollowersRoute,
   FriendsRoute: FriendsRoute,

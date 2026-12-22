@@ -805,6 +805,121 @@ describe.each(["computer", "phone"] as const)("the leaderboard of a country, on 
   });
 });
 
+describe("the search for beatmaps", () => {
+  const searchesIn = (asked: readonly string[]) =>
+    asked
+      .filter((path) => path.startsWith("/api/v1/beatmapsets/search?"))
+      .map((path) => Object.fromEntries(new URLSearchParams(path.split("?")[1])));
+
+  test("starts once somebody stops typing, and on the first page", async () => {
+    const { tab, errors, asked, close } = await openTab("computer");
+    await tab.goto("/beatmaps?p=2");
+    await settle(tab);
+    const field = tab.getByRole("searchbox", { name: "Search beatmaps" });
+    await field.pressSequentially("song 12", { delay: 50 });
+    await tab.waitForURL("/beatmaps?q=song+12&mode=0");
+    await settle(tab);
+    expect(searchesIn(asked).map(({ q, p }) => ({ q, p }))).toEqual([{ q: "song 12", p: "1" }]);
+    expect(await tab.locator(".beatmapset-card-title").allInnerTexts()).toEqual(["Night Song 12"]);
+    expect(await field.evaluate((element) => element === document.activeElement)).toBe(true);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test.each(["computer", "phone"] as const)(
+    "moves the nearest thumb to where the range of stars is pressed, on a %s",
+    async (screen) => {
+      const { tab, errors, asked, close } = await openTab(screen);
+      await tab.goto("/beatmaps");
+      await settle(tab);
+      const track = tab.locator(".star-slider-track");
+      await track.scrollIntoViewIfNeeded();
+      const placeOf = async (stars: number) => {
+        const box = await track.boundingBox();
+        if (!box) throw new Error("The slider isn't there.");
+        return [box.x + 9 + ((box.width - 18) * stars) / 10, box.y + box.height / 2] as const;
+      };
+      const range = () => tab.locator(".star-slider-value").allInnerTexts();
+      const drag = async (from: number, to: number) => {
+        await tab.mouse.move(...(await placeOf(from)));
+        await tab.mouse.down();
+        await tab.mouse.move(...(await placeOf(to)), { steps: 3 });
+        await tab.mouse.up();
+      };
+
+      await tab.mouse.click(...(await placeOf(3)));
+      expect(await range()).toEqual(["3.0★", "10+★"]);
+      await tab.mouse.click(...(await placeOf(8)));
+      expect(await range()).toEqual(["3.0★", "8.0★"]);
+      // They can't pass each other.
+      await drag(3, 9.5);
+      expect(await range()).toEqual(["8.0★", "8.0★"]);
+      // At the same place, the way that they're dragged decides.
+      await drag(8, 6);
+      expect(await range()).toEqual(["6.0★", "8.0★"]);
+      await tab.waitForURL("/beatmaps?mode=0&min=6&max=8");
+      await settle(tab);
+      expect(searchesIn(asked).at(-1)).toMatchObject({ min_stars: "6", max_stars: "8" });
+
+      await tab.keyboard.press("ArrowLeft");
+      await tab.waitForURL("/beatmaps?mode=0&min=5.9&max=8");
+      expect(errors).toEqual([]);
+      await close();
+    },
+  );
+
+  test("leaves the stars as they were when a finger on the slider scrolls the page", async () => {
+    const { tab, asked, close } = await openTab("phone");
+    await tab.goto("/beatmaps?mode=0&min=3");
+    await settle(tab);
+    const track = tab.locator(".star-slider-track");
+    const pointer = { pointerId: 1, button: 0, bubbles: true };
+    // A browser only takes over a real touch, so this sends what it does then.
+    await track.evaluate((element) => {
+      element.setPointerCapture = () => undefined;
+    });
+    const { x, width } = (await track.boundingBox()) ?? { x: 0, width: 0 };
+    await track.dispatchEvent("pointerdown", { ...pointer, clientX: x + width / 2 });
+    expect(await tab.locator(".star-slider-value").first().innerText()).toBe("5.0★");
+    await track.dispatchEvent("pointercancel", pointer);
+    await tab.waitForTimeout(500);
+    expect(await tab.locator(".star-slider-value").allInnerTexts()).toEqual(["3.0★", "10+★"]);
+    expect(searchesIn(asked)).toEqual([]);
+    await close();
+  });
+
+  test("doesn't keep anybody from leaving right after typing", async () => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto("/beatmaps");
+    await settle(tab);
+    // The next page takes longer than the pause after which the text would be searched.
+    await tab.route("**/api/v1/**", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      await route.continue();
+    });
+    await tab.getByRole("searchbox", { name: "Search beatmaps" }).fill("song 12");
+    await tab.getByRole("link", { name: "Leaderboards" }).first().click();
+    await tab.waitForURL(/\/leaderboard/);
+    await tab.waitForTimeout(500);
+    expect(new URL(tab.url()).pathname).toBe("/leaderboard");
+    await close();
+  });
+
+  test("searches for numbers from the address, and leads back from a page after the last one", async () => {
+    const { tab, errors, close } = await openTab("computer");
+    await tab.goto("/beatmaps?q=12&p=99");
+    await settle(tab);
+    expect(await tab.getByRole("searchbox", { name: "Search beatmaps" }).inputValue()).toBe("12");
+    // With the mouse, it would rest on a beatmap afterwards, and load that one too.
+    await tab.locator(".beatmap-search").getByRole("link", { name: "Page 1" }).press("Enter");
+    await tab.waitForURL("/beatmaps?q=%2212%22&mode=0");
+    await settle(tab);
+    expect(await tab.locator(".beatmapset-card-title").allInnerTexts()).toEqual(["Night Song 12"]);
+    expect(errors).toEqual([]);
+    await close();
+  });
+});
+
 describe("the leaderboards", () => {
   const currentIn = (tab: Tab, place: string) => tab.locator(`${place} [aria-current]`).allTextContents();
 

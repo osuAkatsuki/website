@@ -1,0 +1,42 @@
+.beatmap-search-modes {
+  justify-content: center;
+}
+
+.beatmap-search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.beatmap-search-filters + .beatmap-search-filters {
+  padding: 12px 0 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--home-border);
+}
+
+.beatmapset-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (max-width: 860px) {
+  .beatmapset-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .homepage-main .beatmap-search {
+    padding: 1rem;
+  }
+
+  .beatmap-search-filters > .choice-group > .choice {
+    padding: 7px 10px;
+  }
+}

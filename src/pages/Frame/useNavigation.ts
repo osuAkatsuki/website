@@ -20,6 +20,7 @@ export const useNavigation = (): Navigation => {
   return {
     everybody: [
       { name: t("Leaderboards"), to: "/leaderboard" },
+      { name: t("Beatmaps"), to: "/beatmaps" },
       { name: t("Patcher"), to: "/patcher" },
       { name: t("Docs"), to: "/doc" },
       { name: t("Discord"), href: "/discord" },

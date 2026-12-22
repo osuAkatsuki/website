@@ -193,6 +193,41 @@ export const createApi = (loggedInAs?: number): Api => {
       found(beatmapset.difficulties.find(({ beatmap_id }) => beatmap_id === id));
       return beatmapset;
     },
+    "/beatmapsets/search": (query) => {
+      // Half of them have the same status on osu!. Nobody knows when the last ones were nominated, or how hard they are.
+      const sets = Array.from({ length: 80 }, (_, index) => {
+        const nominated = index % 2 === 0;
+        const stars = 1 + (index % 10);
+        const { beatmap, time } = makePlay(index);
+        return {
+          id: 5000 + index,
+          ...{
+            artist: beatmapset.artist,
+            title: `Night Song ${index}`,
+            creator: index === 6 ? "" : "Nobody 5",
+          },
+          play_count: index * 100 * (1 + (index % 20)),
+          nominated_by: nominated ? { id: ren, username: "[ Ren ]" } : null,
+          nominated_at: nominated && index < 70 ? time : null,
+          difficulties: Array.from({ length: 1 + (index % 20) }, (_, number) => ({
+            ...{ beatmap_id: beatmap.beatmap_id + number, name: `Extra ${number}` },
+            stars: index < 70 ? stars + number / 20 : null,
+            status: ([2, 5, 3] as const)[index % 3],
+            osu_status: nominated ? (index === 4 ? null : 0) : ([2, 5, 3] as const)[index % 3],
+            ...{ bpm: 180, hit_length: 95, play_count: index * 100 },
+          })),
+        };
+      });
+      const words = (query.get("q") ?? "").toLowerCase().split(" ");
+      const [min, max] = [Number(query.get("min_stars") ?? 0), Number(query.get("max_stars") ?? Infinity)];
+      const fitting = sets.filter(
+        ({ title, nominated_by, difficulties }) =>
+          words.every((word) => title.toLowerCase().includes(word)) &&
+          (nominated_by !== null || !query.has("only_akatsuki")) &&
+          difficulties.some(({ stars }) => (stars ?? 0) >= min && (stars ?? 0) <= max),
+      );
+      return { found: fitting.length, beatmapsets: pageOf(fitting, query) ?? [] };
+    },
     "/scores": (query) => ({
       // Nobody has played the difficulty for taiko.
       scores: players

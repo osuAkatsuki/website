@@ -1,0 +1,12 @@
+/* The game's colours */
+.status-2 {
+  color: #6cf;
+}
+
+.status-5 {
+  color: #f6a;
+}
+
+.status-0 {
+  color: rgb(255 255 255 / 60%);
+}

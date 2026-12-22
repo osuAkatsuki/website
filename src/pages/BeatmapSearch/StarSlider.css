@@ -1,0 +1,97 @@
+.star-slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.star-slider-value {
+  min-width: 38px;
+  color: var(--home-text);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.star-slider-track {
+  position: relative;
+  width: 240px;
+  height: 28px;
+  cursor: pointer;
+  /* Fingers can still scroll the page up and down on it. */
+  touch-action: pan-y;
+}
+
+/* All of it, and above that what's chosen. Both end where the middle of a thumb can be. */
+.star-slider-track::before,
+.star-slider-track::after {
+  position: absolute;
+  inset: 11px 9px;
+  content: "";
+  background: var(--colours);
+  border-radius: 3px;
+}
+
+.star-slider-track::before {
+  opacity: 0.18;
+}
+
+.star-slider-track::after {
+  clip-path: inset(0 calc((1 - var(--to)) * 100%) 0 calc(var(--from) * 100%));
+}
+
+/* The track says where it's pressed, so the browser's own two sliders don't. */
+.star-slider-track > input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  outline: none;
+  appearance: none;
+  pointer-events: none;
+}
+
+.star-slider-track > input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border: 4px solid #322c4c;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 50%);
+  appearance: none;
+}
+
+.star-slider-track > input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border: 4px solid #322c4c;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 50%);
+}
+
+.star-slider-track > input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 1px;
+}
+
+.star-slider-track > input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 640px) {
+  .star-slider {
+    width: 100%;
+  }
+
+  .star-slider-track {
+    flex: 1;
+    width: auto;
+  }
+}

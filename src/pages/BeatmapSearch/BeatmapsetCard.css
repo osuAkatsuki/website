@@ -1,0 +1,150 @@
+.beatmapset-card {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgb(21 18 35 / 94%) 30%, rgb(21 18 35 / 50%)),
+    var(--cover) center / cover,
+    var(--home-row);
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
+}
+
+.beatmapset-card:hover {
+  border-color: rgb(255 255 255 / 18%);
+}
+
+.beatmapset-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 16px;
+}
+
+.homepage-main .beatmapset-card-title {
+  overflow: hidden;
+  color: var(--home-text);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The whole card is the link. */
+.beatmapset-card-title::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.beatmapset-card-artist {
+  overflow: hidden;
+  color: var(--home-text-secondary);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.beatmapset-card-details {
+  color: rgb(255 255 255 / 60%);
+  font-size: 12px;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 80%);
+}
+
+.beatmapset-card-details b,
+.homepage-main .beatmapset-card-details a {
+  color: var(--home-text-secondary);
+  font-weight: 500;
+}
+
+/* Above the card's link */
+.beatmapset-card-details a {
+  position: relative;
+}
+
+.beatmapset-card-nomination {
+  margin-top: 8px;
+}
+
+.beatmapset-card-statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+
+.beatmapset-card-status {
+  padding: 3px 9px;
+  background: rgb(0 0 0 / 45%);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.beatmapset-card-osu {
+  color: rgb(255 255 255 / 65%);
+  font-weight: 500;
+}
+
+.beatmapset-card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  color: rgb(255 255 255 / 65%);
+  font-size: 12px;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 80%);
+}
+
+.beatmapset-card-facts i {
+  font-size: 10px;
+}
+
+.beatmapset-card-stars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--home-text);
+  font-weight: 600;
+}
+
+.beatmapset-card-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.beatmapset-card-bars > span {
+  width: 6px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.beatmapset-card-bars > .outside {
+  opacity: 0.3;
+}
+
+.beatmapset-card-download {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  align-self: center;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-inline-end: 14px;
+  background: rgb(21 18 35 / 65%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+.homepage-main .beatmapset-card-download {
+  color: var(--home-text);
+}
+
+.beatmapset-card-download:hover {
+  background: rgb(70 64 98 / 90%);
+}
