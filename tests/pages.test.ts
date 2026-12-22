@@ -94,7 +94,7 @@ const titleOf = ({ title, values }: Page, { t } = english) =>
 /** Who sees more of a page. */
 const visitorOf = ({ players }: Page) => (players ? { player: mika } : {});
 
-test("keeps idle connections open for longer than Node does by default", async () => {
+test("keeps idle connections open", async () => {
   const agent = new http.Agent({ keepAlive: true, maxSockets: 1 });
   /** Says whether the request went over the connection of the one before it. */
   const ask = () =>
@@ -108,20 +108,19 @@ test("keeps idle connections open for longer than Node does by default", async (
       request.on("error", reject);
     });
   await ask();
-  // Node closes idle connections after 5 seconds, which is shorter than nginx keeps them.
+  // By default, it would close them after 5 seconds, which is shorter than nginx keeps them.
   await new Promise((resolve) => setTimeout(resolve, 6000));
   expect(await ask()).toBe(true);
   agent.destroy();
 }, 10_000);
 
-test("keeps idle connections to the services open for longer than Node does by default", async () => {
+test("keeps idle connections to the services open", async () => {
   await open(`/u/${mika}`);
-  const opened = website.apiConnections();
-  // Node closes idle connections that it opened after 4 seconds.
+  const connections = website.openApiConnections();
+  expect(connections).toBeGreaterThan(0);
   await new Promise((resolve) => setTimeout(resolve, 6000));
-  await open(`/u/${mika}`);
-  expect(website.apiConnections()).toBe(opened);
-}, 15_000);
+  expect(website.openApiConnections()).toBe(connections);
+}, 10_000);
 
 test("shows the minutes of a play time under a day", async () => {
   expect((await open(`/u/${ren}?mode=0`)).lacks(["8d 0h"])).toEqual([]);

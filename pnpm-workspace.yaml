@@ -2,3 +2,5 @@
 minimumReleaseAge: 7200 # minutes, so 5 days
 savePrefix: ""
 engineStrict: true
+allowBuilds:
+  bun: true # puts the program for this computer in place
