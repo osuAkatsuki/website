@@ -47,6 +47,7 @@ export const SearchField = ({ searched, onSearch }: SearchFieldProps) => {
       method="post"
       className="beatmap-search-field"
       role="search"
+      aria-label={t("Search beatmaps")}
       onSubmit={(event) => {
         event.preventDefault();
         search();
