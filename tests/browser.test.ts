@@ -235,7 +235,7 @@ const choices: {
 ];
 
 describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
-  describe.concurrent.each(pages)("$address", (page) => {
+  describe.each(pages)("$address", (page) => {
     const { address, parts } = page;
 
     test("opens", async () => {
@@ -317,7 +317,7 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     await close();
   });
 
-  test.concurrent.each(choices)(
+  test.each(choices)(
     "$choice on $address",
     async ({ address, choice, menu, within, resizes, shows, isLoaded }) => {
       let answers = Promise.resolve(undefined);
