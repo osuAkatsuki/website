@@ -194,7 +194,7 @@ export const createApi = (loggedInAs?: number): Api => {
       return beatmapset;
     },
     "/beatmapsets/search": (query) => {
-      // Half of them have the same status on osu!. Nobody knows when the last ones were nominated, or how hard they are.
+      // Half of them have the same status on osu!, and one has two there. Nobody knows when the last ones were nominated, or how hard they are.
       const sets = Array.from({ length: 80 }, (_, index) => {
         const nominated = index % 2 === 0;
         const stars = 1 + (index % 10);
@@ -213,7 +213,13 @@ export const createApi = (loggedInAs?: number): Api => {
             ...{ beatmap_id: beatmap.beatmap_id + number, name: `Extra ${number}` },
             stars: index < 70 ? stars + number / 20 : null,
             status: ([2, 5, 3] as const)[index % 3],
-            osu_status: nominated ? (index === 4 ? null : 0) : ([2, 5, 3] as const)[index % 3],
+            osu_status: nominated
+              ? index === 4
+                ? null
+                : index === 8 && number > 0
+                  ? 5
+                  : 0
+              : ([2, 5, 3] as const)[index % 3],
             ...{ bpm: 180, hit_length: 95, play_count: index * 100 },
           })),
         };

@@ -898,6 +898,18 @@ describe("the search for beatmaps", () => {
     await close();
   });
 
+  test("shows every status that a set has on osu!", async () => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto("/beatmaps?q=song%208");
+    await settle(tab);
+    const card = tab.locator(".beatmapset-card", { hasText: /^Night Song 8(?!\d)/ });
+    expect(await card.locator(".beatmapset-card-osu > span").allInnerTexts()).toEqual([
+      " Loved",
+      " Unranked",
+    ]);
+    await close();
+  });
+
   test("doesn't ask for beatmaps that the mouse only passes", async () => {
     const { tab, asked, close } = await openTab("computer");
     await tab.goto("/beatmaps");

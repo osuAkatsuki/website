@@ -13,8 +13,11 @@ import "./BeatmapsetCard.css";
 /** As many as there's room for on a phone. */
 const mostBars = 14;
 
-/** Approved is the same as ranked, except for its name. */
-const statusOf = ({ status }: FoundDifficulty): BeatmapStatus => (status === 3 ? 2 : status);
+/** Returns the different ones, the best first. Approved is the same as ranked, except for its name. */
+const distinct = (statuses: readonly (BeatmapStatus | 3 | null)[]): BeatmapStatus[] => {
+  const present = statuses.map((status) => (status === 3 ? 2 : status));
+  return ([2, 5, 4, 0] as const).filter((status) => present.includes(status));
+};
 
 interface BeatmapsetCardProps {
   beatmapset: FoundBeatmapset;
@@ -31,9 +34,7 @@ export const BeatmapsetCard = ({ beatmapset, stars }: BeatmapsetCardProps) => {
     (difficulty.stars ?? 0) >= stars.min && (stars.max === mostStars || (difficulty.stars ?? 0) <= stars.max);
   const chosen = difficulties.findLast(isInRange) ?? difficulties.at(-1);
   if (!chosen) return null;
-  const statuses = ([2, 5] as const).filter((status) =>
-    difficulties.some((difficulty) => statusOf(difficulty) === status),
-  );
+  const statuses = distinct(difficulties.map(({ status }) => status));
   return (
     <li className="beatmapset-card" style={{ "--cover": `url("${coverUrl(id, "card")}")` } as CSSProperties}>
       <div className="beatmapset-card-text">
@@ -59,7 +60,7 @@ export const BeatmapsetCard = ({ beatmapset, stars }: BeatmapsetCardProps) => {
               <StatusIcon status={status} /> {statusNames[status]}
             </span>
           ))}
-          <OsuStatus status={chosen.osu_status} />
+          <OsuStatuses statuses={distinct(difficulties.map(({ osu_status: status }) => status))} />
         </span>
         <span className="beatmapset-card-facts">
           <Stars difficulties={difficulties} isInRange={isInRange} />
@@ -91,15 +92,18 @@ export const BeatmapsetCard = ({ beatmapset, stars }: BeatmapsetCardProps) => {
   );
 };
 
-const OsuStatus = ({ status }: { status: FoundDifficulty["osu_status"] }) => {
-  const { t } = useI18n();
+/** osu! can also love only some of the difficulties. */
+const OsuStatuses = ({ statuses }: { statuses: readonly BeatmapStatus[] }) => {
   const names = useStatusNames();
-  if (status === null) return null;
-  const name = status === 4 ? t("Qualified") : names[status === 3 ? 2 : status];
+  if (statuses.length === 0) return null;
   return (
     <span className="beatmapset-card-status beatmapset-card-osu">
-      {"osu!: "}
-      {name}
+      {"osu!:"}
+      {statuses.map((status) => (
+        <span key={status}>
+          <StatusIcon status={status} /> {names[status]}
+        </span>
+      ))}
     </span>
   );
 };
