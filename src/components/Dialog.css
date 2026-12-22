@@ -24,11 +24,6 @@
   position: relative;
   padding: 1.5rem;
   background: var(--home-bg-hover);
-}
-
-/* In the look of the homepage */
-.popup-dialog-content.home-look {
-  background: var(--home-bg-hover);
   border-radius: 16px;
 }
 

@@ -1,6 +1,6 @@
 /* A checkbox with its label, or a switch with the class `toggle`. The label draws the box: the real one is on top of it,
    but can't be seen. */
-.checkbox {
+.labelled-checkbox {
   position: relative;
   display: inline-block;
   min-width: 17px;
@@ -9,7 +9,7 @@
   line-height: 17px;
 }
 
-.checkbox input {
+.labelled-checkbox input {
   position: absolute;
   top: 0;
   left: 0;
@@ -20,20 +20,20 @@
   opacity: 0;
 }
 
-.checkbox label {
+.labelled-checkbox label {
   position: relative;
   display: block;
   padding-left: 1.85714em;
   cursor: auto;
 }
 
-.checkbox label:hover,
-.checkbox input:is(:checked, :focus) ~ label {
+.labelled-checkbox label:hover,
+.labelled-checkbox input:is(:checked, :focus) ~ label {
   color: #fff;
 }
 
-.checkbox label::before,
-.checkbox label::after {
+.labelled-checkbox label::before,
+.labelled-checkbox label::after {
   position: absolute;
   top: 0;
   left: 0;
@@ -43,58 +43,58 @@
 }
 
 /* Its edge can be seen on a card before it's chosen. */
-.checkbox:not(.toggle) label::before {
+.labelled-checkbox:not(.toggle) label::before {
   background: var(--home-row-dark);
   border: 1px solid #7d7699;
   border-radius: 5px;
 }
 
-.checkbox:not(.toggle) label:hover::before {
+.labelled-checkbox:not(.toggle) label:hover::before {
   border-color: var(--color-link);
 }
 
-.checkbox:not(.toggle) input:checked ~ label::before {
+.labelled-checkbox:not(.toggle) input:checked ~ label::before {
   background: var(--home-gradient) border-box;
   border-color: transparent;
 }
 
-.checkbox:not(.toggle) input:checked ~ label::after {
+.labelled-checkbox:not(.toggle) input:checked ~ label::after {
   font: 900 11px/17px "Font Awesome 6 Free";
   text-align: center;
   content: "\f00c";
 }
 
-.checkbox.toggle,
-.checkbox.toggle label {
+.labelled-checkbox.toggle,
+.labelled-checkbox.toggle label {
   min-height: 1.5rem;
 }
 
-.checkbox.toggle input,
-.checkbox.toggle label::before {
+.labelled-checkbox.toggle input,
+.labelled-checkbox.toggle label::before {
   width: 3.5rem;
   height: 1.5rem;
 }
 
-.checkbox.toggle label {
+.labelled-checkbox.toggle label {
   padding-top: 0.15em;
   padding-left: 4.5rem;
 }
 
-.checkbox.toggle label::before {
+.labelled-checkbox.toggle label::before {
   background: #4a4366;
   border-radius: 999px;
 }
 
-.checkbox.toggle :is(label:hover, input:focus ~ label)::before {
+.labelled-checkbox.toggle :is(label:hover, input:focus ~ label)::before {
   background: #5a5279;
 }
 
-.checkbox.toggle input:checked ~ label::before {
+.labelled-checkbox.toggle input:checked ~ label::before {
   background: var(--home-gradient);
 }
 
 /* A round knob inside of the track */
-.checkbox.toggle label::after {
+.labelled-checkbox.toggle label::after {
   top: 3px;
   left: 3px;
   width: calc(1.5rem - 6px);
@@ -104,6 +104,6 @@
   transition: left 0.3s ease;
 }
 
-.checkbox.toggle input:checked ~ label::after {
+.labelled-checkbox.toggle input:checked ~ label::after {
   left: calc(2rem + 3px);
 }

@@ -49,8 +49,6 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font: inherit;
-  color: inherit;
 }
 
 .beatmap-score-table > thead th > button::after {

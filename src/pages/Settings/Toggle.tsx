@@ -13,7 +13,7 @@ interface ToggleProps {
 export const Toggle = ({ label, title, name, defaultChecked, onChange }: ToggleProps) => {
   const id = useId();
   return (
-    <div className="checkbox toggle">
+    <div className="labelled-checkbox toggle">
       <input
         type="checkbox"
         id={id}

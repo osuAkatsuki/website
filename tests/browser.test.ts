@@ -154,24 +154,24 @@ const violationsOn = async (tab: Tab) => {
 const coveredInMenus = async (tab: Tab) => {
   const covered: string[] = [];
   // Their whole area has to open them, and not only the text in the middle.
-  for (const menu of await tab.locator("#navbar .dropdown:visible").all()) {
+  for (const menu of await tab.locator("#navbar .menu-dropdown:visible").all()) {
     await menu.click({ position: { x: 3, y: 3 } });
     if (!/\bactive\b/.test((await menu.getAttribute("class")) ?? "")) covered.push(await menu.innerText());
     await tab.keyboard.press("Escape");
   }
-  const buttons = tab.locator(".dropdown > button:visible, #mobile-menu-toggle:visible");
+  const buttons = tab.locator(".menu-dropdown > button:visible, #mobile-menu-toggle:visible");
   for (const button of await buttons.all()) {
     await button.click();
     // They slide in, which takes longer on a busy computer.
     await tab.evaluate(async () => {
-      const menus = document.querySelectorAll(".dropdown.active > .menu, .phone-menu-panel");
+      const menus = document.querySelectorAll(".menu-dropdown.active > .menu, .phone-menu-panel");
       const animations = [...menus].flatMap((menu) => menu.getAnimations({ subtree: true }));
       await Promise.all(animations.map(({ finished }) => finished));
     });
     covered.push(
       ...(await tab.evaluate(() => {
         const items = document.querySelectorAll(
-          ".dropdown.active > .menu > .item, .phone-menu-panel .single",
+          ".menu-dropdown.active > .menu > .item, .phone-menu-panel .single",
         );
         const isOnTop = (item: Element) => {
           const { x, y, width, height } = item.getBoundingClientRect();

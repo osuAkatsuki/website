@@ -75,7 +75,7 @@ export const Team = () => {
             </li>
             <li>
               <RichText
-                text="<b><button id='everyone' class='plain clickable'>Everyone</button></b> who has supported Akatsuki with donations."
+                text="<b><button id='everyone' class='plain'>Everyone</button></b> who has supported Akatsuki with donations."
                 onClick={() => {
                   setShowsMembers(true);
                 }}

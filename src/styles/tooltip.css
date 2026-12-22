@@ -1,4 +1,5 @@
-/* The text in `data-tooltip`, above what somebody points at, or where `data-position` says */
+/* The text in `data-tooltip`, above what somebody points at, or where `data-position` says.
+   The API's HTML for BBCode has tooltips too, with "top center" and "bottom center". */
 [data-tooltip] {
   position: relative;
 }

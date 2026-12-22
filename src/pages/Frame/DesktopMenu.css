@@ -10,12 +10,12 @@
   margin-left: auto;
 }
 
-.desktop-menu .dropdown > button {
+.desktop-menu .menu-dropdown > button {
   display: flex;
   align-items: center;
 }
 
-.desktop-menu .dropdown img {
+.desktop-menu .menu-dropdown img {
   width: 2em;
   height: 2em;
   margin-right: 0.25em;

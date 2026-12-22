@@ -164,7 +164,7 @@ a:hover {
 }
 
 :focus-visible:not([tabindex="-1"]),
-.checkbox input:focus-visible ~ label::before,
+.labelled-checkbox input:focus-visible ~ label::before,
 #language-selector:has(select:focus-visible) {
   outline: 2px solid #c4b5fd !important;
   outline-offset: 2px;

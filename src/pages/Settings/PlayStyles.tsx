@@ -30,7 +30,7 @@ export const PlayStyles = ({ chosen, onChange }: PlayStylesProps) => {
       {names.map((name, index) => {
         const bit = 1 << index;
         return (
-          <div key={name} className="checkbox">
+          <div key={name} className="labelled-checkbox">
             <input
               type="checkbox"
               id={`${id}${index}`}

@@ -42,7 +42,7 @@ export const CountryPicker = ({ ranking }: { ranking: PlayerRanking }) => {
         <i className="fa-solid fa-chevron-down" aria-hidden="true" />
       </button>
       {open && (
-        <Dialog label={t("All countries")} look="home" onClose={close}>
+        <Dialog label={t("All countries")} onClose={close}>
           <Loading placeholder={<CountriesLoading />}>
             <Countries ranking={ranking} onChoose={close} />
           </Loading>

@@ -37,7 +37,7 @@ export const ScoreDetails = ({ score, onClose }: ScoreDetailsProps) => {
   const multiplier = scoreMultiplier(modsOf(score.mods), mode);
 
   return (
-    <Dialog label={t("Score details")} look="home" onClose={onClose}>
+    <Dialog label={t("Score details")} onClose={onClose}>
       <h2 className="page-heading score-details-beatmap">
         <Link to="/b/$beatmapId" params={{ beatmapId: String(beatmap.beatmap_id) }}>
           {beatmap.song_name}
