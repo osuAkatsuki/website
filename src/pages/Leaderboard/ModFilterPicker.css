@@ -3,12 +3,12 @@
 }
 
 /* In the colour of its type once it's chosen, like the badges of plays */
-.mod-filter > .mod-choice {
+.mod-filter.choice-group > .mod-choice {
   padding-inline: 10px;
   font-weight: 700;
 }
 
-.mod-filter.choice-group > .mod-choice.active {
+.info-card .mod-filter.choice-group > .mod-choice.active {
   color: color-mix(in srgb, rgb(var(--type)) 50%, white);
   background: rgba(var(--type), 0.22);
 }

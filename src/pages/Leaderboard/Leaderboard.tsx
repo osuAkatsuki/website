@@ -84,7 +84,11 @@ const Tabs = ({ ranking }: { ranking: Ranking }) => {
       >
         {t("Clans")}
       </ChoiceLink>
-      <ChoiceLink {...addressOf(playsWith(ranking))} chosen={ranking.of === "plays"} className="tab">
+      <ChoiceLink
+        {...addressOf(playsWith(ranking, ranking.of === "plays" ? ranking.choice.mods : undefined))}
+        chosen={ranking.of === "plays"}
+        className="tab"
+      >
         {t("Top plays")}
       </ChoiceLink>
     </div>

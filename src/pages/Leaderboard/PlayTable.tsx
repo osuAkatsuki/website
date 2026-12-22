@@ -20,7 +20,7 @@ export const PlayTable = ({ choice, chosenPage, linkToPage, shown }: RankingTabl
   const { t } = useI18n();
   const plays = useTopPlays(choice);
   const first = (choice.page - 1) * topPlaysPerPage + 1;
-  if (plays.length === 0) {
+  if (plays.length === 0 && choice.page === 1) {
     return (
       <div {...shown}>
         <EmptyState title={t("No scores yet")} />
@@ -51,7 +51,7 @@ export const PlayTable = ({ choice, chosenPage, linkToPage, shown }: RankingTabl
         </thead>
         <tbody {...shown}>
           {plays.map((play, index) => (
-            <PlayRow key={play.id} play={play} rank={first + index} choice={choice} />
+            <PlayRow key={`${first + index} ${play.id}`} play={play} rank={first + index} choice={choice} />
           ))}
         </tbody>
       </table>
@@ -78,7 +78,12 @@ const PlayRow = ({ play, rank, choice }: PlayRowProps) => {
       <th scope="row" className="ranking-name">
         <BeatmapName beatmap={play.beatmap}>
           <div className="play-player">
-            <FlagLink country={user.country} choice={choice} flagClassName="play-flag" />
+            <FlagLink
+              country={user.country}
+              choice={choice}
+              className="play-flag-link"
+              flagClassName="play-flag"
+            />
             <Link
               to="/u/$user"
               params={{ user: String(user.id) }}

@@ -219,7 +219,7 @@ const choices: {
   { address: "/leaderboard", choice: "Score" },
   { address: "/leaderboard", choice: "Clans", resizes: true },
   { address: "/leaderboard", choice: "Top plays", resizes: true },
-  { address: "/leaderboard?of=plays", choice: "Hidden", within: ".mod-filter", resizes: true },
+  { address: "/leaderboard?of=plays", choice: "HD", within: ".mod-filter", resizes: true },
   { address: "/leaderboard?of=clans", choice: "Taiko" },
   { address: "/leaderboard?of=clans", choice: "Performance", within: "[aria-label='Ranked by']" },
   { address: "/c/1", choice: "Taiko" },

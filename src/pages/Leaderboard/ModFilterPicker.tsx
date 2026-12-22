@@ -26,7 +26,6 @@ export const ModFilterPicker = ({ ranking }: { ranking: PlayRanking }) => {
             chosen={mods?.includes(mod) ?? false}
             className={`choice mod-choice mod-${type}`}
             title={name}
-            aria-label={name}
           >
             {mod}
           </ChoiceLink>

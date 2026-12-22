@@ -1,5 +1,5 @@
 /* Higher than other rows, for the beatmap's name with the player and the mods below it */
-.play-table > tbody > tr > * {
+.ranking-table.play-table > tbody > tr > * {
   height: 68px;
 }
 
@@ -8,27 +8,35 @@
   flex: 1;
   flex-flow: row wrap;
   align-items: center;
-  gap: 5px 10px;
+  gap: 0 10px;
 }
 
 /* On one line, so that all rows are of the same height */
 .play-table .beatmap-name-link {
   display: block;
   width: 100%;
+  /* High enough to be tapped, as the player is right below it */
+  line-height: 24px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .play-player {
   display: flex;
-  gap: 7px;
+  gap: 4px;
   align-items: center;
   min-width: 0;
 }
 
 .play-player > .ranking-link {
   font-size: 13px;
+  line-height: 24px;
   color: var(--home-text-secondary);
+}
+
+.play-flag-link {
+  margin-left: -3px;
+  padding: 3px;
 }
 
 .play-flag {
@@ -46,7 +54,7 @@
     display: none;
   }
 
-  .play-table > tbody > tr > * {
+  .ranking-table.play-table > tbody > tr > * {
     height: 84px;
   }
 
