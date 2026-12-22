@@ -15,7 +15,7 @@ export const Footer = () => {
             <i className="fa-solid fa-users" /> {t("Team")}
           </Link>{" "}
           <Link to="/doc/$slug" params={{ slug: "tos" }}>
-            <i className="fa-solid fa-scale-balanced" /> {t("Rules")}
+            <i className="fa-solid fa-file-contract" /> {t("Rules")}
           </Link>{" "}
           <Link to="/doc/$slug" params={{ slug: "privacy" }} title={t("How we handle your information")}>
             <i className="fa-solid fa-user-shield" /> {t("Privacy")}

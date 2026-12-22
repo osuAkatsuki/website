@@ -94,10 +94,6 @@
   margin: 4px 18px 8px 0;
 }
 
-.phone-menu-links .player-search-field {
-  display: flex;
-}
-
 .phone-menu-links .player-search input,
 .phone-menu-links .player-search-results {
   width: 100%;

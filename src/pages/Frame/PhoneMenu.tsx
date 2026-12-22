@@ -40,7 +40,7 @@ const Panel = ({ onLeave }: { onLeave: () => void }) => {
   const { t } = useI18n();
   const user = useSession();
   const { logOut } = useLogOutToHome();
-  const { pages, account } = useNavigation();
+  const { everybody, account } = useNavigation();
   const links = <NavigationLinks links={account} className="single" />;
 
   const closeAfterLink = ({ target }: MouseEvent) => {
@@ -75,7 +75,7 @@ const Panel = ({ onLeave }: { onLeave: () => void }) => {
       <div className="phone-menu-links">
         <PlayerSearch />
         {user && links}
-        <NavigationLinks links={pages} className="single" />
+        <NavigationLinks links={everybody} className="single" />
         {user && (
           <button
             type="button"

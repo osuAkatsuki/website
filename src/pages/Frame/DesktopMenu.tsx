@@ -15,10 +15,10 @@ export const DesktopMenu = () => {
   const { t } = useI18n();
   const user = useSession();
   const { logOut } = useLogOutToHome();
-  const { pages, account } = useNavigation();
+  const { everybody, account } = useNavigation();
   return (
     <div className="desktop-menu">
-      <NavigationLinks links={pages} className="item" />
+      <NavigationLinks links={everybody} className="item" />
       <div className="desktop-menu-right">
         <PremiumLink />
         <div className="item desktop-search">

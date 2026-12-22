@@ -5,13 +5,10 @@ import { useI18n } from "#/i18n/I18n";
 import { useSession } from "#/queries/session";
 
 /** Leads to one of our pages, or to another website. */
-export type NavigationLink = { name: string } & (
-  Pick<LinkProps, "to" | "params" | "search" | "activeOptions"> | { href: string }
-);
+export type NavigationLink = { name: string } & (Pick<LinkProps, "to" | "activeOptions"> | { href: string });
 
 interface Navigation {
-  /** What's for everybody. */
-  pages: readonly NavigationLink[];
+  everybody: readonly NavigationLink[];
   /** What players find besides their profile, or how visitors become players. */
   account: readonly NavigationLink[];
 }
@@ -21,7 +18,7 @@ export const useNavigation = (): Navigation => {
   const { t } = useI18n();
   const user = useSession();
   return {
-    pages: [
+    everybody: [
       { name: t("Leaderboards"), to: "/leaderboard" },
       { name: t("Patcher"), to: "/patcher" },
       { name: t("Docs"), to: "/doc" },

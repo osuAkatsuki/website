@@ -4,7 +4,7 @@
 }
 
 .player-search-field {
-  display: inline-flex;
+  display: flex;
 }
 
 .player-search input {
