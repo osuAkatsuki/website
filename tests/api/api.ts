@@ -169,15 +169,17 @@ export const createApi = (loggedInAs?: number): Api => {
       };
     },
     "/leaderboard": (query) => {
+      const byScore = query.get("sort") === "score";
       // As if everybody came from the country that's asked for. A shorter list would move what's below it.
       const country = query.get("country")?.toUpperCase();
       const users = players.map((player, index) => ({
         ...inShort(player),
         country: country ?? player.country,
         chosen_mode: statistics(index + 1),
+        // One stayed, the next went up, the next went down, the next is new, and so on.
+        rank_30_days_ago: byScore ? null : ([index + 1, index + 4, index, null][index % 4] ?? null),
       }));
       // By pp, as they are, or by score if it's asked for, as the real one does.
-      const byScore = query.get("sort") === "score";
       const sorted = byScore
         ? users.toSorted((a, b) => b.chosen_mode.ranked_score - a.chosen_mode.ranked_score)
         : users;

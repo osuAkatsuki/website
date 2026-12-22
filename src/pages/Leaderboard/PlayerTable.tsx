@@ -9,6 +9,7 @@ import { avatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useLeaderboard } from "#/queries/leaderboard";
 import { CompactScore } from "./CompactScore";
+import { RankChange } from "./RankChange";
 import type { RankingTableProps } from "./ranking";
 import "#/styles/ranking-table.css";
 
@@ -83,7 +84,9 @@ const PlayerRow = ({ player, rank, choice }: PlayerRowProps) => {
   const byScore = choice.sort === "score";
   return (
     <tr>
-      <RankCell rank={rank} />
+      <RankCell rank={rank}>
+        {player.rank_30_days_ago !== null && <RankChange places={player.rank_30_days_ago - rank} days={30} />}
+      </RankCell>
       <th scope="row" className="ranking-name">
         <div className="ranking-who">
           <FlagLink country={country} choice={choice} flagClassName="ranking-flag" />
