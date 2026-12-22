@@ -536,6 +536,7 @@
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "Ditt konto är begränsat, så vissa saker fungerar inte och andra spelare kan inte se din profil. På vår sida om <a href='/doc/restrictions_appeals'>begränsningar och överklaganden</a> står det vad du kan göra nu.",
   "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "Din avatar har ändrats. Det kan ta en stund innan den uppdateras överallt. Tryck på CTRL+F5 för att tvinga fram en uppdatering av cachen.",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "Klannamnet får bara innehålla bokstäver, siffror, mellanslag och tecknen <code>_[]-</code>.",
+  "Your custom badge privileges have been revoked by an Administrator.": "En administratör har tagit bort din rätt att använda eget märke.",
   "Your data": "Din data",
   "Your discord account has been unlinked.": "Ditt Discord-konto är inte längre länkat.",
   "Your name": "Ditt namn",

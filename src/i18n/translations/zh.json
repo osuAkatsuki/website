@@ -536,6 +536,7 @@
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "你的账号目前受限,部分功能无法使用,其他玩家也看不到你的个人资料。请阅读<a href='/doc/restrictions_appeals'>账号限制与申诉</a>页面,了解现在可以怎么做。",
   "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "头像更换成功。可能需要一段时间才能正常更新,你可以按 CTRL+F5 强制刷新缓存。",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "战队名称只能包含字母、数字、空格或 <code>_[]-</code> 中的字符。",
+  "Your custom badge privileges have been revoked by an Administrator.": "你的自定义徽章权限已被管理员撤销。",
   "Your data": "你的数据",
   "Your discord account has been unlinked.": "已取消关联你的 Discord 账号。",
   "Your name": "你的名字",

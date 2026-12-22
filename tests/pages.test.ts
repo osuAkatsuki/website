@@ -5,7 +5,7 @@ import { defaultLanguage, isLanguageCode, languages } from "#/domain/languages";
 import { osuAssetsUrl } from "#/domain/urls";
 import { createI18n } from "#/i18n/I18n";
 import { loadTexts } from "#/i18n/loadTexts";
-import { mika, nobody, ren } from "./api/data.ts";
+import { badgeless, mika, nobody, ren } from "./api/data.ts";
 import { type Page, pages, redirects } from "./pages.ts";
 import { startWebsite, troubles, userAgent, type VisitorOptions } from "./website.ts";
 
@@ -232,6 +232,24 @@ describe.each(redirects)("$address", ({ address, leadsTo, forever = false, onlyP
 test.each(["/followers", "/settings/profbackground"])("%s needs a privilege", async (address) => {
   const opened = await open(address, { player: ren });
   expect(opened).toMatchObject({ status: 403, title: "Forbidden - Akatsuki", headings: 1 });
+});
+
+test.each([
+  [
+    "may have",
+    mika,
+    'name="badge_name"',
+    "Your custom badge privileges have been revoked by an Administrator.",
+  ],
+  [
+    "lost",
+    badgeless,
+    "Your custom badge privileges have been revoked by an Administrator.",
+    'name="badge_name"',
+  ],
+])("the settings of a player who %s a custom badge", async (_, player, shown, hidden) => {
+  const { lacks } = await open("/settings", { player });
+  expect(lacks([shown, hidden])).toEqual([hidden]);
 });
 
 test("players without a clan can make one", async () => {

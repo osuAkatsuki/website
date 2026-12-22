@@ -536,6 +536,7 @@
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "Tài khoản của bạn đang bị hạn chế, nên một số thứ sẽ không dùng được và người chơi khác không thể xem hồ sơ của bạn. Hãy đọc trang <a href='/doc/restrictions_appeals'>hạn chế & kháng cáo</a> để biết bạn có thể làm gì lúc này.",
   "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "Đã đổi ảnh đại diện thành công. Có thể mất một lúc để ảnh mới hiển thị. Để buộc làm mới bộ nhớ đệm, bạn có thể nhấn CTRL+F5.",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "Tên clan chỉ được gồm chữ, số, dấu cách hoặc các ký tự <code>_[]-</code>.",
+  "Your custom badge privileges have been revoked by an Administrator.": "Quyền dùng huy hiệu tùy chỉnh của bạn đã bị quản trị viên thu hồi.",
   "Your data": "Dữ liệu của bạn",
   "Your discord account has been unlinked.": "Đã hủy liên kết tài khoản Discord của bạn.",
   "Your name": "Tên của bạn",

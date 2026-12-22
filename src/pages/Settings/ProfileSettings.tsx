@@ -15,7 +15,7 @@ import { useI18n } from "#/i18n/I18n";
 import { usePlayer } from "#/queries/session";
 import { useSaveSettings, useSettings } from "#/queries/settings";
 import { AccentColour } from "./AccentColour";
-import { CustomBadge } from "./CustomBadge";
+import { CustomBadge, RevokedBadge } from "./CustomBadge";
 import { PlayStyles } from "./PlayStyles";
 import { Toggle } from "./Toggle";
 
@@ -29,7 +29,7 @@ export const ProfileSettings = () => {
   const [playStyle, setPlayStyle] = useState(settings.play_style);
   /** Without it, the API can't save one yet. */
   const canHaveAccent = may(player, "haveAccentColour") && settings.accent_colour !== undefined;
-  const mayHaveBadge = may(player, "haveCustomBadge");
+  const isBadgeRevoked = settings.may_have_custom_badge === false;
 
   return (
     <SettingsLayout title={t("Settings")} player={player}>
@@ -55,7 +55,7 @@ export const ProfileSettings = () => {
               leaderboard_size: Number(entered.leaderboard_size) || usualLeaderboardSize,
             }),
             ...(canHaveAccent && { accent_colour: entered.accent_shown ? entered.accent_colour : "" }),
-            ...(mayHaveBadge && { custom_badge: badge }),
+            ...(may(player, "haveCustomBadge") && !isBadgeRevoked && { custom_badge: badge }),
           };
           save.mutate(changed, {
             onSuccess: () => {
@@ -67,7 +67,8 @@ export const ProfileSettings = () => {
       >
         <General player={player} settings={settings} />
         {canHaveAccent && <AccentColour saved={settings.accent_colour ?? ""} />}
-        {mayHaveBadge && <CustomBadge badge={settings.custom_badge} />}
+        {may(player, "haveCustomBadge") &&
+          (isBadgeRevoked ? <RevokedBadge /> : <CustomBadge badge={settings.custom_badge} />)}
         <section className="info-card">
           <h2>{t("Playstyle")}</h2>
           <PlayStyles chosen={playStyle} onChange={setPlayStyle} />

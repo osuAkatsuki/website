@@ -107,9 +107,11 @@ export const createApi = (loggedInAs?: number): Api => {
     Number(query.get("mode")) < 4 ? { status: "success", data } : { status: "error" };
 
   const settings = () => {
-    const { id, username, user_title, favourite_mode, play_style, custom_badge, accent_colour } = me();
+    const { id, username, user_title, favourite_mode, play_style, accent_colour } = me();
+    const { custom_badge, may_have_custom_badge } = me();
     return {
-      ...{ id, username, user_title, favourite_mode, play_style, custom_badge, accent_colour, email },
+      ...{ id, username, user_title, favourite_mode, play_style, accent_colour, email },
+      ...{ custom_badge, may_have_custom_badge },
       eligible_titles: [premiumTitle],
       vanilla_pp_leaderboards: false,
       leaderboard_size: null,
