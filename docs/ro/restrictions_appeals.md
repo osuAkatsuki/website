@@ -1,6 +1,6 @@
 ---
 title: "Restricții și contestații"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: de7eeedbc15ef731f829137b21f1db99
 ---
 
 # Ce este o restricție?
@@ -78,14 +78,13 @@ Este important de reținut că, dacă scrii echipei de reevaluare, nu ai garanț
 
 # Cooldownuri
 
-| Abatere                                        | Durată  | Note                                                                                             |
-| ---------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------ |
-| Trișat (prima abatere)                         | 3 luni  | Se aplică ștergerea completă a datelor profilului                                                |
-| Trișat (a doua abatere)                        | 12 luni | Se aplică ștergerea completă a datelor profilului                                                |
-| Multiaccounting                                | 2 luni  | Cooldownul se prelungește cu 1 lună pentru fiecare lună în care mai faci multiaccounturi ulterior |
-| Folosirea în comun a conturilor                | 2 luni  | Jucătorilor vinovați li se vor șterge complet datele profilului                                  |
-| Abuz de filtre pentru tabletă (prima abatere)  | Niciuna | Ștergerea completă a datelor profilului pentru osu! standard cu Relax                            |
-| Abuz de filtre pentru tabletă (a doua abatere) | 3 luni  | Se tratează ca o restricție obișnuită pentru trișat                                              |
+| Abatere                         | Durată  | Note                                                                                                                                 |
+| ------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Trișat (prima abatere)          | 3 luni  | Se aplică ștergerea completă a datelor profilului                                                                                    |
+| Trișat (a doua abatere)         | 12 luni | Se aplică ștergerea completă a datelor profilului                                                                                    |
+| Multiaccounting                 | 2 luni  | Cooldownul se prelungește cu 1 lună pentru fiecare lună în care faci un multiaccount                                                 |
+| Folosirea în comun a conturilor | 2 luni  | Jucătorilor vinovați li se vor șterge complet datele profilului, iar cooldownul se prelungește cu 1 lună pentru fiecare cont accesat |
+| Abuz de filtre/zona tabletei    | 3+ luni | Acum se tratează ca trișat obișnuit, după publicarea listei principale de filtre (masterlist)                                        |
 
 Orice caz de restricție care nu este menționat va dura de obicei 2 luni, dar această durată nu este garantată și va fi analizată de la caz la caz. Ar trebui să ne contactezi dacă asta se aplică în cazul tău.
 

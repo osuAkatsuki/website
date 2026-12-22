@@ -1,6 +1,6 @@
 ---
 title: "Restriction & Rayuan"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: de7eeedbc15ef731f829137b21f1db99
 ---
 
 # Apa itu restriction?
@@ -39,7 +39,7 @@ Jika akaun anda di-restrict bukan kerana kesilapan, anda akan diminta menunggu s
 
 Walau bagaimanapun, sepanjang tempoh ini anda bebas menghantar e-mel jika ada soalan lanjut (contohnya, bila cooldown rayuan anda tamat).
 
-Jika anda menghantar rayuan sebelum cooldown rayuan anda tamat, rayuan itu akan diabaikan sahaja. Jangan takut untuk bertanya bila cooldown anda supaya perkara ini tidak menjadi masalah.
+Jika anda menghantar rayuan sebelum cooldown rayuan anda tamat, rayuan itu akan diabaikan sahaja. Jangan takut untuk bertanya bila cooldown anda tamat supaya perkara ini tidak menjadi masalah.
 
 # Bagaimana cara membuat rayuan?
 
@@ -78,14 +78,13 @@ Penting untuk diingat bahawa menghantar e-mel kepada pasukan semakan tidak menja
 
 # Cooldown
 
-| Kesalahan                                      | Tempoh            | Catatan                                                                                                    |
-| ---------------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| Cheating (kesalahan pertama)                   | 3 bulan           | Wipe profil penuh dikenakan                                                                                |
-| Cheating (kesalahan kedua)                     | 12 bulan          | Wipe profil penuh dikenakan                                                                                |
-| Multi-accounting                               | 2 bulan           | Cooldown akan bertambah 1 bulan bagi setiap bulan anda membuat lebih banyak multiaccount selepas itu       |
-| Perkongsian akaun                              | 2 bulan           | Pemain yang bersalah akan dikenakan wipe profil penuh                                                      |
-| Penyalahgunaan filter tablet (kesalahan pertama) | Tiada           | Wipe penuh profil osu!standard Relax                                                                       |
-| Penyalahgunaan filter tablet (kesalahan kedua) | 3 bulan           | Dianggap sebagai restriction cheating biasa                                                                |
+| Kesalahan                                  | Tempoh     | Catatan                                                                                                                  |
+| ------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Cheating (kesalahan pertama)               | 3 bulan    | Wipe profil penuh dikenakan                                                                                              |
+| Cheating (kesalahan kedua)                 | 12 bulan   | Wipe profil penuh dikenakan                                                                                              |
+| Multi-accounting                           | 2 bulan    | Cooldown akan bertambah 1 bulan bagi setiap bulan anda membuat multiaccount                                              |
+| Perkongsian akaun                          | 2 bulan    | Pemain yang bersalah akan dikenakan wipe profil penuh, dan cooldown akan bertambah 1 bulan bagi setiap akaun yang diakses |
+| Penyalahgunaan filter tablet/area          | 3+ bulan   | Kini dikira sebagai cheating biasa selepas senarai induk filter (filters masterlist) dikeluarkan                         |
 
 Kes restriction yang tidak disebut biasanya berlangsung selama 2 bulan, tetapi tempoh ini tidak dijamin dan akan disemak mengikut kes - anda patut menghubungi kami jika ini terpakai untuk kes anda.
 

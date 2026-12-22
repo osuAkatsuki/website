@@ -1,6 +1,6 @@
 ---
 title: "Restrictions & beroep"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: de7eeedbc15ef731f829137b21f1db99
 ---
 
 # Wat is een restriction?
@@ -78,14 +78,13 @@ Het is belangrijk om te weten dat een e-mail aan het reviewteam niet garandeert 
 
 # Cooldowns
 
-| Overtreding                                | Duur       | Opmerkingen                                                                                       |
-| ------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------- |
-| Cheaten (eerste overtreding)               | 3 maanden  | Je volledige profiel wordt gewist                                                                 |
-| Cheaten (tweede overtreding)               | 12 maanden | Je volledige profiel wordt gewist                                                                 |
-| Multiaccounts                              | 2 maanden  | De cooldown wordt 1 maand langer voor elke maand waarin je daarna nog meer multiaccounts aanmaakt |
-| Accounts delen                             | 2 maanden  | Van spelers die de regel overtreden, wordt het volledige profiel gewist                           |
-| Misbruik van tabletfilters (eerste overtreding) | Geen  | Je volledige osu!standard-profiel voor Relax wordt gewist                                         |
-| Misbruik van tabletfilters (tweede overtreding) | 3 maanden | Wordt behandeld als een gewone restriction vanwege cheaten                                    |
+| Overtreding                             | Duur       | Opmerkingen                                                                                                                   |
+| --------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Cheaten (eerste overtreding)            | 3 maanden  | Je volledige profiel wordt gewist                                                                                             |
+| Cheaten (tweede overtreding)            | 12 maanden | Je volledige profiel wordt gewist                                                                                             |
+| Multiaccounts                           | 2 maanden  | De cooldown wordt 1 maand langer voor elke maand waarin je een multiaccount aanmaakt                                          |
+| Accounts delen                          | 2 maanden  | Van spelers die de regel overtreden, wordt het volledige profiel gewist; de cooldown wordt 1 maand langer voor elk gebruikt account |
+| Misbruik van tabletfilters/tabletgebied | 3+ maanden | Telt nu als gewoon cheaten, sinds de masterlist met filters is uitgebracht                                                    |
 
 Restrictions die hier niet worden genoemd, duren meestal 2 maanden, maar deze duur is niet gegarandeerd en wordt per geval beoordeeld. Neem contact met ons op als dit voor jou geldt.
 

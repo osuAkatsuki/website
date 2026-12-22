@@ -1,6 +1,6 @@
 ---
 title: "Rajoitukset ja valitukset"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: de7eeedbc15ef731f829137b21f1db99
 ---
 
 # Mikä on rajoitus?
@@ -21,7 +21,7 @@ Ensinnäkin: ei hätää! Jotkin rajoitukset voivat olla virheellisiä, ja sillo
 
 Kaikki rajoituksia koskevat kyselyt käsitellään tukisähköpostimme kautta (`support@akatsuki.gg`). Lähetä tänne kaikki rajoituksesi tilaa koskevat sähköpostit sekä valitukset. **Rajoitustasi tai valitustasi koskeva yhteydenotto henkilökunnan jäseniin missä tahansa muodossa sekä tikettien luominen siitä Discord-palvelimella on kielletty, ja jos jatkat tätä sinnikkäästi, se voi vaikuttaa valituksesi tilaan**.
 
-Lähetitpä sitten valituksen tai pyysit lisätietoja rajoituksestasi, kerro sähköpostissa Akatsuki-käyttäjänimesi, jotta tiedämme, kuka olet. Lisäksi sinun täytyy lähettää kaikki sähköpostit Akatsuki-tiliisi merkitystä sähköpostiosoitteesta. Jos et enää pääse kyseiseen sähköpostiin tai Akatsuki-tilillesi, hoida asia ensin kuntoon luomalla tiketti [Discordissa](/discord).
+Lähetätpä sitten valitusta tai pyydät lisätietoja rajoituksestasi, kerro sähköpostissa Akatsuki-käyttäjänimesi, jotta tiedämme, kuka olet. Lisäksi sinun täytyy lähettää kaikki sähköpostit Akatsuki-tiliisi merkitystä sähköpostiosoitteesta. Jos et enää pääse kyseiseen sähköpostiin tai Akatsuki-tilillesi, hoida asia ensin kuntoon luomalla tiketti [Discordissa](/discord).
 
 Jos et ole varma, miksi tilisi rajoitettiin, se ei haittaa: usein se tarkoittaa, että syynä oli automaattinen prosessi. Lähetä tällöin sähköposti yllä kuvatulla tavalla ja pyydä lisätietoja rajoituksestasi. Jos rajoitus tehtiin virheellisesti, asia korjataan mahdollisimman pian. Jos ei, lue alta, miten aiheelliset rajoitukset käsitellään.
 
@@ -29,7 +29,7 @@ Jos et ole varma, miksi tilisi rajoitettiin, se ei haittaa: usein se tarkoittaa,
 
 Yleisimmät syyt rajoituksiin ovat seuraavat:
 
-- **Usean tilin käyttö**. Usean tilin käyttö on kielletty Akatsukissa, ja tätä sääntöä valvotaan tiukasti. Jos sinun on todettu syyllistyneen usean tilin käyttöön, ensimmäinen tilisi asetetaan takaisin rajoitettuun tilaan ja kaikki lisätilit poistetaan käytöstä pysyvästi. Tästä ei neuvotella. Jos käytit useaa tiliä siksi, että et päässyt ensimmäiselle tilillesi (tai unohdit sen nimen), lue ennen valittamista yltä, miten saat pääsyn tiliin takaisin.
+- **Usean tilin käyttö**. Usean tilin käyttö on kielletty Akatsukissa, ja tätä sääntöä valvotaan tiukasti. Jos sinun on todettu syyllistyneen usean tilin käyttöön, ensimmäinen tilisi asetetaan rajoitettuun tilaan ja kaikki lisätilit poistetaan käytöstä pysyvästi. Tästä ei neuvotella. Jos käytit useaa tiliä siksi, että et päässyt ensimmäiselle tilillesi (tai unohdit sen nimen), lue ennen valittamista yltä, miten saat pääsyn tiliin takaisin.
 - **Tilin jakaminen**. Tilin jakaminen tarkoittaa, että pelaat toisen henkilön tilillä tai joku toinen pelaa sinun tililläsi. Joskus tilisi voidaan rajoittaa tästä syystä automaattisesti, jos tietokone on yhteiskäytössä. Jos näin on käynyt, katso yltä kohta virheellisistä rajoituksista – saamme tämän kyllä selvitettyä! Jos tiliä on jaettu, molempia tilejä rangaistaan samoin perustein.
 - **Huijaaminen**. Kaikenlaisten kolmannen osapuolen ohjelmien tai epäreilujen etujen käyttäminen pelaamisen parantamiseksi johtaa välittömään rajoitukseen. Jos et ole varma, onko jokin kiellettyä, **kysy**. Me **emme** ota vastuuta siitä, että käytät luvattomia ohjelmia.
 
@@ -78,14 +78,13 @@ On tärkeää huomata, että sähköpostin lähettäminen uudelleenarvioinnin ti
 
 # Odotusajat
 
-| Rikkomus                                | Kesto             | Huomautukset                                                                    |
-| --------------------------------------- | ----------------- | ------------------------------------------------------------------------------- |
-| Huijaaminen (ensimmäinen rikkomus)      | 3 kuukautta       | Profiili nollataan kokonaan                                                     |
-| Huijaaminen (toinen rikkomus)           | 12 kuukautta      | Profiili nollataan kokonaan                                                     |
-| Usean tilin käyttö                      | 2 kuukautta       | Odotusaika pitenee 1 kuukaudella jokaista sellaista kuukautta kohden, jona luot sen jälkeen lisää tilejä |
-| Tilin jakaminen                         | 2 kuukautta       | Rikkomukseen syyllistyneiden pelaajien profiili nollataan kokonaan              |
-| Piirtopöydän suodattimen väärinkäyttö (ensimmäinen rikkomus) | Ei mitään | Standard-pelimuodon Relax-profiili nollataan kokonaan              |
-| Piirtopöydän suodattimen väärinkäyttö (toinen rikkomus) | 3 kuukautta | Käsitellään tavallisena huijaamisesta johtuvana rajoituksena          |
+| Rikkomus                                         | Kesto         | Huomautukset                                                                                                                             |
+| ------------------------------------------------ | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Huijaaminen (ensimmäinen rikkomus)               | 3 kuukautta   | Profiili nollataan kokonaan                                                                                                              |
+| Huijaaminen (toinen rikkomus)                    | 12 kuukautta  | Profiili nollataan kokonaan                                                                                                              |
+| Usean tilin käyttö                               | 2 kuukautta   | Odotusaika pitenee 1 kuukaudella jokaista kuukautta kohden, jona luot lisätilin                                                          |
+| Tilin jakaminen                                  | 2 kuukautta   | Rikkomukseen syyllistyneiden pelaajien profiili nollataan kokonaan, ja odotusaika pitenee 1 kuukaudella jokaista käytettyä tiliä kohden |
+| Piirtopöydän suodattimen tai alueen väärinkäyttö | 3+ kuukautta  | Lasketaan nykyään tavalliseksi huijaamiseksi suodattimien pääluettelon (masterlist) julkaisun jälkeen                                    |
 
 Rajoitukset, joita ei ole mainittu tässä, kestävät yleensä 2 kuukautta, mutta tämä aika ei ole taattu, ja se arvioidaan tapauskohtaisesti. Ota yhteyttä, jos tämä koskee sinun tapaustasi.
 

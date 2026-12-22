@@ -1,6 +1,6 @@
 ---
 title: "Restrictions & Einsprüche"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: de7eeedbc15ef731f829137b21f1db99
 ---
 
 # Was ist eine Restriction?
@@ -78,14 +78,13 @@ Wichtig: Eine E-Mail an das Überprüfungsteam garantiert nicht, dass deine Rest
 
 # Wartezeiten
 
-| Verstoß                                      | Dauer     | Hinweise                                                                                                    |
-| -------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
-| Cheating (erster Verstoß)                    | 3 Monate  | Das Profil wird vollständig zurückgesetzt                                                                   |
-| Cheating (zweiter Verstoß)                   | 12 Monate | Das Profil wird vollständig zurückgesetzt                                                                   |
-| Multiaccounting                              | 2 Monate  | Die Wartezeit verlängert sich um 1 Monat für jeden Monat, in dem du danach weitere Multiaccounts erstellst |
-| Accountsharing                               | 2 Monate  | Bei den beteiligten Spielern wird das Profil vollständig zurückgesetzt                                      |
-| Missbrauch von Tablet-Filtern (erster Verstoß)  | Keine     | Das Relax-Profil in osu!standard wird vollständig zurückgesetzt                                          |
-| Missbrauch von Tablet-Filtern (zweiter Verstoß) | 3 Monate  | Wird wie eine normale Restriction wegen Cheating behandelt                                               |
+| Verstoß                                  | Dauer     | Hinweise                                                                                                                                             |
+| ---------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cheating (erster Verstoß)                | 3 Monate  | Das Profil wird vollständig zurückgesetzt                                                                                                            |
+| Cheating (zweiter Verstoß)               | 12 Monate | Das Profil wird vollständig zurückgesetzt                                                                                                            |
+| Multiaccounting                          | 2 Monate  | Die Wartezeit verlängert sich um 1 Monat für jeden Monat, in dem du einen Multiaccount erstellst                                                     |
+| Accountsharing                           | 2 Monate  | Bei den beteiligten Spielern wird das Profil vollständig zurückgesetzt, und die Wartezeit verlängert sich um 1 Monat für jeden genutzten Account     |
+| Missbrauch von Tablet-Filtern/-Bereichen | 3+ Monate | Zählt seit der Veröffentlichung der Masterliste für Filter als normales Cheating                                                                     |
 
 Alle nicht genannten Restrictions dauern normalerweise 2 Monate, aber diese Dauer ist nicht garantiert und wird von Fall zu Fall geprüft – melde dich bei uns, wenn das auf deinen Fall zutrifft.
 

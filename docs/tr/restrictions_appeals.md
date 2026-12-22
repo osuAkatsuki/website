@@ -1,6 +1,6 @@
 ---
 title: "Kısıtlamalar ve İtirazlar"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: de7eeedbc15ef731f829137b21f1db99
 ---
 
 # Kısıtlama nedir?
@@ -29,7 +29,7 @@ Neden kısıtlandığından emin değilsen sorun yok; bu çoğu zaman kısıtlam
 
 Kısıtlamaların en yaygın nedenleri şunlardır:
 
-- **Birden fazla hesap açmak**. Akatsuki'de birden fazla hesap açmak yasaktır ve bu kural sıkı bir şekilde uygulanır. Birden fazla hesap açtığın tespit edilirse ilk hesabın yeniden kısıtlı duruma alınır, diğer tüm hesapların ise kalıcı olarak devre dışı bırakılır. Bu konu pazarlığa kapalıdır. İlk hesabına erişmekte sorun yaşadığın (veya adını unuttuğun) için başka bir hesap açtıysan, itiraz etmeden önce lütfen bu hesaba yeniden erişim sağlamakla ilgili yukarıdaki bilgileri oku.
+- **Birden fazla hesap açmak**. Akatsuki'de birden fazla hesap açmak yasaktır ve bu kural sıkı bir şekilde uygulanır. Birden fazla hesap açtığın tespit edilirse ilk hesabın kısıtlı duruma alınır, diğer tüm hesapların ise kalıcı olarak devre dışı bırakılır. Bu konu pazarlığa kapalıdır. İlk hesabına erişmekte sorun yaşadığın (veya adını unuttuğun) için başka bir hesap açtıysan, itiraz etmeden önce lütfen bu hesaba yeniden erişim sağlamakla ilgili yukarıdaki bilgileri oku.
 - **Hesap paylaşımı**. Hesap paylaşımı, başka birinin hesabında oynamak veya başka birinin senin hesabında oynamasıdır. Bazen ortak kullanılan bilgisayarlar yüzünden bu nedenle otomatik olarak kısıtlanabilirsin. Durum buysa lütfen yukarıdaki hatalı kısıtlamalarla ilgili bölüme bak; bunu çözebiliriz! Hesap paylaşımı durumunda her iki hesap da aynı koşullarda cezalandırılır.
 - **Hile**. Oynanışını geliştirmek için herhangi bir üçüncü taraf program kullanmak veya haksız avantaj sağlamak anında kısıtlanmana yol açar. Bir şeyin yasak olup olmadığından emin değilsen **sor**. İzin verilmeyen programlar kullanmandan dolayı **hiçbir şekilde** sorumluluk kabul etmeyiz.
 
@@ -78,14 +78,13 @@ Lütfen ilk itirazlarını buraya göndermemen gerektiğini unutma; bunlar doğr
 
 # Bekleme süreleri
 
-| İhlal                                        | Süre  | Notlar                                                                                    |
-| -------------------------------------------- | ----- | ----------------------------------------------------------------------------------------- |
-| Hile (ilk ihlal)                             | 3 ay  | Profil tamamen sıfırlanır                                                                 |
-| Hile (ikinci ihlal)                          | 12 ay | Profil tamamen sıfırlanır                                                                 |
-| Birden fazla hesap açmak                     | 2 ay  | Sonrasında yeni hesaplar açtığın her ay için bekleme süresi 1 ay uzar                     |
-| Hesap paylaşımı                              | 2 ay  | İhlali yapan oyuncuların profili tamamen sıfırlanır                                       |
-| Tablet filtresini kötüye kullanma (ilk ihlal) | Yok   | osu!standard Relax profili tamamen sıfırlanır                                             |
-| Tablet filtresini kötüye kullanma (ikinci ihlal) | 3 ay  | Normal bir hile kısıtlaması olarak ele alınır                                             |
+| İhlal                                     | Süre   | Notlar                                                                                                        |
+| ----------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------- |
+| Hile (ilk ihlal)                          | 3 ay   | Profil tamamen sıfırlanır                                                                                     |
+| Hile (ikinci ihlal)                       | 12 ay  | Profil tamamen sıfırlanır                                                                                     |
+| Birden fazla hesap açmak                  | 2 ay   | Ek hesap açtığın her ay için bekleme süresi 1 ay uzar                                                         |
+| Hesap paylaşımı                           | 2 ay   | İhlali yapan oyuncuların profili tamamen sıfırlanır, erişilen her hesap için bekleme süresi 1 ay uzar         |
+| Tablet filtresini/alanını kötüye kullanma | 3+ ay  | Filtre ana listesinin (masterlist) yayımlanmasından sonra artık normal hile olarak sayılır                    |
 
 Burada belirtilmeyen kısıtlamalar genellikle 2 ay sürer, ancak bu süre garanti değildir ve her durum ayrı ayrı değerlendirilir. Bu senin için geçerliyse bizimle iletişime geçmelisin.
 

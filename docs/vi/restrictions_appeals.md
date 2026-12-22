@@ -1,6 +1,6 @@
 ---
 title: "Hạn chế & Kháng cáo"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: de7eeedbc15ef731f829137b21f1db99
 ---
 
 # Hạn chế tài khoản là gì?
@@ -78,14 +78,13 @@ Lưu ý là bạn không nên gửi đơn kháng cáo lần đầu đến địa
 
 # Thời gian chờ
 
-| Vi phạm                                 | Thời hạn          | Ghi chú                                                                         |
-| --------------------------------------- | ----------------- | ------------------------------------------------------------------------------- |
-| Gian lận (vi phạm lần đầu)              | 3 tháng           | Xóa toàn bộ dữ liệu hồ sơ                                                       |
-| Gian lận (vi phạm lần hai)              | 12 tháng          | Xóa toàn bộ dữ liệu hồ sơ                                                       |
-| Tạo nhiều tài khoản                     | 2 tháng           | Thời gian chờ sẽ tăng thêm 1 tháng cho mỗi tháng sau đó mà bạn tạo thêm tài khoản phụ |
-| Dùng chung tài khoản                    | 2 tháng           | Người chơi vi phạm sẽ bị xóa toàn bộ dữ liệu hồ sơ                              |
-| Lạm dụng bộ lọc tablet (vi phạm lần đầu) | Không có         | Xóa toàn bộ dữ liệu hồ sơ osu! Relax                                            |
-| Lạm dụng bộ lọc tablet (vi phạm lần hai) | 3 tháng          | Xử lý như trường hợp hạn chế vì gian lận thông thường                           |
+| Vi phạm                                  | Thời hạn            | Ghi chú                                                                                                                  |
+| ---------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Gian lận (vi phạm lần đầu)               | 3 tháng             | Xóa toàn bộ dữ liệu hồ sơ                                                                                                |
+| Gian lận (vi phạm lần hai)               | 12 tháng            | Xóa toàn bộ dữ liệu hồ sơ                                                                                                |
+| Tạo nhiều tài khoản                      | 2 tháng             | Thời gian chờ sẽ tăng thêm 1 tháng cho mỗi tháng mà bạn tạo tài khoản phụ                                                |
+| Dùng chung tài khoản                     | 2 tháng             | Người chơi vi phạm sẽ bị xóa toàn bộ dữ liệu hồ sơ, thời gian chờ sẽ tăng thêm 1 tháng cho mỗi tài khoản đã được truy cập |
+| Lạm dụng bộ lọc tablet/vùng tablet (area) | Từ 3 tháng trở lên | Giờ được tính là gian lận thông thường, kể từ khi danh sách tổng hợp các bộ lọc (filters masterlist) được công bố        |
 
 Những trường hợp hạn chế không được nêu ở đây thường sẽ kéo dài 2 tháng, nhưng thời gian này không được đảm bảo và sẽ được xem xét theo từng trường hợp - bạn nên liên hệ với chúng mình nếu thuộc trường hợp này.
 

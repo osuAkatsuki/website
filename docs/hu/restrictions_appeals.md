@@ -1,6 +1,6 @@
 ---
 title: "Korlátozások és fellebbezések"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: de7eeedbc15ef731f829137b21f1db99
 ---
 
 # Mi az a korlátozás?
@@ -78,14 +78,13 @@ Fontos tudnod, hogy ha írsz a felülvizsgáló csapatnak, az nem garantálja a 
 
 # Várakozási idők
 
-| Szabályszegés                                  | Időtartam         | Megjegyzések                                                                    |
-| --------------------------------------- | ----------------- | ------------------------------------------------------------------------------- |
-| Csalás (első szabályszegés)                | 3 hónap          | A teljes profilt nullázzuk                                                    |
-| Csalás (második szabályszegés)               | 12 hónap         | A teljes profilt nullázzuk                                                    |
-| Multiaccount                        | 2 hónap          | A várakozási idő 1 hónappal nő minden olyan hónap után, amelyben újabb multiaccountot hozol létre |
-| Fiókmegosztás                         | 2 hónap          | A szabályszegő játékosok teljes profilját nullázzuk                          |
-| Tabletfilterrel való visszaélés (első szabályszegés)     | Nincs              | A standard Relax-profilt teljesen nullázzuk                                                |
-| Tabletfilterrel való visszaélés (második szabályszegés)    | 3 hónap          | Szokásos, csalás miatti korlátozásként kezeljük                                       |
+| Szabályszegés                                    | Időtartam  | Megjegyzések                                                                                                                  |
+| ------------------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Csalás (első szabályszegés)                      | 3 hónap    | A teljes profilt nullázzuk                                                                                                    |
+| Csalás (második szabályszegés)                   | 12 hónap   | A teljes profilt nullázzuk                                                                                                    |
+| Multiaccount                                     | 2 hónap    | A várakozási idő 1 hónappal nő minden olyan hónap után, amelyben újabb multiaccountot hozol létre                             |
+| Fiókmegosztás                                    | 2 hónap    | A szabályszegő játékosok teljes profilját nullázzuk, és a várakozási idő minden olyan fiók után 1 hónappal nő, amelyhez hozzáfértél |
+| Tabletfilterrel/tabletterülettel való visszaélés | 3+ hónap   | A filterek mesterlistájának megjelenése óta szokásos csalásnak számít                                                         |
 
 Az itt nem említett korlátozások általában 2 hónapig tartanak, de ez az idő nem garantált, és minden esetet egyedileg bírálunk el – ha ez rád vonatkozik, vedd fel velünk a kapcsolatot.
 

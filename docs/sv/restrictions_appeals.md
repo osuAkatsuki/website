@@ -1,6 +1,6 @@
 ---
 title: "Restrictions och överklaganden"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: de7eeedbc15ef731f829137b21f1db99
 ---
 
 # Vad är en restriction?
@@ -78,14 +78,13 @@ Det är viktigt att komma ihåg att ett mejl till granskningsteamet inte garante
 
 # Cooldowns
 
-| Regelbrott                                      | Längd      | Kommentar                                                                                             |
-| ----------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
-| Fusk (första gången)                            | 3 månader  | Hela profilen nollställs                                                                              |
-| Fusk (andra gången)                             | 12 månader | Hela profilen nollställs                                                                              |
-| Multi-accounting                                | 2 månader  | Din cooldown förlängs med 1 månad för varje månad du skapar fler konton efteråt                      |
-| Kontodelning                                    | 2 månader  | Spelare som bryter mot regeln får hela sin profil nollställd                                          |
-| Missbruk av ritplattefilter (första gången)     | Ingen      | Hela profilen för Relax i osu!standard nollställs                                                     |
-| Missbruk av ritplattefilter (andra gången)      | 3 månader  | Behandlas som en vanlig restriction för fusk                                                          |
+| Regelbrott                          | Längd      | Kommentar                                                                                                                          |
+| ----------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Fusk (första gången)                | 3 månader  | Hela profilen nollställs                                                                                                           |
+| Fusk (andra gången)                 | 12 månader | Hela profilen nollställs                                                                                                           |
+| Multi-accounting                    | 2 månader  | Din cooldown förlängs med 1 månad för varje månad som du skapar ett extra konto                                                    |
+| Kontodelning                        | 2 månader  | Spelare som bryter mot regeln får hela sin profil nollställd, och din cooldown förlängs med 1 månad för varje konto som har använts |
+| Missbruk av ritplattefilter/-område | 3+ månader | Räknas numera som vanligt fusk, sedan listan över filter (filters masterlist) har publicerats                                      |
 
 Restrictions som inte nämns här varar vanligtvis i 2 månader, men den tiden är inte garanterad och bedöms från fall till fall – hör av dig om det här gäller dig.
 

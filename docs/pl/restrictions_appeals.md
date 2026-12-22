@@ -1,6 +1,6 @@
 ---
 title: "Ograniczenia konta i odwołania"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: de7eeedbc15ef731f829137b21f1db99
 ---
 
 # Czym jest ograniczenie konta?
@@ -78,14 +78,13 @@ Warto podkreślić, że napisanie do zespołu weryfikacji nie gwarantuje zdjęci
 
 # Okresy karencji
 
-| Naruszenie                                        | Czas trwania | Uwagi                                                                                                  |
-| ------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------ |
-| Oszukiwanie (pierwsze naruszenie)                 | 3 miesiące   | Profil zostaje całkowicie wyczyszczony                                                                 |
-| Oszukiwanie (drugie naruszenie)                   | 12 miesięcy  | Profil zostaje całkowicie wyczyszczony                                                                 |
-| Multikonta                                        | 2 miesiące   | Karencja wydłuża się o 1 miesiąc za każdy kolejny miesiąc, w którym zakładasz następne multikonta      |
-| Współdzielenie konta                              | 2 miesiące   | Profile graczy, którzy złamali zasady, zostają całkowicie wyczyszczone                                 |
-| Nadużywanie filtrów tabletu (pierwsze naruszenie) | Brak         | Całkowite wyczyszczenie profilu osu!standard Relax                                                     |
-| Nadużywanie filtrów tabletu (drugie naruszenie)   | 3 miesiące   | Traktowane jak zwykłe ograniczenie za oszukiwanie                                                      |
+| Naruszenie                          | Czas trwania  | Uwagi                                                                                                                                                 |
+| ----------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Oszukiwanie (pierwsze naruszenie)   | 3 miesiące    | Profil zostaje całkowicie wyczyszczony                                                                                                                |
+| Oszukiwanie (drugie naruszenie)     | 12 miesięcy   | Profil zostaje całkowicie wyczyszczony                                                                                                                |
+| Multikonta                          | 2 miesiące    | Karencja wydłuża się o 1 miesiąc za każdy kolejny miesiąc, w którym zakładasz następne multikonta                                                     |
+| Współdzielenie konta                | 2 miesiące    | Profile graczy, którzy złamali zasady, zostają całkowicie wyczyszczone, a karencja wydłuża się o 1 miesiąc za każde konto, do którego uzyskano dostęp |
+| Nadużywanie filtrów/obszaru tabletu | Od 3 miesięcy | Od czasu opublikowania głównej listy filtrów traktowane jak zwykłe oszukiwanie                                                                        |
 
 Ograniczenia w przypadkach niewymienionych powyżej trwają zwykle 2 miesiące, ale ten czas nie jest gwarantowany i będzie ustalany indywidualnie – jeśli dotyczy to Twojej sprawy, skontaktuj się z nami.
 

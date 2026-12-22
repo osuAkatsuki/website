@@ -1,6 +1,6 @@
 ---
 title: "Restrictions et appels"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: de7eeedbc15ef731f829137b21f1db99
 ---
 
 # Qu'est-ce qu'une restriction ?
@@ -78,14 +78,13 @@ Il est important de noter qu'écrire à l'équipe de réexamen ne garantit pas q
 
 # Délais
 
-| Infraction                                        | Durée  | Remarques                                                                                              |
-| ------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------ |
-| Triche (première infraction)                      | 3 mois | Le profil est entièrement réinitialisé                                                                 |
-| Triche (deuxième infraction)                      | 12 mois | Le profil est entièrement réinitialisé                                                                |
-| Multicompte                                       | 2 mois | Le délai est prolongé de 1 mois pour chaque mois où tu crées d'autres multicomptes par la suite        |
-| Partage de compte                                 | 2 mois | Le profil des joueurs en infraction est entièrement réinitialisé                                       |
-| Abus de filtre de tablette (première infraction)  | Aucune | Le profil osu!standard Relax est entièrement réinitialisé                                              |
-| Abus de filtre de tablette (deuxième infraction)  | 3 mois | Traité comme une restriction classique pour triche                                                     |
+| Infraction                                   | Durée          | Remarques                                                                                                                                  |
+| -------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Triche (première infraction)                 | 3 mois         | Le profil est entièrement réinitialisé                                                                                                     |
+| Triche (deuxième infraction)                 | 12 mois        | Le profil est entièrement réinitialisé                                                                                                     |
+| Multicompte                                  | 2 mois         | Le délai est prolongé de 1 mois pour chaque mois où tu crées d'autres multicomptes par la suite                                            |
+| Partage de compte                            | 2 mois         | Le profil des joueurs en infraction est entièrement réinitialisé, et le délai est prolongé de 1 mois pour chaque compte utilisé            |
+| Abus de filtre ou de zone de tablette        | 3 mois ou plus | Désormais traité comme de la triche classique, depuis la publication de la liste de référence des filtres                                  |
 
 Dans les cas de restriction non mentionnés ici, le délai est généralement de 2 mois, mais cette durée n'est pas garantie et sera examinée au cas par cas. Contacte-nous si tu es concerné.
 
