@@ -46,6 +46,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps --only-shell chromium
-      - run: pnpm check:browser -t "$TESTS"
+      # The default reporter prints nothing until the last test of the file is done.
+      - run: pnpm check:browser -t "$TESTS" --reporter=verbose --reporter=github-actions
         env:
           TESTS: ${{ matrix.tests }}

@@ -144,7 +144,8 @@ const waitUntilIdle = (tab: Tab) =>
     // What was drawn first can lead to something else.
     for (let round = 0; round < 2; round += 1) {
       await new Promise((resolve) => {
-        requestAnimationFrame(() => requestIdleCallback(resolve));
+        // After a resize, Chromium sometimes doesn't say that it's idle until something else happens.
+        requestAnimationFrame(() => requestIdleCallback(resolve, { timeout: 1000 }));
       });
     }
   });
@@ -448,7 +449,7 @@ describe("the navigation bar", () => {
   )("has room for everything of $who in $name", async ({ code, options }) => {
     const { tab, close } = await openTab("computer", { language: code, ...options });
     await tab.goto("/leaderboard");
-    // On a busy computer, a page that is resized while it loads can stop drawing.
+    // People resize a page that is already there.
     await settle(tab);
     // The narrowest screens for small and for large letters
     for (const width of [769, 993]) {
