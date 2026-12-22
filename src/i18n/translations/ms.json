@@ -583,6 +583,7 @@
   "{{ count }} places since {{ date }}": "{{ count }} tempat sejak {{ date }}",
   "{{ count }} plays": "{{ count }} kali main",
   "{{ days }}d {{ hours }}h": "{{ days }}h {{ hours }}j",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}j {{ minutes }}m",
   "{{ length }} drain": "{{ length }} tanpa rehat",
   "{{ mode }} clan leaderboard": "Papan kedudukan klan {{ mode }}",
   "{{ mode }} leaderboard": "Papan kedudukan {{ mode }}",

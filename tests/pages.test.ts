@@ -123,6 +123,11 @@ test("keeps idle connections to the services open for longer than Node does by d
   expect(website.apiConnections()).toBe(opened);
 }, 15_000);
 
+test("shows the minutes of a play time under a day", async () => {
+  expect((await open(`/u/${ren}?mode=0`)).lacks(["8d 0h"])).toEqual([]);
+  expect((await open(`/u/${ren}?mode=3`)).lacks(["0h 45m"])).toEqual([]);
+});
+
 describe.each(pages)("$address", (page) => {
   const { address, guests, players, parts = {}, missing } = page;
   const texts = players ?? guests ?? [];

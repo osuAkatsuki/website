@@ -583,6 +583,7 @@
   "{{ count }} places since {{ date }}": "{{ count }} поз. з {{ date }}",
   "{{ count }} plays": "Ігор: {{ count }}",
   "{{ days }}d {{ hours }}h": "{{ days }}д {{ hours }}г",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}г {{ minutes }}хв",
   "{{ length }} drain": "{{ length }} без пауз",
   "{{ mode }} clan leaderboard": "Таблиця лідерів кланів: {{ mode }}",
   "{{ mode }} leaderboard": "Таблиця лідерів: {{ mode }}",

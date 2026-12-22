@@ -583,6 +583,7 @@
   "{{ count }} places since {{ date }}": "{{ date }} tarihinden beri {{ count }} sıra",
   "{{ count }} plays": "{{ count }} oynama",
   "{{ days }}d {{ hours }}h": "{{ days }}g {{ hours }}sa",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}sa {{ minutes }}dk",
   "{{ length }} drain": "{{ length }} drain",
   "{{ mode }} clan leaderboard": "{{ mode }} klan sıralaması",
   "{{ mode }} leaderboard": "{{ mode }} sıralaması",

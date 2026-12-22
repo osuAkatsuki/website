@@ -583,6 +583,7 @@
   "{{ count }} places since {{ date }}": "{{ date }} 以來 {{ count }} 名",
   "{{ count }} plays": "遊玩 {{ count }} 次",
   "{{ days }}d {{ hours }}h": "{{ days }}天 {{ hours }}時",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}時 {{ minutes }}分",
   "{{ length }} drain": "實際遊玩 {{ length }}",
   "{{ mode }} clan leaderboard": "{{ mode }} 戰隊排行榜",
   "{{ mode }} leaderboard": "{{ mode }} 排行榜",

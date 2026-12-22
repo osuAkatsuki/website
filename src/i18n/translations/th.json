@@ -583,6 +583,7 @@
   "{{ count }} places since {{ date }}": "{{ count }} อันดับตั้งแต่ {{ date }}",
   "{{ count }} plays": "เล่น {{ count }} ครั้ง",
   "{{ days }}d {{ hours }}h": "{{ days }}วัน {{ hours }}ชม.",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}ชม. {{ minutes }}น.",
   "{{ length }} drain": "เวลาเล่นจริง {{ length }}",
   "{{ mode }} clan leaderboard": "ตารางอันดับแคลน {{ mode }}",
   "{{ mode }} leaderboard": "ตารางอันดับ {{ mode }}",

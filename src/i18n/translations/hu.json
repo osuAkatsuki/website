@@ -583,6 +583,7 @@
   "{{ count }} places since {{ date }}": "{{ date }} óta {{ count }} hely",
   "{{ count }} plays": "{{ count }} játszás",
   "{{ days }}d {{ hours }}h": "{{ days }}n {{ hours }}ó",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}ó {{ minutes }}p",
   "{{ length }} drain": "{{ length }} szünetek nélkül",
   "{{ mode }} clan leaderboard": "{{ mode }} klánranglista",
   "{{ mode }} leaderboard": "{{ mode }} ranglista",

@@ -583,6 +583,7 @@
   "{{ count }} places since {{ date }}": "{{ date }}から{{ count }}位変動",
   "{{ count }} plays": "{{ count }}回プレイ",
   "{{ days }}d {{ hours }}h": "{{ days }}日{{ hours }}時間",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}時間{{ minutes }}分",
   "{{ length }} drain": "ドレイン {{ length }}",
   "{{ mode }} clan leaderboard": "{{ mode }}のクランランキング",
   "{{ mode }} leaderboard": "{{ mode }}のランキング",

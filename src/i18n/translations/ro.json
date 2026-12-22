@@ -583,6 +583,7 @@
   "{{ count }} places since {{ date }}": "Locuri din {{ date }}: {{ count }}",
   "{{ count }} plays": "Încercări: {{ count }}",
   "{{ days }}d {{ hours }}h": "{{ days }}z {{ hours }}h",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}h {{ minutes }}m",
   "{{ length }} drain": "{{ length }} fără pauze",
   "{{ mode }} clan leaderboard": "Clasamentul clanurilor {{ mode }}",
   "{{ mode }} leaderboard": "Clasament {{ mode }}",

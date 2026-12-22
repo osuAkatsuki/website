@@ -277,7 +277,12 @@ export const createApi = (loggedInAs?: number): Api => {
         ...inShort(player),
         ...{ favourite_mode, play_style, background, accent_colour, akatsuki_plus_months },
         stats: [
-          { std: statistics(7), taiko: statistics(42), ctb: noStatistics, mania: noStatistics },
+          {
+            std: statistics(7),
+            taiko: statistics(42),
+            ctb: noStatistics,
+            mania: { ...noStatistics, playtime: 2755 },
+          },
           { std: statistics(123), taiko: noStatistics, ctb: noStatistics, mania: noStatistics },
           { std: noStatistics, taiko: noStatistics, ctb: noStatistics, mania: noStatistics },
         ],
