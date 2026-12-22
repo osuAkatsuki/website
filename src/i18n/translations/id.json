@@ -536,6 +536,7 @@
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "Akunmu sedang di-restrict, jadi beberapa hal tidak berfungsi dan pemain lain tidak bisa melihat profilmu. Baca halaman kami tentang <a href='/doc/restrictions_appeals'>restriction & banding</a> untuk tahu apa yang bisa kamu lakukan sekarang.",
   "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "Avatar kamu berhasil diganti. Mungkin butuh waktu sampai benar-benar berubah. Untuk memaksa pembaruan cache, tekan CTRL+F5.",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "Nama klan kamu hanya boleh berisi huruf, angka, spasi, atau karakter <code>_[]-</code>.",
+  "Your custom badge privileges have been revoked by an Administrator.": "Hak lencana kustom kamu sudah dicabut oleh Administrator.",
   "Your data": "Datamu",
   "Your discord account has been unlinked.": "Akun Discord kamu sudah tidak terhubung lagi.",
   "Your name": "Namamu",

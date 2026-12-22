@@ -536,6 +536,7 @@
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "Je account is restricted, waardoor sommige dingen niet werken en andere spelers je profiel niet kunnen zien. Op onze pagina over <a href='/doc/restrictions_appeals'>restrictions &amp; appeals</a> lees je wat je nu kunt doen.",
   "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "Je avatar is veranderd. Het kan even duren voordat je dit overal ziet. Met CTRL+F5 kun je de cache geforceerd vernieuwen.",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "De naam van je clan mag alleen letters, cijfers, spaties en de tekens <code>_[]-</code> bevatten.",
+  "Your custom badge privileges have been revoked by an Administrator.": "Een beheerder heeft je rechten voor een eigen badge ingetrokken.",
   "Your data": "Je gegevens",
   "Your discord account has been unlinked.": "Je Discord-account is ontkoppeld.",
   "Your name": "Jouw naam",

@@ -10,6 +10,8 @@ const settings = z.object({
   /** The ID is empty if the player has none. */
   user_title: title,
   eligible_titles: z.array(title),
+  /** Whether staff let them have a badge. It's missing as long as the API doesn't say it. */
+  may_have_custom_badge: z.optional(z.boolean()),
   /** Only supporters have one. */
   custom_badge: z.object({ name: z.string(), icon: z.string(), show: z.nullable(z.boolean()) }),
   /** The bits of what the player plays with, as in `playStyles`. */
