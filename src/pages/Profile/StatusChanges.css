@@ -38,14 +38,19 @@
   color: rgb(255 255 255 / 55%);
 }
 
-.status-change-details > * {
-  display: inline-block;
-  white-space: nowrap;
+.status-change-details > * + *::before {
+  content: " · ";
 }
 
-.status-change-details > * + *::before {
-  content: "·";
-  margin: 0 5px;
+/* There's no room for both on one line. */
+@media (max-width: 768px) {
+  .status-change-details > * {
+    display: block;
+  }
+
+  .status-change-details > * + *::before {
+    content: none;
+  }
 }
 
 .profile-score-table .status-change-time {
