@@ -355,6 +355,20 @@ export const createApi = (loggedInAs?: number): Api => {
         { ladder: "7k_ln", level: 12, name: "Gamma", symbol: "γ", granted: false },
       ],
     }),
+    "/users/beatmap_status_changes": (query) => {
+      if (![mika, ren].includes(Number(query.get("id")))) return { counts: [], changes: [] };
+      const changes = Array.from({ length: 12 }, (_, index) => {
+        const { beatmap, time } = makePlay(100 + index);
+        const { beatmap_id, song_name } = beatmap;
+        return {
+          ...{ beatmapset_id: 5000 + index, beatmap_id, song_name, difficulties: 1 + (index % 3) },
+          status: [2, 5, 0][index % 3],
+          changed_at: index < 9 ? time : null,
+        };
+      });
+      const counts = [0, 2, 5].map((status) => ({ status, beatmapsets: 4 }));
+      return { counts, changes: pageOf(changes, query) ?? [] };
+    },
     "/profile-history/rank": (query) => historyOf(query, { captures: history }),
     "/profile-history/pp": (query) => historyOf(query, { captures: history }),
     "/profile-history/peak-rank": (query) =>

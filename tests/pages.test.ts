@@ -127,6 +127,11 @@ test("shows the minutes of a play time under a day", async () => {
   expect((await open(`/u/${ren}?mode=3`)).lacks(["0h 45m"])).toEqual([]);
 });
 
+test("shows nominations only of players who have some", async () => {
+  expect((await open(`/u/${ren}`)).lacks(["Nominations"])).toEqual([]);
+  expect((await open(`/u/${nobody}`)).lacks(["[Insane]", "Nominations"])).toEqual(["Nominations"]);
+});
+
 describe.each(pages)("$address", (page) => {
   const { address, guests, players, parts = {}, missing } = page;
   const texts = players ?? guests ?? [];

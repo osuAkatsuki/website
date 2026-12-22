@@ -48,6 +48,7 @@ const profileParts = {
   "/users/scores/pinned": "profile-pinned",
   "/users/scores/best": "Night Song 9",
   "/users/scores/first": 'choice-count">12<',
+  "/users/beatmap_status_changes": "Nominations",
   "/users/achievements": "Rising Star",
 };
 

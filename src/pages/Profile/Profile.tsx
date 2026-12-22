@@ -16,6 +16,7 @@ import { PlayerDetails } from "./PlayerDetails";
 import { PlayerOverview } from "./PlayerOverview";
 import { ProfileHeader } from "./ProfileHeader";
 import { Scores } from "./Scores";
+import { StatusChanges } from "./StatusChanges";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
 import "./Profile.css";
@@ -50,6 +51,7 @@ export const Profile = ({ profile, choice }: ProfileProps) => (
         <Userpage playerId={profile.id} />
         <PinnedScores choice={choice} />
         <Scores choice={choice} />
+        <StatusChanges playerId={profile.id} />
       </div>
       <div className="profile-column profile-side in-order">
         <PlayerDetails profile={profile} choice={choice} />

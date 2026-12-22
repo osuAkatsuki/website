@@ -25,6 +25,7 @@ import {
   userpageQuery,
 } from "#/queries/profile";
 import { sessionQuery } from "#/queries/session";
+import { statusChangesQuery } from "#/queries/statusChanges";
 import { languageLinks } from "./-languageLinks";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
@@ -78,6 +79,7 @@ const startLoadingParts = (queryClient: QueryClient, { choice, viewerId, languag
   // For how many there are. The other lists are loaded when somebody chooses them.
   startLoadingList(queryClient, scoresQuery("first", choice));
   if (choice.mode === 3) startLoading(queryClient, dansQuery(playerId));
+  startLoadingList(queryClient, statusChangesQuery(playerId));
   startLoading(queryClient, achievementsQuery({ ...choice, all: isOwn }, language));
 };
 
