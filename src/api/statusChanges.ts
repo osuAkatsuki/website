@@ -14,7 +14,7 @@ const statusChange = z.object({
   /** How many difficulties got it. */
   difficulties: z.number(),
   status,
-  /** Null for changes from before their time was recorded. */
+  /** Null for changes whose time wasn't recorded. */
   changed_at: z.nullable(z.string()),
 });
 
@@ -22,7 +22,10 @@ export type StatusChange = z.infer<typeof statusChange>;
 
 export const statusChangesPerPage = 10;
 
-/** Returns a page of the beatmaps that a player ranked, loved or unranked, and how many of each there are. */
+/**
+ * Returns a page of the beatmaps that a player ranked, loved or unranked, and how many of each there are. A beatmap only
+ * counts for who gave it the status that it has now.
+ */
 export const fetchStatusChanges = (playerId: number, page: number) =>
   get(
     "/users/beatmap_status_changes",
