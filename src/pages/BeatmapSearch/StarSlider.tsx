@@ -91,6 +91,12 @@ export const StarSlider = ({ chosen, onChoose }: StarSliderProps) => {
     isPressed.current = false;
     dragged.current = undefined;
   };
+  // Browsers don't always say when the button is let go, such as above their developer tools.
+  const letGoUnnoticed = () => {
+    if (!isPressed.current) return;
+    letGo();
+    choose(stars);
+  };
 
   const attributesOf = (thumb: Thumb) => ({
     type: "range",
@@ -122,7 +128,11 @@ export const StarSlider = ({ chosen, onChoose }: StarSliderProps) => {
           isPressed.current = true;
           drag(event);
         }}
-        onPointerMove={drag}
+        onPointerMove={(event) => {
+          if (event.buttons === 0) letGoUnnoticed();
+          else drag(event);
+        }}
+        onLostPointerCapture={letGoUnnoticed}
         onPointerUp={(event) => {
           if (!isPressed.current) return;
           // What was dragged last may not be rendered yet, so it counts where the pointer is now.

@@ -868,6 +868,36 @@ describe("the search for beatmaps", () => {
     },
   );
 
+  test("lets go of a thumb even if the browser didn't say that the button was", async () => {
+    const { tab, errors, close } = await openTab("computer");
+    await tab.goto("/beatmaps");
+    await settle(tab);
+    const box = await tab.locator(".star-slider-track").boundingBox();
+    if (!box) throw new Error("The slider isn't there.");
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await tab.evaluate(() => {
+      for (const type of ["pointerup", "lostpointercapture"]) {
+        window.addEventListener(
+          type,
+          (event) => {
+            event.stopImmediatePropagation();
+          },
+          true,
+        );
+      }
+    });
+    await tab.mouse.move(box.x + 9, y);
+    await tab.mouse.down();
+    await tab.mouse.move(x, y, { steps: 3 });
+    await tab.mouse.move(x, y + 150);
+    await tab.mouse.up();
+    await tab.mouse.move(x + 60, y, { steps: 3 });
+    expect(await tab.locator(".star-slider-value").allInnerTexts()).toEqual(["5.0★", "10+★"]);
+    await tab.waitForURL("/beatmaps?mode=0&min=5");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
   test("leaves the stars as they were when a finger on the slider scrolls the page", async () => {
     const { tab, asked, close } = await openTab("phone");
     await tab.goto("/beatmaps?mode=0&min=3");
