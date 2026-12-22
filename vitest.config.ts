@@ -20,6 +20,8 @@ export default defineConfig({
           name: "browser",
           include: ["tests/browser.test.ts"],
           testTimeout: 30_000,
+          // Each has a visitor and a browser window of its own.
+          sequence: { concurrent: true },
           maxConcurrency: 8,
         },
       },
