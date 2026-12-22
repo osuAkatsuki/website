@@ -538,6 +538,20 @@ test("a beatmap for taiko only has the leaderboards of taiko", async () => {
   await close();
 });
 
+test.each(["computer", "phone"] as const)(
+  "scores stay in their card if a name is one long word, on a %s",
+  async (screen) => {
+    const { tab, close } = await openTab(screen);
+    await tab.goto(`/u/${ren}`);
+    await settle(tab);
+    const table = tab.locator(".profile-score-table", { hasText: "ImaginaryImaginary" }).first();
+    expect(
+      await table.evaluate((scores) => scores.scrollWidth - (scores.parentElement?.clientWidth ?? 0)),
+    ).toBeLessThanOrEqual(0);
+    await close();
+  },
+);
+
 test("pinned scores are above the others, as long as there are any", async () => {
   const { tab, close } = await openTab("computer", { player: mika });
   await tab.goto(`/u/${mika}`);
