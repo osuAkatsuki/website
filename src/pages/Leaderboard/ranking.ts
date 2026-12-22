@@ -3,13 +3,14 @@ import type { ClanLeaderboardChoice } from "#/api/clans";
 import type { LeaderboardChoice } from "#/api/leaderboard";
 import type { TopPlaysChoice } from "#/api/topPlays";
 import type { useShownWhileLoading } from "#/components/useShownWhileLoading";
-import type { ModeChoice } from "#/domain/modes";
+import type { ModeChoice, RankedKeyCount } from "#/domain/modes";
 import { type ModFilter, modFilterIn, modFilterText } from "#/domain/mods";
 import { type ClanSort, defaultSorts } from "#/domain/rankings";
 
 /** Which leaderboard is shown, and what's chosen on it. */
 export type Ranking =
-  | { of: "players"; choice: LeaderboardChoice }
+  /** With `keys`, it's by the pp from ranked mania beatmaps with so many keys. */
+  | { of: "players"; keys?: RankedKeyCount | undefined; choice: LeaderboardChoice }
   | { of: "clans"; sort: ClanSort; choice: ClanLeaderboardChoice }
   | { of: "plays"; choice: TopPlaysChoice };
 
@@ -34,6 +35,13 @@ export const playersBy = (ranking: Ranking, sort: LeaderboardChoice["sort"]): Ra
   return { of: "players", choice: { mode, variant, sort, page: 1, country } };
 };
 
+/** Returns the leaderboard of mania players on beatmaps with so many keys, or on all, of the same country. */
+export const withKeys = ({ choice: { country } }: PlayerRanking, keys?: RankedKeyCount): PlayerRanking => ({
+  of: "players",
+  keys,
+  choice: { mode: 3, variant: 0, sort: "pp", page: 1, country },
+});
+
 /** Returns the leaderboard of clans, sorted in a way, of the same mode. */
 export const clansBy = (ranking: Ranking, sort: ClanSort): Ranking => {
   const { mode, variant } = ranking.choice;
@@ -53,10 +61,12 @@ const withChoice = <R extends Ranking>(ranking: R, change: Partial<ClanLeaderboa
 });
 
 /** Returns the same leaderboard in another mode, from its first page. */
-export const inMode = (ranking: Ranking, { mode, variant }: ModeChoice): Ranking =>
-  ranking.of === "plays"
-    ? { of: "plays", choice: { mode, variant, mods: modFilterIn(mode, ranking.choice.mods), page: 1 } }
-    : withChoice(ranking, { mode, variant, page: 1 });
+export const inMode = (ranking: Ranking, { mode, variant }: ModeChoice): Ranking => {
+  const choice = { mode, variant, page: 1 };
+  if (ranking.of === "players") return { of: "players", choice: { ...ranking.choice, ...choice } };
+  if (ranking.of === "clans") return withChoice(ranking, choice);
+  return { of: "plays", choice: { ...choice, mods: modFilterIn(mode, ranking.choice.mods) } };
+};
 
 export const onPage = (ranking: Ranking, page: number) => withChoice(ranking, { page });
 
@@ -75,7 +85,14 @@ export const addressOf = (ranking: Ranking) => {
   const { sort, country } = ranking.choice;
   return {
     to: "/leaderboard",
-    search: { mode, rx: variant, sort: sort === defaultSorts.players ? undefined : sort, country, p },
+    search: {
+      mode,
+      rx: variant,
+      sort: sort === defaultSorts.players ? undefined : sort,
+      keys: ranking.keys,
+      country,
+      p,
+    },
   } as const;
 };
 

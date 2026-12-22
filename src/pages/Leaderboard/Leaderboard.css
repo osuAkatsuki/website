@@ -11,6 +11,13 @@
   border-bottom: 1px solid var(--home-border);
 }
 
+.player-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 .country-picker {
   display: flex;
   align-items: center;

@@ -3,10 +3,12 @@ import { ChoiceLink } from "#/components/ChoiceLink";
 import { Loading, LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
 import { useShownWhileLoading } from "#/components/useShownWhileLoading";
+import { rankedKeyCounts } from "#/domain/modes";
 import { defaultSorts } from "#/domain/rankings";
 import { useI18n } from "#/i18n/I18n";
 import { ClanTable } from "./ClanTable";
 import { CountryPicker } from "./CountryPicker";
+import { ManiaKeyTable } from "./ManiaKeyTable";
 import { ModFilterPicker } from "./ModFilterPicker";
 import { PlayTable } from "./PlayTable";
 import { PlayerTable } from "./PlayerTable";
@@ -16,9 +18,11 @@ import {
   clansBy,
   inMode,
   onPage,
+  type PlayerRanking,
   playersBy,
   playsWith,
   type Ranking,
+  withKeys,
 } from "./ranking";
 import "#/styles/buttons.css";
 import "#/styles/hero.css";
@@ -51,12 +55,22 @@ export const Leaderboard = ({ ranking }: { ranking: Ranking }) => {
         <section className="info-card leaderboard-card in-order">
           <div className="leaderboard-head">
             <Tabs ranking={ranking} />
-            {ranking.of === "players" && <CountryPicker ranking={ranking} />}
+            {ranking.of === "players" && (
+              <div className="player-filters">
+                {ranking.choice.mode === 3 && ranking.choice.sort === "pp" && <KeyPicker ranking={ranking} />}
+                <CountryPicker ranking={ranking} />
+              </div>
+            )}
             {ranking.of === "clans" && <ClanSorts ranking={ranking} />}
             {ranking.of === "plays" && <ModFilterPicker ranking={ranking} />}
           </div>
           <Loading resetKey={hashKey([ranking])} placeholder={<LoadingRows rows={25} />}>
-            {shown.of === "players" && <PlayerTable choice={shown.choice} {...table} />}
+            {shown.of === "players" &&
+              (shown.keys ? (
+                <ManiaKeyTable keys={shown.keys} choice={shown.choice} {...table} />
+              ) : (
+                <PlayerTable choice={shown.choice} {...table} />
+              ))}
             {shown.of === "clans" && <ClanTable sort={shown.sort} choice={shown.choice} {...table} />}
             {shown.of === "plays" && <PlayTable choice={shown.choice} {...table} />}
           </Loading>
@@ -105,6 +119,28 @@ const ClanSorts = ({ ranking }: { ranking: ClanRanking }) => {
       <ChoiceLink {...addressOf(clansBy(ranking, "pp"))} chosen={ranking.sort === "pp"} className="choice">
         {t("Performance")}
       </ChoiceLink>
+    </div>
+  );
+};
+
+/** Chooses which mania beatmaps count, all or those with so many keys. */
+const KeyPicker = ({ ranking }: { ranking: PlayerRanking }) => {
+  const { t } = useI18n();
+  return (
+    <div className="choice-group choice-group-inset" role="group" aria-label={t("Keys")}>
+      <ChoiceLink {...addressOf(withKeys(ranking))} chosen={!ranking.keys} className="choice">
+        {t("All")}
+      </ChoiceLink>
+      {rankedKeyCounts.map((keys) => (
+        <ChoiceLink
+          key={keys}
+          {...addressOf(withKeys(ranking, keys))}
+          chosen={ranking.keys === keys}
+          className="choice"
+        >
+          {keys}K
+        </ChoiceLink>
+      ))}
     </div>
   );
 };
