@@ -90,13 +90,11 @@
   padding: 8px 0 8px 18px;
 }
 
-.phone-submenu {
-  display: grid;
-  margin-top: 6px;
+.phone-menu-links .player-search {
+  margin: 4px 18px 8px 0;
 }
 
-.phone-menu-panel .phone-submenu .single {
-  margin-left: 6px;
-  font-size: 14px;
-  color: #ffffffd9;
+.phone-menu-links .player-search input,
+.phone-menu-links .player-search-results {
+  width: 100%;
 }

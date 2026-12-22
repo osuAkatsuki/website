@@ -4,13 +4,14 @@
 }
 
 .player-search-field {
-  display: inline-flex;
+  display: flex;
 }
 
 .player-search input {
   /* Otherwise it's as wide as 20 letters of its font, which changes when the font arrives. */
   width: 15.6em;
   max-width: 100%;
+  text-overflow: ellipsis;
   padding: 0.67861429em 2.67142857em 0.67861429em 1em;
   line-height: 1.2142em;
   color: rgba(255, 255, 255, 0.93);

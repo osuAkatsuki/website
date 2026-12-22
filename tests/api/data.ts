@@ -32,6 +32,8 @@ export interface Clan {
 export const mika = 9_000_001;
 /** Is in that clan too, but has no privileges. */
 export const ren = 9_000_002;
+/** Has a name as wide as names can be. */
+export const longName = 9_000_003;
 /** Is in no clan. */
 export const nobody = 9_000_010;
 /** Has Mika as a friend, but isn't one of hers. */
@@ -71,7 +73,7 @@ export const makePlayers = (): Player[] => [
     userpage: "I only play at night",
   },
   { ...makePlayer(ren, "[ Ren ]"), userpage: "I wake up when others sleep" },
-  makePlayer(9_000_003, "WWWWWWWWWWWWWWW"),
+  makePlayer(longName, "WWWWWWWWWWWWWWW"),
   ...Array.from({ length: 60 }, (_, index) =>
     makePlayer(nobody + index, `Nobody ${index + 1}`, countries[index % countries.length]),
   ),
@@ -97,11 +99,11 @@ export const makeClans = (): Clan[] => [
     // The database has a space where nothing was entered.
     description: " ",
     icon: " ",
-    owner: 9_000_003,
+    owner: longName,
     status: 1,
     background: "",
     invite: "ijklmnop",
-    members: [9_000_003],
+    members: [longName],
   },
 ];
 
