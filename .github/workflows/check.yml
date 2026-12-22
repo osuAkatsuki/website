@@ -24,6 +24,16 @@ jobs:
       - run: pnpm check
 
   browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every test is in exactly one of them.
+        include:
+          - screen: phone
+            tests: on a phone
+          - screen: computer
+            tests: ^(?!.*on a phone)
+    name: browser (${{ matrix.screen }})
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,4 +46,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps --only-shell chromium
-      - run: pnpm check:browser
+      - run: pnpm check:browser -t "$TESTS"
+        env:
+          TESTS: ${{ matrix.tests }}
