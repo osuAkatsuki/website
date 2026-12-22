@@ -1,5 +1,4 @@
 import type { ModeChoice } from "#/domain/modes";
-import { Content } from "#/components/Content";
 import { ModeBar } from "#/components/ModeBar";
 import { StatTile } from "#/components/StatTile";
 import { TrustedHtml } from "#/components/TrustedHtml";
@@ -19,24 +18,22 @@ export const Home = ({ activity }: { activity: ModeChoice }) => {
   const { homepage_alert: alert } = useWebsite();
   const { trending_beatmaps: trending } = useHomepage();
   return (
-    <Content>
-      <div className="homepage-main wide-main">
-        <HomeHero beatmap={trending[0]} />
-        {alert && <TrustedHtml className="ui warning message" html={alert} />}
-        <Numbers />
-        <Trending beatmaps={trending} />
-        <div>
-          <ModeBar
-            chosen={activity}
-            linkTo={({ mode, variant }) => ({ to: "/", search: { mode, rx: variant } })}
-          />
-          <div className="home-columns">
-            <Activity choice={activity} />
-            <TopPlayers choice={activity} />
-          </div>
+    <div className="homepage-main wide-main">
+      <HomeHero beatmap={trending[0]} />
+      {alert && <TrustedHtml className="message-bar warning" html={alert} />}
+      <Numbers />
+      <Trending beatmaps={trending} />
+      <div>
+        <ModeBar
+          chosen={activity}
+          linkTo={({ mode, variant }) => ({ to: "/", search: { mode, rx: variant } })}
+        />
+        <div className="home-columns">
+          <Activity choice={activity} />
+          <TopPlayers choice={activity} />
         </div>
       </div>
-    </Content>
+    </div>
   );
 };
 

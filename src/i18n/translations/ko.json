@@ -15,7 +15,7 @@
   "<b><a href='/u/1317'>Ewick</a></b>, for designing Akatsuki's logo.": "<b><a href='/u/1317'>Ewick</a></b>: Akatsuki 로고를 디자인해 주셨어요.",
   "<b><a href='/u/1776'>Mempler</a></b>, for <b><a href='https://pisstau.be'>pisstau.be</a></b>, and for taking care of the server.": "<b><a href='/u/1776'>Mempler</a></b>: <b><a href='https://pisstau.be'>pisstau.be</a></b>를 만들고 서버를 돌봐 주셨어요.",
   "<b><a href='https://ripple.moe'>Ripple</a></b>, for a stable base to build off of - we would not exist without your work.": "<b><a href='https://ripple.moe'>Ripple</a></b>: 탄탄한 기반을 마련해 주셨어요. Ripple이 없었다면 Akatsuki도 없었을 거예요.",
-  "<b><button id='everyone' class='plain clickable'>Everyone</button></b> who has supported Akatsuki with donations.": "Akatsuki를 후원해 주신 <b><button id='everyone' class='plain clickable'>모든 분들</button></b>.",
+  "<b><button id='everyone' class='plain'>Everyone</button></b> who has supported Akatsuki with donations.": "Akatsuki를 후원해 주신 <b><button id='everyone' class='plain'>모든 분들</button></b>.",
   "<b>Akatsuki<sup>+</sup> purchases are non-refundable, and do not exempt you from <a href='/doc/tos'>Akatsuki's Terms of Service</a>.</b>": "<b>Akatsuki<sup>+</sup> 구매는 환불되지 않으며, 구매하더라도 <a href='/doc/tos'>Akatsuki 이용약관</a>을 지켜야 해요.</b>",
   "<b>Blue Team</b> wins by {{ difference }}": "<b>블루팀</b> 승리! 차이: {{ difference }}",
   "<b>Franc[e]sco/lolisamurai</b>, for <a href='https://github.com/Francesco149/oppai-ng'>oppai-ng</a>, used as our osu & taiko pp calculator.": "<b>Franc[e]sco/lolisamurai</b>: osu & taiko pp 계산기로 쓰는 <a href='https://github.com/Francesco149/oppai-ng'>oppai-ng</a>를 만들어 주셨어요.",

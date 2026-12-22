@@ -2,7 +2,6 @@ import { hashKey } from "@tanstack/react-query";
 import type { CSSProperties } from "react";
 import type { Beatmapset, BeatmapScoresChoice, Difficulty } from "#/api/beatmaps";
 import { ChosenPart } from "#/components/ChosenPart";
-import { Content } from "#/components/Content";
 import { LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
 import { leaderboardModes } from "#/domain/beatmaps";
@@ -28,7 +27,7 @@ export const Beatmap = ({ set, difficulty, scoresChoice }: BeatmapProps) => {
   // Browsers load the picture again when it was changed.
   const cover = `${coverUrl(set.id)}?${Date.parse(set.updated_at) / 1000}` as const;
   return (
-    <Content>
+    <>
       <div className="hero-section beatmap-hero" style={{ "--cover": `url("${cover}")` } as CSSProperties}>
         <div className="hero-content">
           <h1 className="page-title">
@@ -72,6 +71,6 @@ export const Beatmap = ({ set, difficulty, scoresChoice }: BeatmapProps) => {
           </ChosenPart>
         </section>
       </div>
-    </Content>
+    </>
   );
 };

@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { friendsPerPage, type ListedPlayer } from "#/api/friends";
-import { Content } from "#/components/Content";
 import { Pagination } from "#/components/Pagination";
 import type { useShownWhileLoading } from "#/components/useShownWhileLoading";
 import { may } from "#/domain/privileges";
@@ -30,7 +29,7 @@ interface FriendsLayoutProps {
 export const FriendsLayout = ({ title, explanation, to, page, players, shown }: FriendsLayoutProps) => {
   const hasNext = players.length === friendsPerPage;
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{title}</h1>
@@ -38,7 +37,7 @@ export const FriendsLayout = ({ title, explanation, to, page, players, shown }: 
         </div>
       </div>
       <div className="homepage-main">
-        <section className="info-card friends-card">
+        <section className="info-card">
           <Tabs />
           <div className="player-grid" {...shown}>
             {players.map((player) => (
@@ -50,7 +49,7 @@ export const FriendsLayout = ({ title, explanation, to, page, players, shown }: 
           )}
         </section>
       </div>
-    </Content>
+    </>
   );
 };
 

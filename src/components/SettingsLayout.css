@@ -20,7 +20,7 @@
 }
 
 .settings-content,
-.settings-content > .ui.form {
+.settings-content > .home-form {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;

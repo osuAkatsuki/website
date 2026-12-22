@@ -1,5 +1,4 @@
 import { ActionButton } from "#/components/ActionButton";
-import { Content } from "#/components/Content";
 import { useFailureMessage, useMessages } from "#/components/Messages";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useMakeIrcToken } from "#/queries/settings";
@@ -13,7 +12,7 @@ export const IrcToken = () => {
   const showFailure = useFailureMessage({});
   const makeToken = useMakeIrcToken();
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{t("IRC token")}</h1>
@@ -46,6 +45,6 @@ export const IrcToken = () => {
           </div>
         </div>
       </div>
-    </Content>
+    </>
   );
 };

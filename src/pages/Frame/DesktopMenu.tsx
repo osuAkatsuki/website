@@ -42,7 +42,7 @@ export const DesktopMenu = () => {
           <Menu
             title={
               <>
-                <img className="ui avatar image" src={avatarUrl(user.id)} alt="" />
+                <img src={avatarUrl(user.id)} alt="" />
                 <span>{user.username}</span>
               </>
             }

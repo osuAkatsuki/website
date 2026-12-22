@@ -8,8 +8,6 @@
 input.home-input.clan-invite {
   flex: 1;
   min-width: 12em;
-  padding: 8px 12px;
-  font-family: consolas, monospace;
 }
 
 /* A new one is green for a moment. */

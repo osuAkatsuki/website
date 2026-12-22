@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { useI18n } from "#/i18n/I18n";
+import "#/styles/checkbox.css";
 import "./PlayStyles.css";
 
 interface PlayStylesProps {
@@ -29,7 +30,7 @@ export const PlayStyles = ({ chosen, onChange }: PlayStylesProps) => {
       {names.map((name, index) => {
         const bit = 1 << index;
         return (
-          <div key={name} className="ui checkbox">
+          <div key={name} className="labelled-checkbox">
             <input
               type="checkbox"
               id={`${id}${index}`}

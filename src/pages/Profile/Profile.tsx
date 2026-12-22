@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import type { PlaysChoice } from "#/api/playerScores";
 import type { Profile as ProfileOfPlayer } from "#/api/profile";
 import { Bbcode } from "#/components/Bbcode";
-import { Content } from "#/components/Content";
 import { EmptyState } from "#/components/EmptyState";
 import { Loading, LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
@@ -32,35 +31,33 @@ interface ProfileProps {
  * page, the scores that they pinned and the rest, with the rest of the numbers and their medals next to them.
  */
 export const Profile = ({ profile, choice }: ProfileProps) => (
-  <Content>
-    <div className="homepage-main wide-main profile-main" {...accentOf(profile)}>
-      <ProfileHeader profile={profile} />
-      <div className="profile-mode-row">
-        <ModeBar
-          chosen={choice}
-          linkTo={({ mode, variant }) => ({
-            to: "/u/$user",
-            params: { user: String(profile.id) },
-            search: { mode, rx: variant },
-          })}
-        />
+  <div className="homepage-main wide-main profile-main" {...accentOf(profile)}>
+    <ProfileHeader profile={profile} />
+    <div className="profile-mode-row">
+      <ModeBar
+        chosen={choice}
+        linkTo={({ mode, variant }) => ({
+          to: "/u/$user",
+          params: { user: String(profile.id) },
+          search: { mode, rx: variant },
+        })}
+      />
+    </div>
+    <AccountNotices profile={profile} />
+    <PlayerOverview profile={profile} choice={choice} />
+    <div className="profile-columns">
+      <div className="profile-column in-order">
+        <Userpage playerId={profile.id} />
+        <PinnedScores choice={choice} />
+        <Scores choice={choice} />
       </div>
-      <AccountNotices profile={profile} />
-      <PlayerOverview profile={profile} choice={choice} />
-      <div className="profile-columns">
-        <div className="profile-column in-order">
-          <Userpage playerId={profile.id} />
-          <PinnedScores choice={choice} />
-          <Scores choice={choice} />
-        </div>
-        <div className="profile-column profile-side in-order">
-          <PlayerDetails profile={profile} choice={choice} />
-          <DanRanks choice={choice} />
-          <Achievements choice={choice} />
-        </div>
+      <div className="profile-column profile-side in-order">
+        <PlayerDetails profile={profile} choice={choice} />
+        <DanRanks choice={choice} />
+        <Achievements choice={choice} />
       </div>
     </div>
-  </Content>
+  </div>
 );
 
 /** The colour that the player chose. What isn't one must not get into the styles. */

@@ -13,21 +13,19 @@ interface PlayerCardProps {
 export const PlayerCard = ({ player: { id, username, country, registered_on } }: PlayerCardProps) => {
   const { t } = useI18n();
   return (
-    <div className="column">
-      <Link className="player" to="/u/$user" params={{ user: String(id) }}>
-        <div className="front">
-          <img className="user-avatar" src={avatarUrl(id)} loading="lazy" alt="" />
-          <div>
-            <span className="header">
-              <Flag country={country} /> <span title={username}>{username}</span>
-            </span>
-            <div className="sub-header" title={t("Registered")}>
-              <i className="fa-solid fa-right-to-bracket" aria-hidden="true" />{" "}
-              <TimeAgo date={new Date(registered_on)} />
-            </div>
+    <Link className="player" to="/u/$user" params={{ user: String(id) }}>
+      <div className="front">
+        <img className="user-avatar" src={avatarUrl(id)} loading="lazy" alt="" />
+        <div>
+          <span className="header">
+            <Flag country={country} /> <span title={username}>{username}</span>
+          </span>
+          <div className="sub-header" title={t("Registered")}>
+            <i className="fa-solid fa-right-to-bracket" aria-hidden="true" />{" "}
+            <TimeAgo date={new Date(registered_on)} />
           </div>
         </div>
-      </Link>
-    </div>
+      </div>
+    </Link>
   );
 };

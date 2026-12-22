@@ -1,10 +1,102 @@
-/* Otherwise it's as wide as 20 letters of its font, which changes when the font arrives. */
-#navbar .prompt {
+.player-search,
+.player-search-field {
+  position: relative;
+}
+
+.player-search-field {
+  display: inline-flex;
+}
+
+.player-search input {
+  /* Otherwise it's as wide as 20 letters of its font, which changes when the font arrives. */
   width: 15.6em;
+  max-width: 100%;
+  padding: 0.67861429em 2.67142857em 0.67861429em 1em;
+  line-height: 1.2142em;
+  color: rgba(255, 255, 255, 0.93);
+  background: #00000060;
+  border: 1px solid rgba(34, 36, 38, 0.15);
+  border-radius: 999px;
+}
+
+.player-search input:focus {
+  color: #fff;
+  background: #333;
+  border-color: #85b7d9;
+}
+
+.player-search input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.player-search-field > i {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 2.67142857em;
+  color: var(--color-link);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0.5;
+  transform: translateY(-50%);
+}
+
+.player-search input:focus + i {
+  opacity: 1;
+}
+
+.player-search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 998;
+  width: 18em;
+  margin-top: 0.5em;
+  overflow: hidden;
+  background: #3f3f3f;
+  border: 1px solid #3a3a39;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px 0 rgba(34, 36, 38, 0.15);
+}
+
+.player-search-result {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  padding: 0.85714286em 1.14285714em;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  overflow-wrap: anywhere;
+}
+
+.player-search-result:not(:last-child) {
+  border-bottom: 1px solid rgba(34, 36, 38, 0.1);
+}
+
+.player-search-result:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background: #212121;
+}
+
+.player-search-result.active {
+  background: #333;
+}
+
+.player-search-result img {
+  height: 3em;
+  border-radius: 0.25em;
+}
+
+.player-search-nothing {
+  padding: 1em;
+}
+
+.player-search-nothing > div {
+  margin-top: 0.25rem;
 }
 
 @media (width < 992px) {
-  #navbar .prompt {
+  .player-search input {
     width: 15em;
   }
 }

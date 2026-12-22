@@ -18,7 +18,7 @@ export const PlayerDetails = ({ profile, choice }: PlayerDetailsProps) => {
   const statistics = statisticsOf(profile, choice.mode, choice.variant);
   return (
     <>
-      <section className="info-card profile-details">
+      <section className="info-card">
         <h2>{t("Details")}</h2>
         <dl className="facts profile-facts">
           <Fact name={t("Ranked score")}>{formatNumber(statistics.ranked_score)}</Fact>

@@ -156,7 +156,6 @@
   top: 50%;
   right: 8px;
   padding: 6px 12px;
-  font: inherit;
   font-size: 12px;
   color: var(--home-text);
   background: var(--home-bg-hover);

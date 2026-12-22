@@ -10,20 +10,16 @@
   margin-left: auto;
 }
 
-.desktop-menu a.item,
-.desktop-menu .ui.dropdown.item {
-  border-radius: 4px;
-  transition: background-color 0.15s ease;
-}
-
-.desktop-menu a.item:hover,
-.desktop-menu .ui.dropdown.item:hover {
-  background-color: rgba(255, 255, 255, 0.12) !important;
-}
-
-.desktop-menu .ui.dropdown > button {
+.desktop-menu .menu-dropdown > button {
   display: flex;
   align-items: center;
+}
+
+.desktop-menu .menu-dropdown img {
+  width: 2em;
+  height: 2em;
+  margin-right: 0.25em;
+  border-radius: 50%;
 }
 
 @media (max-width: 992px) {

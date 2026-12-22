@@ -3,6 +3,6 @@ pnpm-lock.yaml
 src/routeTree.gen.ts
 src/i18n/translations
 src/i18n/medals
-src/styles/semantic.css
+src/styles/player-icons.css
 public
 docs

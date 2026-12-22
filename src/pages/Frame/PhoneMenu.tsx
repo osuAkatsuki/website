@@ -22,7 +22,6 @@ export const PhoneMenu = () => {
       <PremiumLink />
       <button
         type="button"
-        className="ui icon button"
         id="mobile-menu-toggle"
         aria-label={t("Toggle navigation menu")}
         aria-expanded={open}
@@ -30,7 +29,7 @@ export const PhoneMenu = () => {
           setOpen(!open);
         }}
       >
-        <i className="list icon" />
+        <i className="fa-solid fa-list" />
       </button>
       {open && <Panel onLeave={close} />}
     </div>

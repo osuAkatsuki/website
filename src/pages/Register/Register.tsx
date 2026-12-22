@@ -2,7 +2,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import type { RegistrationRefusal } from "#/api/registration";
 import { captchaAnswer, CaptchaField } from "#/components/CaptchaField";
-import { Content } from "#/components/Content";
 import { Field } from "#/components/Field";
 import { FormCard } from "#/components/FormCard";
 import { MessageBar, useFailureMessage, useMessages } from "#/components/Messages";
@@ -23,7 +22,7 @@ export const Register = ({ again }: RegisterProps) => {
   const { t } = useI18n();
   const { open } = useRegistration();
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{t("Register")}</h1>
@@ -44,7 +43,7 @@ export const Register = ({ again }: RegisterProps) => {
         )}
         {open && <RegistrationForm />}
       </div>
-    </Content>
+    </>
   );
 };
 

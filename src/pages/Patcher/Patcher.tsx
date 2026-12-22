@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Content } from "#/components/Content";
 import { patcherUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import "#/styles/buttons.css";
@@ -11,7 +10,7 @@ import "./Patcher.css";
 export const Patcher = ({ available }: { available: boolean }) => {
   const { t } = useI18n();
   return (
-    <Content>
+    <>
       <div className="hero-section hero-tall">
         <div className="hero-content">
           <h1 className="page-title">{t("Akatsuki Patcher")}</h1>
@@ -90,7 +89,7 @@ export const Patcher = ({ available }: { available: boolean }) => {
           />
         </ol>
       </div>
-    </Content>
+    </>
   );
 };
 

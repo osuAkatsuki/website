@@ -59,7 +59,7 @@ const renderNode = (node: RichNode, values: RichValues, onClick?: () => void): R
       if (node.tag === "a") return <TextLink address={node.href ?? ""}>{children}</TextLink>;
       if (node.tag === "button") {
         return (
-          <button type="button" className="plain clickable" onClick={onClick}>
+          <button type="button" className="plain" onClick={onClick}>
             {children}
           </button>
         );

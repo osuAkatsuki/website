@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Content } from "#/components/Content";
 import { type I18n, useI18n } from "#/i18n/I18n";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
@@ -45,7 +44,7 @@ const describe = (slug: string, t: I18n["t"]): { icon: string; about?: string } 
 export const DocumentList = ({ documents }: { documents: readonly DocumentLink[] }) => {
   const { t } = useI18n();
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{t("Documentation")}</h1>
@@ -69,6 +68,6 @@ export const DocumentList = ({ documents }: { documents: readonly DocumentLink[]
           })}
         </div>
       </div>
-    </Content>
+    </>
   );
 };

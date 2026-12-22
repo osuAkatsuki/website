@@ -145,3 +145,11 @@
   list-style: none;
   margin: 0;
 }
+
+/* [hr], for which the API has the classes of Semantic UI */
+.bbcode-container .divider {
+  height: 0;
+  margin: 1rem 0;
+  border-top: 1px solid rgba(34, 36, 38, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}

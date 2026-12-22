@@ -14,17 +14,13 @@
 /* A button that looks like the text or icon in it */
 button.plain {
   padding: 0;
-  font: inherit;
-  color: inherit;
   text-align: inherit;
   background: none;
   border: 0;
-  cursor: pointer;
 }
 
 button.plain:disabled {
   opacity: 0.4;
-  cursor: default;
 }
 
 a.camouflaged {
@@ -35,16 +31,8 @@ a.camouflaged:hover {
   text-decoration: underline;
 }
 
-.clickable {
-  cursor: pointer;
-}
-
 .disabled {
   pointer-events: none;
   cursor: not-allowed !important;
   opacity: 0.3 !important;
-}
-
-.m-less {
-  margin: 0 !important;
 }

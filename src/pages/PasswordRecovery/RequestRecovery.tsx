@@ -1,7 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import type { RequestRecoveryRefusal } from "#/api/passwordRecovery";
 import { captchaAnswer, CaptchaField } from "#/components/CaptchaField";
-import { Content } from "#/components/Content";
 import { Field } from "#/components/Field";
 import { FormCard } from "#/components/FormCard";
 import { useFailureMessage, useMessages } from "#/components/Messages";
@@ -15,7 +14,7 @@ import "#/styles/cards.css";
 export const RequestRecovery = () => {
   const { t } = useI18n();
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{t("Reset password")}</h1>
@@ -24,7 +23,7 @@ export const RequestRecovery = () => {
       <div className="homepage-main narrow-main">
         <RequestForm />
       </div>
-    </Content>
+    </>
   );
 };
 

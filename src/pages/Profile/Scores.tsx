@@ -29,7 +29,7 @@ export const Scores = ({ choice }: { choice: PlaysChoice }) => {
     "most played": t("Most played"),
   };
   return (
-    <section className="info-card profile-scores">
+    <section className="info-card">
       <h2 className="sr-only">{t("Scores")}</h2>
       <div
         className="choice-group choice-group-bare profile-score-tabs"

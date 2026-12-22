@@ -1,6 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
 import type { FinishRecoveryRefusal } from "#/api/passwordRecovery";
-import { Content } from "#/components/Content";
 import { Field } from "#/components/Field";
 import { FormCard } from "#/components/FormCard";
 import { useFailureMessage, useMessages } from "#/components/Messages";
@@ -20,7 +19,7 @@ export const FinishRecovery = ({ recoveryKey }: FinishRecoveryProps) => {
   const { t } = useI18n();
   const { username } = useRecovery(recoveryKey);
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{t("Reset password")}</h1>
@@ -29,7 +28,7 @@ export const FinishRecovery = ({ recoveryKey }: FinishRecoveryProps) => {
       <div className="homepage-main narrow-main">
         <NewPasswordForm recoveryKey={recoveryKey} username={username} />
       </div>
-    </Content>
+    </>
   );
 };
 

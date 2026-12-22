@@ -1,15 +1,28 @@
 /* Fields in the look of the homepage. `Form` has it, and an input outside of one has the class `home-input`. */
+.home-form {
+  position: relative;
+  max-width: 100%;
+  font-size: 1rem;
+}
 
-.ui.form.home-form .field > label {
+.home-form .field {
+  margin: 0 0 1em;
+}
+
+.home-form .field:last-child {
+  margin-bottom: 0;
+}
+
+.home-form .field > label {
+  display: block;
   margin-bottom: 6px;
   font-size: 13px;
   font-weight: 500;
   color: var(--home-text-secondary);
 }
 
-:is(.ui.form.home-form .field > :is(input, select, textarea), .home-input) {
+:is(.home-form .field > :is(input, select, textarea), .home-input) {
   padding: 10px 12px;
-  font: inherit;
   font-size: 14px;
   color: var(--home-text);
   background-color: var(--home-row-dark);
@@ -17,14 +30,33 @@
   border-radius: 10px;
 }
 
-:is(.ui.form.home-form .field > :is(input, select, textarea), .home-input):focus {
-  background-color: var(--home-row-dark);
+.home-form .field > :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  transition:
+    color 0.1s ease,
+    border-color 0.1s ease;
+}
+
+.home-form .field > textarea {
+  height: 12em;
+  min-height: 8em;
+  max-height: 24em;
+  resize: vertical;
+}
+
+:is(.home-form .field > :is(input, select, textarea), .home-input):focus {
   border-color: color-mix(in srgb, var(--home-accent) 70%, transparent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--home-accent) 20%, transparent);
 }
 
-/* Semantic's own look of a select needs its JavaScript, so its arrow is a picture, with room for it. */
-:is(.ui.form.home-form .field > select, select.home-input) {
+.home-form :disabled {
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+/* The arrow is a picture, with room for it. */
+:is(.home-form .field > select, select.home-input) {
   appearance: none;
   padding-right: 2.5em;
   cursor: pointer;
@@ -34,15 +66,37 @@
   background-size: 9px;
 }
 
-:is(.ui.form.home-form .field > select, select.home-input):has(option[value=""]:checked) {
+.home-form ::placeholder,
+:is(.home-form .field > select, select.home-input):has(option[value=""]:checked) {
   color: rgba(255, 255, 255, 0.65);
 }
 
-/* While it's saved, what's in it is dimmed, below Semantic's spinner, instead of covered by its box. */
-.ui.loading.form.home-form::before {
-  display: none;
+/* While it's saved, what's in it is dimmed, below a spinner. */
+.home-form.loading {
+  pointer-events: none;
 }
 
-.ui.loading.form.home-form > * {
+.home-form.loading > * {
   opacity: 0.5;
+}
+
+.home-form.loading::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 101;
+  width: 3em;
+  height: 3em;
+  margin: -1.5em 0 0 -1.5em;
+  content: "";
+  border: 0.2em solid rgba(0, 0, 0, 0.1);
+  border-top-color: #767676;
+  border-radius: 50%;
+  animation: form-spin 0.6s linear infinite;
+}
+
+@keyframes form-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

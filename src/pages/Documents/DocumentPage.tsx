@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Content } from "#/components/Content";
 import { TrustedHtml } from "#/components/TrustedHtml";
 import { defaultLanguage, type LanguageCode } from "#/domain/languages";
 import { RichText, useI18n } from "#/i18n/I18n";
@@ -52,7 +51,7 @@ interface DocumentFrameProps {
 const DocumentFrame = ({ title, language, documents, children }: DocumentFrameProps) => {
   const { t } = useI18n();
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title" lang={language}>
@@ -73,6 +72,6 @@ const DocumentFrame = ({ title, language, documents, children }: DocumentFramePr
         </nav>
         {children}
       </div>
-    </Content>
+    </>
   );
 };

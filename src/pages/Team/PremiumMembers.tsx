@@ -13,7 +13,7 @@ export const PremiumMembers = ({ onClose }: { onClose: () => void }) => {
   const { t } = useI18n();
   const members = useLaterBadgeMembers(premiumBadge);
   return (
-    <Dialog label={t("Special thanks")} look="home" onClose={onClose}>
+    <Dialog label={t("Special thanks")} onClose={onClose}>
       <h2 className="page-heading">{t("These players help to keep Akatsuki running. Thank you!")}</h2>
       <div className="player-grid" aria-busy={!members}>
         {members?.map((player) => (

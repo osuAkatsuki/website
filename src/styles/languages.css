@@ -25,7 +25,6 @@ html:not([lang="en"]) :is(h1, h2, h3, .page-tagline) {
 }
 
 /* Languages whose letters are taller than Latin ones, such as Japanese, Thai and Vietnamese */
-.tall-letters .ui.list > li,
-.tall-letters .ui.checkbox label {
+.tall-letters .labelled-checkbox label {
   line-height: 1.35;
 }

@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Content } from "#/components/Content";
 import { RichText, useI18n } from "#/i18n/I18n";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
@@ -14,7 +13,7 @@ export const Welcome = ({ allowed }: WelcomeProps) => {
   const { t } = useI18n();
   const title = allowed ? t("Welcome!") : t("Welcome back!");
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{title}</h1>
@@ -23,7 +22,7 @@ export const Welcome = ({ allowed }: WelcomeProps) => {
       <div className="homepage-main narrow-main">
         <section className="info-card register-guide">{allowed ? <FirstSteps /> : <Banned />}</section>
       </div>
-    </Content>
+    </>
   );
 };
 

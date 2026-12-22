@@ -18,3 +18,29 @@
   flex: 1;
   padding-bottom: 22px;
 }
+
+/* What's in the navigation bar and the footer */
+.site-width {
+  width: 1127px;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+@media (width < 1200px) {
+  .site-width {
+    width: 933px;
+  }
+}
+
+@media (width < 992px) {
+  .site-width {
+    width: 723px;
+  }
+}
+
+@media (width < 768px) {
+  .site-width {
+    width: auto;
+    margin-inline: 1em;
+  }
+}

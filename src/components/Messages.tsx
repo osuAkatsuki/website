@@ -97,7 +97,7 @@ export const MessageBar = ({
 }) => {
   const { t } = useI18n();
   return (
-    <div className={`ui ${type} message`}>
+    <div className={`message-bar ${type}`}>
       {onClose && (
         <button type="button" className="plain message-close" aria-label={t("Close")} onClick={onClose}>
           <i className="fa-solid fa-xmark" />

@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Content } from "#/components/Content";
 import { useI18n } from "#/i18n/I18n";
 import "#/styles/buttons.css";
 import "#/styles/hero.css";
@@ -10,7 +9,7 @@ import "./SecondAccount.css";
 export const SecondAccount = () => {
   const { t } = useI18n();
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{t("Elmo! Stop!")}</h1>
@@ -38,6 +37,6 @@ export const SecondAccount = () => {
           </Link>
         </section>
       </div>
-    </Content>
+    </>
   );
 };

@@ -1,0 +1,109 @@
+/* A checkbox with its label, or a switch with the class `toggle`. The label draws the box: the real one is on top of it,
+   but can't be seen. */
+.labelled-checkbox {
+  position: relative;
+  display: inline-block;
+  min-width: 17px;
+  min-height: 17px;
+  font-size: 1rem;
+  line-height: 17px;
+}
+
+.labelled-checkbox input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.labelled-checkbox label {
+  position: relative;
+  display: block;
+  padding-left: 1.85714em;
+  cursor: auto;
+}
+
+.labelled-checkbox label:hover,
+.labelled-checkbox input:is(:checked, :focus) ~ label {
+  color: #fff;
+}
+
+.labelled-checkbox label::before,
+.labelled-checkbox label::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  content: "";
+}
+
+/* Its edge can be seen on a card before it's chosen. */
+.labelled-checkbox:not(.toggle) label::before {
+  background: var(--home-row-dark);
+  border: 1px solid #7d7699;
+  border-radius: 5px;
+}
+
+.labelled-checkbox:not(.toggle) label:hover::before {
+  border-color: var(--color-link);
+}
+
+.labelled-checkbox:not(.toggle) input:checked ~ label::before {
+  background: var(--home-gradient) border-box;
+  border-color: transparent;
+}
+
+.labelled-checkbox:not(.toggle) input:checked ~ label::after {
+  font: 900 11px/17px "Font Awesome 6 Free";
+  text-align: center;
+  content: "\f00c";
+}
+
+.labelled-checkbox.toggle,
+.labelled-checkbox.toggle label {
+  min-height: 1.5rem;
+}
+
+.labelled-checkbox.toggle input,
+.labelled-checkbox.toggle label::before {
+  width: 3.5rem;
+  height: 1.5rem;
+}
+
+.labelled-checkbox.toggle label {
+  padding-top: 0.15em;
+  padding-left: 4.5rem;
+}
+
+.labelled-checkbox.toggle label::before {
+  background: #4a4366;
+  border-radius: 999px;
+}
+
+.labelled-checkbox.toggle :is(label:hover, input:focus ~ label)::before {
+  background: #5a5279;
+}
+
+.labelled-checkbox.toggle input:checked ~ label::before {
+  background: var(--home-gradient);
+}
+
+/* A round knob inside of the track */
+.labelled-checkbox.toggle label::after {
+  top: 3px;
+  left: 3px;
+  width: calc(1.5rem - 6px);
+  height: calc(1.5rem - 6px);
+  background: #fff;
+  border-radius: 50%;
+  transition: left 0.3s ease;
+}
+
+.labelled-checkbox.toggle input:checked ~ label::after {
+  left: calc(2rem + 3px);
+}

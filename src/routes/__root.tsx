@@ -22,7 +22,6 @@ import { websiteQuery } from "#/queries/website";
 import rubikCyrillic from "#/styles/fonts/rubik-cyrillic.woff2?url";
 import rubikLatinExtended from "#/styles/fonts/rubik-latin-ext.woff2?url";
 import rubik from "#/styles/fonts/rubik-latin.woff2?url";
-import semantic from "#/styles/semantic.css?url";
 import { obstacleOf } from "./-access";
 import { contentSecurityPolicy } from "./-contentSecurity";
 import { pageTitle } from "./-pageTitle";
@@ -31,7 +30,7 @@ import "#/styles/palette.css";
 import "#/styles/fonts.css";
 import "#/styles/base.css";
 import "#/styles/languages.css";
-import "#/styles/semantic-changes.css";
+import "#/styles/tooltip.css";
 import "#/styles/helpers.css";
 import "#/styles/transitions.css";
 
@@ -113,8 +112,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
             crossOrigin: "anonymous" as const,
             href,
           })),
-        // Ours come after these two. The router adds whatever the page and its components import.
-        { rel: "stylesheet", href: semantic },
+        // The router adds our styles after it: those below, and whatever the page and its components import.
         { rel: "stylesheet", href: fontAwesomeUrl },
       ],
     };

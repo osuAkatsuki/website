@@ -1,6 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
 import type { CreateClanRefusal } from "#/api/clans";
-import { Content } from "#/components/Content";
 import { Field } from "#/components/Field";
 import { FormCard } from "#/components/FormCard";
 import { MessageBar, useFailureMessage, useMessages } from "#/components/Messages";
@@ -15,7 +14,7 @@ import "#/styles/cards.css";
 export const CreateClan = () => {
   const { t } = useI18n();
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{t("Create Clan")}</h1>
@@ -24,7 +23,7 @@ export const CreateClan = () => {
       <div className="homepage-main narrow-main">
         <NewClan />
       </div>
-    </Content>
+    </>
   );
 };
 

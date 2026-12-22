@@ -2,6 +2,5 @@
 /pnpm-lock.yaml linguist-generated
 /src/routeTree.gen.ts linguist-generated
 /src/i18n/translations/** linguist-generated
-/src/styles/semantic.css linguist-generated
 /docs/** linguist-generated
 /docs/en/** -linguist-generated
