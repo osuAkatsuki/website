@@ -83,11 +83,21 @@ export const modsOf = (bits: number): Mod[] => {
 };
 
 /** The mods that plays can be filtered by, in the order in which players write them, such as HDDT. */
-export const filterMods = ["EZ", "NF", "HT", "HD", "DT", "HR", "FL"] as const;
+const filterMods = ["EZ", "NF", "HT", "HD", "FI", "DT", "HR", "FL"] as const;
 export type FilterMod = (typeof filterMods)[number];
+
+/** Returns the mods that plays of a mode can be filtered by. Only mania has Fade In. */
+export const filterModsOf = (mode: Mode): FilterMod[] =>
+  filterMods.filter((mod) => mod !== "FI" || mode === 3);
 
 /** Exactly these mods, or none if it's empty. */
 export type ModFilter = readonly FilterMod[];
+
+/** Returns the filter if plays of the mode can have it, and otherwise none. */
+export const modFilterIn = (mode: Mode, mods?: ModFilter): ModFilter | undefined => {
+  const possible = filterModsOf(mode);
+  return mods?.every((mod) => possible.includes(mod)) ? mods : undefined;
+};
 
 /** How addresses write that a play has no mods. */
 const noMods = "NM";
@@ -111,6 +121,7 @@ export const modFilterBits = (mods: ModFilter): number =>
 const exclusive = [
   ["EZ", "HR"],
   ["HT", "DT"],
+  ["HD", "FI"],
 ] as const satisfies readonly (readonly FilterMod[])[];
 
 /**

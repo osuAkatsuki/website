@@ -4,7 +4,7 @@ import type { LeaderboardChoice } from "#/api/leaderboard";
 import type { TopPlaysChoice } from "#/api/topPlays";
 import type { useShownWhileLoading } from "#/components/useShownWhileLoading";
 import type { ModeChoice } from "#/domain/modes";
-import { type ModFilter, modFilterText } from "#/domain/mods";
+import { type ModFilter, modFilterIn, modFilterText } from "#/domain/mods";
 import { type ClanSort, defaultSorts } from "#/domain/rankings";
 
 /** Which leaderboard is shown, and what's chosen on it. */
@@ -53,8 +53,10 @@ const withChoice = <R extends Ranking>(ranking: R, change: Partial<ClanLeaderboa
 });
 
 /** Returns the same leaderboard in another mode, from its first page. */
-export const inMode = (ranking: Ranking, { mode, variant }: ModeChoice) =>
-  withChoice(ranking, { mode, variant, page: 1 });
+export const inMode = (ranking: Ranking, { mode, variant }: ModeChoice): Ranking =>
+  ranking.of === "plays"
+    ? { of: "plays", choice: { mode, variant, mods: modFilterIn(mode, ranking.choice.mods), page: 1 } }
+    : withChoice(ranking, { mode, variant, page: 1 });
 
 export const onPage = (ranking: Ranking, page: number) => withChoice(ranking, { page });
 

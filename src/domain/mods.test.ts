@@ -1,5 +1,13 @@
 import { expect, test } from "vitest";
-import { modFilterBits, modFilterText, modsOf, parseModFilter, scoreMultiplier, toggleMod } from "./mods";
+import {
+  filterModsOf,
+  modFilterBits,
+  modFilterText,
+  modsOf,
+  parseModFilter,
+  scoreMultiplier,
+  toggleMod,
+} from "./mods";
 
 const acronyms = (bits: number) =>
   modsOf(bits)
@@ -62,4 +70,10 @@ test("a mod can be added and removed, and replaces what it doesn't go with", () 
   expect(toggleMod(["EZ", "DT"], "HR")).toEqual(["DT", "HR"]);
   expect(toggleMod(["HD", "DT"], "HD")).toEqual(["DT"]);
   expect(toggleMod(["HD"], "HD")).toBeUndefined();
+  expect(toggleMod(["HD", "DT"], "FI")).toEqual(["FI", "DT"]);
+});
+
+test("only plays of mania can be filtered by Fade In", () => {
+  expect(filterModsOf(3)).toContain("FI");
+  expect(filterModsOf(0)).not.toContain("FI");
 });
