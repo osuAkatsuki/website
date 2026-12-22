@@ -6,7 +6,7 @@ import { coverUrl } from "#/domain/urls";
 import "./BeatmapName.css";
 
 interface BeatmapNameProps {
-  beatmap: PlayedBeatmap["beatmap"];
+  beatmap: Pick<PlayedBeatmap["beatmap"], "beatmap_id" | "beatmapset_id" | "song_name">;
   /** What's before its picture, such as a grade. */
   before?: ReactNode;
   /** What's below its name, such as mods. */

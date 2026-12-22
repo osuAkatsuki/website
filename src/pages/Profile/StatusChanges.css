@@ -1,0 +1,63 @@
+.status-change-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding: 0;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--home-text-muted);
+  list-style: none;
+}
+
+.status-change-counts b {
+  color: var(--home-text);
+}
+
+.status-change-icon {
+  flex-shrink: 0;
+  width: 24px;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* The game's colours */
+.profile-status-changes .status-2 {
+  color: #6cf;
+}
+
+.profile-status-changes .status-5 {
+  color: #f6a;
+}
+
+.profile-status-changes .status-0 {
+  color: rgb(255 255 255 / 60%);
+}
+
+.status-change-details {
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+}
+
+.status-change-details > * + *::before {
+  content: " · ";
+}
+
+/* There's no room for both on one line. */
+@media (max-width: 768px) {
+  .status-change-details > * {
+    display: block;
+  }
+
+  .status-change-details > * + *::before {
+    content: none;
+  }
+}
+
+.profile-score-table .status-change-time {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.profile-score-table td.status-change-time {
+  color: rgb(255 255 255 / 60%);
+}
