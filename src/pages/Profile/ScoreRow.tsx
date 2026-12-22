@@ -5,7 +5,7 @@ import { formatNumber, formatPercent } from "#/domain/format";
 import { gradeOf } from "#/domain/grades";
 import { isPassed } from "#/domain/scores";
 import { useI18n } from "#/i18n/I18n";
-import { BeatmapName } from "./BeatmapName";
+import { BeatmapName } from "#/components/BeatmapName";
 import { PinButton } from "./PinButton";
 
 interface ScoreRowProps {

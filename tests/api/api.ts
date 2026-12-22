@@ -202,6 +202,31 @@ export const createApi = (loggedInAs?: number): Api => {
           return { id: String(700_000 + index), ...score, time, user: inShort(player) };
         }),
     }),
+    "/scores/top": (query) => {
+      // As many as the real one has at most, and none with a mod that nobody played with.
+      const plays = Array.from({ length: 500 }, (_, index) => {
+        const { beatmap, score, time } = makePlay(index % 60);
+        const user = inShort(players[index % players.length] ?? playerWith(mika));
+        const pp = 1234.5 - index;
+
+        return {
+          ...{
+            id: String(900_000 + index),
+            ...score,
+            pp,
+            time,
+            play_mode: Number(query.get("mode")),
+            completed: 3,
+            pinned: false,
+          },
+          ...{ beatmap, user },
+        };
+      });
+      const mods = query.get("mods");
+      // Nightcore counts as Double Time.
+      const wanted = plays.filter((play) => mods === null || (play.mods & ~512) === Number(mods));
+      return { scores: pageOf(wanted, query) ?? [] };
+    },
     "/match": (query) => {
       const id = Number(query.get("id"));
       if (id !== 1) throw new Refused(404, "not_found");

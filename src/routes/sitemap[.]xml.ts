@@ -16,7 +16,7 @@ const lifetime = 60 * 60 * 1000;
 /** How long until it's tried again if making it failed, so that every crawler doesn't ask the API again. */
 const retryAfter = 60 * 1000;
 
-/** Each mode of each variant has a leaderboard of players and one of clans. */
+/** Each mode of each variant has a leaderboard of players, one of clans and one of plays. */
 const playableModes: readonly ModeChoice[] = variants.flatMap((variant) =>
   modes.filter((mode) => isPlayable(mode, variant)).map((mode) => ({ mode, variant })),
 );
@@ -42,6 +42,7 @@ const makeSitemap = async (): Promise<string> => {
     ...playableModes.flatMap((choice) => [
       canonicalPathOf("players", choice),
       canonicalPathOf("clans", choice),
+      canonicalPathOf("plays", choice),
     ]),
     ...documents.map(({ slug }) => `/doc/${slug}`),
     ...Array.from(playerIds, (id) => `/u/${id}`),

@@ -57,6 +57,12 @@ const allMods: readonly Mod[] = [
   mod("MR", "Mirror", "conversion", [1, 1, 1, 1]),
 ];
 
+export const modNamed = (acronym: FilterMod): Mod => {
+  const found = allMods.find((mod) => mod.acronym === acronym);
+  if (!found) throw new Error(`There is no mod ${acronym}`);
+  return found;
+};
+
 /** Scores with the first mod also have the second, which isn't shown. */
 const including = [
   ["NC", "DT"],
@@ -74,6 +80,58 @@ export const modsOf = (bits: number): Mod[] => {
       (a, b) =>
         modTypes.indexOf(a.type) - modTypes.indexOf(b.type) || a.acronym.localeCompare(b.acronym, "en"),
     );
+};
+
+/** The mods that plays can be filtered by, in the order in which players write them, such as HDDT. */
+const filterMods = ["EZ", "NF", "HT", "HD", "FI", "DT", "HR", "FL"] as const;
+export type FilterMod = (typeof filterMods)[number];
+
+/** Returns the mods that plays of a mode can be filtered by. Only mania has Fade In. */
+export const filterModsOf = (mode: Mode): FilterMod[] =>
+  filterMods.filter((mod) => mod !== "FI" || mode === 3);
+
+/** Exactly these mods, or none if it's empty. */
+export type ModFilter = readonly FilterMod[];
+
+/** Returns the filter if plays of the mode can have it, and otherwise none. */
+export const modFilterIn = (mode: Mode, mods?: ModFilter): ModFilter | undefined => {
+  const possible = filterModsOf(mode);
+  return mods?.every((mod) => possible.includes(mod)) ? mods : undefined;
+};
+
+/** How addresses write that a play has no mods. */
+const noMods = "NM";
+
+/** Reads what `modFilterText` wrote. Anything else is undefined. */
+export const parseModFilter = (text: string): ModFilter | undefined => {
+  const written = text.toUpperCase();
+  if (written === noMods) return [];
+  const mods = filterMods.filter((mod) => written.match(/../g)?.includes(mod));
+  return written !== "" && written.length === 2 * mods.length ? mods : undefined;
+};
+
+/** Returns how addresses write mods, such as HDDT. */
+export const modFilterText = (mods: ModFilter): string => (mods.length === 0 ? noMods : mods.join(""));
+
+/** Returns the bits of the mods. Nightcore also has the one of Double Time. */
+export const modFilterBits = (mods: ModFilter): number =>
+  mods.reduce((bits, mod) => bits | (1 << allMods.indexOf(modNamed(mod))), 0);
+
+/** Mods that the game doesn't allow together. */
+const exclusive = [
+  ["EZ", "HR"],
+  ["HT", "DT"],
+  ["HD", "FI"],
+] as const satisfies readonly (readonly FilterMod[])[];
+
+/**
+ * Returns the mods with one more, instead of those that it doesn't go with, or without it if it's there. Without the last
+ * one it's undefined, for plays with any mods.
+ */
+export const toggleMod = (mods: ModFilter, mod: FilterMod): ModFilter | undefined => {
+  if (mods.includes(mod)) return mods.length === 1 ? undefined : mods.filter((other) => other !== mod);
+  const replaced: readonly FilterMod[] = exclusive.find((pair) => pair.some((other) => other === mod)) ?? [];
+  return filterMods.filter((other) => other === mod || (mods.includes(other) && !replaced.includes(other)));
 };
 
 /** Returns what mods multiply a score by together, or undefined if there is no such number. */

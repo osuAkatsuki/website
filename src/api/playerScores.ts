@@ -9,7 +9,7 @@ const beatmap = z.object({
   max_combo: z.number(),
 });
 
-const score = z.object({
+export const playerScore = z.object({
   id: z.string(),
   score: z.number(),
   pp: z.number(),
@@ -32,7 +32,7 @@ const score = z.object({
   beatmap,
 });
 
-export type PlayerScore = z.infer<typeof score>;
+export type PlayerScore = z.infer<typeof playerScore>;
 
 /** Whose plays, and of which leaderboards. */
 export interface PlaysChoice extends ModeChoice {
@@ -53,7 +53,7 @@ export const fetchPlayerScores = async (
   const { scores, total } = await get(
     `/users/scores/${list}`,
     { id: playerId, mode, rx: variant, p: page, l: scoresPerPage },
-    z.object({ scores: z.nullable(z.array(score)), total: z.optional(z.number()) }),
+    z.object({ scores: z.nullable(z.array(playerScore)), total: z.optional(z.number()) }),
   );
   return { scores: scores ?? [], total };
 };

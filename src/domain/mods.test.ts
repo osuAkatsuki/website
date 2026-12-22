@@ -1,5 +1,14 @@
 import { expect, test } from "vitest";
-import { modsOf, scoreMultiplier } from "./mods";
+import {
+  filterModsOf,
+  modFilterBits,
+  modFilterIn,
+  modFilterText,
+  modsOf,
+  parseModFilter,
+  scoreMultiplier,
+  toggleMod,
+} from "./mods";
 
 const acronyms = (bits: number) =>
   modsOf(bits)
@@ -30,4 +39,45 @@ test("multipliers are multiplied, and depend on the mode", () => {
 
 test("there's no multiplier with Relax", () => {
   expect(scoreMultiplier(modsOf(bits.HD | bits.RX), 0)).toBeUndefined();
+});
+
+test.each([
+  ["HDDT", ["HD", "DT"]],
+  ["dthd", ["HD", "DT"]],
+  ["NM", []],
+  ["", undefined],
+  ["HDX", undefined],
+  ["HDHD", undefined],
+  ["HDSD", undefined],
+  ["DHDT", undefined],
+])("an address with the mods %o filters by %o", (text, mods) => {
+  expect(parseModFilter(text)).toEqual(mods);
+});
+
+test("mods are written as players do", () => {
+  expect(modFilterText(["HD", "DT"])).toBe("HDDT");
+  expect(modFilterText([])).toBe("NM");
+});
+
+test("a filter has the bits of its mods", () => {
+  expect(modFilterBits(["HD", "DT"])).toBe(bits.HD | bits.DT);
+  expect(modFilterBits([])).toBe(0);
+});
+
+test("a mod can be added and removed, and replaces what it doesn't go with", () => {
+  expect(toggleMod([], "DT")).toEqual(["DT"]);
+  expect(toggleMod(["DT"], "HD")).toEqual(["HD", "DT"]);
+  expect(toggleMod(["HD", "DT"], "HT")).toEqual(["HT", "HD"]);
+  expect(toggleMod(["EZ", "DT"], "HR")).toEqual(["DT", "HR"]);
+  expect(toggleMod(["HD", "DT"], "HD")).toEqual(["DT"]);
+  expect(toggleMod(["HD"], "HD")).toBeUndefined();
+  expect(toggleMod(["HD", "DT"], "FI")).toEqual(["FI", "DT"]);
+});
+
+test("only plays of mania can be filtered by Fade In", () => {
+  expect(filterModsOf(3)).toContain("FI");
+  expect(filterModsOf(0)).not.toContain("FI");
+  expect(modFilterIn(3, ["FI", "DT"])).toEqual(["FI", "DT"]);
+  expect(modFilterIn(0, ["FI", "DT"])).toBeUndefined();
+  expect(modFilterIn(0, [])).toEqual([]);
 });

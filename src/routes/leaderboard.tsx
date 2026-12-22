@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/mini";
 import type { SessionUser } from "#/api/session";
+import { lastTopPlaysPage } from "#/api/topPlays";
 import { addressIn } from "#/domain/languages";
 import { chooseMode, modeInTitles } from "#/domain/modes";
+import { modFilterIn, parseModFilter } from "#/domain/mods";
 import { boardOf, clanSortOf } from "#/domain/rankings";
 import { logoUrl, socialTags } from "#/domain/socialTags";
 import { Leaderboard } from "#/pages/Leaderboard/Leaderboard";
@@ -11,18 +13,21 @@ import { clansByFirstPlacesQuery, clansByPerformanceQuery } from "#/queries/clan
 import { leaderboardQuery } from "#/queries/leaderboard";
 import { load, startLoading } from "#/queries/load";
 import { sessionQuery, useSession } from "#/queries/session";
+import { topPlaysQuery } from "#/queries/topPlays";
 import { languageLinks } from "./-languageLinks";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
-import { countryParam, modeParam, oneOfParam, pageParam, variantParam } from "./-searchParams";
+import { countryParam, modeParam, modsParam, oneOfParam, pageParam, variantParam } from "./-searchParams";
 
 const searchSchema = z.object({
   /** Without it, it's the leaderboard of players. */
-  of: oneOfParam(["clans"]),
+  of: oneOfParam(["clans", "plays"]),
   mode: modeParam,
   rx: variantParam,
   sort: oneOfParam(["pp", "score", "1s"]),
   country: countryParam,
+  /** Only top plays have it. */
+  mods: modsParam,
   p: pageParam,
 });
 
@@ -34,6 +39,13 @@ const toRanking = (search: z.infer<typeof searchSchema>, user: SessionUser | nul
   };
   const board = boardOf(search);
   if (board === "clans") return { of: "clans", sort: clanSortOf(search), choice };
+  if (board === "plays") {
+    const page = choice.page > lastTopPlaysPage ? 1 : choice.page;
+    return {
+      of: "plays",
+      choice: { ...choice, page, mods: modFilterIn(choice.mode, parseModFilter(search.mods ?? "")) },
+    };
+  }
   return { of: "players", choice: { ...choice, sort: board, country: search.country } };
 };
 
@@ -43,6 +55,7 @@ export const Route = createFileRoute("/leaderboard")({
   loader: async ({ context: { queryClient }, deps }) => {
     const ranking = toRanking(deps, await load(queryClient, sessionQuery));
     if (ranking.of === "players") startLoading(queryClient, leaderboardQuery(ranking.choice));
+    else if (ranking.of === "plays") startLoading(queryClient, topPlaysQuery(ranking.choice));
     else if (ranking.sort === "1s") startLoading(queryClient, clansByFirstPlacesQuery(ranking.choice));
     else startLoading(queryClient, clansByPerformanceQuery(ranking.choice));
     // Which mode is shown can depend on who is logged in.
@@ -54,16 +67,24 @@ export const Route = createFileRoute("/leaderboard")({
     const { t, language } = match.context.i18n;
     const { of, mode, variant } = loaderData;
     const values = { mode: modeInTitles({ mode, variant }) };
-    const [title, description] =
-      of === "clans"
-        ? [
-            t("{{ mode }} clan leaderboard", values),
-            t("The best {{ mode }} clans on Akatsuki, ranked by first places and by pp.", values),
-          ]
-        : [
-            t("{{ mode }} leaderboard", values),
-            t("The best {{ mode }} players on Akatsuki, ranked by pp and by score.", values),
-          ];
+    const texts = {
+      players: [
+        t("{{ mode }} leaderboard", values),
+        t("The best {{ mode }} players on Akatsuki, ranked by pp and by score.", values),
+      ],
+      clans: [
+        t("{{ mode }} clan leaderboard", values),
+        t("The best {{ mode }} clans on Akatsuki, ranked by first places and by pp.", values),
+      ],
+      plays: [
+        t("{{ mode }} top plays", values),
+        t(
+          "The {{ mode }} plays with the most pp on Akatsuki, with any mods or those that you choose.",
+          values,
+        ),
+      ],
+    } as const;
+    const [title, description] = texts[of];
     const path = canonicalPathOf(of, { mode, variant });
     return {
       meta: [

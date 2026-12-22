@@ -7,6 +7,7 @@ test.each([
   [{ sort: "score" }, "score"],
   [{ sort: "1s" }, "pp"],
   [{ of: "clans" }, "clans"],
+  [{ of: "plays", sort: "score" }, "plays"],
   [{ of: "clans", sort: "score" }, "clans"],
   [{ of: "players", sort: "score" }, "score"],
 ])("%o shows the leaderboard by %s", (address, board) => {
