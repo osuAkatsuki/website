@@ -142,13 +142,16 @@ export const beatmapset = {
   ],
 };
 
+/** The name of an artist that has nowhere to wrap, as some real ones do. */
+const longWord = "Imaginary".repeat(6);
+
 /** Returns something that was played, and how. Each number stands for another song. */
 export const makePlay = (index: number) => {
   const title = index === 0 ? beatmapset.title : `Night Song ${index}`;
   const beatmap = {
     beatmap_id: 7_000_001 + index,
     beatmapset_id: beatmapset.id,
-    song_name: `${beatmapset.artist} - ${title} [Insane]`,
+    song_name: `${index === 4 ? longWord : beatmapset.artist} - ${title} [Insane]`,
     max_combo: 500,
   };
   const score = {

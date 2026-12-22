@@ -42,6 +42,8 @@
   line-height: normal;
   color: var(--home-text);
   white-space: normal;
+  /* Some artists are a single word that's wider than the column. */
+  overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
