@@ -16,7 +16,14 @@ import { load, startLoading, startLoadingList } from "#/queries/load";
 import { historyQuery, peakRankQuery } from "#/queries/playerHistory";
 import { playerIdQuery } from "#/queries/players";
 import { scoresQuery } from "#/queries/playerScores";
-import { achievementsQuery, isOnlineQuery, profileQuery, useProfile, userpageQuery } from "#/queries/profile";
+import {
+  achievementsQuery,
+  dansQuery,
+  isOnlineQuery,
+  profileQuery,
+  useProfile,
+  userpageQuery,
+} from "#/queries/profile";
 import { sessionQuery } from "#/queries/session";
 import { languageLinks } from "./-languageLinks";
 import { useLiveAddress } from "./-liveAddress";
@@ -70,6 +77,7 @@ const startLoadingParts = (queryClient: QueryClient, { choice, viewerId, languag
   startLoadingList(queryClient, scoresQuery("best", choice));
   // For how many there are. The other lists are loaded when somebody chooses them.
   startLoadingList(queryClient, scoresQuery("first", choice));
+  if (choice.mode === 3) startLoading(queryClient, dansQuery(playerId));
   startLoading(queryClient, achievementsQuery({ ...choice, all: isOwn }, language));
 };
 

@@ -16,6 +16,7 @@ const otherClasses = [
 
 /** Public files that the code doesn't have, and who uses them. */
 const otherFiles = [
+  { name: /^static\/images\/dans\//, reason: "the game, which shows them when a player earns a dan" },
   { name: /^static\/images\/logos\//, reason: "other services" },
   { name: /^static\/images\/tourney_badges\//, reason: "profiles, whose badges come from the database" },
   {
