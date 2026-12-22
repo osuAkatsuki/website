@@ -40,6 +40,8 @@ export const BeatmapsetCard = ({ beatmapset, stars }: BeatmapsetCardProps) => {
         <Link
           to="/b/$beatmapId"
           params={{ beatmapId: String(chosen.beatmap_id) }}
+          // The whole card is the link, so the mouse passes many of them, and each would ask osu! about the beatmap.
+          preload={false}
           className="beatmapset-card-title"
           title={`${artist} - ${title}`}
         >

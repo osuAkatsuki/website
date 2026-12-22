@@ -898,6 +898,18 @@ describe("the search for beatmaps", () => {
     await close();
   });
 
+  test("doesn't ask for beatmaps that the mouse only passes", async () => {
+    const { tab, asked, close } = await openTab("computer");
+    await tab.goto("/beatmaps");
+    await settle(tab);
+    for (const card of (await tab.locator(".beatmapset-card").all()).slice(0, 3)) {
+      await card.hover();
+      await tab.waitForTimeout(200);
+    }
+    expect(asked.filter((path) => path.startsWith("/api/v1/beatmapset?"))).toEqual([]);
+    await close();
+  });
+
   test("leaves the stars as they were when a finger on the slider scrolls the page", async () => {
     const { tab, asked, close } = await openTab("phone");
     await tab.goto("/beatmaps?mode=0&min=3");
@@ -940,8 +952,7 @@ describe("the search for beatmaps", () => {
     await tab.goto("/beatmaps?q=12&p=99");
     await settle(tab);
     expect(await tab.getByRole("searchbox", { name: "Search beatmaps" }).inputValue()).toBe("12");
-    // With the mouse, it would rest on a beatmap afterwards, and load that one too.
-    await tab.locator(".beatmap-search").getByRole("link", { name: "Page 1" }).press("Enter");
+    await tab.locator(".beatmap-search").getByRole("link", { name: "Page 1" }).click();
     await tab.waitForURL("/beatmaps?q=%2212%22&mode=0");
     await settle(tab);
     expect(await tab.locator(".beatmapset-card-title").allInnerTexts()).toEqual(["Night Song 12"]);
