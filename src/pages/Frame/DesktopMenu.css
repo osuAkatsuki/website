@@ -1,13 +1,29 @@
 .desktop-menu {
   display: flex;
   flex: 1;
+  min-width: 0;
   align-items: center;
 }
 
 .desktop-menu-right {
   display: flex;
   align-items: center;
+  min-width: 0;
   margin-left: auto;
+}
+
+/* The search gets narrower where the links are long, as in Russian. */
+#navbar .item.desktop-search {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.desktop-search :is(.player-search, .player-search-field, input) {
+  min-width: 0;
+}
+
+.desktop-search .player-search-field {
+  display: flex;
 }
 
 .desktop-menu .menu-dropdown > button {

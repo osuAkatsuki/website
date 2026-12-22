@@ -56,7 +56,8 @@ first. Medals come from the API, which the script asks for their texts.
 What's at `/doc` is in `docs/`. The documents in `docs/en` are the originals: the name of a file is its address, and the
 other folders have their translations. `scripts/documents.ts` turns the Markdown into HTML when the website is built.
 
-After changing an English document, or adding one, run `pnpm translations` and commit the translations with it. `pnpm
+A new document needs a place in the `order` of `scripts/documents.ts`. After changing an English document, or adding
+one, run `pnpm translations` and commit the translations with it. `pnpm
 check` fails if one is missing or out of date. To correct a translation, change it in its folder, and leave its
 `reference_version` as it is: it says which version of the English document it belongs to. Corrections stay when the
 English version changes.

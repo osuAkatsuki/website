@@ -9,6 +9,30 @@ import { defaultLanguage, type LanguageCode, languages } from "../src/domain/lan
 
 const folder = path.resolve("docs");
 
+/** All documents, in the order that the website lists them: first what players need first. */
+const order = [
+  "connection_guide.md",
+  "patcher_troubleshooting.md",
+  "faq.md",
+  "tos.md",
+  "restrictions_appeals.md",
+  "nomination_criteria.md",
+  "aika.md",
+  "privacy.md",
+];
+
+/** Returns the names of all documents in the order above, which has to have each of them. */
+const listDocuments = () => {
+  const names = readdirSync(path.join(folder, defaultLanguage));
+  const wrong = [
+    ...names.filter((name) => !order.includes(name)),
+    ...order.filter((name) => !names.includes(name)),
+  ];
+  if (wrong.length > 0)
+    throw new Error(`The order and docs/${defaultLanguage} differ in ${wrong.join(", ")}`);
+  return order;
+};
+
 /** Makes "quotes" that are typed straight “curly”. */
 const curlQuotes = (text: string) =>
   text
@@ -94,8 +118,9 @@ export const documents = (): Plugin => ({
       const lists = languages.map(({ code }) => `"${code}": () => import("${moduleName}/${code}")`);
       return `export const documentLists = { ${lists.join(", ")} };`;
     }
-    const list = readdirSync(path.join(folder, defaultLanguage)).sort();
-    return `export const documents = [${list.map((name) => describe(language, name)).join(", ")}];`;
+    return `export const documents = [${listDocuments()
+      .map((name) => describe(language, name))
+      .join(", ")}];`;
   },
   transform: {
     filter: { id: /\/docs\/[^/]+\/[^/]+\.md$/ },

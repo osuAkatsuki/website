@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { type MouseEvent, type ReactNode, useState } from "react";
+import { type MouseEvent, useState } from "react";
 import { avatarUrl, guestAvatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useSession } from "#/queries/session";
@@ -40,7 +40,7 @@ const Panel = ({ onLeave }: { onLeave: () => void }) => {
   const { t } = useI18n();
   const user = useSession();
   const { logOut } = useLogOutToHome();
-  const { pages, menus, account } = useNavigation();
+  const { pages, account } = useNavigation();
   const links = <NavigationLinks links={account} className="single" />;
 
   const closeAfterLink = ({ target }: MouseEvent) => {
@@ -73,17 +73,9 @@ const Panel = ({ onLeave }: { onLeave: () => void }) => {
         )}
       </div>
       <div className="phone-menu-links">
+        <PlayerSearch />
         {user && links}
         <NavigationLinks links={pages} className="single" />
-        {menus.map(({ title, links }) => (
-          <Submenu key={title} title={title}>
-            <NavigationLinks links={links} className="single" />
-          </Submenu>
-        ))}
-        <PlayerSearch />
-        <a className="single" href="/discord">
-          {t("Discord")}
-        </a>
         {user && (
           <button
             type="button"
@@ -97,25 +89,6 @@ const Panel = ({ onLeave }: { onLeave: () => void }) => {
           </button>
         )}
       </div>
-    </div>
-  );
-};
-
-const Submenu = ({ title, children }: { title: string; children: ReactNode }) => {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="single">
-      <button
-        type="button"
-        className="plain"
-        aria-expanded={open}
-        onClick={() => {
-          setOpen(!open);
-        }}
-      >
-        {title} <i className={`fa-solid fa-caret-${open ? "up" : "down"}`} />
-      </button>
-      {open && <div className="phone-submenu">{children}</div>}
     </div>
   );
 };

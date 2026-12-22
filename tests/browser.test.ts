@@ -3,6 +3,7 @@
 import axe from "axe-core";
 import { type Browser, chromium, type Page as Tab } from "playwright";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { languages } from "#/domain/languages";
 import { mika, ren } from "./api/data.ts";
 import { type Page, pages } from "./pages.ts";
 import { startWebsite, userAgent, type VisitorOptions } from "./website.ts";
@@ -383,6 +384,27 @@ describe("what a mod is called", () => {
         );
       });
       expect(onTop).toEqual(Array(6).fill(true));
+    }
+    await close();
+  });
+});
+
+describe("the navigation bar", () => {
+  test.each(languages)("has room for everything in $name", async ({ code }) => {
+    const { tab, close } = await openTab("computer", { language: code });
+    // Visitors have more links than players. These are the narrowest screens for small and for large letters.
+    for (const width of [769, 993]) {
+      await tab.setViewportSize({ width, height: 800 });
+      await tab.goto("/leaderboard");
+      await settle(tab);
+      const tooClose = await tab.locator("#navbar :is(a, input):visible").evaluateAll((parts) => {
+        const leftOf = (part?: Element) =>
+          part?.getBoundingClientRect().left ?? document.documentElement.clientWidth;
+        return parts
+          .filter((part, index) => part.getBoundingClientRect().right > leftOf(parts[index + 1]))
+          .map((part) => part.outerHTML);
+      });
+      expect(tooClose, `${width} pixels`).toEqual([]);
     }
     await close();
   });
