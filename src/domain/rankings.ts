@@ -1,5 +1,5 @@
-/** The leaderboards: of players by performance or by score, and of clans. */
-export type Board = "pp" | "score" | "clans";
+/** The leaderboards: of players by performance or by score, of clans, and of single plays. */
+export type Board = "pp" | "score" | "clans" | "plays";
 
 /** Clans are ranked by how many first places their members have, or by their performance. */
 export type ClanSort = "1s" | "pp";
@@ -14,7 +14,7 @@ interface LeaderboardAddress {
 
 /** Returns which leaderboard an address shows. A sort that the leaderboard doesn't have counts as missing. */
 export const boardOf = ({ of, sort }: LeaderboardAddress): Board => {
-  if (of === "clans") return "clans";
+  if (of === "clans" || of === "plays") return of;
   return sort === "score" ? sort : defaultSorts.players;
 };
 

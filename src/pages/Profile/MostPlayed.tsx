@@ -2,7 +2,7 @@ import type { PlaysChoice } from "#/api/playerScores";
 import { formatNumber } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { useMostPlayed } from "#/queries/playerScores";
-import { BeatmapName } from "./BeatmapName";
+import { BeatmapName } from "#/components/BeatmapName";
 import { LongList } from "./LongList";
 import "./ScoreTable.css";
 

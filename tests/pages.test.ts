@@ -5,7 +5,7 @@ import { defaultLanguage, isLanguageCode, languages } from "#/domain/languages";
 import { osuAssetsUrl } from "#/domain/urls";
 import { createI18n } from "#/i18n/I18n";
 import { loadTexts } from "#/i18n/loadTexts";
-import { mika, nobody, ren } from "./api/data.ts";
+import { beatmapset, mika, nobody, ren } from "./api/data.ts";
 import { type Page, pages, redirects } from "./pages.ts";
 import { startWebsite, troubles, userAgent, type VisitorOptions } from "./website.ts";
 
@@ -281,6 +281,8 @@ test.each([
   ["/leaderboard", "/leaderboard?mode=0&rx=0"],
   ["/leaderboard?mode=0&rx=1&sort=score&country=de&p=2", "/leaderboard?mode=0&rx=1"],
   ["/leaderboard?of=clans&mode=1&rx=1&sort=pp&p=2", "/leaderboard?of=clans&mode=1&rx=1"],
+  // One of plays too, whatever their mods.
+  ["/leaderboard?of=plays&mode=0&rx=1&mods=HDDT&p=2", "/leaderboard?of=plays&mode=0&rx=1"],
   // Relax has no mania, so it's that of Vanilla.
   ["/leaderboard?mode=3&rx=1", "/leaderboard?mode=3&rx=0"],
 ])("search engines show %s as %s", async (address, canonical) => {
@@ -299,6 +301,17 @@ test("a leaderboard without a mode in its address is of the player's favourite o
     title: "Taiko Vanilla clan leaderboard - Akatsuki",
     canonical: "https://akatsuki.gg/leaderboard?of=clans&mode=1&rx=0",
   });
+});
+
+test.each([
+  ["HDDT", ["Double Time", "Nightcore"], ["Hard Rock"]],
+  ["NM", [beatmapset.title], ["Hidden", "Hard Rock", "Double Time"]],
+])("top plays with the mods %s", async (mods, shown, hidden) => {
+  const { lacks } = await open(`/leaderboard?of=plays&mods=${mods}`);
+  const badges = (names: readonly string[]) =>
+    names.map((name) => (name === beatmapset.title ? name : `role="img" aria-label="${name}"`));
+  expect(lacks(badges(shown))).toEqual([]);
+  expect(lacks(badges(hidden))).toEqual(badges(hidden));
 });
 
 test("the leaderboard by performance says who went up or down", async () => {
@@ -421,8 +434,8 @@ test("the sitemap lists the pages that search engines should know", async () => 
       ].map((path) => `https://akatsuki.gg${path}`),
     ),
   );
-  // 8 modes with a leaderboard of players and one of clans, and nothing twice.
-  expect(addresses.filter((address) => address.includes("/leaderboard"))).toHaveLength(16);
+  // 8 modes with a leaderboard of players, one of clans and one of plays, and nothing twice.
+  expect(addresses.filter((address) => address.includes("/leaderboard"))).toHaveLength(24);
   expect(new Set(addresses).size).toBe(addresses.length);
 
   // It's made once an hour, not for every crawler.

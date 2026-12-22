@@ -7,8 +7,19 @@ import { defaultSorts } from "#/domain/rankings";
 import { useI18n } from "#/i18n/I18n";
 import { ClanTable } from "./ClanTable";
 import { CountryPicker } from "./CountryPicker";
+import { ModFilterPicker } from "./ModFilterPicker";
+import { PlayTable } from "./PlayTable";
 import { PlayerTable } from "./PlayerTable";
-import { addressOf, type ClanRanking, clansBy, inMode, onPage, playersBy, type Ranking } from "./ranking";
+import {
+  addressOf,
+  type ClanRanking,
+  clansBy,
+  inMode,
+  onPage,
+  playersBy,
+  playsWith,
+  type Ranking,
+} from "./ranking";
 import "#/styles/buttons.css";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
@@ -16,7 +27,7 @@ import "#/styles/tabs.css";
 import "#/styles/choice-group.css";
 import "./Leaderboard.css";
 
-/** The leaderboards of players and of clans, in all modes. */
+/** The leaderboards of players, of clans and of plays, in all modes. */
 export const Leaderboard = ({ ranking }: { ranking: Ranking }) => {
   const { t } = useI18n();
   const [shown, shownState] = useShownWhileLoading(ranking);
@@ -40,14 +51,14 @@ export const Leaderboard = ({ ranking }: { ranking: Ranking }) => {
         <section className="info-card leaderboard-card in-order">
           <div className="leaderboard-head">
             <Tabs ranking={ranking} />
-            {ranking.of === "players" ? <CountryPicker ranking={ranking} /> : <ClanSorts ranking={ranking} />}
+            {ranking.of === "players" && <CountryPicker ranking={ranking} />}
+            {ranking.of === "clans" && <ClanSorts ranking={ranking} />}
+            {ranking.of === "plays" && <ModFilterPicker ranking={ranking} />}
           </div>
           <Loading resetKey={hashKey([ranking])} placeholder={<LoadingRows rows={25} />}>
-            {shown.of === "players" ? (
-              <PlayerTable choice={shown.choice} {...table} />
-            ) : (
-              <ClanTable sort={shown.sort} choice={shown.choice} {...table} />
-            )}
+            {shown.of === "players" && <PlayerTable choice={shown.choice} {...table} />}
+            {shown.of === "clans" && <ClanTable sort={shown.sort} choice={shown.choice} {...table} />}
+            {shown.of === "plays" && <PlayTable choice={shown.choice} {...table} />}
           </Loading>
         </section>
       </div>
@@ -72,6 +83,9 @@ const Tabs = ({ ranking }: { ranking: Ranking }) => {
         className="tab"
       >
         {t("Clans")}
+      </ChoiceLink>
+      <ChoiceLink {...addressOf(playsWith(ranking))} chosen={ranking.of === "plays"} className="tab">
+        {t("Top plays")}
       </ChoiceLink>
     </div>
   );

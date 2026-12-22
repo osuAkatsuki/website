@@ -1,6 +1,7 @@
 import { z } from "zod/mini";
 import { isKnownCountry } from "#/domain/countries";
 import { languages } from "#/domain/languages";
+import { parseModFilter } from "#/domain/mods";
 import { safeRedirect } from "#/domain/redirects";
 
 // Addresses can be typed or outdated, so whatever is wrong counts as missing.
@@ -16,6 +17,8 @@ export const pageParam = optional(z.int().check(z.positive()));
 export const countryParam = optional(
   z.string().check(z.regex(/^[a-z]{2}$/i), z.refine(isKnownCountry), z.toLowerCase()),
 );
+/** Mods that plays have to have, such as HDDT, or NM for none. */
+export const modsParam = optional(z.string().check(z.refine((text) => parseModFilter(text) !== undefined)));
 export const oneOfParam = <const T extends string>(values: readonly T[]) => optional(z.enum(values));
 /** Where to go after logging in. */
 export const redirectParam = optional(z.pipe(z.string(), z.transform(safeRedirect)));

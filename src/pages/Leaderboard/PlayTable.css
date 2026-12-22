@@ -1,0 +1,57 @@
+/* Higher than other rows, for the beatmap's name with the player and the mods below it */
+.play-table > tbody > tr > * {
+  height: 68px;
+}
+
+/* The name has the first line, and the player and the mods share the second. */
+.play-table .beatmap-name {
+  flex: 1;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 5px 10px;
+}
+
+/* On one line, so that all rows are of the same height */
+.play-table .beatmap-name-link {
+  display: block;
+  width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.play-player {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+}
+
+.play-player > .ranking-link {
+  font-size: 13px;
+  color: var(--home-text-secondary);
+}
+
+.play-flag {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.play-table > tbody .ranking-sorted > .ranking-detail {
+  font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  .play-table .beatmap-name-cover {
+    display: none;
+  }
+
+  .play-table > tbody > tr > * {
+    height: 84px;
+  }
+
+  /* The mods have a line of their own. */
+  .play-player {
+    width: 100%;
+  }
+}
