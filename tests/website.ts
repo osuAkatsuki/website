@@ -63,7 +63,8 @@ export const startWebsite = async () => {
     }
   });
 
-  const website = spawn("node_modules/.bin/bun", [".output/server/index.mjs"], {
+  // With --no-orphans, it also stops if the tests are killed before they can stop it.
+  const website = spawn("node_modules/.bin/bun", ["--no-orphans", ".output/server/index.mjs"], {
     env: {
       API_URL: api.origin,
       PROFILE_HISTORY_URL: api.origin,
