@@ -539,6 +539,7 @@
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "あなたのアカウントは制限されているため、一部の機能が使えず、プロフィールもほかのプレイヤーには表示されません。今できることについては、<a href='/doc/restrictions_appeals'>制限と異議申し立て</a>のページを読んでください。",
   "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "アバターを変更しました。反映されるまで少し時間がかかることがあります。CTRL+F5を押すと、キャッシュを強制的に更新できます。",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "クラン名に使えるのは、英数字、スペース、<code>_[]-</code>のみです。",
+  "Your custom badge privileges have been revoked by an Administrator.": "管理者によって、カスタムバッジの利用権限が取り消されました。",
   "Your data": "あなたのデータ",
   "Your discord account has been unlinked.": "Discordアカウントの連携を解除しました。",
   "Your name": "あなたの名前",

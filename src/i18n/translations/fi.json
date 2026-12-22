@@ -539,6 +539,7 @@
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "Tilisi on rajoitettu, joten kaikki toiminnot eivät ole käytössä eivätkä muut pelaajat näe profiiliasi. Sivumme <a href='/doc/restrictions_appeals'>rajoituksista ja valituksista</a> kertoo, mitä voit nyt tehdä.",
   "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "Profiilikuvasi on vaihdettu. Voi kestää hetki, ennen kuin se päivittyy kunnolla. Voit pakottaa välimuistin päivityksen painamalla CTRL+F5.",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "Klaanin nimessä saa olla vain kirjaimia, numeroita, välilyöntejä ja merkkejä <code>_[]-</code>.",
+  "Your custom badge privileges have been revoked by an Administrator.": "Ylläpitäjä on poistanut oikeutesi omaan merkkiin.",
   "Your data": "Omat tietosi",
   "Your discord account has been unlinked.": "Discord-tilisi yhteys on poistettu.",
   "Your name": "Nimesi",

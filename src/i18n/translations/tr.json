@@ -539,6 +539,7 @@
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "Hesabın kısıtlandı; bu yüzden bazı şeyler çalışmaz ve diğer oyuncular profilini göremez. Şimdi ne yapabileceğini <a href='/doc/restrictions_appeals'>kısıtlamalar ve itirazlar</a> sayfamızda bulabilirsin.",
   "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "Avatarın değiştirildi. Güncellenmesi biraz zaman alabilir. Önbelleği yenilemek için CTRL+F5 yapabilirsin.",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "Klan adın yalnızca harf, rakam, boşluk ve <code>_[]-</code> karakterlerini içerebilir.",
+  "Your custom badge privileges have been revoked by an Administrator.": "Özel rozet yetkilerin bir yönetici tarafından kaldırıldı.",
   "Your data": "Verilerin",
   "Your discord account has been unlinked.": "Discord hesabının bağlantısı kaldırıldı.",
   "Your name": "Adın",

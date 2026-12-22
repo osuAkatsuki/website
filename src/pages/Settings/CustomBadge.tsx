@@ -68,3 +68,14 @@ export const CustomBadge = ({ badge }: CustomBadgeProps) => {
     </section>
   );
 };
+
+/** What players see instead if staff took their badge away. */
+export const RevokedBadge = () => {
+  const { t } = useI18n();
+  return (
+    <section className="info-card">
+      <h2>{t("Custom badge")}</h2>
+      <p>{t("Your custom badge privileges have been revoked by an Administrator.")}</p>
+    </section>
+  );
+};

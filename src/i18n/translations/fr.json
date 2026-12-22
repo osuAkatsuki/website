@@ -539,6 +539,7 @@
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "Ton compte est restreint : certaines choses ne marchent pas et les autres joueurs ne peuvent pas voir ton profil. Notre page sur les <a href='/doc/restrictions_appeals'>restrictions et les appels</a> t'explique ce que tu peux faire maintenant.",
   "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "Ton avatar a bien été changé. La mise à jour peut prendre un peu de temps. Pour forcer l'actualisation du cache, tu peux faire CTRL+F5.",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "Le nom de ton clan ne peut contenir que des lettres, des chiffres, des espaces ou les caractères <code>_[]-</code>.",
+  "Your custom badge privileges have been revoked by an Administrator.": "Un administrateur t'a retiré le droit d'avoir un badge personnalisé.",
   "Your data": "Tes données",
   "Your discord account has been unlinked.": "Ton compte Discord a été délié.",
   "Your name": "Ton pseudo",

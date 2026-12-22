@@ -539,6 +539,7 @@
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "ตอนนี้บัญชีของคุณถูกจำกัดสิทธิ์อยู่ บางอย่างจึงใช้งานไม่ได้ และผู้เล่นคนอื่นจะไม่เห็นโปรไฟล์ของคุณ อ่านหน้า<a href='/doc/restrictions_appeals'>การจำกัดสิทธิ์และการยื่นอุทธรณ์</a>เพื่อดูว่าตอนนี้คุณทำอะไรได้บ้าง",
   "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "เปลี่ยนรูปโปรไฟล์เรียบร้อยแล้ว อาจต้องรอสักพักกว่ารูปจะอัปเดต ถ้าอยากบังคับรีเฟรชแคช กด CTRL+F5 ได้เลย",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "ชื่อแคลนใช้ได้เฉพาะ a-z, ตัวเลข, เว้นวรรค และ <code>_[]-</code>",
+  "Your custom badge privileges have been revoked by an Administrator.": "แอดมินได้เพิกถอนสิทธิ์ใช้งานแบดจ์ส่วนตัวของคุณแล้ว",
   "Your data": "ข้อมูลของคุณ",
   "Your discord account has been unlinked.": "ยกเลิกการเชื่อมบัญชี Discord ของคุณแล้ว",
   "Your name": "ชื่อของคุณ",

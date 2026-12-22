@@ -539,6 +539,7 @@
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "Твій акаунт обмежено, тому дещо не працює, а інші гравці не бачать твій профіль. На нашій сторінці про <a href='/doc/restrictions_appeals'>обмеження й апеляції</a> написано, що можна зробити далі.",
   "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "Твій аватар змінено. Може минути трохи часу, перш ніж він оновиться. Щоб примусово оновити кеш, натисни CTRL+F5.",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "Назва клану може містити лише латинські літери, цифри, пробіли та символи <code>_[]-</code>.",
+  "Your custom badge privileges have been revoked by an Administrator.": "Адміністратор забрав у тебе право мати власний бейдж.",
   "Your data": "Твої дані",
   "Your discord account has been unlinked.": "Твій акаунт Discord відв'язано.",
   "Your name": "Твій нікнейм",

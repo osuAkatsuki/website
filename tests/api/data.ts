@@ -8,6 +8,8 @@ export interface Player {
   favourite_mode: number;
   user_title: { id: string; title: string };
   custom_badge: { name: string; icon: string; colour: string; show: boolean };
+  /** Staff can take the badge away. */
+  may_have_custom_badge: boolean;
   play_style: number;
   background: { type: number; value: string; time: number } | null;
   accent_colour: string;
@@ -39,6 +41,9 @@ export const nobody = 9_000_010;
 /** Has Mika as a friend, but isn't one of hers. */
 export const follower = 9_000_012;
 
+/** Is a supporter whose badge staff took away. */
+export const badgeless = 9_000_004;
+
 export const countries = ["RU", "US", "PL", "DE", "FR", "GB", "BR", "VN", "ID", "JP", "UA", "CA", "PH", "MY"];
 
 export const noTitle = { id: "", title: "" };
@@ -53,6 +58,7 @@ const makePlayer = (id: number, username: string, country = "DE"): Player => ({
   favourite_mode: 0,
   user_title: noTitle,
   custom_badge: { name: "", icon: "", colour: "", show: false },
+  may_have_custom_badge: true,
   play_style: 0,
   background: null,
   accent_colour: "",
@@ -74,6 +80,7 @@ export const makePlayers = (): Player[] => [
   },
   { ...makePlayer(ren, "[ Ren ]"), userpage: "I wake up when others sleep" },
   makePlayer(longName, "WWWWWWWWWWWWWWW"),
+  { ...makePlayer(badgeless, "Badgeless"), privileges: 3 | (1 << 2), may_have_custom_badge: false },
   ...Array.from({ length: 60 }, (_, index) =>
     makePlayer(nobody + index, `Nobody ${index + 1}`, countries[index % countries.length]),
   ),
