@@ -63,7 +63,7 @@ export const startWebsite = async () => {
     }
   });
 
-  const website = spawn(process.execPath, [".output/server/index.mjs"], {
+  const website = spawn("node_modules/.bin/bun", [".output/server/index.mjs"], {
     env: {
       API_URL: api.origin,
       PROFILE_HISTORY_URL: api.origin,
@@ -89,8 +89,8 @@ export const startWebsite = async () => {
     origin,
     /** Where only the website's server may know it is. */
     api: api.origin,
-    /** How many connections the website's server has opened to the API and the game server. */
-    apiConnections: api.connections,
+    /** How many connections the website's server has open to the API and the game server. */
+    openApiConnections: api.openConnections,
     visit,
     gameServer,
     stop: () => {
