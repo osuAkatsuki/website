@@ -447,9 +447,10 @@ describe("the navigation bar", () => {
     ]),
   )("has room for everything of $who in $name", async ({ code, options }) => {
     const { tab, close } = await openTab("computer", { language: code, ...options });
-    // The narrowest screens for small and for large letters
     await tab.goto("/leaderboard");
+    // On a busy computer, a page that is resized while it loads can stop drawing.
     await settle(tab);
+    // The narrowest screens for small and for large letters
     for (const width of [769, 993]) {
       await tab.setViewportSize({ width, height: 800 });
       await settle(tab);
