@@ -6,6 +6,8 @@
     linear-gradient(90deg, rgb(21 18 35 / 94%) 30%, rgb(21 18 35 / 50%)),
     var(--cover) center / cover,
     var(--home-row);
+  /* Otherwise they'd start again under the border, where the cover would be bright on the dark side. */
+  background-origin: border-box;
   border: 1px solid var(--home-border);
   border-radius: 12px;
 }
