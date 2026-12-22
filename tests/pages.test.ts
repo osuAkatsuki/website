@@ -301,6 +301,15 @@ test("a leaderboard without a mode in its address is of the player's favourite o
   });
 });
 
+test("the leaderboard by performance says who went up or down", async () => {
+  const changes = ["Up 3 in 30 days", "Down 1 in 30 days"];
+  const byPerformance = await open("/leaderboard", { language: "en" });
+  expect(byPerformance.lacks(changes)).toEqual([]);
+  // Nobody recorded what the ranks by score were.
+  const byScore = await open("/leaderboard?sort=score", { language: "en" });
+  expect(byScore.lacks(changes)).toEqual(changes);
+});
+
 test.each([
   [
     "/leaderboard?mode=0&rx=1",

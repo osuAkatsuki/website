@@ -14,6 +14,8 @@ const player = z.object({
     playcount: z.number(),
     level: z.number(),
   }),
+  /** In the same leaderboard. Null for who had no rank then, and always by score. */
+  rank_30_days_ago: z.nullable(z.number()),
 });
 
 export type LeaderboardPlayer = z.infer<typeof player>;

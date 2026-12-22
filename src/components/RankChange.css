@@ -1,0 +1,7 @@
+.rank-change.up {
+  color: var(--color-green);
+}
+
+.rank-change.down {
+  color: var(--color-red);
+}
