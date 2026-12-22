@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   filterModsOf,
   modFilterBits,
+  modFilterIn,
   modFilterText,
   modsOf,
   parseModFilter,
@@ -76,4 +77,7 @@ test("a mod can be added and removed, and replaces what it doesn't go with", () 
 test("only plays of mania can be filtered by Fade In", () => {
   expect(filterModsOf(3)).toContain("FI");
   expect(filterModsOf(0)).not.toContain("FI");
+  expect(modFilterIn(3, ["FI", "DT"])).toEqual(["FI", "DT"]);
+  expect(modFilterIn(0, ["FI", "DT"])).toBeUndefined();
+  expect(modFilterIn(0, [])).toEqual([]);
 });
