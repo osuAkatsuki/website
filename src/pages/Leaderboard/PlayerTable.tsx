@@ -4,12 +4,12 @@ import { FlagLink } from "#/components/FlagLink";
 import { Pagination } from "#/components/Pagination";
 import { PlusMark } from "#/components/PlusMark";
 import { RankCell } from "#/components/RankCell";
+import { RankChange } from "#/components/RankChange";
 import { formatNumber, formatPercent } from "#/domain/format";
 import { avatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useLeaderboard } from "#/queries/leaderboard";
 import { CompactScore } from "./CompactScore";
-import { RankChange } from "./RankChange";
 import type { RankingTableProps } from "./ranking";
 import "#/styles/ranking-table.css";
 
@@ -82,11 +82,10 @@ const PlayerRow = ({ player, rank, choice }: PlayerRowProps) => {
     <span className="ranking-level">{t("lv. {{ level }}", { level: String(Math.floor(stats.level)) })}</span>
   );
   const byScore = choice.sort === "score";
+  const places = (player.rank_30_days_ago ?? rank) - rank;
   return (
     <tr>
-      <RankCell rank={rank}>
-        {player.rank_30_days_ago !== null && <RankChange places={player.rank_30_days_ago - rank} days={30} />}
-      </RankCell>
+      <RankCell rank={rank}>{places !== 0 && <RankChange short places={places} days={30} />}</RankCell>
       <th scope="row" className="ranking-name">
         <div className="ranking-who">
           <FlagLink country={country} choice={choice} flagClassName="ranking-flag" />

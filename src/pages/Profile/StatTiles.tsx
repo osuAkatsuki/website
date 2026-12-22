@@ -4,6 +4,7 @@ import type { HistoryKind } from "#/api/playerHistory";
 import type { PlaysChoice } from "#/api/playerScores";
 import { type Profile, statisticsOf } from "#/api/profile";
 import { ChosenPart } from "#/components/ChosenPart";
+import { RankChange } from "#/components/RankChange";
 import { StatTile } from "#/components/StatTile";
 import { StatTileLine } from "#/components/StatTileLine";
 import { countryName, isKnownCountry } from "#/domain/countries";
@@ -41,7 +42,7 @@ export const StatTiles = ({ profile, choice, kind, onChooseKind }: StatTilesProp
         cover={<ShowHistory kind="rank" name={t("Global rank")} chosen={kind} onChoose={onChooseKind} />}
       >
         <ChosenPart choice={choice} placeholder={<StatTileLine />} failed={<StatTileLine />}>
-          {(shown) => <RankChange choice={shown} />}
+          {(shown) => <RankHistoryChange choice={shown} />}
         </ChosenPart>
         <ChosenPart choice={choice} placeholder={<StatTileLine />} failed={<StatTileLine />}>
           {(shown) => <PeakRank choice={shown} />}
@@ -127,26 +128,19 @@ const PeakRank = ({ choice }: { choice: PlaysChoice }) => {
   );
 };
 
-/** Ranks are better when they're lower. Arrows say which way it went, and only screen readers hear the words. */
-const RankChange = ({ choice }: { choice: PlaysChoice }) => {
+const RankHistoryChange = ({ choice }: { choice: PlaysChoice }) => {
   const { t } = useI18n();
   const history = useHistory("rank", choice);
   const change = history ? changeIn(changeDays, history.points) : undefined;
   if (change === undefined) return <StatTileLine />;
-  if (change === 0)
-    return <StatTileLine late>{t("No change in {{ days }} days", { days: changeDays })}</StatTileLine>;
-  const isBetter = change < 0;
-  const count = formatNumber(Math.abs(change));
   return (
-    <StatTileLine late className={`stat-tile-change ${isBetter ? "better" : "worse"}`}>
-      <span aria-hidden="true">
-        {isBetter ? "▲" : "▼"} {t("{{ count }} in {{ days }} days", { count, days: changeDays })}
-      </span>
-      <span className="sr-only">
-        {isBetter
-          ? t("Up {{ count }} in {{ days }} days", { count, days: changeDays })
-          : t("Down {{ count }} in {{ days }} days", { count, days: changeDays })}
-      </span>
+    <StatTileLine late>
+      {change === 0 ? (
+        t("No change in {{ days }} days", { days: changeDays })
+      ) : (
+        // Ranks are better when they're lower.
+        <RankChange places={-change} days={changeDays} />
+      )}
     </StatTileLine>
   );
 };
