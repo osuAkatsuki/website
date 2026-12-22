@@ -1,6 +1,6 @@
 import type { GivenStatus, StatusChange } from "#/api/statusChanges";
 import { BeatmapName } from "#/components/BeatmapName";
-import { Loading } from "#/components/Loading";
+import { Loading, LoadingRows } from "#/components/Loading";
 import { TimeAgo } from "#/components/TimeAgo";
 import { splitSongName } from "#/domain/beatmaps";
 import { formatNumber } from "#/domain/format";
@@ -10,9 +10,12 @@ import { LongList } from "./LongList";
 import "./ScoreTable.css";
 import "./StatusChanges.css";
 
-/** The beatmaps that a nominator ranked, loved or unranked. Most players never did, and have nothing here. */
+/**
+ * The beatmaps that a nominator ranked, loved or unranked. Most players never did, and have nothing here. So the
+ * placeholder shows nothing either, and only keeps back what's below until it's known.
+ */
 export const StatusChanges = ({ playerId }: { playerId: number }) => (
-  <Loading placeholder={null} failed={null}>
+  <Loading placeholder={<LoadingRows rows={0} />} failed={null}>
     <Changes playerId={playerId} />
   </Loading>
 );
