@@ -1,6 +1,6 @@
 ---
 title: "Restrições e apelações"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # O que é uma restrição?
@@ -60,21 +60,6 @@ Se sua apelação foi negada, muito provavelmente você fez algo errado. Há vá
 - **Você continuou cometendo infrações durante a restrição**. Este é óbvio. Se você continuar quebrando regras durante a restrição, seu período de espera será reiniciado para refletir essas infrações. Se esse comportamento for constante, você corre o risco de ser restrito permanentemente.
 - **Seu histórico é grave**. Com qualquer pessoa, chega um ponto em que já basta. Se você já foi restrito várias vezes, tem muitas infrações e não mostra sinais de melhora, vamos simplesmente parar de aceitar apelações. Isso não é necessariamente permanente e, nesse caso, sugerimos esperar um longo período antes de apelar.
 - **Você enviou a apelação cedo demais**. Este é simples. Espere seu período de espera terminar e você poderá enviar a mesma apelação de novo. Se não souber quando ele termina, entre em contato pelo mesmo e-mail e informaremos uma data.
-
-# Acho que minha apelação foi negada ou tratada injustamente, o que devo fazer?
-
-Embora nossa equipe faça o possível para tratar todas as apelações de forma justa e imparcial, também reconhecemos que isso nem sempre acontece.
-
-Se você acha que sua apelação foi negada injustamente, que você foi ignorado ou se esperava outro resultado, temos um processo para isso. Existe outro e-mail, monitorado por pessoas que não fazem parte da equipe de apelações. Você pode enviar um e-mail para `appeal-review@akatsuki.gg` informando o seguinte:
-
-- Quando você enviou sua apelação
-- A resposta que você recebeu (se houver)
-- Por que você está insatisfeito
-- Quaisquer outras apelações que você enviou
-
-Observe que você não deve enviar apelações iniciais para esse endereço: elas serão simplesmente redirecionadas para a equipe de apelações normal. Além disso, envie todos os e-mails para a equipe de revisão a partir do endereço vinculado à sua conta do Akatsuki e informe seu nome de usuário em algum lugar do e-mail.
-
-É importante ressaltar que enviar um e-mail para a equipe de revisão não garante que sua restrição será removida. Ela sempre dará uma segunda opinião sobre seu caso, mas isso não garante um resultado positivo se você for considerado culpado.
 
 # Períodos de espera
 

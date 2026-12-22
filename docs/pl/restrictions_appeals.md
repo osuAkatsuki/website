@@ -1,6 +1,6 @@
 ---
 title: "Ograniczenia konta i odwołania"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Czym jest ograniczenie konta?
@@ -60,21 +60,6 @@ Jeśli Twoje odwołanie zostało odrzucone, to najprawdopodobniej coś było po 
 - **Dalsze łamanie zasad w czasie trwania ograniczenia**. To oczywiste. Jeśli w czasie trwania ograniczenia nadal łamiesz zasady, Twój okres karencji zacznie się od nowa, aby uwzględnić te naruszenia. Jeśli takie zachowanie będzie się powtarzać, ryzykujesz, że Twoje konto zostanie ograniczone na stałe.
 - **Poważna historia naruszeń**. Z każdym przychodzi taki moment, kiedy miarka się przebiera. Jeśli Twoje konto było ograniczane wielokrotnie, masz na koncie wiele naruszeń i nie widać oznak poprawy, po prostu przestaniemy przyjmować odwołania. Niekoniecznie jest to na stałe, a w takim przypadku zalecamy odczekać długi czas przed wysłaniem odwołania.
 - **Odwołanie wysłane zbyt wcześnie**. To proste. Poczekaj, aż minie Twój okres karencji, a wtedy możesz śmiało wysłać to samo odwołanie jeszcze raz. Jeśli nie wiesz, kiedy kończy się Twoja karencja, napisz do nas na ten sam adres e-mail, a podamy Ci datę.
-
-# Uważam, że moje odwołanie odrzucono lub potraktowano niesprawiedliwie, co mam zrobić?
-
-Choć nasz zespół dokłada wszelkich starań, aby traktować wszystkie odwołania sprawiedliwie i bezstronnie, przyjmujemy do wiadomości, że nie zawsze może tak być.
-
-Jeśli uważasz, że Twoje odwołanie niesprawiedliwie odrzucono, że Cię zignorowano, lub oczekujesz innego wyniku, mamy na to odpowiednią procedurę. Istnieje drugi adres e-mail, którego pilnują osoby niezwiązane z zespołem odwołań. Możesz wysłać wiadomość na adres `appeal-review@akatsuki.gg`, podając:
-
-- Kiedy zostało wysłane Twoje odwołanie
-- Jaką odpowiedź udało Ci się otrzymać (jeśli jakąkolwiek)
-- Dlaczego ta sytuacja Cię nie satysfakcjonuje
-- Wszelkie inne wysłane przez Ciebie odwołania
-
-Pamiętaj, że nie należy wysyłać tu pierwszych odwołań – zostaną one po prostu przekierowane do zwykłego zespołu odwołań. Ponadto wszystkie e-maile do zespołu weryfikacji wysyłaj z adresu przypisanego do Twojego konta Akatsuki i podaj gdzieś w wiadomości swoją nazwę użytkownika.
-
-Warto podkreślić, że napisanie do zespołu weryfikacji nie gwarantuje zdjęcia ograniczenia – zespół zawsze wyda drugą opinię w Twojej sprawie, ale nie gwarantuje to pozytywnego wyniku, jeśli Twoja wina zostanie potwierdzona.
 
 # Okresy karencji
 

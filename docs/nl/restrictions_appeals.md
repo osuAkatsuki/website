@@ -1,6 +1,6 @@
 ---
 title: "Restrictions & beroep"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Wat is een restriction?
@@ -60,21 +60,6 @@ Als je beroep is afgewezen, heb je waarschijnlijk iets fout gedaan. Er zijn vers
 - **Je bent tijdens je restriction doorgegaan met overtredingen**. Deze spreekt voor zich. Als je tijdens je restriction regels blijft overtreden, begint je cooldown opnieuw vanwege die overtredingen. Als je dit blijft doen, loop je het risico permanent restricted te worden.
 - **Je hebt een ernstig verleden**. Bij iedereen komt er een punt waarop het genoeg is. Als je meerdere keren restricted bent geweest, veel overtredingen hebt en geen tekenen van verbetering laat zien, nemen we je beroep simpelweg niet meer aan. Dit is niet per se permanent, en we raden je in dat geval aan om lang te wachten voordat je weer in beroep gaat.
 - **Je bent te vroeg in beroep gegaan**. Deze is simpel. Wacht tot je cooldown voorbij is, dan mag je hetzelfde beroep opnieuw sturen. Als je niet weet wanneer je cooldown afloopt, neem dan contact met ons op via hetzelfde e-mailadres en dan geven we je een datum.
-
-# Ik denk dat mijn beroep onterecht is afgewezen of oneerlijk is behandeld, wat moet ik doen?
-
-Ons team doet zijn best om elk beroep eerlijk en onbevooroordeeld te behandelen, maar we erkennen dat dit misschien niet altijd lukt.
-
-Als je vindt dat je beroep onterecht is afgewezen, als je bent genegeerd of als je een andere uitkomst had verwacht, hebben we daar een procedure voor. Er is een ander e-mailadres dat wordt bijgehouden door mensen die niet bij het beroepsteam horen. Je kunt een e-mail sturen naar `appeal-review@akatsuki.gg` waarin je het volgende beschrijft:
-
-- Wanneer je in beroep bent gegaan
-- Het antwoord dat je hebt gekregen (als je er een hebt gekregen)
-- Waarom je niet tevreden bent
-- Elk ander beroep dat je hebt ingediend
-
-Let op: stuur een eerste beroep niet hiernaartoe, want dat wordt simpelweg doorgestuurd naar het gewone beroepsteam. Stuur e-mails aan het reviewteam bovendien vanaf het e-mailadres dat aan je Akatsuki-account is gekoppeld en vermeld ergens in de e-mail je gebruikersnaam.
-
-Het is belangrijk om te weten dat een e-mail aan het reviewteam niet garandeert dat je restriction wordt opgeheven. Ze geven altijd een second opinion over je zaak, maar dat garandeert geen positieve uitkomst als blijkt dat je schuldig bent.
 
 # Cooldowns
 

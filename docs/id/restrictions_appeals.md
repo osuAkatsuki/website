@@ -1,6 +1,6 @@
 ---
 title: "Restriction & Banding"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Apa itu restriction?
@@ -60,21 +60,6 @@ Kalau bandingmu ditolak, kemungkinan besar memang ada yang salah dari pihakmu. A
 - **Kamu terus melakukan pelanggaran selama masa restriction**. Yang ini sudah jelas. Kalau kamu terus melanggar peraturan selama masa restriction, cooldown kamu akan diulang dari awal sesuai dengan pelanggaran tersebut. Kalau perilaku ini terus berulang, kamu berisiko di-restrict secara permanen.
 - **Riwayatmu berat**. Bagi siapa pun, ada titik di mana cukup sudah. Kalau kamu sudah beberapa kali di-restrict, punya banyak pelanggaran, dan tidak menunjukkan tanda-tanda perbaikan, kami akan berhenti menerima bandingmu. Ini belum tentu permanen, dan dalam kasus ini sebaiknya kamu menunggu cukup lama sebelum mengajukan banding.
 - **Kamu mengirim banding terlalu cepat**. Ini sederhana. Tunggu sampai cooldown kamu lewat, lalu kamu bebas mengirim banding yang sama lagi. Kalau kamu tidak tahu kapan cooldown kamu berakhir, hubungi kami lewat email yang sama dan kami akan memberi tahu tanggalnya.
-
-# Menurutku bandingku ditolak atau diperlakukan secara tidak adil, apa yang harus kulakukan?
-
-Meski tim kami berusaha sebaik mungkin untuk menangani semua banding secara adil dan tanpa bias, kami juga mengakui bahwa kenyataannya mungkin tidak selalu begitu.
-
-Kalau kamu merasa bandingmu ditolak secara tidak adil, kamu diabaikan, atau kamu mengharapkan hasil yang berbeda, kami punya proses untuk itu. Ada alamat email lain yang dipantau oleh orang-orang yang tidak terkait dengan tim banding. Kamu bisa mengirim email ke `appeal-review@akatsuki.gg` dengan menjelaskan hal-hal berikut:
-
-- Kapan kamu mengirim bandingmu
-- Balasan yang kamu terima (kalau ada)
-- Kenapa kamu tidak puas
-- Banding lain yang pernah kamu kirim
-
-Perlu diingat bahwa kamu tidak boleh mengirim banding awal ke sini. Banding seperti itu hanya akan diteruskan ke tim banding biasa. Selain itu, kirim semua email ke tim peninjau dari alamat email yang terhubung dengan akun Akatsuki kamu dan cantumkan username kamu di dalam email.
-
-Penting untuk diketahui bahwa mengirim email ke tim peninjau tidak menjamin restriction kamu akan dicabut. Mereka akan selalu memberikan pendapat kedua atas kasusmu, tapi ini tidak menjamin hasil yang positif kalau kamu terbukti bersalah.
 
 # Cooldown
 

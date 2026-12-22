@@ -1,6 +1,6 @@
 ---
 title: "Restricții și contestații"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Ce este o restricție?
@@ -60,21 +60,6 @@ Dacă ți-a fost respinsă contestația, atunci cel mai probabil ai greșit cu c
 - **Ai continuat să încalci regulile în timpul restricției**. Asta e evident. Dacă încalci în continuare reguli în timpul restricției, cooldownul tău va fi resetat ca să reflecte acele abateri. Dacă acest comportament se repetă constant, riști să fii restricționat permanent.
 - **Istoricul tău este grav**. Cu oricine se ajunge la un punct în care ce-i prea mult e prea mult. Dacă ai fost restricționat de mai multe ori, ai multe abateri și nu dai semne că te îndrepți, pur și simplu nu vom mai accepta contestații. Acest lucru nu este neapărat permanent, iar în acest caz îți sugerăm să aștepți o perioadă lungă înainte să trimiți o contestație.
 - **Ai trimis contestația prea devreme**. Asta e simplu. Așteaptă până trece cooldownul, apoi poți trimite din nou aceeași contestație. Dacă nu știi când se termină cooldownul tău, scrie-ne la aceeași adresă de email și îți vom da o dată.
-
-# Cred că mi-a fost respinsă contestația pe nedrept sau că a fost tratată incorect, ce ar trebui să fac?
-
-Deși echipa noastră face tot posibilul să trateze toate contestațiile corect și fără părtinire, acceptăm și că s-ar putea să nu fie mereu așa.
-
-Dacă simți că ți-a fost respinsă contestația pe nedrept, că ai fost ignorat sau dacă te așteptai la alt rezultat, avem o procedură pentru asta. Există o altă adresă de email, de care se ocupă persoane care nu au legătură cu echipa de contestații. Poți trimite un email la `appeal-review@akatsuki.gg` în care să precizezi următoarele:
-
-- Când ai trimis contestația
-- Răspunsul pe care l-ai primit (dacă ai primit unul)
-- De ce ești nemulțumit
-- Orice alte contestații pe care le-ai trimis
-
-Reține că nu trebuie să trimiți aici contestații inițiale. Acestea vor fi pur și simplu redirecționate către echipa obișnuită de contestații. În plus, te rugăm să trimiți orice email către echipa de reevaluare de pe adresa asociată contului tău Akatsuki și să menționezi undeva în email numele tău de utilizator.
-
-Este important de reținut că, dacă scrii echipei de reevaluare, nu ai garanția că ți se va ridica restricția. Echipa va oferi întotdeauna o a doua opinie asupra cazului tău, dar asta nu garantează un rezultat pozitiv dacă ești găsit vinovat.
 
 # Cooldownuri
 

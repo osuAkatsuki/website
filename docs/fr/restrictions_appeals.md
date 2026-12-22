@@ -1,6 +1,6 @@
 ---
 title: "Restrictions et appels"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Qu'est-ce qu'une restriction ?
@@ -60,21 +60,6 @@ Si ton appel a été refusé, c'est très probablement que tu as fait quelque ch
 - **Tu as continué à commettre des infractions pendant ta restriction**. Celle-ci est évidente. Si tu continues à enfreindre les règles pendant ta restriction, ton délai repartira de zéro pour tenir compte de ces infractions. Si ce comportement se répète, tu risques une restriction définitive.
 - **Ton historique est lourd**. Il arrive un moment où, pour n'importe qui, trop c'est trop. Si tu as été restreint à plusieurs reprises, que tu as commis de nombreuses infractions et que tu ne montres aucun signe d'amélioration, nous n'accepterons tout simplement plus tes appels. Ce n'est pas forcément définitif et, dans ce cas, nous te conseillons d'attendre longtemps avant de faire appel.
 - **Tu as fait appel trop tôt**. C'est simple : attends la fin de ton délai, et tu pourras renvoyer le même appel. Si tu ne sais pas quand ton délai se termine, contacte-nous à la même adresse e-mail et nous te donnerons une date.
-
-# Je pense que mon appel a été refusé à tort ou traité injustement, que faire ?
-
-Notre équipe fait de son mieux pour traiter tous les appels équitablement et sans parti pris, mais nous admettons que ce n'est peut-être pas toujours le cas.
-
-Si tu penses que ton appel a été refusé injustement, que tu as été ignoré ou que tu t'attendais à une autre issue, nous avons une procédure pour cela. Il existe une autre adresse e-mail, suivie par des personnes qui ne font pas partie de l'équipe des appels. Tu peux envoyer un e-mail à `appeal-review@akatsuki.gg` en précisant les points suivants :
-
-- Quand tu as envoyé ton appel
-- La réponse que tu as reçue (s'il y en a eu une)
-- Pourquoi tu n'es pas satisfait
-- Tout autre appel que tu as envoyé
-
-Attention, n'envoie pas de premier appel à cette adresse : il serait simplement redirigé vers l'équipe des appels habituelle. De plus, écris à l'équipe de réexamen depuis l'adresse e-mail associée à ton compte Akatsuki et indique ton nom d'utilisateur quelque part dans l'e-mail.
-
-Il est important de noter qu'écrire à l'équipe de réexamen ne garantit pas que ta restriction sera levée : elle donnera toujours un deuxième avis sur ton dossier, mais cela ne garantit pas une issue positive si tu es reconnu coupable.
 
 # Délais
 

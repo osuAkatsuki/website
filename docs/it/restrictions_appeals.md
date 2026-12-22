@@ -1,6 +1,6 @@
 ---
 title: "Restrizioni e ricorsi"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Cos'è una restrizione?
@@ -60,21 +60,6 @@ Se il tuo ricorso è stato respinto, molto probabilmente hai sbagliato qualcosa.
 - **Hai continuato a commettere infrazioni durante la restrizione**. Questo è ovvio. Se continui a infrangere le regole durante la restrizione, il tuo periodo di attesa ripartirà da capo per tenere conto di quelle infrazioni. Se è un comportamento costante, rischi di ricevere una restrizione permanente.
 - **I tuoi precedenti sono gravi**. Per chiunque arriva un punto in cui il troppo è troppo. Se hai ricevuto più restrizioni, hai molte infrazioni e non mostri segni di miglioramento, smetteremo semplicemente di accettare i tuoi ricorsi. Non è necessariamente una cosa permanente e in questo caso ti consigliamo di aspettare a lungo prima di fare ricorso.
 - **Hai inviato il ricorso troppo presto**. Questo è semplice. Aspetta che il tuo periodo di attesa sia finito e potrai inviare di nuovo lo stesso ricorso. Se non sai quando finisce il tuo periodo di attesa, contattaci alla stessa email e ti daremo una data.
-
-# Penso che il mio ricorso sia stato respinto o trattato ingiustamente, cosa devo fare?
-
-Anche se il nostro team fa del suo meglio per trattare tutti i ricorsi in modo equo e senza pregiudizi, riconosciamo che potrebbe non essere sempre così.
-
-Se ritieni che il tuo ricorso sia stato respinto ingiustamente, se sei stato ignorato o se ti aspettavi un esito diverso, abbiamo una procedura apposita. C'è un'altra email, controllata da persone che non fanno parte del team dei ricorsi. Puoi inviare un'email a `appeal-review@akatsuki.gg` indicando quanto segue:
-
-- Quando hai inviato il ricorso
-- La risposta che hai ricevuto (se c'è stata)
-- Perché non sei soddisfatto
-- Eventuali altri ricorsi che hai inviato
-
-Tieni presente che non devi inviare qui il tuo primo ricorso: verrebbe semplicemente inoltrato al normale team dei ricorsi. Inoltre, invia tutte le email al team di revisione dall'indirizzo associato al tuo account Akatsuki e indica il tuo username da qualche parte nell'email.
-
-È importante notare che scrivere al team di revisione non garantisce che la tua restrizione venga rimossa: il team darà sempre un secondo parere sul tuo caso, ma questo non garantisce un esito positivo se risulti colpevole.
 
 # Periodi di attesa
 
