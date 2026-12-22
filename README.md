@@ -6,7 +6,8 @@ goes through [akatsuki-api](https://github.com/osuAkatsuki/akatsuki-api).
 
 ## Development
 
-You need Node 24 and pnpm.
+You need Node 24 and pnpm. Node builds the website and runs its tools. In production and in the tests, the built website
+runs on Bun, which pnpm installs.
 
 ```sh
 pnpm install
