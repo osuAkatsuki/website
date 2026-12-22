@@ -244,7 +244,7 @@ const visitorOf = ({ players }: Page) => (players ? { player: mika } : {});
 /** Parts of a page arrive one after the other, the last ones first. */
 const partsFromTheEnd = ({ parts = {} }: Page) => {
   const paths = Object.keys(parts).reverse();
-  return (path: string) => wait(paths.indexOf(path) * 250);
+  return (path: string) => wait(Math.max(0, paths.indexOf(path)) * 250);
 };
 
 /**
@@ -288,6 +288,8 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     test("opens", async () => {
       const { tab, errors, asked, close } = await openTab(screen, visitorOf(page));
       await tab.goto(address);
+      // The other tests skip animations. Here they play, and what moves a moment later is noticed too.
+      await tab.waitForTimeout(500);
       await settle(tab);
       expect(await shiftsOn(tab)).toEqual([]);
       const violations = await violationsOn(tab);
@@ -447,6 +449,7 @@ describe("the navigation bar", () => {
     const { tab, close } = await openTab("computer", { language: code, ...options });
     // The narrowest screens for small and for large letters
     await tab.goto("/leaderboard");
+    await settle(tab);
     for (const width of [769, 993]) {
       await tab.setViewportSize({ width, height: 800 });
       await settle(tab);
