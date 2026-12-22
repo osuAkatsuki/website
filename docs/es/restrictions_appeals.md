@@ -1,6 +1,6 @@
 ---
 title: "Restricciones y apelaciones"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # ¿Qué es una restricción?
@@ -43,7 +43,7 @@ Si envías una apelación antes de que termine tu periodo de espera, simplemente
 
 # ¿Cómo apelo?
 
-Si has llegado hasta aquí, es que crees que te restringieron por error o que tu periodo de espera para apelar ha terminado. Como se indica arriba, todas las apelaciones se gestionan por email (`support@akatsuki.gg`). Cuando envíes una apelación, la respuesta puede tardar hasta una semana. Si pasado ese tiempo sigues sin recibir respuesta, puedes responder a tu apelación y preguntar si hay novedades. Si a partir de ahí sigue habiendo problemas, como último recurso puedes crear un ticket en [Discord](/discord) para saber si se recibió tu apelación, **pero no gestionaremos tu caso en el ticket**.
+Si has llegado hasta aquí, es que crees que te restringieron por error o que tu periodo de espera para apelar ha terminado. Como se indica arriba, todas las apelaciones se gestionan por email (`support@akatsuki.gg`). Cuando envíes una apelación, la respuesta puede tardar hasta 2 semanas. Si pasado ese tiempo sigues sin recibir respuesta, puedes responder a tu apelación y preguntar si hay novedades. Si a partir de ahí sigue habiendo problemas, como último recurso puedes crear un ticket en [Discord](/discord) para saber si se recibió tu apelación, **pero no gestionaremos tu caso en el ticket**.
 
 Las apelaciones existen para que reflexiones sobre tus acciones y nos convenzas de que has mejorado respecto a tus errores del pasado y mereces otra oportunidad. Por eso, esperamos que tu apelación trate los siguientes puntos:
 
@@ -78,14 +78,13 @@ Es importante señalar que escribir al equipo de revisión no garantiza que se t
 
 # Periodos de espera
 
-| Infracción                                           | Duración          | Notas                                                                                                    |
-| ---------------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------- |
-| Trampas (primera infracción)                         | 3 meses           | Se borran todos los datos del perfil                                                                     |
-| Trampas (segunda infracción)                         | 12 meses          | Se borran todos los datos del perfil                                                                     |
-| Multicuentas                                         | 2 meses           | El periodo de espera se ampliará 1 mes por cada mes en el que crees más multicuentas después             |
-| Compartir cuentas                                    | 2 meses           | A los jugadores infractores se les borrarán todos los datos del perfil                                   |
-| Abuso de filtros de tableta (primera infracción)     | Ninguna           | Se borran todos los datos del perfil de Relax en osu! estándar                                           |
-| Abuso de filtros de tableta (segunda infracción)     | 3 meses           | Se trata como una restricción normal por trampas                                                         |
+| Infracción                                | Duración | Notas                                                                                                                                                      |
+| ----------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Trampas (primera infracción)              | 3 meses  | Se borran todos los datos del perfil                                                                                                                       |
+| Trampas (segunda infracción)              | 12 meses | Se borran todos los datos del perfil                                                                                                                       |
+| Multicuentas                              | 2 meses  | El periodo de espera se ampliará 1 mes por cada mes en el que crees una multicuenta                                                                        |
+| Compartir cuentas                         | 2 meses  | A los jugadores infractores se les borrarán todos los datos del perfil, y el periodo de espera se ampliará 1 mes por cada cuenta a la que se haya accedido |
+| Abuso de filtros o del área de la tableta | 3+ meses | Desde que se publicó la lista maestra de filtros, cuenta como una restricción normal por trampas                                                           |
 
 Los casos de restricción que no se mencionan suelen durar 2 meses, pero este tiempo no está garantizado y se revisará caso por caso; si es tu situación, ponte en contacto con nosotros.
 

@@ -1,6 +1,6 @@
 ---
 title: "Restriction & Banding"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Apa itu restriction?
@@ -43,7 +43,7 @@ Kalau kamu mengirim banding sebelum cooldown bandingmu selesai, banding itu akan
 
 # Bagaimana cara mengajukan banding?
 
-Kalau kamu sampai di sini, berarti kamu yakin restriction kamu keliru atau cooldown bandingmu sudah berakhir. Seperti disebutkan di atas, semua banding ditangani lewat email (`support@akatsuki.gg`). Setelah kamu mengirim banding, balasannya bisa memakan waktu hingga satu minggu. Kalau setelah itu kamu masih belum menerima balasan, kamu bebas membalas email bandingmu dan menanyakan perkembangannya. Kalau setelah itu masih ada masalah, sebagai upaya terakhir kamu boleh membuat tiket di [Discord](/discord) untuk mencari tahu apakah email bandingmu sudah masuk ke kami, **tapi kami tidak akan menangani kasusmu di tiket tersebut**.
+Kalau kamu sampai di sini, berarti kamu yakin restriction kamu keliru atau cooldown bandingmu sudah berakhir. Seperti disebutkan di atas, semua banding ditangani lewat email (`support@akatsuki.gg`). Setelah kamu mengirim banding, balasannya bisa memakan waktu hingga 2 minggu. Kalau setelah itu kamu masih belum menerima balasan, kamu bebas membalas email bandingmu dan menanyakan perkembangannya. Kalau setelah itu masih ada masalah, sebagai upaya terakhir kamu boleh membuat tiket di [Discord](/discord) untuk mencari tahu apakah bandingmu sudah masuk ke kami, **tapi kami tidak akan menangani kasusmu di tiket tersebut**.
 
 Banding ada supaya kamu bisa merenungkan tindakanmu sekaligus meyakinkan kami bahwa kamu sudah belajar dari kesalahanmu di masa lalu dan layak mendapat kesempatan lagi. Karena itu, kami mengharapkan poin-poin berikut dibahas dalam bandingmu:
 
@@ -78,14 +78,13 @@ Penting untuk diketahui bahwa mengirim email ke tim peninjau tidak menjamin rest
 
 # Cooldown
 
-| Pelanggaran                                  | Durasi   | Catatan                                                                                             |
-| -------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
-| Cheat (pelanggaran pertama)                  | 3 bulan  | Seluruh profil di-wipe                                                                              |
-| Cheat (pelanggaran kedua)                    | 12 bulan | Seluruh profil di-wipe                                                                              |
-| Multi-accounting                             | 2 bulan  | Cooldown bertambah 1 bulan untuk setiap bulan di mana kamu membuat multiaccount lagi setelahnya     |
-| Berbagi akun                                 | 2 bulan  | Seluruh profil pemain yang melanggar akan di-wipe                                                   |
-| Penyalahgunaan filter tablet (pelanggaran pertama) | Tidak ada | Seluruh profil Relax osu!standard di-wipe                                                    |
-| Penyalahgunaan filter tablet (pelanggaran kedua)   | 3 bulan   | Diperlakukan sebagai restriction cheat biasa                                                 |
+| Pelanggaran                        | Durasi    | Catatan                                                                                                          |
+| ---------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------- |
+| Cheat (pelanggaran pertama)        | 3 bulan   | Seluruh profil di-wipe                                                                                           |
+| Cheat (pelanggaran kedua)          | 12 bulan  | Seluruh profil di-wipe                                                                                           |
+| Multi-accounting                   | 2 bulan   | Cooldown bertambah 1 bulan untuk setiap bulan kamu membuat multiaccount                                          |
+| Berbagi akun                       | 2 bulan   | Seluruh profil pemain yang melanggar akan di-wipe, dan cooldown bertambah 1 bulan untuk setiap akun yang diakses |
+| Penyalahgunaan filter/area tablet  | 3+ bulan  | Kini dihitung sebagai cheat biasa sejak masterlist filter dirilis                                                |
 
 Kasus restriction yang tidak disebutkan di sini biasanya berlangsung selama 2 bulan, tapi durasi ini tidak dijamin dan akan ditinjau kasus per kasus. Hubungi kami kalau ini berlaku untuk kasusmu.
 

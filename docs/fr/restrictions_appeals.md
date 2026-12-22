@@ -1,6 +1,6 @@
 ---
 title: "Restrictions et appels"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Qu'est-ce qu'une restriction ?
@@ -43,7 +43,7 @@ Si tu fais appel avant la fin de ton délai, ton appel sera simplement ignoré. 
 
 # Comment faire appel ?
 
-Si tu en es là, c'est que tu penses que ton compte a été restreint par erreur ou que ton délai d'attente avant de pouvoir faire appel est terminé. Comme indiqué plus haut, tous les appels sont traités par e-mail (`support@akatsuki.gg`). Une fois ton appel envoyé, la réponse peut prendre jusqu'à une semaine. Si tu n'as toujours rien reçu après ce délai, tu peux répondre à ton propre e-mail d'appel pour demander où en est ton dossier. Si le problème persiste ensuite, tu peux, en dernier recours, créer un ticket sur le [Discord](/discord) pour savoir si ton appel a bien été reçu, **mais nous ne traiterons pas ton dossier dans le ticket**.
+Si tu en es là, c'est que tu penses que ton compte a été restreint par erreur ou que ton délai d'attente avant de pouvoir faire appel est terminé. Comme indiqué plus haut, tous les appels sont traités par e-mail (`support@akatsuki.gg`). Une fois ton appel envoyé, la réponse peut prendre jusqu'à 2 semaines. Si tu n'as toujours rien reçu après ce délai, tu peux répondre à ton propre e-mail d'appel pour demander où en est ton dossier. Si le problème persiste ensuite, tu peux, en dernier recours, créer un ticket sur le [Discord](/discord) pour savoir si ton appel a bien été reçu, **mais nous ne traiterons pas ton dossier dans le ticket**.
 
 L'appel est là pour que tu réfléchisses à tes actes et que tu nous convainques que tu as appris de tes erreurs et que tu mérites une nouvelle chance. C'est pourquoi nous attendons que ton appel aborde les points suivants :
 
@@ -78,14 +78,13 @@ Il est important de noter qu'écrire à l'équipe de réexamen ne garantit pas q
 
 # Délais
 
-| Infraction                                        | Durée  | Remarques                                                                                              |
-| ------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------ |
-| Triche (première infraction)                      | 3 mois | Le profil est entièrement réinitialisé                                                                 |
-| Triche (deuxième infraction)                      | 12 mois | Le profil est entièrement réinitialisé                                                                |
-| Multicompte                                       | 2 mois | Le délai est prolongé de 1 mois pour chaque mois où tu crées d'autres multicomptes par la suite        |
-| Partage de compte                                 | 2 mois | Le profil des joueurs en infraction est entièrement réinitialisé                                       |
-| Abus de filtre de tablette (première infraction)  | Aucune | Le profil osu!standard Relax est entièrement réinitialisé                                              |
-| Abus de filtre de tablette (deuxième infraction)  | 3 mois | Traité comme une restriction classique pour triche                                                     |
+| Infraction                                   | Durée          | Remarques                                                                                                                                  |
+| -------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Triche (première infraction)                 | 3 mois         | Le profil est entièrement réinitialisé                                                                                                     |
+| Triche (deuxième infraction)                 | 12 mois        | Le profil est entièrement réinitialisé                                                                                                     |
+| Multicompte                                  | 2 mois         | Le délai est prolongé de 1 mois pour chaque mois où tu crées un multicompte                                                                |
+| Partage de compte                            | 2 mois         | Le profil des joueurs en infraction est entièrement réinitialisé, et le délai est prolongé de 1 mois pour chaque compte utilisé            |
+| Abus de filtre ou de zone de tablette        | 3 mois ou plus | Désormais traité comme de la triche classique, depuis la publication de la liste de référence des filtres                                  |
 
 Dans les cas de restriction non mentionnés ici, le délai est généralement de 2 mois, mais cette durée n'est pas garantie et sera examinée au cas par cas. Contacte-nous si tu es concerné.
 

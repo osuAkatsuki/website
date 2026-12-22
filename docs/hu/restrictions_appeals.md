@@ -1,6 +1,6 @@
 ---
 title: "Korlátozások és fellebbezések"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Mi az a korlátozás?
@@ -43,7 +43,7 @@ Ha a várakozási időd lejárta előtt küldesz fellebbezést, azt egyszerűen 
 
 # Hogyan fellebbezhetek?
 
-Ha idáig eljutottál, akkor vagy úgy gondolod, hogy tévedésből korlátoztak, vagy lejárt a várakozási időd. Ahogy fentebb írtuk, minden fellebbezést e-mailben (`support@akatsuki.gg`) kezelünk. A fellebbezésed elküldése után akár egy hetet is várnod kell a válaszra. Ha ennyi idő után sem kaptál választ, nyugodtan válaszolj a saját fellebbezésedre, és kérdezd meg, hol tart az ügy. Ha ezután is gond van, végső megoldásként nyithatsz egy hibajegyet a [Discordon](/discord), hogy megtudd, megkaptuk-e a fellebbezésedet, **de az ügyeddel a hibajegyben nem foglalkozunk**.
+Ha idáig eljutottál, akkor vagy úgy gondolod, hogy tévedésből korlátoztak, vagy lejárt a várakozási időd. Ahogy fentebb írtuk, minden fellebbezést e-mailben (`support@akatsuki.gg`) kezelünk. A fellebbezésed elküldése után akár 2 hetet is várnod kell a válaszra. Ha ennyi idő után sem kaptál választ, nyugodtan válaszolj a saját fellebbezésedre, és kérdezd meg, hol tart az ügy. Ha ezután is gond van, végső megoldásként nyithatsz egy hibajegyet a [Discordon](/discord), hogy megtudd, megkaptuk-e a fellebbezésedet, **de az ügyeddel a hibajegyben nem foglalkozunk**.
 
 A fellebbezés arra való, hogy átgondold a tetteidet, és meggyőzz minket arról, hogy tanultál a múltbeli hibáidból, és megérdemelsz egy újabb esélyt. Ezért azt várjuk, hogy a fellebbezésed kitérjen a következő pontokra:
 
@@ -78,14 +78,13 @@ Fontos tudnod, hogy ha írsz a felülvizsgáló csapatnak, az nem garantálja a 
 
 # Várakozási idők
 
-| Szabályszegés                                  | Időtartam         | Megjegyzések                                                                    |
-| --------------------------------------- | ----------------- | ------------------------------------------------------------------------------- |
-| Csalás (első szabályszegés)                | 3 hónap          | A teljes profilt nullázzuk                                                    |
-| Csalás (második szabályszegés)               | 12 hónap         | A teljes profilt nullázzuk                                                    |
-| Multiaccount                        | 2 hónap          | A várakozási idő 1 hónappal nő minden olyan hónap után, amelyben újabb multiaccountot hozol létre |
-| Fiókmegosztás                         | 2 hónap          | A szabályszegő játékosok teljes profilját nullázzuk                          |
-| Tabletfilterrel való visszaélés (első szabályszegés)     | Nincs              | A standard Relax-profilt teljesen nullázzuk                                                |
-| Tabletfilterrel való visszaélés (második szabályszegés)    | 3 hónap          | Szokásos, csalás miatti korlátozásként kezeljük                                       |
+| Szabályszegés                                    | Időtartam  | Megjegyzések                                                                                                                  |
+| ------------------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Csalás (első szabályszegés)                      | 3 hónap    | A teljes profilt nullázzuk                                                                                                    |
+| Csalás (második szabályszegés)                   | 12 hónap   | A teljes profilt nullázzuk                                                                                                    |
+| Multiaccount                                     | 2 hónap    | A várakozási idő 1 hónappal nő minden olyan hónap után, amelyben újabb multiaccountot hozol létre                             |
+| Fiókmegosztás                                    | 2 hónap    | A szabályszegő játékosok teljes profilját nullázzuk, és a várakozási idő minden olyan fiók után 1 hónappal nő, amelyhez hozzáfértél |
+| Tabletfilterrel/tabletterülettel való visszaélés | 3+ hónap   | A filterek mesterlistájának megjelenése óta szokásos csalásnak számít                                                         |
 
 Az itt nem említett korlátozások általában 2 hónapig tartanak, de ez az idő nem garantált, és minden esetet egyedileg bírálunk el – ha ez rád vonatkozik, vedd fel velünk a kapcsolatot.
 

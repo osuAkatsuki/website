@@ -1,6 +1,6 @@
 ---
 title: "Restrictions & beroep"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Wat is een restriction?
@@ -43,14 +43,14 @@ Als je in beroep gaat voordat je cooldown voorbij is, wordt je beroep simpelweg 
 
 # Hoe ga ik in beroep?
 
-Als je hier bent, denk je dat je onterecht restricted bent of is je cooldown afgelopen. Zoals hierboven staat, wordt elk beroep via e-mail afgehandeld (`support@akatsuki.gg`). Als je in beroep gaat, kan het tot een week duren voordat je antwoord krijgt. Heb je daarna nog steeds geen antwoord, dan mag je op je eigen e-mail reageren en om een update vragen. Zijn er daarna nog steeds problemen, dan kun je als laatste redmiddel een ticket aanmaken op [Discord](/discord) om te vragen of je beroep is ontvangen, **maar we behandelen je zaak niet in het ticket**.
+Als je hier bent, denk je dat je onterecht restricted bent of is je cooldown afgelopen. Zoals hierboven staat, wordt elk beroep via e-mail afgehandeld (`support@akatsuki.gg`). Als je in beroep gaat, kan het tot 2 weken duren voordat je antwoord krijgt. Heb je daarna nog steeds geen antwoord, dan mag je op je beroep reageren en om een update vragen. Zijn er daarna nog steeds problemen, dan kun je als laatste redmiddel een ticket aanmaken op [Discord](/discord) om te vragen of je beroep is ontvangen, **maar we behandelen je zaak niet in het ticket**.
 
 Een beroep is er om je te laten nadenken over je acties en om ons ervan te overtuigen dat je van je fouten hebt geleerd en een nieuwe kans verdient. Daarom verwachten we dat je in je beroep de volgende punten behandelt:
 
 - **De acties die tot je restriction hebben geleid**. Dit hoeft niet *al te* gedetailleerd. Vermeld waarom je restricted bent, samen met alle relevante details (bijvoorbeeld een lijst met accounts als je restricted bent vanwege multiaccounts). We verwachten niet dat je elke datum of elk account nog weet; we willen gewoon dat je eerlijk bent. Als je bepaalde details bent vergeten, is dat niet erg, maar je moet het ons wel laten weten, zodat we niet denken dat je oneerlijk probeert te zijn. Heb je tijdens je restriction regels overtreden, vermeld dat dan hier.
 - **Waarom je de regels hebt overtreden**. Wat je reden ook was, leg uit waarom je de regels hebt overtreden. Zo kunnen we inschatten hoe groot de kans is dat je opnieuw in de fout gaat. Als je tijdens je restriction regels hebt overtreden, is het bovendien heel belangrijk dat je ook uitlegt waarom. Wees hier zo eerlijk mogelijk. Het maakt niet uit of je redenen dom zijn; we horen liever de waarheid.
 - **Hoe je de regels hebt overtreden**. Dit geldt niet voor elke zaak, maar alleen als het om cheaten gaat. Als je restricted bent vanwege cheaten, willen we weten welke tool je precies hebt gebruikt, wat die doet, hoe je die hebt gevonden en waar die te krijgen is. Dit helpt ons bij toekomstige onderzoeken naar andere gebruikers en om precies te begrijpen in welke mate je de regels hebt overtreden.
-- **Waarom je een nieuwe kans zou moeten krijgen**. Dit is het allerbelangrijkste punt. Iedereen maakt fouten, we zijn allemaal mensen, en daarom geven we tweede kansen. Het is wel belangrijk dat we verbetering in je gedrag kunnen zien, zodat de kans kleiner is dat je de regels opnieuw overtreedt. Hoe meer overtredingen je account op zijn naam heeft, hoe beter we verwachten dat dit deel is. Je moet ons ervan overtuigen dat je je aan de regels kunt houden!
+- **Waarom je een nieuwe kans zou moeten krijgen**. Dit is het allerbelangrijkste punt. Iedereen maakt fouten, we zijn allemaal mensen, en daarom geven we tweede kansen. Het is wel belangrijk dat we verbetering in je gedrag kunnen zien, zodat de kans kleiner is dat je de regels opnieuw overtreedt. Hoe ernstiger de geschiedenis van je account is, hoe beter we verwachten dat dit deel is. Je moet ons ervan overtuigen dat je je aan de regels kunt houden!
 
 # Mijn beroep is afgewezen, wat nu?
 
@@ -78,14 +78,13 @@ Het is belangrijk om te weten dat een e-mail aan het reviewteam niet garandeert 
 
 # Cooldowns
 
-| Overtreding                                | Duur       | Opmerkingen                                                                                       |
-| ------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------- |
-| Cheaten (eerste overtreding)               | 3 maanden  | Je volledige profiel wordt gewist                                                                 |
-| Cheaten (tweede overtreding)               | 12 maanden | Je volledige profiel wordt gewist                                                                 |
-| Multiaccounts                              | 2 maanden  | De cooldown wordt 1 maand langer voor elke maand waarin je daarna nog meer multiaccounts aanmaakt |
-| Accounts delen                             | 2 maanden  | Van spelers die de regel overtreden, wordt het volledige profiel gewist                           |
-| Misbruik van tabletfilters (eerste overtreding) | Geen  | Je volledige osu!standard-profiel voor Relax wordt gewist                                         |
-| Misbruik van tabletfilters (tweede overtreding) | 3 maanden | Wordt behandeld als een gewone restriction vanwege cheaten                                    |
+| Overtreding                             | Duur       | Opmerkingen                                                                                                                         |
+| --------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Cheaten (eerste overtreding)            | 3 maanden  | Je volledige profiel wordt gewist                                                                                                   |
+| Cheaten (tweede overtreding)            | 12 maanden | Je volledige profiel wordt gewist                                                                                                   |
+| Multiaccounts                           | 2 maanden  | De cooldown wordt 1 maand langer voor elke maand waarin je een multiaccount aanmaakt                                                |
+| Accounts delen                          | 2 maanden  | Van spelers die de regel overtreden, wordt het volledige profiel gewist; de cooldown wordt 1 maand langer voor elk gebruikt account |
+| Misbruik van tabletfilters/tabletgebied | 3+ maanden | Telt nu als gewoon cheaten, sinds de masterlist met filters is uitgebracht                                                          |
 
 Restrictions die hier niet worden genoemd, duren meestal 2 maanden, maar deze duur is niet gegarandeerd en wordt per geval beoordeeld. Neem contact met ons op als dit voor jou geldt.
 

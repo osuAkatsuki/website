@@ -1,6 +1,6 @@
 ---
 title: "Restrictions & Einsprüche"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Was ist eine Restriction?
@@ -43,7 +43,7 @@ Wenn du Einspruch einlegst, bevor deine Wartezeit abgelaufen ist, wird er einfac
 
 # Wie lege ich Einspruch ein?
 
-Wenn du hier bist, glaubst du entweder, dass du irrtümlich restricted wurdest, oder deine Wartezeit ist abgelaufen. Wie oben erwähnt, werden alle Einsprüche per E-Mail (`support@akatsuki.gg`) bearbeitet. Wenn du Einspruch einlegst, kann es bis zu einer Woche dauern, bis du eine Antwort bekommst. Wenn du danach immer noch keine Antwort hast, kannst du gerne auf deinen Einspruch antworten und nach dem aktuellen Stand fragen. Gibt es darüber hinaus weitere Probleme, kannst du als letzten Ausweg ein Ticket auf [Discord](/discord) erstellen, um herauszufinden, ob dein Einspruch angekommen ist, **aber wir werden deinen Fall nicht im Ticket bearbeiten**.
+Wenn du hier bist, glaubst du entweder, dass du irrtümlich restricted wurdest, oder deine Wartezeit ist abgelaufen. Wie oben erwähnt, werden alle Einsprüche per E-Mail (`support@akatsuki.gg`) bearbeitet. Wenn du Einspruch einlegst, kann es bis zu 2 Wochen dauern, bis du eine Antwort bekommst. Wenn du danach immer noch keine Antwort hast, kannst du gerne auf deinen Einspruch antworten und nach dem aktuellen Stand fragen. Gibt es darüber hinaus weitere Probleme, kannst du als letzten Ausweg ein Ticket auf [Discord](/discord) erstellen, um herauszufinden, ob dein Einspruch angekommen ist, **aber wir werden deinen Fall nicht im Ticket bearbeiten**.
 
 Einsprüche sind dafür da, dass du über dein Handeln nachdenkst und uns überzeugst, dass du aus deinen Fehlern gelernt hast und eine weitere Chance verdienst. Deshalb erwarten wir, dass du in deinem Einspruch auf die folgenden Punkte eingehst:
 
@@ -78,14 +78,13 @@ Wichtig: Eine E-Mail an das Überprüfungsteam garantiert nicht, dass deine Rest
 
 # Wartezeiten
 
-| Verstoß                                      | Dauer     | Hinweise                                                                                                    |
-| -------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
-| Cheating (erster Verstoß)                    | 3 Monate  | Das Profil wird vollständig zurückgesetzt                                                                   |
-| Cheating (zweiter Verstoß)                   | 12 Monate | Das Profil wird vollständig zurückgesetzt                                                                   |
-| Multiaccounting                              | 2 Monate  | Die Wartezeit verlängert sich um 1 Monat für jeden Monat, in dem du danach weitere Multiaccounts erstellst |
-| Accountsharing                               | 2 Monate  | Bei den beteiligten Spielern wird das Profil vollständig zurückgesetzt                                      |
-| Missbrauch von Tablet-Filtern (erster Verstoß)  | Keine     | Das Relax-Profil in osu!standard wird vollständig zurückgesetzt                                          |
-| Missbrauch von Tablet-Filtern (zweiter Verstoß) | 3 Monate  | Wird wie eine normale Restriction wegen Cheating behandelt                                               |
+| Verstoß                                  | Dauer     | Hinweise                                                                                                                                             |
+| ---------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cheating (erster Verstoß)                | 3 Monate  | Das Profil wird vollständig zurückgesetzt                                                                                                            |
+| Cheating (zweiter Verstoß)               | 12 Monate | Das Profil wird vollständig zurückgesetzt                                                                                                            |
+| Multiaccounting                          | 2 Monate  | Die Wartezeit verlängert sich um 1 Monat für jeden Monat, in dem du einen Multiaccount erstellst                                                     |
+| Accountsharing                           | 2 Monate  | Bei den beteiligten Spielern wird das Profil vollständig zurückgesetzt, und die Wartezeit verlängert sich um 1 Monat für jeden genutzten Account     |
+| Missbrauch von Tablet-Filtern/-Bereichen | 3+ Monate | Zählt seit der Veröffentlichung der Masterliste für Filter als normales Cheating                                                                     |
 
 Alle nicht genannten Restrictions dauern normalerweise 2 Monate, aber diese Dauer ist nicht garantiert und wird von Fall zu Fall geprüft – melde dich bei uns, wenn das auf deinen Fall zutrifft.
 

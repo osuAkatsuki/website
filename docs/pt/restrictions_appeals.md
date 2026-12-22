@@ -1,6 +1,6 @@
 ---
 title: "Restrições e apelações"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # O que é uma restrição?
@@ -29,7 +29,7 @@ Se você não sabe ao certo por que foi restrito, tudo bem: muitas vezes isso si
 
 Os motivos mais comuns para restrições são os seguintes:
 
-- **Multicontas**. Ter multicontas é proibido no Akatsuki, e essa regra é aplicada com rigor. Se ficar constatado que você criou multicontas, sua primeira conta será colocada novamente em estado restrito e todas as multicontas serão desativadas permanentemente. Isso não é negociável. Se você criou outra conta porque teve problemas para acessar a primeira (ou esqueceu o nome dela), leia acima como recuperar o acesso a essa conta antes de apelar.
+- **Multicontas**. Ter multicontas é proibido no Akatsuki, e essa regra é aplicada com rigor. Se ficar constatado que você criou multicontas, sua primeira conta será colocada em estado restrito e todas as multicontas serão desativadas permanentemente. Isso não é negociável. Se você criou outra conta porque teve problemas para acessar a primeira (ou esqueceu o nome dela), leia acima como recuperar o acesso a essa conta antes de apelar.
 - **Compartilhamento de conta**. Compartilhar conta é jogar na conta de outra pessoa ou deixar outra pessoa jogar na sua. Em alguns casos, você pode ser restrito automaticamente por esse motivo por usar um PC compartilhado. Se for o seu caso, veja acima a parte sobre restrições por engano: a gente consegue resolver isso! Em caso de compartilhamento de conta, as duas contas serão punidas nas mesmas condições.
 - **Cheating**. Usar qualquer tipo de programa de terceiros ou vantagem injusta para melhorar seu desempenho no jogo resulta em restrição imediata. Se você não tem certeza se algo é proibido, **pergunte**. **Não** nos responsabilizamos se você usar programas não autorizados.
 
@@ -43,7 +43,7 @@ Se você enviar uma apelação antes do fim do seu período de espera, ela será
 
 # Como faço para apelar?
 
-Se você chegou até aqui, ou você acredita que foi restrito por engano, ou seu período de espera para apelar já terminou. Como dito acima, todas as apelações são tratadas por e-mail (`support@akatsuki.gg`). Ao enviar uma apelação, a resposta pode levar até uma semana. Se depois desse prazo você ainda não tiver recebido uma resposta, pode responder ao e-mail da sua apelação e pedir uma atualização. Se ainda houver problemas depois disso, você pode, como último recurso, criar um ticket no [Discord](/discord) para saber se sua apelação foi recebida, **mas não trataremos do seu caso no ticket**.
+Se você chegou até aqui, ou você acredita que foi restrito por engano, ou seu período de espera para apelar já terminou. Como dito acima, todas as apelações são tratadas por e-mail (`support@akatsuki.gg`). Ao enviar uma apelação, a resposta pode levar até 2 semanas. Se depois desse prazo você ainda não tiver recebido uma resposta, pode responder ao e-mail da sua apelação e pedir uma atualização. Se ainda houver problemas depois disso, você pode, como último recurso, criar um ticket no [Discord](/discord) para saber se sua apelação foi recebida, **mas não trataremos do seu caso no ticket**.
 
 As apelações existem para que você reflita sobre suas ações e também nos convença de que aprendeu com os erros do passado e merece outra chance. Por isso, esperamos que sua apelação aborde os seguintes pontos:
 
@@ -78,14 +78,13 @@ Observe que você não deve enviar apelações iniciais para esse endereço: ela
 
 # Períodos de espera
 
-| Infração                                             | Duração           | Observações                                                                                   |
-| ---------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------------------- |
-| Cheating (primeira infração)                         | 3 meses           | O perfil é completamente zerado                                                               |
-| Cheating (segunda infração)                          | 12 meses          | O perfil é completamente zerado                                                               |
-| Multicontas                                          | 2 meses           | O período de espera aumenta 1 mês para cada mês em que você criar mais multicontas depois     |
-| Compartilhamento de conta                            | 2 meses           | Os jogadores infratores terão o perfil completamente zerado                                   |
-| Abuso de filtro de mesa digitalizadora (primeira infração) | Nenhuma     | O perfil de osu! standard no Relax é completamente zerado                                     |
-| Abuso de filtro de mesa digitalizadora (segunda infração)  | 3 meses     | Tratado como uma restrição normal por cheating                                                |
+| Infração                                    | Duração   | Observações                                                                                                            |
+| ------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Cheating (primeira infração)                | 3 meses   | O perfil é completamente zerado                                                                                        |
+| Cheating (segunda infração)                 | 12 meses  | O perfil é completamente zerado                                                                                        |
+| Multicontas                                 | 2 meses   | O período de espera aumenta 1 mês para cada mês em que você criar uma multiconta                                       |
+| Compartilhamento de conta                   | 2 meses   | Os jogadores infratores terão o perfil completamente zerado, e o período de espera aumenta 1 mês para cada conta acessada |
+| Abuso de filtro/área da mesa digitalizadora | 3+ meses  | Agora é tratado como cheating normal, desde a publicação da lista mestra de filtros                                    |
 
 Os casos de restrição não mencionados geralmente duram 2 meses, mas esse prazo não é garantido e será avaliado caso a caso. Entre em contato se isso se aplicar ao seu caso.
 

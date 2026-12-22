@@ -1,6 +1,6 @@
 ---
 title: "Restriction & Rayuan"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Apa itu restriction?
@@ -39,11 +39,11 @@ Jika akaun anda di-restrict bukan kerana kesilapan, anda akan diminta menunggu s
 
 Walau bagaimanapun, sepanjang tempoh ini anda bebas menghantar e-mel jika ada soalan lanjut (contohnya, bila cooldown rayuan anda tamat).
 
-Jika anda menghantar rayuan sebelum cooldown rayuan anda tamat, rayuan itu akan diabaikan sahaja. Jangan takut untuk bertanya bila cooldown anda supaya perkara ini tidak menjadi masalah.
+Jika anda menghantar rayuan sebelum cooldown rayuan anda tamat, rayuan itu akan diabaikan sahaja. Jangan takut untuk bertanya bila cooldown anda tamat supaya perkara ini tidak menjadi masalah.
 
 # Bagaimana cara membuat rayuan?
 
-Jika anda berada di sini, sama ada anda percaya anda di-restrict secara tersilap atau cooldown rayuan anda sudah tamat. Seperti yang dinyatakan di atas, semua rayuan dikendalikan melalui e-mel (`support@akatsuki.gg`). Apabila anda menghantar rayuan, balasan boleh mengambil masa sehingga seminggu. Jika selepas tempoh ini anda masih belum menerima balasan, anda bebas membalas e-mel rayuan anda dan bertanya tentang perkembangannya. Jika masih ada masalah selepas itu, sebagai jalan terakhir anda boleh membuka tiket di [Discord](/discord) untuk mengetahui sama ada rayuan anda telah diterima, **tetapi kami tidak akan mengendalikan kes anda dalam tiket itu**.
+Jika anda berada di sini, sama ada anda percaya anda di-restrict secara tersilap atau cooldown rayuan anda sudah tamat. Seperti yang dinyatakan di atas, semua rayuan dikendalikan melalui e-mel (`support@akatsuki.gg`). Apabila anda menghantar rayuan, balasan boleh mengambil masa sehingga 2 minggu. Jika selepas tempoh ini anda masih belum menerima balasan, anda bebas membalas e-mel rayuan anda dan bertanya tentang perkembangannya. Jika masih ada masalah selepas itu, sebagai jalan terakhir anda boleh membuka tiket di [Discord](/discord) untuk mengetahui sama ada rayuan anda telah diterima, **tetapi kami tidak akan mengendalikan kes anda dalam tiket itu**.
 
 Rayuan wujud supaya anda dapat merenung kembali tindakan anda, dan juga meyakinkan kami bahawa anda telah berubah daripada kesilapan lalu dan layak diberi peluang sekali lagi. Oleh itu, kami menjangkakan perkara-perkara berikut disentuh dalam rayuan anda:
 
@@ -78,14 +78,13 @@ Penting untuk diingat bahawa menghantar e-mel kepada pasukan semakan tidak menja
 
 # Cooldown
 
-| Kesalahan                                      | Tempoh            | Catatan                                                                                                    |
-| ---------------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| Cheating (kesalahan pertama)                   | 3 bulan           | Wipe profil penuh dikenakan                                                                                |
-| Cheating (kesalahan kedua)                     | 12 bulan          | Wipe profil penuh dikenakan                                                                                |
-| Multi-accounting                               | 2 bulan           | Cooldown akan bertambah 1 bulan bagi setiap bulan anda membuat lebih banyak multiaccount selepas itu       |
-| Perkongsian akaun                              | 2 bulan           | Pemain yang bersalah akan dikenakan wipe profil penuh                                                      |
-| Penyalahgunaan filter tablet (kesalahan pertama) | Tiada           | Wipe penuh profil osu!standard Relax                                                                       |
-| Penyalahgunaan filter tablet (kesalahan kedua) | 3 bulan           | Dianggap sebagai restriction cheating biasa                                                                |
+| Kesalahan                                  | Tempoh     | Catatan                                                                                                                  |
+| ------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Cheating (kesalahan pertama)               | 3 bulan    | Wipe profil penuh dikenakan                                                                                              |
+| Cheating (kesalahan kedua)                 | 12 bulan   | Wipe profil penuh dikenakan                                                                                              |
+| Multi-accounting                           | 2 bulan    | Cooldown akan bertambah 1 bulan bagi setiap bulan anda membuat multiaccount                                              |
+| Perkongsian akaun                          | 2 bulan    | Pemain yang bersalah akan dikenakan wipe profil penuh, dan cooldown akan bertambah 1 bulan bagi setiap akaun yang diakses |
+| Penyalahgunaan filter tablet/area          | 3+ bulan   | Kini dikira sebagai cheating biasa selepas senarai induk filter (filters masterlist) dikeluarkan                         |
 
 Kes restriction yang tidak disebut biasanya berlangsung selama 2 bulan, tetapi tempoh ini tidak dijamin dan akan disemak mengikut kes - anda patut menghubungi kami jika ini terpakai untuk kes anda.
 

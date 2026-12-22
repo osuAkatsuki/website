@@ -1,6 +1,6 @@
 ---
 title: "Restricții și contestații"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Ce este o restricție?
@@ -43,7 +43,7 @@ Dacă trimiți o contestație înainte să se termine cooldownul, aceasta va fi 
 
 # Cum trimit o contestație?
 
-Dacă ai ajuns aici, atunci fie crezi că ai fost restricționat din greșeală, fie ți-a expirat cooldownul pentru contestație. După cum am spus mai sus, toate contestațiile sunt tratate prin email (`support@akatsuki.gg`). Când trimiți o contestație, răspunsul poate dura până la o săptămână. Dacă după acest timp tot nu ai primit un răspuns, poți răspunde la emailul cu contestația ta și poți întreba în ce stadiu este. Dacă și după aceea apar probleme, poți, ca ultimă soluție, să creezi un tichet pe [Discord](/discord) ca să afli dacă a fost primită contestația ta, **dar nu ne vom ocupa de cazul tău în tichet**.
+Dacă ai ajuns aici, atunci fie crezi că ai fost restricționat din greșeală, fie ți-a expirat cooldownul pentru contestație. După cum am spus mai sus, toate contestațiile sunt tratate prin email (`support@akatsuki.gg`). Când trimiți o contestație, răspunsul poate dura până la 2 săptămâni. Dacă după acest timp tot nu ai primit un răspuns, poți răspunde la emailul cu contestația ta și poți întreba în ce stadiu este. Dacă și după aceea apar probleme, poți, ca ultimă soluție, să creezi un tichet pe [Discord](/discord) ca să afli dacă a fost primită contestația ta, **dar nu ne vom ocupa de cazul tău în tichet**.
 
 Contestațiile există ca să reflectezi la acțiunile tale și ca să ne convingi că ai învățat din greșelile trecute și că meriți încă o șansă. De aceea, ne așteptăm ca în contestația ta să acoperi următoarele puncte:
 
@@ -78,14 +78,13 @@ Este important de reținut că, dacă scrii echipei de reevaluare, nu ai garanț
 
 # Cooldownuri
 
-| Abatere                                        | Durată  | Note                                                                                             |
-| ---------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------ |
-| Trișat (prima abatere)                         | 3 luni  | Se aplică ștergerea completă a datelor profilului                                                |
-| Trișat (a doua abatere)                        | 12 luni | Se aplică ștergerea completă a datelor profilului                                                |
-| Multiaccounting                                | 2 luni  | Cooldownul se prelungește cu 1 lună pentru fiecare lună în care mai faci multiaccounturi ulterior |
-| Folosirea în comun a conturilor                | 2 luni  | Jucătorilor vinovați li se vor șterge complet datele profilului                                  |
-| Abuz de filtre pentru tabletă (prima abatere)  | Niciuna | Ștergerea completă a datelor profilului pentru osu! standard cu Relax                            |
-| Abuz de filtre pentru tabletă (a doua abatere) | 3 luni  | Se tratează ca o restricție obișnuită pentru trișat                                              |
+| Abatere                         | Durată  | Note                                                                                                                                 |
+| ------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Trișat (prima abatere)          | 3 luni  | Se aplică ștergerea completă a datelor profilului                                                                                    |
+| Trișat (a doua abatere)         | 12 luni | Se aplică ștergerea completă a datelor profilului                                                                                    |
+| Multiaccounting                 | 2 luni  | Cooldownul se prelungește cu 1 lună pentru fiecare lună în care faci un multiaccount                                                 |
+| Folosirea în comun a conturilor | 2 luni  | Jucătorilor vinovați li se vor șterge complet datele profilului, iar cooldownul se prelungește cu 1 lună pentru fiecare cont accesat |
+| Abuz de filtre/zona tabletei    | 3+ luni | Acum se tratează ca trișat obișnuit, după publicarea listei principale de filtre (masterlist)                                        |
 
 Orice caz de restricție care nu este menționat va dura de obicei 2 luni, dar această durată nu este garantată și va fi analizată de la caz la caz. Ar trebui să ne contactezi dacă asta se aplică în cazul tău.
 

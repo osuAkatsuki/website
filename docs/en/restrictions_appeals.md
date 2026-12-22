@@ -43,7 +43,7 @@ If you send an appeal before your appeal cooldown is up, the appeal will be simp
 
 # How do I appeal?
 
-If you are here, then you either believe you were restricted in error or your appeal cooldown has expired. As stated above, all appeals are handled via email (`support@akatsuki.gg`). When you send an appeal, you can expect responses to take up to a week. If after this time you still haven't received a response, you are free to reply to your appeal and ask for an update. If there are further issues beyond that point, then you may as a last resort create a ticket in the [Discord](/discord) to find out if your appeal was received, **but we will not handle your case in the ticket**.
+If you are here, then you either believe you were restricted in error or your appeal cooldown has expired. As stated above, all appeals are handled via email (`support@akatsuki.gg`). When you send an appeal, you can expect responses to take up to 2 weeks. If after this time you still haven't received a response, you are free to reply to your appeal and ask for an update. If there are further issues beyond that point, then you may as a last resort create a ticket in the [Discord](/discord) to find out if your appeal was received, **but we will not handle your case in the ticket**.
 
 Appeals exist in order for you to reflect on your actions aswell as convince us that you have improved from your past mistakes and deserve another chance. Due to this, when appealing we expect the following points to be covered in your appeal:
 
@@ -78,14 +78,13 @@ It is important to note that emailing the reviews team does not guarantee you wi
 
 # Cooldowns
 
-| Offence                                 | Duration          | Notes                                                                           |
-| --------------------------------------- | ----------------- | ------------------------------------------------------------------------------- |
-| Cheating (first offence)                | 3 months          | Full profile wipe is applied                                                    |
-| Cheating (second offence)               | 12 months         | Full profile wipe is applied                                                    |
-| Multi-accounting                        | 2 months          | Cooldown will expand by 1 month for any month you make more multiaccounts after |
-| Account Sharing                         | 2 months          | Offending players will be met with a full profile wipe                          |
-| Tablet filter abuse (first offence)     | None              | Full standard relax profile wipe                                                |
-| Tablet filter abuse (second offence)    | 3 months          | Treated as a regular cheating restriction                                       |
+| Offence                   | Duration   | Notes                                                                                                              |
+| ------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| Cheating (first offence)  | 3 months   | Full profile wipe is applied                                                                                       |
+| Cheating (second offence) | 12 months  | Full profile wipe is applied                                                                                       |
+| Multi-accounting          | 2 months   | Cooldown will extend by 1 month for every month you make a multiaccount                                            |
+| Account Sharing           | 2 months   | Offending players will be met with a full profile wipe, cooldown will extend by 1 month for every accessed account |
+| Tablet filter/Area abuse  | 3+ months  | Now counts as regular cheating after release of the filters masterlist                                             |
 
 Any restriction cases not mentioned will usually last 2 months, but this time is not guaranteed and will be reviewed on a case by case basis - you should get in touch if this applies to your case.
 

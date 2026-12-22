@@ -1,6 +1,6 @@
 ---
 title: "Restrizioni e ricorsi"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Cos'è una restrizione?
@@ -43,7 +43,7 @@ Se invii un ricorso prima che il periodo di attesa sia finito, verrà sempliceme
 
 # Come faccio ricorso?
 
-Se sei qui, credi di aver ricevuto una restrizione per errore oppure il tuo periodo di attesa per il ricorso è finito. Come detto sopra, tutti i ricorsi vengono gestiti via email (`support@akatsuki.gg`). Quando invii un ricorso, la risposta può richiedere fino a una settimana. Se dopo questo tempo non hai ancora ricevuto una risposta, puoi rispondere alla tua email di ricorso e chiedere un aggiornamento. Se anche dopo ci sono altri problemi, come ultima risorsa puoi creare un ticket su [Discord](/discord) per sapere se il tuo ricorso è stato ricevuto, **ma non gestiremo il tuo caso nel ticket**.
+Se sei qui, credi di aver ricevuto una restrizione per errore oppure il tuo periodo di attesa per il ricorso è finito. Come detto sopra, tutti i ricorsi vengono gestiti via email (`support@akatsuki.gg`). Quando invii un ricorso, la risposta può richiedere fino a 2 settimane. Se dopo questo tempo non hai ancora ricevuto una risposta, puoi rispondere alla tua email di ricorso e chiedere un aggiornamento. Se anche dopo ci sono altri problemi, come ultima risorsa puoi creare un ticket su [Discord](/discord) per sapere se il tuo ricorso è stato ricevuto, **ma non gestiremo il tuo caso nel ticket**.
 
 I ricorsi esistono per farti riflettere sulle tue azioni e per convincerci che hai imparato dagli errori passati e che meriti un'altra possibilità. Per questo, ci aspettiamo che nel tuo ricorso vengano trattati i seguenti punti:
 
@@ -78,14 +78,13 @@ Tieni presente che non devi inviare qui il tuo primo ricorso: verrebbe semplicem
 
 # Periodi di attesa
 
-| Infrazione                                          | Durata  | Note                                                                                                      |
-| --------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
-| Cheating (prima infrazione)                         | 3 mesi  | Viene applicato un wipe completo del profilo                                                              |
-| Cheating (seconda infrazione)                       | 12 mesi | Viene applicato un wipe completo del profilo                                                              |
-| Multiaccount                                        | 2 mesi  | Il periodo di attesa aumenta di 1 mese per ogni mese successivo in cui crei altri multiaccount            |
-| Condivisione dell'account                           | 2 mesi  | I giocatori colpevoli riceveranno un wipe completo del profilo                                            |
-| Abuso dei filtri della tavoletta (prima infrazione) | Nessuna | Wipe completo del profilo osu!standard Relax                                                              |
-| Abuso dei filtri della tavoletta (seconda infrazione) | 3 mesi | Trattato come una normale restrizione per cheating                                                       |
+| Infrazione                                    | Durata  | Note                                                                                                                                         |
+| --------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cheating (prima infrazione)                   | 3 mesi  | Viene applicato un wipe completo del profilo                                                                                                 |
+| Cheating (seconda infrazione)                 | 12 mesi | Viene applicato un wipe completo del profilo                                                                                                 |
+| Multiaccount                                  | 2 mesi  | Il periodo di attesa aumenta di 1 mese per ogni mese in cui crei un multiaccount                                                             |
+| Condivisione dell'account                     | 2 mesi  | I giocatori colpevoli riceveranno un wipe completo del profilo; il periodo di attesa aumenta di 1 mese per ogni account a cui si è avuto accesso |
+| Abuso dei filtri o dell'area della tavoletta  | 3+ mesi | Dopo la pubblicazione della lista ufficiale dei filtri, ora conta come normale cheating                                                      |
 
 Le restrizioni per casi non menzionati durano di solito 2 mesi, ma questa durata non è garantita e verrà valutata caso per caso: se riguarda il tuo caso, contattaci.
 

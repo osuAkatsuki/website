@@ -1,6 +1,6 @@
 ---
 title: "Restrictions och överklaganden"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Vad är en restriction?
@@ -43,7 +43,7 @@ Om du skickar ett överklagande innan din cooldown är över kommer det helt enk
 
 # Hur överklagar jag?
 
-Om du är här anser du antingen att du blev restricted av misstag eller så har din cooldown gått ut. Som nämnts ovan hanteras alla överklaganden via e-post (`support@akatsuki.gg`). När du skickar ett överklagande kan det ta upp till en vecka innan du får svar. Om du fortfarande inte har fått något svar efter den tiden får du gärna svara på ditt överklagande och be om en uppdatering. Om det fortfarande är problem efter det kan du som en sista utväg skapa en ticket på [Discord](/discord) för att ta reda på om ditt överklagande har kommit fram, **men vi kommer inte att hantera ditt ärende i din ticket**.
+Om du är här anser du antingen att du blev restricted av misstag eller så har din cooldown gått ut. Som nämnts ovan hanteras alla överklaganden via e-post (`support@akatsuki.gg`). När du skickar ett överklagande kan det ta upp till 2 veckor innan du får svar. Om du fortfarande inte har fått något svar efter den tiden får du gärna svara på ditt överklagande och be om en uppdatering. Om det fortfarande är problem efter det kan du som en sista utväg skapa en ticket på [Discord](/discord) för att ta reda på om ditt överklagande har kommit fram, **men vi kommer inte att hantera ditt ärende i din ticket**.
 
 Överklaganden finns för att du ska reflektera över det du har gjort och övertyga oss om att du har lärt dig av dina tidigare misstag och förtjänar en ny chans. Därför förväntar vi oss att ditt överklagande tar upp följande punkter:
 
@@ -78,14 +78,13 @@ Det är viktigt att komma ihåg att ett mejl till granskningsteamet inte garante
 
 # Cooldowns
 
-| Regelbrott                                      | Längd      | Kommentar                                                                                             |
-| ----------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
-| Fusk (första gången)                            | 3 månader  | Hela profilen nollställs                                                                              |
-| Fusk (andra gången)                             | 12 månader | Hela profilen nollställs                                                                              |
-| Multi-accounting                                | 2 månader  | Din cooldown förlängs med 1 månad för varje månad du skapar fler konton efteråt                      |
-| Kontodelning                                    | 2 månader  | Spelare som bryter mot regeln får hela sin profil nollställd                                          |
-| Missbruk av ritplattefilter (första gången)     | Ingen      | Hela profilen för Relax i osu!standard nollställs                                                     |
-| Missbruk av ritplattefilter (andra gången)      | 3 månader  | Behandlas som en vanlig restriction för fusk                                                          |
+| Regelbrott                          | Längd      | Kommentar                                                                                                                          |
+| ----------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Fusk (första gången)                | 3 månader  | Hela profilen nollställs                                                                                                           |
+| Fusk (andra gången)                 | 12 månader | Hela profilen nollställs                                                                                                           |
+| Multi-accounting                    | 2 månader  | Din cooldown förlängs med 1 månad för varje månad som du skapar ett extra konto                                                    |
+| Kontodelning                        | 2 månader  | Spelare som bryter mot regeln får hela sin profil nollställd, och din cooldown förlängs med 1 månad för varje konto som har använts |
+| Missbruk av ritplattefilter/-område | 3+ månader | Räknas numera som vanligt fusk, sedan listan över filter (filters masterlist) har publicerats                                      |
 
 Restrictions som inte nämns här varar vanligtvis i 2 månader, men den tiden är inte garanterad och bedöms från fall till fall – hör av dig om det här gäller dig.
 

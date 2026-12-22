@@ -1,6 +1,6 @@
 ---
 title: "Kısıtlamalar ve İtirazlar"
-reference_version: 9cba9438b6ddb82af176b49bb63f1baa
+reference_version: d31ee6f156900c592d5c1b37cc49213f
 ---
 
 # Kısıtlama nedir?
@@ -29,7 +29,7 @@ Neden kısıtlandığından emin değilsen sorun yok; bu çoğu zaman kısıtlam
 
 Kısıtlamaların en yaygın nedenleri şunlardır:
 
-- **Birden fazla hesap açmak**. Akatsuki'de birden fazla hesap açmak yasaktır ve bu kural sıkı bir şekilde uygulanır. Birden fazla hesap açtığın tespit edilirse ilk hesabın yeniden kısıtlı duruma alınır, diğer tüm hesapların ise kalıcı olarak devre dışı bırakılır. Bu konu pazarlığa kapalıdır. İlk hesabına erişmekte sorun yaşadığın (veya adını unuttuğun) için başka bir hesap açtıysan, itiraz etmeden önce lütfen bu hesaba yeniden erişim sağlamakla ilgili yukarıdaki bilgileri oku.
+- **Birden fazla hesap açmak**. Akatsuki'de birden fazla hesap açmak yasaktır ve bu kural sıkı bir şekilde uygulanır. Birden fazla hesap açtığın tespit edilirse ilk hesabın kısıtlı duruma alınır, diğer tüm hesapların ise kalıcı olarak devre dışı bırakılır. Bu konu pazarlığa kapalıdır. İlk hesabına erişmekte sorun yaşadığın (veya adını unuttuğun) için başka bir hesap açtıysan, itiraz etmeden önce lütfen bu hesaba yeniden erişim sağlamakla ilgili yukarıdaki bilgileri oku.
 - **Hesap paylaşımı**. Hesap paylaşımı, başka birinin hesabında oynamak veya başka birinin senin hesabında oynamasıdır. Bazen ortak kullanılan bilgisayarlar yüzünden bu nedenle otomatik olarak kısıtlanabilirsin. Durum buysa lütfen yukarıdaki hatalı kısıtlamalarla ilgili bölüme bak; bunu çözebiliriz! Hesap paylaşımı durumunda her iki hesap da aynı koşullarda cezalandırılır.
 - **Hile**. Oynanışını geliştirmek için herhangi bir üçüncü taraf program kullanmak veya haksız avantaj sağlamak anında kısıtlanmana yol açar. Bir şeyin yasak olup olmadığından emin değilsen **sor**. İzin verilmeyen programlar kullanmandan dolayı **hiçbir şekilde** sorumluluk kabul etmeyiz.
 
@@ -43,7 +43,7 @@ Bununla birlikte, bu süre içinde başka soruların olursa (örneğin itiraz i�
 
 # Nasıl itiraz ederim?
 
-Buradaysan ya hatalı olarak kısıtlandığını düşünüyorsun ya da itiraz için bekleme süren doldu. Yukarıda belirtildiği gibi tüm itirazlar e-posta (`support@akatsuki.gg`) üzerinden ele alınır. İtiraz gönderdiğinde yanıt gelmesi bir haftayı bulabilir. Bu süreden sonra hâlâ yanıt almadıysan, itirazına yanıt yazıp son durumu sorabilirsin. Bundan sonra da sorun devam ederse, son çare olarak itirazının ulaşıp ulaşmadığını öğrenmek için [Discord](/discord) üzerinden ticket açabilirsin, **ancak durumunu ticket üzerinden ele almayız**.
+Buradaysan ya hatalı olarak kısıtlandığını düşünüyorsun ya da itiraz için bekleme süren doldu. Yukarıda belirtildiği gibi tüm itirazlar e-posta (`support@akatsuki.gg`) üzerinden ele alınır. İtiraz gönderdiğinde yanıt gelmesi 2 haftayı bulabilir. Bu süreden sonra hâlâ yanıt almadıysan, itirazına yanıt yazıp son durumu sorabilirsin. Bundan sonra da sorun devam ederse, son çare olarak itirazının ulaşıp ulaşmadığını öğrenmek için [Discord](/discord) üzerinden ticket açabilirsin, **ancak durumunu ticket üzerinden ele almayız**.
 
 İtirazlar, davranışlarının üzerine düşünmen ve geçmişteki hatalarından ders alıp kendini geliştirdiğine, bir şansı daha hak ettiğine bizi ikna etmen için vardır. Bu nedenle itirazında aşağıdaki noktalara değinmeni bekliyoruz:
 
@@ -58,7 +58,7 @@ Buradaysan ya hatalı olarak kısıtlandığını düşünüyorsun ya da itiraz 
 
 - **Dürüst davranmadın**. İtirazında ayrıntıları bilerek atladıysan veya durumunu tüm yönleriyle anlatmadıysan itirazın reddedilir. Unuttuğun için bazı ayrıntıları atlaman sorun değildir, ancak bunu belirtmen önemlidir. Hatırlamamak ile bilerek dürüst davranmamak arasında açık bir fark vardır ve itirazın unuttuğun şeyler yüzünden reddedilmez.
 - **Kısıtlıyken ihlallere devam ettin**. Bu gayet açık. Kısıtlıyken kuralları çiğnemeye devam edersen bekleme süren bu ihlallere göre sıfırlanır. Bunu sürekli yaparsan kalıcı olarak kısıtlanma riskiyle karşı karşıya kalırsın.
-- **Geçmişin ağır**. Herkes için artık yeter denecek bir nokta vardır. Birçok kez kısıtlandıysan, çok sayıda ihlalin varsa ve hiçbir gelişme belirtisi göstermiyorsan itirazlarını artık kabul etmeyiz. Bu her zaman kalıcı değildir; bu durumda itiraz etmeden önce uzun bir süre beklemen önerilir.
+- **Geçmişin ağır**. Herkes için artık yeter denecek bir nokta vardır. Birçok kez kısıtlandıysan, çok sayıda ihlalin varsa ve hiçbir gelişme belirtisi göstermiyorsan itirazlarını artık kabul etmeyiz. Bu kalıcı olmak zorunda değildir; bu durumda itiraz etmeden önce uzun bir süre beklemen önerilir.
 - **İtirazı çok erken gönderdin**. Bu basit. Bekleme süren dolana kadar bekle, sonra aynı itirazı yeniden gönderebilirsin. Bekleme sürenin ne zaman dolacağını bilmiyorsan aynı e-posta üzerinden bize ulaş, sana bir tarih verelim.
 
 # İtirazımın haksız yere reddedildiğini veya adil ele alınmadığını düşünüyorum, ne yapmalıyım?
@@ -78,14 +78,13 @@ Lütfen ilk itirazlarını buraya göndermemen gerektiğini unutma; bunlar doğr
 
 # Bekleme süreleri
 
-| İhlal                                        | Süre  | Notlar                                                                                    |
-| -------------------------------------------- | ----- | ----------------------------------------------------------------------------------------- |
-| Hile (ilk ihlal)                             | 3 ay  | Profil tamamen sıfırlanır                                                                 |
-| Hile (ikinci ihlal)                          | 12 ay | Profil tamamen sıfırlanır                                                                 |
-| Birden fazla hesap açmak                     | 2 ay  | Sonrasında yeni hesaplar açtığın her ay için bekleme süresi 1 ay uzar                     |
-| Hesap paylaşımı                              | 2 ay  | İhlali yapan oyuncuların profili tamamen sıfırlanır                                       |
-| Tablet filtresini kötüye kullanma (ilk ihlal) | Yok   | osu!standard Relax profili tamamen sıfırlanır                                             |
-| Tablet filtresini kötüye kullanma (ikinci ihlal) | 3 ay  | Normal bir hile kısıtlaması olarak ele alınır                                             |
+| İhlal                                     | Süre   | Notlar                                                                                                        |
+| ----------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------- |
+| Hile (ilk ihlal)                          | 3 ay   | Profil tamamen sıfırlanır                                                                                     |
+| Hile (ikinci ihlal)                       | 12 ay  | Profil tamamen sıfırlanır                                                                                     |
+| Birden fazla hesap açmak                  | 2 ay   | Ek hesap açtığın her ay için bekleme süresi 1 ay uzar                                                         |
+| Hesap paylaşımı                           | 2 ay   | İhlali yapan oyuncuların profili tamamen sıfırlanır, erişilen her hesap için bekleme süresi 1 ay uzar         |
+| Tablet filtresini/alanını kötüye kullanma | 3+ ay  | Filtre ana listesinin (masterlist) yayımlanmasından sonra artık normal hile olarak sayılır                    |
 
 Burada belirtilmeyen kısıtlamalar genellikle 2 ay sürer, ancak bu süre garanti değildir ve her durum ayrı ayrı değerlendirilir. Bu senin için geçerliyse bizimle iletişime geçmelisin.
 
