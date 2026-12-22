@@ -31,7 +31,7 @@
   color: #f5c451;
 }
 
-/* The letters that players know the highest 4K dans by. Some are too dark for the badge without a light edge. */
+/* The letters and badges that players know the highest dans by. Some are too dark for the card without a light edge. */
 .profile-dan-ladders img {
   height: 32px;
   filter: drop-shadow(0 0 1px rgb(255 255 255 / 70%));

@@ -51,11 +51,7 @@ const DanRank = ({ dan: { ladder, level, name, symbol, granted } }: { dan: Dan }
   const { t } = useI18n();
   return (
     <dd>
-      {symbol && ladder === "4k" ? (
-        <img src={`/static/images/dans/dan-4k-${level}.png`} alt="" />
-      ) : (
-        symbol && <span aria-hidden="true">{symbol}</span>
-      )}
+      {symbol && <img src={`/static/images/dans/dan-${ladder.replace("_", "-")}-${level}.png`} alt="" />}
       {name}
       {granted && (
         <>
