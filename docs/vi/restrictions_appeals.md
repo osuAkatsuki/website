@@ -1,6 +1,6 @@
 ---
 title: "Hạn chế & Kháng cáo"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Hạn chế tài khoản là gì?
@@ -60,21 +60,6 @@ Nếu đơn kháng cáo của bạn bị từ chối, thì nhiều khả năng l
 - **Bạn tiếp tục vi phạm trong thời gian bị hạn chế**. Điều này thì quá rõ rồi. Nếu bạn tiếp tục vi phạm luật trong thời gian bị hạn chế, thời gian chờ của bạn sẽ được tính lại từ đầu tương ứng với những vi phạm đó. Nếu hành vi này lặp đi lặp lại, bạn có nguy cơ bị hạn chế vĩnh viễn.
 - **Lịch sử vi phạm của bạn nghiêm trọng**. Với bất kỳ ai cũng sẽ đến lúc quá đủ rồi. Nếu bạn đã bị hạn chế nhiều lần, có nhiều vi phạm và không có dấu hiệu tiến bộ, chúng mình sẽ ngừng nhận đơn kháng cáo của bạn. Điều này không nhất thiết là vĩnh viễn, và trong trường hợp này bạn nên chờ một thời gian dài rồi hãy kháng cáo.
 - **Bạn gửi đơn kháng cáo quá sớm**. Cái này thì đơn giản. Hãy chờ đến khi hết thời gian chờ, rồi bạn có thể gửi lại chính đơn kháng cáo đó. Nếu bạn không biết khi nào hết thời gian chờ, hãy liên hệ với chúng mình qua cùng địa chỉ email đó và chúng mình sẽ cho bạn biết ngày cụ thể.
-
-# Mình nghĩ đơn kháng cáo của mình bị từ chối hoặc xử lý không công bằng, mình nên làm gì?
-
-Dù đội ngũ của chúng mình luôn cố gắng hết sức để xử lý mọi đơn kháng cáo một cách công bằng và không thiên vị, chúng mình cũng thừa nhận rằng không phải lúc nào cũng được như vậy.
-
-Nếu bạn cảm thấy đơn kháng cáo của mình bị từ chối không công bằng, bạn bị phớt lờ, hoặc bạn mong đợi một kết quả khác, thì chúng mình có quy trình cho việc này. Có một địa chỉ email khác do những người không thuộc đội xử lý kháng cáo theo dõi. Bạn có thể gửi email đến `appeal-review@akatsuki.gg` và nêu những điều sau:
-
-- Bạn đã gửi đơn kháng cáo khi nào
-- Phản hồi bạn nhận được (nếu có)
-- Vì sao bạn không hài lòng
-- Mọi đơn kháng cáo khác bạn đã gửi
-
-Lưu ý là bạn không nên gửi đơn kháng cáo lần đầu đến địa chỉ này - những đơn đó sẽ chỉ được chuyển về đội xử lý kháng cáo thông thường. Ngoài ra, hãy gửi mọi email cho đội xem xét lại từ địa chỉ email gắn với tài khoản Akatsuki của bạn và ghi tên người dùng của bạn trong email.
-
-Điều quan trọng cần lưu ý là việc gửi email cho đội xem xét lại không đảm bảo bạn sẽ được gỡ hạn chế - họ sẽ luôn đưa ra ý kiến thứ hai về trường hợp của bạn, nhưng điều này không đảm bảo kết quả tích cực nếu bạn bị kết luận là có vi phạm.
 
 # Thời gian chờ
 

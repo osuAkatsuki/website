@@ -1,6 +1,6 @@
 ---
 title: "Restrictions och överklaganden"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Vad är en restriction?
@@ -60,21 +60,6 @@ Om ditt överklagande avslogs är det med all sannolikhet för att du gjorde nå
 - **Du fortsatte att bryta mot reglerna medan du var restricted**. Den här är självklar. Om du fortsätter att bryta mot reglerna medan du är restricted börjar din cooldown om för att spegla de regelbrotten. Om det är ett återkommande beteende riskerar du att bli permanent restricted.
 - **Din historik är allvarlig**. För alla kommer det en punkt där det får vara nog. Om du har blivit restricted flera gånger, har många regelbrott och inte visar några tecken på förbättring slutar vi helt enkelt att ta emot överklaganden. Det är inte nödvändigtvis permanent, och i det här fallet rekommenderar vi att du väntar länge innan du överklagar.
 - **Du skickade överklagandet för tidigt**. Den här är enkel. Vänta tills din cooldown är över, så får du gärna skicka samma överklagande igen. Om du inte vet när din cooldown tar slut kan du kontakta oss via samma e-postadress, så ger vi dig ett datum.
-
-# Jag tycker att mitt överklagande avslogs på fel grunder eller behandlades orättvist, vad ska jag göra?
-
-Vårt team gör sitt bästa för att behandla alla överklaganden rättvist och opartiskt, men vi är också medvetna om att det kanske inte alltid blir så.
-
-Om du tycker att ditt överklagande avslogs på orättvisa grunder, om du blev ignorerad eller om du hade väntat dig ett annat resultat har vi en process för det. Det finns en annan e-postadress som bevakas av personer som inte är knutna till överklagandeteamet. Du kan skicka ett mejl till `appeal-review@akatsuki.gg` där du beskriver följande:
-
-- När du skickade ditt överklagande
-- Vilket svar du fick (om du fick något)
-- Varför du är missnöjd
-- Eventuella andra överklaganden du har skickat
-
-Observera att du inte ska skicka ditt första överklagande hit – sådana skickas bara vidare till det vanliga överklagandeteamet. Skicka dessutom alla mejl till granskningsteamet från den e-postadress som är kopplad till ditt Akatsuki-konto, och ange ditt användarnamn någonstans i mejlet.
-
-Det är viktigt att komma ihåg att ett mejl till granskningsteamet inte garanterar att din restriction hävs – de gör alltid en andra bedömning av ditt ärende, men det garanterar inte ett positivt resultat om det visar sig att du är skyldig.
 
 # Cooldowns
 

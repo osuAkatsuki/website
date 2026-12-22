@@ -1,6 +1,6 @@
 ---
 title: "Restrictions & Einsprüche"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Was ist eine Restriction?
@@ -60,21 +60,6 @@ Wenn dein Einspruch abgelehnt wurde, hast du höchstwahrscheinlich etwas falsch 
 - **Du hast während deiner Restriction weiter gegen Regeln verstoßen**. Das ist offensichtlich. Wenn du während deiner Restriction weiter gegen Regeln verstößt, wird deine Wartezeit diesen Verstößen entsprechend zurückgesetzt. Wenn du das immer wieder tust, riskierst du, dauerhaft restricted zu werden.
 - **Deine Vorgeschichte ist gravierend**. Bei jedem kommt irgendwann der Punkt, an dem es reicht. Wenn du schon mehrmals restricted wurdest, viele Verstöße hast und keine Anzeichen von Besserung zeigst, nehmen wir einfach keine Einsprüche mehr an. Das ist nicht unbedingt dauerhaft, und in diesem Fall empfehlen wir dir, lange zu warten, bevor du wieder Einspruch einlegst.
 - **Du hast den Einspruch zu früh geschickt**. Das ist einfach. Warte, bis deine Wartezeit abgelaufen ist, dann kannst du denselben Einspruch gerne noch einmal schicken. Wenn du nicht weißt, wann deine Wartezeit abläuft, schreib uns an dieselbe E-Mail-Adresse und wir nennen dir ein Datum.
-
-# Ich glaube, mein Einspruch wurde zu Unrecht abgelehnt oder unfair behandelt, was soll ich tun?
-
-Unser Team gibt sein Bestes, um alle Einsprüche fair und unvoreingenommen zu behandeln, aber uns ist auch klar, dass das vielleicht nicht immer gelingt.
-
-Wenn du das Gefühl hast, dass dein Einspruch zu Unrecht abgelehnt wurde, du ignoriert wurdest oder du ein anderes Ergebnis erwartet hast, haben wir dafür ein Verfahren. Es gibt eine weitere E-Mail-Adresse, die von Leuten betreut wird, die nicht zum Einspruchsteam gehören. Du kannst eine E-Mail an `appeal-review@akatsuki.gg` schicken und darin Folgendes schildern:
-
-- Wann du deinen Einspruch geschickt hast
-- Welche Antwort du bekommen hast (falls es eine gab)
-- Warum du unzufrieden bist
-- Alle anderen Einsprüche, die du geschickt hast
-
-Bitte beachte, dass du keine ersten Einsprüche hierhin schicken solltest – diese werden einfach an das reguläre Einspruchsteam weitergeleitet. Schick außerdem bitte alle E-Mails an das Überprüfungsteam von der E-Mail-Adresse aus, die mit deinem Akatsuki-Account verbunden ist, und gib irgendwo in der E-Mail deinen Benutzernamen an.
-
-Wichtig: Eine E-Mail an das Überprüfungsteam garantiert nicht, dass deine Restriction aufgehoben wird. Das Team gibt immer eine zweite Meinung zu deinem Fall ab, aber das garantiert kein positives Ergebnis, wenn sich herausstellt, dass du schuldig bist.
 
 # Wartezeiten
 

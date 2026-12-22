@@ -61,21 +61,6 @@ If your appeal got denied, then it is likely inevitable you did something wrong.
 - **Your history is severe**. There comes a point with anybody where enough is enough. If you have been restricted on multiple occasions, have many offences and show no signs of improving then we will simply stop accepting appeals. This is not necessarily permanent and it is suggested to wait a long period of time before appealing in this case.
 - **You sent the appeal too early**. This is simple. Wait until your cooldown has passed, and you are free to send the same appeal again. If you don't know when your cooldown runs out, contact us via the same email and we will give you a date.
 
-# I think my appeal was denied or unfairly treated, what should I do?
-
-While our team do their best to treat all appeals fairly without any bias, we will also accept this may not always be the case.
-
-If you feel that your appeal was unfairly denied, you were ignored, or expected a different outcome then we have a process for this. There is another email which is monitored by people who aren't associated with the appeals team. You can send an email to `appeal-review@akatsuki.gg` outlining the following:
-
-- When you sent your appeal
-- The response you received (if any)
-- Why you are unsatisfied
-- Any other appeals you sent
-
-Please note that you should not send any initial appeals here - those will be simply redirected to the regular appeals team. Furthermore, please send any emails to the reviews team from the email attached to your Akatsuki account and provide your username in the email somewhere.
-
-It is important to note that emailing the reviews team does not guarantee you will be unrestricted - they will always give a second opinion over your case but this does not guarantee a positive outcome if you are found to be guilty.
-
 # Cooldowns
 
 | Offence                   | Duration   | Notes                                                                                                              |

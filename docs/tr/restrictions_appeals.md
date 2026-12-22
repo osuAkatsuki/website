@@ -1,6 +1,6 @@
 ---
 title: "Kısıtlamalar ve İtirazlar"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Kısıtlama nedir?
@@ -60,21 +60,6 @@ Buradaysan ya hatalı olarak kısıtlandığını düşünüyorsun ya da itiraz 
 - **Kısıtlıyken ihlallere devam ettin**. Bu gayet açık. Kısıtlıyken kuralları çiğnemeye devam edersen bekleme süren bu ihlallere göre sıfırlanır. Bunu sürekli yaparsan kalıcı olarak kısıtlanma riskiyle karşı karşıya kalırsın.
 - **Geçmişin ağır**. Herkes için artık yeter denecek bir nokta vardır. Birçok kez kısıtlandıysan, çok sayıda ihlalin varsa ve hiçbir gelişme belirtisi göstermiyorsan itirazlarını artık kabul etmeyiz. Bu kalıcı olmak zorunda değildir; bu durumda itiraz etmeden önce uzun bir süre beklemen önerilir.
 - **İtirazı çok erken gönderdin**. Bu basit. Bekleme süren dolana kadar bekle, sonra aynı itirazı yeniden gönderebilirsin. Bekleme sürenin ne zaman dolacağını bilmiyorsan aynı e-posta üzerinden bize ulaş, sana bir tarih verelim.
-
-# İtirazımın haksız yere reddedildiğini veya adil ele alınmadığını düşünüyorum, ne yapmalıyım?
-
-Ekibimiz tüm itirazları adil ve ön yargısız bir şekilde ele almak için elinden geleni yapsa da bunun her zaman böyle olmayabileceğini de kabul ediyoruz.
-
-İtirazının haksız yere reddedildiğini veya görmezden gelindiğini düşünüyorsan ya da farklı bir sonuç bekliyorduysan, bunun için bir sürecimiz var. İtiraz ekibiyle bağlantısı olmayan kişilerin takip ettiği başka bir e-posta adresi bulunuyor. Aşağıdakileri özetleyen bir e-postayı `appeal-review@akatsuki.gg` adresine gönderebilirsin:
-
-- İtirazını ne zaman gönderdiğin
-- Aldığın yanıt (varsa)
-- Neden memnun olmadığın
-- Gönderdiğin diğer itirazlar
-
-Lütfen ilk itirazlarını buraya göndermemen gerektiğini unutma; bunlar doğrudan normal itiraz ekibine yönlendirilir. Ayrıca inceleme ekibine göndereceğin tüm e-postaları lütfen Akatsuki hesabına bağlı e-posta adresinden gönder ve e-postanın bir yerinde kullanıcı adını belirt.
-
-İnceleme ekibine e-posta göndermenin kısıtlamanın kaldırılacağını garanti etmediğini bilmen önemlidir. Ekip durumun hakkında her zaman ikinci bir görüş sunar, ancak suçlu bulunursan bu, olumlu bir sonuç alacağını garanti etmez.
 
 # Bekleme süreleri
 

@@ -1,6 +1,6 @@
 ---
 title: "Restricciones y apelaciones"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # ¿Qué es una restricción?
@@ -60,21 +60,6 @@ Si se ha denegado tu apelación, lo más probable es que hayas hecho algo mal. H
 - **Seguiste cometiendo infracciones durante tu restricción**. Este es obvio. Si sigues incumpliendo reglas durante tu restricción, tu periodo de espera se reiniciará para reflejar esas infracciones. Si es un comportamiento constante, te arriesgas a que se te restrinja de forma permanente.
 - **Tu historial es grave**. Con cualquiera llega un punto en el que ya basta. Si se te ha restringido en varias ocasiones, tienes muchas infracciones y no muestras señales de mejorar, simplemente dejaremos de aceptar apelaciones. Esto no es necesariamente permanente y, en este caso, se recomienda esperar un largo periodo de tiempo antes de apelar.
 - **Enviaste la apelación demasiado pronto**. Este es sencillo. Espera a que termine tu periodo de espera y podrás volver a enviar la misma apelación. Si no sabes cuándo termina, contáctanos a través del mismo email y te daremos una fecha.
-
-# Creo que mi apelación se denegó o se trató de forma injusta, ¿qué hago?
-
-Aunque nuestro equipo hace todo lo posible por tratar todas las apelaciones de forma justa y sin prejuicios, también aceptamos que puede que no siempre sea así.
-
-Si crees que tu apelación se denegó injustamente, que se te ignoró o esperabas otro resultado, tenemos un proceso para ello. Hay otro email supervisado por personas que no están relacionadas con el equipo de apelaciones. Puedes enviar un email a `appeal-review@akatsuki.gg` indicando lo siguiente:
-
-- Cuándo enviaste tu apelación
-- La respuesta que recibiste (si la hubo)
-- Por qué no estás satisfecho
-- Cualquier otra apelación que hayas enviado
-
-Ten en cuenta que no debes enviar aquí apelaciones iniciales: simplemente se redirigirán al equipo de apelaciones habitual. Además, envía todos los emails al equipo de revisión desde el email vinculado a tu cuenta de Akatsuki e incluye tu nombre de usuario en alguna parte del mensaje.
-
-Es importante señalar que escribir al equipo de revisión no garantiza que se te retire la restricción: siempre darán una segunda opinión sobre tu caso, pero esto no garantiza un resultado positivo si se determina que eres culpable.
 
 # Periodos de espera
 

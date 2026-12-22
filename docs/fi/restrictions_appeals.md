@@ -1,6 +1,6 @@
 ---
 title: "Rajoitukset ja valitukset"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Mikä on rajoitus?
@@ -60,21 +60,6 @@ Jos valituksesi hylättiin, teit todennäköisesti väistämättä jotain väär
 - **Jatkoit rikkomuksia rajoituksesi aikana**. Tämä on itsestään selvää. Jos jatkat sääntöjen rikkomista rajoituksesi aikana, odotusaikasi alkaa alusta näiden rikkomusten mukaisesti. Jos tämä on toistuvaa, vaarana on, että tilisi rajoitetaan pysyvästi.
 - **Historiasi on vakava**. Jokaisen kohdalla tulee vastaan piste, jossa mitta on täysi. Jos tilisi on rajoitettu useita kertoja, sinulla on paljon rikkomuksia eikä parantumisesta näy merkkejä, lakkaamme yksinkertaisesti hyväksymästä valituksia. Tämä ei välttämättä ole pysyvää, ja tällaisessa tapauksessa on suositeltavaa odottaa pitkä aika ennen valittamista.
 - **Lähetit valituksen liian aikaisin**. Tämä on yksinkertaista. Odota, kunnes odotusaikasi on kulunut, niin voit vapaasti lähettää saman valituksen uudelleen. Jos et tiedä, milloin odotusaikasi päättyy, ota yhteyttä samaan sähköpostiosoitteeseen, niin kerromme sinulle päivämäärän.
-
-# Mielestäni valitukseni hylättiin tai käsiteltiin epäreilusti, mitä teen?
-
-Tiimimme tekee parhaansa käsitelläkseen kaikki valitukset reilusti ja puolueettomasti, mutta myönnämme myös, ettei näin välttämättä aina ole.
-
-Jos sinusta tuntuu, että valituksesi hylättiin epäreilusti, sinut jätettiin huomiotta tai odotit toisenlaista lopputulosta, meillä on tätä varten oma menettelynsä. Käytössä on toinen sähköpostiosoite, jota seuraavat ihmiset, jotka eivät kuulu valitustiimiin. Voit lähettää osoitteeseen `appeal-review@akatsuki.gg` sähköpostin, jossa kerrot seuraavat asiat:
-
-- Milloin lähetit valituksesi
-- Saamasi vastaus (jos sait sellaisen)
-- Miksi olet tyytymätön
-- Muut lähettämäsi valitukset
-
-Huomaa, että tänne ei pidä lähettää ensimmäisiä valituksia – ne vain ohjataan tavalliselle valitustiimille. Lähetä lisäksi kaikki sähköpostit uudelleenarvioinnin tiimille Akatsuki-tiliisi liitetystä sähköpostiosoitteesta ja mainitse käyttäjänimesi jossain kohtaa viestiä.
-
-On tärkeää huomata, että sähköpostin lähettäminen uudelleenarvioinnin tiimille ei takaa rajoituksesi poistamista. Tiimi antaa tapauksestasi aina toisen mielipiteen, mutta se ei takaa myönteistä lopputulosta, jos sinut todetaan syylliseksi.
 
 # Odotusajat
 

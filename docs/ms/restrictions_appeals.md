@@ -1,6 +1,6 @@
 ---
 title: "Restriction & Rayuan"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Apa itu restriction?
@@ -60,21 +60,6 @@ Jika rayuan anda ditolak, hampir pasti ada sesuatu yang anda buat salah. Ada beb
 - **Anda terus melakukan kesalahan semasa di-restrict**. Yang ini memang jelas. Jika anda terus melanggar peraturan semasa di-restrict, cooldown anda akan ditetapkan semula berdasarkan kesalahan tersebut. Jika tingkah laku ini berterusan, anda berisiko di-restrict secara kekal.
 - **Sejarah anda teruk**. Bagi sesiapa pun, akan tiba masanya apabila cukuplah sampai di situ. Jika anda telah di-restrict beberapa kali, mempunyai banyak kesalahan dan tidak menunjukkan tanda-tanda berubah, kami akan berhenti menerima rayuan anda. Ini tidak semestinya kekal, dan dalam kes ini anda disarankan menunggu satu tempoh yang lama sebelum membuat rayuan.
 - **Anda menghantar rayuan terlalu awal**. Yang ini mudah. Tunggu sehingga cooldown anda tamat, dan anda bebas menghantar rayuan yang sama sekali lagi. Jika anda tidak tahu bila cooldown anda tamat, hubungi kami melalui e-mel yang sama dan kami akan memberikan tarikhnya.
-
-# Saya rasa rayuan saya ditolak atau dilayan secara tidak adil, apa yang perlu saya buat?
-
-Walaupun pasukan kami berusaha sebaik mungkin untuk melayan semua rayuan dengan adil tanpa berat sebelah, kami juga menerima hakikat bahawa ini mungkin tidak selalu berlaku.
-
-Jika anda rasa rayuan anda ditolak secara tidak adil, anda diabaikan, atau anda menjangkakan keputusan yang berbeza, kami ada proses untuk perkara ini. Ada satu lagi e-mel yang dipantau oleh orang yang tiada kaitan dengan pasukan rayuan. Anda boleh menghantar e-mel ke `appeal-review@akatsuki.gg` dengan menyatakan perkara berikut:
-
-- Bila anda menghantar rayuan anda
-- Balasan yang anda terima (jika ada)
-- Kenapa anda tidak berpuas hati
-- Rayuan lain yang pernah anda hantar
-
-Sila ambil perhatian bahawa anda tidak patut menghantar rayuan pertama ke sini - rayuan sebegitu hanya akan dimajukan kepada pasukan rayuan biasa. Selain itu, sila hantar semua e-mel kepada pasukan semakan daripada e-mel yang dikaitkan dengan akaun Akatsuki anda dan nyatakan nama pengguna anda di mana-mana dalam e-mel itu.
-
-Penting untuk diingat bahawa menghantar e-mel kepada pasukan semakan tidak menjamin restriction anda akan ditarik balik - mereka akan sentiasa memberikan pendapat kedua tentang kes anda, tetapi ini tidak menjamin keputusan yang positif jika anda didapati bersalah.
 
 # Cooldown
 

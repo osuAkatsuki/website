@@ -1,6 +1,6 @@
 ---
 title: "Korlátozások és fellebbezések"
-reference_version: d31ee6f156900c592d5c1b37cc49213f
+reference_version: de5e31c145e5b72c7b05c7bf5610c7b9
 ---
 
 # Mi az a korlátozás?
@@ -60,21 +60,6 @@ Ha elutasították a fellebbezésedet, akkor szinte biztos, hogy valamit rosszul
 - **A korlátozásod alatt is szabályt szegtél**. Ez magától értetődő. Ha a korlátozásod alatt tovább szeged a szabályokat, a várakozási időd ezeknek a szabályszegéseknek megfelelően újraindul. Ha ez rendszeressé válik, azt kockáztatod, hogy véglegesen korlátozunk.
 - **Súlyosak az előzményeid**. Mindenkinél eljön az a pont, amikor ami sok, az sok. Ha már többször is korlátoztak, sok szabályszegésed van, és semmi jelét nem mutatod a javulásnak, egyszerűen nem fogadunk el tőled több fellebbezést. Ez nem feltétlenül végleges, és ilyenkor azt javasoljuk, hogy várj hosszabb ideig, mielőtt fellebbezel.
 - **Túl korán küldted el a fellebbezést**. Ez egyszerű. Várd meg, amíg letelik a várakozási időd, és utána nyugodtan elküldheted újra ugyanazt a fellebbezést. Ha nem tudod, mikor jár le a várakozási időd, írj nekünk ugyanarra az e-mail-címre, és megmondjuk a dátumot.
-
-# Szerintem igazságtalanul utasították el vagy kezelték a fellebbezésemet, mit tegyek?
-
-Bár a csapatunk mindent megtesz, hogy minden fellebbezést igazságosan és elfogultság nélkül kezeljen, elismerjük, hogy ez nem mindig sikerül.
-
-Ha úgy érzed, hogy igazságtalanul utasították el a fellebbezésedet, nem foglalkoztak veled, vagy más eredményre számítottál, erre is van egy eljárásunk. Van egy másik e-mail-cím, amelyet olyan emberek figyelnek, akik nem tartoznak a fellebbezésekkel foglalkozó csapathoz. Írj az `appeal-review@akatsuki.gg` címre, és térj ki a következőkre:
-
-- Mikor küldted el a fellebbezésedet
-- Milyen választ kaptál (ha kaptál)
-- Miért vagy elégedetlen
-- Milyen más fellebbezéseket küldtél még
-
-Fontos, hogy első fellebbezést ne ide küldj – azokat egyszerűen továbbítjuk a fellebbezésekkel foglalkozó rendes csapatnak. Ezenkívül a felülvizsgáló csapatnak is az Akatsuki-fiókodhoz tartozó e-mail-címről írj, és valahol az e-mailben add meg a felhasználónevedet.
-
-Fontos tudnod, hogy ha írsz a felülvizsgáló csapatnak, az nem garantálja a korlátozásod feloldását – mindig adnak egy második véleményt az ügyedről, de ez nem garantál kedvező eredményt, ha kiderül, hogy vétkes vagy.
 
 # Várakozási idők
 
