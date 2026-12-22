@@ -582,6 +582,7 @@
   "{{ count }} places since {{ date }}": "{{ count }} poz. od {{ date }}",
   "{{ count }} plays": "Zagrania: {{ count }}",
   "{{ days }}d {{ hours }}h": "{{ days }}d {{ hours }}g",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}g {{ minutes }}m",
   "{{ length }} drain": "{{ length }} bez przerw",
   "{{ mode }} clan leaderboard": "Ranking klanów: {{ mode }}",
   "{{ mode }} leaderboard": "Ranking: {{ mode }}",

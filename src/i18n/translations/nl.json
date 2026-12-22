@@ -582,6 +582,7 @@
   "{{ count }} places since {{ date }}": "{{ count }} plaatsen sinds {{ date }}",
   "{{ count }} plays": "{{ count }} plays",
   "{{ days }}d {{ hours }}h": "{{ days }}d {{ hours }}u",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}u {{ minutes }}m",
   "{{ length }} drain": "{{ length }} drain",
   "{{ mode }} clan leaderboard": "Clanranglijst {{ mode }}",
   "{{ mode }} leaderboard": "Ranglijst {{ mode }}",

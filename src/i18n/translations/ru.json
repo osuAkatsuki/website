@@ -582,6 +582,7 @@
   "{{ count }} places since {{ date }}": "{{ count }} поз. с {{ date }}",
   "{{ count }} plays": "Игр: {{ count }}",
   "{{ days }}d {{ hours }}h": "{{ days }}д {{ hours }}ч",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}ч {{ minutes }}м",
   "{{ length }} drain": "{{ length }} без пауз",
   "{{ mode }} clan leaderboard": "Таблица лидеров кланов: {{ mode }}",
   "{{ mode }} leaderboard": "Таблица лидеров: {{ mode }}",

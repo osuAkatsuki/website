@@ -31,7 +31,11 @@ export const StatTiles = ({ profile, choice, kind, onChooseKind }: StatTilesProp
   const statistics = statisticsOf(profile, choice.mode, choice.variant);
   const rank = statistics.global_leaderboard_rank;
   const countryRank = statistics.country_leaderboard_rank;
-  const { days, hours } = daysHoursMinutes(statistics.playtime);
+  const { days, hours, minutes } = daysHoursMinutes(statistics.playtime);
+  const playTime =
+    days > 0
+      ? t("{{ days }}d {{ hours }}h", { days, hours })
+      : t("{{ hours }}h {{ minutes }}m", { hours, minutes });
   return (
     <dl className="stat-tiles">
       <StatTile
@@ -81,7 +85,7 @@ export const StatTiles = ({ profile, choice, kind, onChooseKind }: StatTilesProp
           {t("Max combo {{ combo }}", { combo: `${formatNumber(statistics.max_combo)}x` })}
         </StatTileLine>
       </StatTile>
-      <StatTile name={t("Play time")} value={t("{{ days }}d {{ hours }}h", { days, hours })}>
+      <StatTile name={t("Play time")} value={playTime}>
         <StatTileLine>
           {t("{{ plays }} plays · level {{ level }}", {
             plays: formatNumber(statistics.playcount),

@@ -582,6 +582,7 @@
   "{{ count }} places since {{ date }}": "{{ count }} peringkat sejak {{ date }}",
   "{{ count }} plays": "{{ count }} permainan",
   "{{ days }}d {{ hours }}h": "{{ days }}h {{ hours }}j",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}j {{ minutes }}m",
   "{{ length }} drain": "{{ length }} drain",
   "{{ mode }} clan leaderboard": "Papan peringkat klan {{ mode }}",
   "{{ mode }} leaderboard": "Papan peringkat {{ mode }}",

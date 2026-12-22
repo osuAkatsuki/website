@@ -582,6 +582,7 @@
   "{{ count }} places since {{ date }}": "{{ count }} hạng kể từ {{ date }}",
   "{{ count }} plays": "{{ count }} lượt chơi",
   "{{ days }}d {{ hours }}h": "{{ days }}n {{ hours }}g",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}g {{ minutes }}p",
   "{{ length }} drain": "{{ length }} giảm máu",
   "{{ mode }} clan leaderboard": "Bảng xếp hạng clan {{ mode }}",
   "{{ mode }} leaderboard": "Bảng xếp hạng {{ mode }}",

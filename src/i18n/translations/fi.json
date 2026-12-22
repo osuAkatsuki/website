@@ -582,6 +582,7 @@
   "{{ count }} places since {{ date }}": "Sijoituksen muutos {{ date }} lähtien: {{ count }}",
   "{{ count }} plays": "Pelikertoja: {{ count }}",
   "{{ days }}d {{ hours }}h": "{{ days }} pv {{ hours }} t",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }} t {{ minutes }} min",
   "{{ length }} drain": "{{ length }} peliaikaa",
   "{{ mode }} clan leaderboard": "{{ mode }} -klaanien tulostaulukko",
   "{{ mode }} leaderboard": "{{ mode }} -tulostaulukko",

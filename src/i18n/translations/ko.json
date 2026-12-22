@@ -582,6 +582,7 @@
   "{{ count }} places since {{ date }}": "{{ date }} 이후 순위 {{ count }}",
   "{{ count }} plays": "{{ count }}회 플레이",
   "{{ days }}d {{ hours }}h": "{{ days }}일 {{ hours }}시간",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}시간 {{ minutes }}분",
   "{{ length }} drain": "드레인 {{ length }}",
   "{{ mode }} clan leaderboard": "{{ mode }} 클랜 리더보드",
   "{{ mode }} leaderboard": "{{ mode }} 리더보드",

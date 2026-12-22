@@ -582,6 +582,7 @@
   "{{ count }} places since {{ date }}": "{{ count }} puestos desde {{ date }}",
   "{{ count }} plays": "Partidas: {{ count }}",
   "{{ days }}d {{ hours }}h": "{{ days }}d {{ hours }}h",
+  "{{ hours }}h {{ minutes }}m": "{{ hours }}h {{ minutes }}m",
   "{{ length }} drain": "{{ length }} de drenaje",
   "{{ mode }} clan leaderboard": "Clasificación de clanes de {{ mode }}",
   "{{ mode }} leaderboard": "Clasificación de {{ mode }}",
