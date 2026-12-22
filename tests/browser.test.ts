@@ -1,7 +1,7 @@
 // What only a browser can show: nothing moves, menus are on top of everything, and people who can't see the page can use
 // it. It opens the website that `vite build` made, on a computer and on a phone.
 import axe from "axe-core";
-import { type Browser, chromium, type Page as Tab } from "playwright";
+import { type Browser, chromium, type Page as Tab, type Request } from "playwright";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { languages } from "#/domain/languages";
 import { longName, mika, ren } from "./api/data.ts";
@@ -75,6 +75,7 @@ const openTab = async (screen: keyof typeof screens, options: VisitorOptions = {
   );
   await context.addInitScript(takeNotes);
   context.setDefaultTimeout(10_000);
+  context.on("page", countRequests);
   const errors: string[] = [];
   /** What the browser itself asked the API for. */
   const asked: string[] = [];
@@ -117,22 +118,77 @@ const openTab = async (screen: keyof typeof screens, options: VisitorOptions = {
   return { tab, errors, asked, close };
 };
 
+const wait = (milliseconds: number) =>
+  new Promise<undefined>((resolve) => {
+    setTimeout(resolve, milliseconds);
+  });
+
+/** How many requests each tab has started, and which of them have no answer yet. */
+const requestsOf = new WeakMap<Tab, { started: number; waiting: Set<Request> }>();
+
+const countRequests = (tab: Tab) => {
+  const waiting = new Set<Request>();
+  const requests = { started: 0, waiting };
+  requestsOf.set(tab, requests);
+  tab.on("request", (request) => {
+    requests.started += 1;
+    waiting.add(request);
+  });
+  tab.on("requestfinished", (request) => waiting.delete(request));
+  tab.on("requestfailed", (request) => waiting.delete(request));
+};
+
+/** Waits until the page has drawn everything, and has nothing left to do. */
+const waitUntilIdle = (tab: Tab) =>
+  tab.evaluate(async () => {
+    // What was drawn first can lead to something else.
+    for (let round = 0; round < 2; round += 1) {
+      await new Promise((resolve) => {
+        requestAnimationFrame(() => requestIdleCallback(resolve));
+      });
+    }
+  });
+
+/** Like Playwright's "networkidle", which always waits half a second longer. */
+const waitForRequests = async (tab: Tab) => {
+  await tab.waitForLoadState();
+  const requests = requestsOf.get(tab);
+  if (!requests) throw new Error("Nobody counts the requests of this tab.");
+  const deadline = Date.now() + 10_000;
+  let started: number;
+  do {
+    while (requests.waiting.size > 0) {
+      if (Date.now() > deadline) {
+        throw new Error(`No answer: ${[...requests.waiting].map((request) => request.url()).join(", ")}`);
+      }
+      await wait(10);
+    }
+    ({ started } = requests);
+    await waitUntilIdle(tab);
+  } while (requests.started !== started);
+};
+
+/** Skips to the end of everything that moves or fades in, and returns if there was nothing. */
+const finishAnimations = () => {
+  const running = document
+    .getAnimations()
+    .filter(
+      ({ playState, effect }) => playState === "running" && effect?.getTiming().iterations !== Infinity,
+    );
+  for (const animation of running) animation.finish();
+  return running.length === 0;
+};
+
 /** Waits until everything is there. */
 const settle = async (tab: Tab) => {
-  await tab.waitForLoadState("networkidle");
+  await waitForRequests(tab);
   await tab.waitForFunction(
     () => !document.querySelector(".loading-rows, .navigation-progress.running, [data-shown=outdated]"),
   );
   // What fades in is too faint to read until it's there, and accessibility checks would say so.
-  await tab.waitForFunction(() =>
-    document
-      .getAnimations()
-      .every(
-        ({ playState, effect }) => playState !== "running" || effect?.getTiming().iterations === Infinity,
-      ),
-  );
+  await tab.waitForFunction(finishAnimations);
   // Shifts are known a frame later.
-  await tab.waitForTimeout(100);
+  await waitUntilIdle(tab);
 };
 
 /** Returns what moved so far, if people would notice. */
@@ -163,12 +219,8 @@ const coveredInMenus = async (tab: Tab) => {
   const buttons = tab.locator(".menu-dropdown > button:visible, #mobile-menu-toggle:visible");
   for (const button of await buttons.all()) {
     await button.click();
-    // They slide in, which takes longer on a busy computer.
-    await tab.evaluate(async () => {
-      const menus = document.querySelectorAll(".menu-dropdown.active > .menu, .phone-menu-panel");
-      const animations = [...menus].flatMap((menu) => menu.getAnimations({ subtree: true }));
-      await Promise.all(animations.map(({ finished }) => finished));
-    });
+    // They slide in.
+    await tab.waitForFunction(finishAnimations);
     covered.push(
       ...(await tab.evaluate(() => {
         const items = document.querySelectorAll(
@@ -188,11 +240,6 @@ const coveredInMenus = async (tab: Tab) => {
 };
 
 const visitorOf = ({ players }: Page) => (players ? { player: mika } : {});
-
-const wait = (milliseconds: number) =>
-  new Promise<undefined>((resolve) => {
-    setTimeout(resolve, milliseconds);
-  });
 
 /** Parts of a page arrive one after the other, the last ones first. */
 const partsFromTheEnd = ({ parts = {} }: Page) => {
@@ -261,7 +308,6 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
         // The router notices it, as if somebody clicked on a link.
         history.pushState({}, "", next);
       }, address);
-      await tab.waitForTimeout(500);
       await settle(tab);
       expect(await shiftsOn(tab)).toEqual([]);
       expect(asked.filter((path, index) => asked.indexOf(path) !== index)).toEqual([]);
@@ -400,9 +446,9 @@ describe("the navigation bar", () => {
   )("has room for everything of $who in $name", async ({ code, options }) => {
     const { tab, close } = await openTab("computer", { language: code, ...options });
     // The narrowest screens for small and for large letters
+    await tab.goto("/leaderboard");
     for (const width of [769, 993]) {
       await tab.setViewportSize({ width, height: 800 });
-      await tab.goto("/leaderboard");
       await settle(tab);
       const tooClose = await tab.locator("#navbar :is(a, input, button):visible").evaluateAll((parts) => {
         const leftOf = (part?: Element) =>
