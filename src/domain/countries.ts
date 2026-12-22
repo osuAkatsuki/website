@@ -1,3 +1,4 @@
+import { displayNames } from "./formatters";
 import type { LanguageCode } from "./languages";
 
 /** A player has this "country" until they log in for the first time. */
@@ -22,5 +23,5 @@ export const countryName = (country: string, language: LanguageCode): string => 
   if (!isKnownCountry(country)) return "";
   const code = country.toUpperCase();
   const style = hasLongName.has(code) ? "short" : "long";
-  return new Intl.DisplayNames([language], { type: "region", style }).of(code) ?? code;
+  return displayNames(language, { type: "region", style }).of(code) ?? code;
 };
