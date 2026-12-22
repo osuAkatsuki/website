@@ -1,5 +1,4 @@
 import { type ReactNode, useState } from "react";
-import { Content } from "#/components/Content";
 import { PlayerCard } from "#/components/PlayerCard";
 import { teamBadges } from "#/domain/badges";
 import { RichText, useI18n } from "#/i18n/I18n";
@@ -16,7 +15,7 @@ export const Team = () => {
   const [showsMembers, setShowsMembers] = useState(false);
 
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{t("Team")}</h1>
@@ -96,7 +95,7 @@ export const Team = () => {
           />
         )}
       </div>
-    </Content>
+    </>
   );
 };
 

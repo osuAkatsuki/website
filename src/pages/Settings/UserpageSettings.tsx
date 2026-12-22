@@ -10,7 +10,6 @@ import { useI18n } from "#/i18n/I18n";
 import { useSaveUserpage, useUserpagePreview } from "#/queries/personalisation";
 import { useUserpage } from "#/queries/profile";
 import { usePlayer } from "#/queries/session";
-import "./UserpageSettings.css";
 import "#/components/useShownWhileLoading.css";
 
 /** In milliseconds. The preview waits until nothing was typed for this long. */
@@ -60,7 +59,6 @@ const UserpageForm = ({ playerId }: { playerId: number }) => {
       <section className="info-card">
         <div className="field">
           <textarea
-            className="monospace"
             aria-label={t("Userpage")}
             value={text}
             onChange={(event) => {

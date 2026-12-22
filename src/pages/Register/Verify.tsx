@@ -1,5 +1,4 @@
 import { Navigate } from "@tanstack/react-router";
-import { Content } from "#/components/Content";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useVerification } from "#/queries/registration";
 import "#/styles/hero.css";
@@ -18,7 +17,7 @@ export const Verify = ({ userId }: VerifyProps) => {
   if (verification?.verified) return <Navigate to="/register/welcome" search={{ u: userId }} />;
 
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{t("Welcome to Akatsuki!")}</h1>
@@ -55,6 +54,6 @@ export const Verify = ({ userId }: VerifyProps) => {
           </p>
         </section>
       </div>
-    </Content>
+    </>
   );
 };

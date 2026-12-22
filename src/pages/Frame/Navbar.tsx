@@ -9,8 +9,8 @@ import "./Navbar.css";
 export const Navbar = () => {
   const { t } = useI18n();
   return (
-    <nav className="ui secondary menu" id="navbar" aria-label={t("Main navigation")}>
-      <div className="ui container">
+    <nav id="navbar" aria-label={t("Main navigation")}>
+      <div className="site-width">
         <div className="item">
           <Link className="navbar-logo" to="/" title={t("Home page")}>
             <img src={logo} alt="Akatsuki" width="49" height="28" />

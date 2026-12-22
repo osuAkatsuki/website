@@ -15,7 +15,18 @@
 /* Easy to hit with a thumb, up to the edge of the screen */
 #mobile-menu-toggle {
   position: relative;
-  margin-right: 0;
+  padding: 0.78571429em;
+  line-height: 1;
+  color: var(--home-text);
+  background: rgb(255 255 255 / 8%);
+  border: 0;
+  border-radius: 4px;
+}
+
+#mobile-menu-toggle > i {
+  width: 1.18em;
+  vertical-align: top;
+  opacity: 0.9;
 }
 
 #mobile-menu-toggle::after {
@@ -31,7 +42,7 @@
   right: 0;
   left: 0;
   z-index: 115;
-  background: var(--color-bg-secondary);
+  background: var(--home-bg);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
@@ -47,7 +58,7 @@
 .phone-menu-head {
   display: flex;
   padding: 8px 6px 8px 10px;
-  background: var(--color-bg-elevated);
+  background: var(--home-bg-hover);
 }
 
 .phone-menu-player {

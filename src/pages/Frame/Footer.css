@@ -7,8 +7,8 @@
   border-top: 1px solid var(--home-border);
 }
 
-.footer > .container {
-  display: flex !important;
+.footer > .site-width {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;

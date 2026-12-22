@@ -14,7 +14,7 @@
   color: var(--home-text);
 }
 
-.badge-preview > .icon {
+.badge-preview > .player-icon {
   display: inline-flex;
   justify-content: center;
 }

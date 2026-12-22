@@ -68,12 +68,12 @@ export const readStrings = (): string[] =>
     findStrings(file, read(file)),
   );
 
-/** Returns our styles by their files, and Semantic's, which only count as users of ours. */
-export const readStyles = () => {
-  const semantic = "src/styles/semantic.css";
-  const ours = globSync("src/**/*.css", { exclude: [semantic] });
-  return { ours: ours.map((file) => ({ file, css: read(file) })), semantic: read(semantic) };
-};
+/** Returns all styles by their files, except those of the icons that players enter, which the code doesn't have. */
+export const readStyles = () =>
+  globSync("src/**/*.css", { exclude: ["src/styles/player-icons.css"] }).map((file) => ({
+    file,
+    css: read(file),
+  }));
 
 /** Returns the addresses that styles and documents have. */
 export const readAddresses = (): string[] =>

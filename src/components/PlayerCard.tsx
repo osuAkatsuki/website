@@ -13,7 +13,7 @@ interface PlayerCardProps {
 export const PlayerCard = ({ player: { id, username, country, registered_on } }: PlayerCardProps) => {
   const { t } = useI18n();
   return (
-    <div className="column">
+    <div>
       <Link className="player" to="/u/$user" params={{ user: String(id) }}>
         <div className="front">
           <img className="user-avatar" src={avatarUrl(id)} loading="lazy" alt="" />

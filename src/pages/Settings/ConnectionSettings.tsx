@@ -19,7 +19,7 @@ export const ConnectionSettings = () => {
   return (
     <SettingsLayout title={t("Connections")} player={usePlayer()}>
       {linked.length > 0 && (
-        <section className="info-card connections-section">
+        <section className="info-card">
           <h2>{t("Linked accounts")}</h2>
           <div className="connections-card-grid">
             {linked.map(({ service, account }) => (
@@ -29,7 +29,7 @@ export const ConnectionSettings = () => {
         </section>
       )}
       {others.length > 0 && (
-        <section className="info-card connections-section">
+        <section className="info-card">
           <h2>{t("Add a connection")}</h2>
           <div className="connections-add-list">
             {others.map((service) => (

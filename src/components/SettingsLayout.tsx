@@ -3,7 +3,6 @@ import { type ReactNode, useEffect, useRef } from "react";
 import type { SessionUser } from "#/api/session";
 import { may } from "#/domain/privileges";
 import { useI18n } from "#/i18n/I18n";
-import { Content } from "./Content";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
 import "#/styles/tabs.css";
@@ -17,7 +16,7 @@ interface SettingsLayoutProps {
 
 /** A settings page: the menu with all of them, and next to it what's on this one, in cards. */
 export const SettingsLayout = ({ title, player, children }: SettingsLayoutProps) => (
-  <Content>
+  <>
     <div className="hero-section">
       <div className="hero-content">
         <h1 className="page-title">{title}</h1>
@@ -27,7 +26,7 @@ export const SettingsLayout = ({ title, player, children }: SettingsLayoutProps)
       <SettingsMenu player={player} />
       <div className="settings-content">{children}</div>
     </div>
-  </Content>
+  </>
 );
 
 const SettingsMenu = ({ player }: { player: SessionUser }) => {

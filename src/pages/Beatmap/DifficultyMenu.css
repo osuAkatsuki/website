@@ -1,10 +1,10 @@
 /* The button with the chosen difficulty, and the list of all of them below it */
-.ui.dropdown.difficulty-menu {
+.dropdown.difficulty-menu {
   max-width: 100%;
 }
 
 .btn-secondary.difficulty-button,
-.ui.dropdown.difficulty-menu > .menu > .item {
+.dropdown.difficulty-menu > .menu > .item {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -17,7 +17,7 @@
   margin-inline-start: 4px;
 }
 
-.ui.dropdown.difficulty-menu > .menu {
+.dropdown.difficulty-menu > .menu {
   /* Some beatmapsets have hundreds of difficulties, and some have long names. */
   max-height: min(60vh, 500px);
   min-width: 100%;
@@ -33,13 +33,13 @@
   box-shadow: var(--home-shadow);
 }
 
-.ui.dropdown.difficulty-menu > .menu > .item {
-  padding: 8px 10px !important;
+.dropdown.difficulty-menu > .menu > .item {
+  padding: 8px 10px;
   border-radius: 8px;
   color: var(--home-text-secondary);
 }
 
-.ui.dropdown.difficulty-menu > .menu > .item:is(:hover, .active) {
+.dropdown.difficulty-menu > .menu > .item:is(:hover, .active) {
   background: rgba(255, 255, 255, 0.06);
   color: var(--home-text);
 }
@@ -48,6 +48,10 @@
   flex-shrink: 0;
   width: 20px;
   height: 20px;
+}
+
+.menu .difficulty-mode {
+  margin-right: 0.78571429rem;
 }
 
 .difficulty-name {

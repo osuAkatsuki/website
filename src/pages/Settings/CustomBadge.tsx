@@ -4,6 +4,7 @@ import { iconClasses } from "#/domain/badges";
 import { iconListUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { Toggle } from "./Toggle";
+import "#/styles/player-icons.css";
 import "./CustomBadge.css";
 import { MessageBar } from "#/components/Messages";
 
@@ -27,13 +28,13 @@ export const CustomBadge = ({ badge }: CustomBadgeProps) => {
         <RichText text="<b>Keep your badge friendly, and don't use it to look like somebody else.</b> Otherwise you'll be silenced, and can't change your badge anymore." />
       </MessageBar>
       <Toggle label={t("Enable")} name="badge_shown" defaultChecked={shown} onChange={setShown} />
-      <div className="badge-editor" hidden={!shown}>
+      <div hidden={!shown}>
         <p>
           <a href={iconListUrl}>{t("Icon reference")}</a>
         </p>
         <div className="badge-fields">
           <div className="badge-preview">
-            <i className={`circular ${iconClasses(icon)} big icon`} />
+            <i className={`player-icon circular ${iconClasses(icon)} big`} />
             <b>{name}</b>
           </div>
           <div>

@@ -10,7 +10,6 @@ test.each(["fa-solid fa-heart", "fa-spin-pulse fa-graduation-cap", "grey fa-trop
 
 test.each([
   ["what isn't a class", '" heart outline " , pink ,', "heart outline pink"],
-  ["what would cover the page", "ui active page dimmer", "active page dimmer"],
   ["our own classes", "popup-dialog heart", "heart"],
   ["everything else", "<script> a;b", ""],
 ])("leaves out %s", (_, entered, classes) => {

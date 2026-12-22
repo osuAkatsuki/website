@@ -1,4 +1,4 @@
-.ui.form .accent-field:not([hidden]) {
+.home-form .accent-field:not([hidden]) {
   display: flex;
   gap: 12px;
   align-items: center;
@@ -9,7 +9,7 @@
   color: var(--home-text-secondary);
 }
 
-.ui.form .accent-field > input[type="color"] {
+.home-form .accent-field > input[type="color"] {
   flex-shrink: 0;
   width: 52px;
   height: 38px;

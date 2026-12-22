@@ -1,6 +1,5 @@
 import { hashKey } from "@tanstack/react-query";
 import { ChoiceLink } from "#/components/ChoiceLink";
-import { Content } from "#/components/Content";
 import { Loading, LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
 import { useShownWhileLoading } from "#/components/useShownWhileLoading";
@@ -27,7 +26,7 @@ export const Leaderboard = ({ ranking }: { ranking: Ranking }) => {
     shown: shownState,
   };
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{t("Leaderboards")}</h1>
@@ -52,7 +51,7 @@ export const Leaderboard = ({ ranking }: { ranking: Ranking }) => {
           </Loading>
         </section>
       </div>
-    </Content>
+    </>
   );
 };
 

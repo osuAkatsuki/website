@@ -43,7 +43,7 @@ export const Form = <Text extends string, Checkbox extends string = never>({
       id={id}
       // Without it, browsers put what was entered into the address if scripts are turned off.
       method="post"
-      className={`ui form home-form${busy ? " loading" : ""}`}
+      className={`home-form${busy ? " loading" : ""}`}
       aria-busy={busy}
       onSubmit={submit}
     >

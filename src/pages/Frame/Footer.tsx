@@ -8,7 +8,7 @@ export const Footer = () => {
   const { t } = useI18n();
   return (
     <footer className="footer">
-      <div className="ui container center">
+      <div className="site-width">
         <span>© {new Date().getUTCFullYear()} Akatsuki</span>{" "}
         <div className="footer-links">
           <Link to="/team" title={t("Who is working on this thing?")}>

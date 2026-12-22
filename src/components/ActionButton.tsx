@@ -14,7 +14,7 @@ export const ActionButton = ({ busy, className, onClick, ...button }: ActionButt
   <button
     type="button"
     {...button}
-    className={busy ? `${className} ${busyClass(className)}` : className}
+    className={busy ? `${className} disabled` : className}
     aria-busy={busy}
     aria-disabled={busy}
     onClick={
@@ -26,6 +26,3 @@ export const ActionButton = ({ busy, className, onClick, ...button }: ActionButt
     }
   />
 );
-
-/** Those that look like buttons of Semantic UI get its spinner. All others, such as `plain` ones, are dimmed. */
-const busyClass = (className: string) => (className.startsWith("ui ") ? "loading" : "disabled");

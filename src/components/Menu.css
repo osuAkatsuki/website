@@ -1,12 +1,49 @@
+.dropdown {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
 /* In the navigation bar, the space around the title lights up, so it has to open the menu too. */
-.ui.dropdown.item > button::after {
+.dropdown.item > button::after {
   position: absolute;
   inset: 0;
   content: "";
 }
 
-.ui.dropdown.active > .menu {
+.dropdown > .menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 11;
+  display: none;
+  cursor: auto;
+  min-width: max-content;
+  background: var(--home-bg-hover);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.dropdown.active > .menu {
   display: block;
-  animation: slideInY 0.2s ease;
+  animation: slide-in 0.2s ease;
   transform-origin: top center;
+}
+
+.dropdown > .menu > .item {
+  display: block;
+  line-height: 1em;
+  white-space: nowrap;
+}
+
+.dropdown > .menu > .item.active {
+  font-weight: 700;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
 }

@@ -2,7 +2,6 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import type { LogInRefusal } from "#/api/session";
 import { captchaAnswer, CaptchaField } from "#/components/CaptchaField";
-import { Content } from "#/components/Content";
 import { Field } from "#/components/Field";
 import { FormCard } from "#/components/FormCard";
 import { MessageBar, useFailureMessage, useMessages } from "#/components/Messages";
@@ -51,56 +50,54 @@ export const Login = ({ redirectTo }: LoginProps) => {
   return (
     <>
       {redirectTo && logIn.isIdle && <MessageBar type="warning">{t("You need to login first.")}</MessageBar>}
-      <Content>
-        <div className="hero-section">
-          <div className="hero-content">
-            <h1 className="page-title">{t("Log in")}</h1>
-          </div>
+      <div className="hero-section">
+        <div className="hero-content">
+          <h1 className="page-title">{t("Log in")}</h1>
         </div>
-        <div className="homepage-main narrow-main">
-          <FormCard
-            fields={["username", "password", captchaAnswer]}
-            busy={logIn.isPending || logIn.isSuccess}
-            onSubmit={({ username, password, [captchaAnswer]: captcha }) => {
-              logIn.mutate(
-                { username, password, captcha },
-                {
-                  onSuccess: (player) => {
-                    showAfter(
-                      navigate({ href: redirectTo ?? "/" }),
-                      "success",
-                      t("Hey {{ player }}! You are now logged in.", { player: player.username }),
-                    );
-                  },
-                  onError: handleFailure,
+      </div>
+      <div className="homepage-main narrow-main">
+        <FormCard
+          fields={["username", "password", captchaAnswer]}
+          busy={logIn.isPending || logIn.isSuccess}
+          onSubmit={({ username, password, [captchaAnswer]: captcha }) => {
+            logIn.mutate(
+              { username, password, captcha },
+              {
+                onSuccess: (player) => {
+                  showAfter(
+                    navigate({ href: redirectTo ?? "/" }),
+                    "success",
+                    t("Hey {{ player }}! You are now logged in.", { player: player.username }),
+                  );
                 },
-              );
-            }}
-          >
-            <Field
-              label={t("Username (or email)")}
-              name="username"
-              type="text"
-              autoComplete="username"
-              placeholder={t("eg. Aika")}
-              required
-            />
-            <Field
-              label={
-                <>
-                  {t("Password")} <Link to="/pwreset">{t("(reset password)")}</Link>
-                </>
-              }
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              placeholder="********"
-              required
-            />
-            {needsCaptcha && <CaptchaField siteKey={captchaKey} attempt={logIn.submittedAt} />}
-          </FormCard>
-        </div>
-      </Content>
+                onError: handleFailure,
+              },
+            );
+          }}
+        >
+          <Field
+            label={t("Username (or email)")}
+            name="username"
+            type="text"
+            autoComplete="username"
+            placeholder={t("eg. Aika")}
+            required
+          />
+          <Field
+            label={
+              <>
+                {t("Password")} <Link to="/pwreset">{t("(reset password)")}</Link>
+              </>
+            }
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            placeholder="********"
+            required
+          />
+          {needsCaptcha && <CaptchaField siteKey={captchaKey} attempt={logIn.submittedAt} />}
+        </FormCard>
+      </div>
     </>
   );
 };

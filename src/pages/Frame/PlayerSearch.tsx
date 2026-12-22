@@ -60,7 +60,7 @@ export const PlayerSearch = () => {
     <form
       method="post"
       role="search"
-      className="ui search"
+      className="player-search"
       onSubmit={openProfile}
       onFocus={() => {
         setOpen(true);
@@ -69,10 +69,9 @@ export const PlayerSearch = () => {
         if (!event.currentTarget.contains(event.relatedTarget)) close();
       }}
     >
-      <div className="ui icon input">
+      <div className="player-search-field">
         <input
           ref={field}
-          className="prompt"
           type="text"
           name="player"
           role="combobox"
@@ -91,15 +90,15 @@ export const PlayerSearch = () => {
           }}
           onKeyDown={handleKey}
         />
-        <i className="blue search link icon" />
+        <i className="fa-solid fa-magnifying-glass" />
       </div>
       {players.length > 0 && (
-        <div id={id} className="results transition visible" role="listbox" aria-label={t("Player")}>
+        <div id={id} className="player-search-results" role="listbox" aria-label={t("Player")}>
           {players.map((player, index) => (
             <Link
               key={player.id}
               id={optionId(index)}
-              className={`result${index === chosen ? " active" : ""}`}
+              className={`player-search-result${index === chosen ? " active" : ""}`}
               role="option"
               aria-selected={index === chosen}
               tabIndex={-1}
@@ -108,21 +107,17 @@ export const PlayerSearch = () => {
               activeProps={{}}
               onClick={close}
             >
-              <div className="image">
-                <img src={avatarUrl(player.id)} alt="" />
-              </div>
-              <div className="content">
-                <div className="title">{player.username}</div>
-              </div>
+              <img src={avatarUrl(player.id)} alt="" />
+              {player.username}
             </Link>
           ))}
         </div>
       )}
       {open && found?.length === 0 && (
-        <div className="results transition visible">
-          <div className="message" role="status">
-            <div className="header">{t("No Results")}</div>
-            <div className="description">{t("Your search returned no results")}</div>
+        <div className="player-search-results">
+          <div className="player-search-nothing" role="status">
+            <b>{t("No Results")}</b>
+            <div>{t("Your search returned no results")}</div>
           </div>
         </div>
       )}

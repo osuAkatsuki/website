@@ -1,4 +1,5 @@
 import { useId } from "react";
+import "#/styles/checkbox.css";
 
 interface ToggleProps {
   label: string;
@@ -12,7 +13,7 @@ interface ToggleProps {
 export const Toggle = ({ label, title, name, defaultChecked, onChange }: ToggleProps) => {
   const id = useId();
   return (
-    <div className="ui toggle checkbox">
+    <div className="checkbox toggle">
       <input
         type="checkbox"
         id={id}

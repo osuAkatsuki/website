@@ -77,12 +77,7 @@ const NameAndTitle = ({ profile: { username, clan, user_title: title } }: { prof
       {username}
     </h1>
     {clan.id !== 0 && (
-      <Link
-        to="/c/$clan"
-        params={{ clan: String(clan.id) }}
-        title={clan.name}
-        className="profile-label profile-clan"
-      >
+      <Link to="/c/$clan" params={{ clan: String(clan.id) }} title={clan.name} className="profile-label">
         {clan.tag}
       </Link>
     )}

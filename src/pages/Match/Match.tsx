@@ -1,6 +1,5 @@
 import type { MatchEvent } from "#/api/matches";
 import { ActionButton } from "#/components/ActionButton";
-import { Content } from "#/components/Content";
 import { useFailureMessage } from "#/components/Messages";
 import { splitAtGames } from "#/domain/matches";
 import { useI18n } from "#/i18n/I18n";
@@ -22,7 +21,7 @@ export const Match = ({ id }: { id: number }) => {
   const ended = match.end_time !== null;
 
   return (
-    <Content>
+    <>
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="page-title">{match.name}</h1>
@@ -52,7 +51,7 @@ export const Match = ({ id }: { id: number }) => {
           </div>
         )}
       </div>
-    </Content>
+    </>
   );
 };
 

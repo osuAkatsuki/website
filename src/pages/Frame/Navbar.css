@@ -1,12 +1,68 @@
 #navbar {
   --navbar-height: 55px;
   position: relative;
+  display: flex;
   /* With a name, menus in it can't be above the page unless all of it is. */
   z-index: 100;
-  margin-bottom: 0;
+  min-height: 2.85714286em;
+  margin-inline: -0.35714286em;
   view-transition-name: navigation;
   background: var(--home-bar);
   border-bottom: 1px solid var(--home-border);
+}
+
+#navbar > .site-width {
+  display: flex;
+}
+
+/* Links, menus and whatever else is in the bar */
+#navbar .item {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: center;
+  margin: 0 0.35714286em;
+  padding: 0.78571429em 0.92857143em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.93);
+  user-select: none;
+  border-radius: 4px;
+}
+
+#navbar .item:is(.active, :hover) {
+  color: #fff;
+}
+
+#navbar :is(a, .dropdown).item {
+  transition: background-color 0.15s ease;
+}
+
+#navbar :is(a, .dropdown).item:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+#navbar a.item.active {
+  background-color: rgba(255, 255, 255, 0.13);
+}
+
+#navbar .dropdown > .menu {
+  min-width: calc(100% - 1px);
+  margin-top: 0.35714286em;
+}
+
+#navbar .menu > .item {
+  display: block;
+  margin: 0;
+  padding: 0.78571429em 1.14285714em;
+}
+
+#navbar .menu > .item:hover {
+  background-color: rgba(255, 255, 255, 0.13);
+}
+
+#navbar .menu > .item.active {
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .navbar-logo {
@@ -37,5 +93,10 @@
 @media (max-width: 768px) {
   #navbar {
     height: var(--navbar-height);
+  }
+
+  #navbar > .site-width {
+    width: 100%;
+    margin-inline: 0;
   }
 }

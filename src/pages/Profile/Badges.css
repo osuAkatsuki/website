@@ -20,8 +20,8 @@
   border-radius: 999px;
 }
 
-/* Supporters choose the classes of their icon, and those of Semantic could make it cover the page. */
-.profile-badge > .icon {
+/* Supporters choose the classes of their icon, and some could make it cover the page. */
+.profile-badge > .player-icon {
   contain: layout;
   width: auto;
   height: auto;

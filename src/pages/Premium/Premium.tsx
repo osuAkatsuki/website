@@ -1,4 +1,3 @@
-import { Content } from "#/components/Content";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useSession } from "#/queries/session";
 import { Perks } from "./Perks";
@@ -12,15 +11,13 @@ import "./Premium.css";
 export const Premium = () => {
   const user = useSession();
   return (
-    <Content>
-      <div className="homepage-main wide-main">
-        <PremiumHero />
-        <Showcase />
-        <Perks />
-        {user && <Purchase buyer={user} />}
-        <SmallPrint />
-      </div>
-    </Content>
+    <div className="homepage-main wide-main">
+      <PremiumHero />
+      <Showcase />
+      <Perks />
+      {user && <Purchase buyer={user} />}
+      <SmallPrint />
+    </div>
   );
 };
 

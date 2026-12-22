@@ -36,7 +36,7 @@ export const Menu = ({ title, children, className = "item", buttonClassName = "p
   }, [open]);
 
   return (
-    <div ref={container} className={`ui dropdown ${className}${open ? " active visible" : ""}`}>
+    <div ref={container} className={`dropdown ${className}${open ? " active" : ""}`}>
       <button
         ref={button}
         type="button"

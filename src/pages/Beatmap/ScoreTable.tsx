@@ -61,7 +61,7 @@ export const ScoreTable = ({ choice, maxCombo }: ScoreTableProps) => {
             {heading({ column: "combo", name: `${t("Combo")} (${maxCombo})`, className: "beatmap-column" })}
             {heading({ column: "mods", name: t("Mods"), className: "beatmap-column beatmap-mods" })}
             {heading({ column: "time", name: t("Time"), className: "beatmap-column" })}
-            <th scope="col" className="beatmap-column beatmap-replay">
+            <th scope="col" className="beatmap-column">
               {t("Replay")}
             </th>
             {heading({ column: rankedBy, name: names[rankedBy], className: "ranking-sorted" })}

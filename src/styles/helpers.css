@@ -44,7 +44,3 @@ a.camouflaged:hover {
   cursor: not-allowed !important;
   opacity: 0.3 !important;
 }
-
-.m-less {
-  margin: 0 !important;
-}
