@@ -903,10 +903,7 @@ describe("the search for beatmaps", () => {
     await tab.goto("/beatmaps?q=song%208");
     await settle(tab);
     const card = tab.locator(".beatmapset-card", { hasText: /^Night Song 8(?!\d)/ });
-    expect(await card.locator(".beatmapset-card-osu > span").allInnerTexts()).toEqual([
-      " Loved",
-      " Unranked",
-    ]);
+    expect(await card.locator(".beatmapset-card-osu > span").allInnerTexts()).toEqual(["Loved", "Unranked"]);
     await close();
   });
 
