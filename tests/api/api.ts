@@ -325,6 +325,10 @@ export const createApi = (loggedInAs?: number): Api => {
           { std: statistics(123), taiko: noStatistics, ctb: noStatistics, mania: noStatistics },
           { std: noStatistics, taiko: noStatistics, ctb: noStatistics, mania: noStatistics },
         ],
+        mania_key_ranks: [
+          { key_count: 4, global_rank: 1234, country_rank: 56 },
+          { key_count: 7, global_rank: 78, country_rank: 9 },
+        ],
         badges: [
           { id: 67, name: "Night Shift", icon: "fa-moon", colour: "#41f8d5" },
           ...(akatsuki_plus_months
