@@ -106,6 +106,40 @@
   font-weight: 500;
 }
 
+.beatmapset-card-pp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 56px 8px 0;
+  font-size: 13px;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 80%);
+}
+
+.beatmapset-card-pp-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.beatmapset-card-pp > .mods {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.beatmapset-card-pp-difficulty {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.beatmapset-card-pp-popularity {
+  flex: none;
+  font-weight: 600;
+  color: #ffb14b;
+}
+
 .beatmapset-card-facts {
   display: flex;
   flex-wrap: wrap;
@@ -142,6 +176,22 @@
 
 .beatmapset-card-bars > .outside {
   opacity: 0.3;
+}
+
+.beatmapset-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  align-self: flex-start;
+  margin-top: 9px;
+}
+
+.beatmapset-card-tags > span {
+  padding: 1px 8px;
+  background: rgb(255 255 255 / 9%);
+  border-radius: 10px;
+  color: rgb(255 255 255 / 75%);
+  font-size: 11px;
 }
 
 .beatmapset-card-download {

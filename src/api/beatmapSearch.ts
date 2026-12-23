@@ -1,6 +1,6 @@
 import { z } from "zod/mini";
-import type { Mode } from "#/domain/modes";
-import { mostStars, type StarRange } from "#/domain/searches";
+import type { Mode, Variant } from "#/domain/modes";
+import { type ModsForPp, longestLength, mostBpm, mostPp, mostStars, type Range } from "#/domain/searches";
 import { get } from "./client";
 
 const foundDifficulty = z.object({
@@ -31,6 +31,19 @@ const foundBeatmapset = z.object({
   nominated_at: z.nullable(z.string()),
   /** At least one, from easy to hard, also those that the search doesn't fit. */
   difficulties: z.array(foundDifficulty),
+  /** The difficulty and mods that fit best what was searched for */
+  pick: z.object({
+    beatmap_id: z.number(),
+    mods: z.number(),
+    /** For a play with 98% accuracy and no misses. Null for loved beatmaps, and if it isn't known. */
+    pp: z.nullable(z.number()),
+    /** With the mods. Null if they aren't known. */
+    stars: z.nullable(z.number()),
+    /** The share of active players who have it among their 50 best plays with these mods */
+    popularity: z.number(),
+    /** Those that players on osu! voted for, the most votes first. Their names start with a group, as in "skillset/tech". */
+    tags: z.array(z.object({ id: z.number(), name: z.string(), votes: z.number() })),
+  }),
 });
 
 export type FoundBeatmapset = z.infer<typeof foundBeatmapset>;
@@ -38,37 +51,52 @@ export type FoundBeatmapset = z.infer<typeof foundBeatmapset>;
 export interface BeatmapSearchChoice {
   text: string;
   mode: Mode;
+  variant: Variant;
+  /** Loved beatmaps give no pp, so there's no choice of the mods or the pp for them. */
+  status: "ranked" | "loved";
   /** Whether to leave out what has the same status on osu!. */
   onlyAkatsuki: boolean;
-  status: "ranked" | "loved" | undefined;
-  stars: StarRange;
-  sort: "newest" | "plays" | "stars";
+  /** Without it, each beatmap is shown with the mods that most players farm it with. */
+  mods: ModsForPp | undefined;
+  /** The ids of osu!'s tags that a difficulty has to have, each of them */
+  tags: readonly number[];
+  /** These are all with the mods. */
+  pp: Range;
+  stars: Range;
+  length: Range;
+  bpm: Range;
+  /** Leaves out what the player has a score on */
+  onlyNew: boolean;
+  /** By how well the tags fit it's "match", which needs tags. */
+  sort: "popular" | "pp" | "newest" | "plays" | "match";
   page: number;
 }
 
 export const beatmapsetsPerPage = 24;
 
 /** Returns a page of the beatmapsets with a difficulty that fits, and how many there are on all pages. */
-export const searchBeatmapsets = ({
-  text,
-  mode,
-  onlyAkatsuki,
-  status,
-  stars,
-  sort,
-  page,
-}: BeatmapSearchChoice) =>
+export const searchBeatmapsets = (choice: BeatmapSearchChoice) =>
   get(
     "/beatmapsets/search",
     {
-      q: text || undefined,
-      mode,
-      only_akatsuki: onlyAkatsuki ? 1 : undefined,
-      status,
-      min_stars: stars.min || undefined,
-      max_stars: stars.max < mostStars ? stars.max : undefined,
-      sort,
-      p: page,
+      q: choice.text || undefined,
+      mode: choice.mode,
+      playstyle: choice.variant,
+      status: choice.status,
+      only_akatsuki: choice.onlyAkatsuki ? 1 : undefined,
+      mods: choice.mods,
+      tags: choice.tags.join(",") || undefined,
+      min_pp: choice.pp.min || undefined,
+      max_pp: choice.pp.max < mostPp ? choice.pp.max : undefined,
+      min_stars: choice.stars.min || undefined,
+      max_stars: choice.stars.max < mostStars ? choice.stars.max : undefined,
+      min_length: choice.length.min || undefined,
+      max_length: choice.length.max < longestLength ? choice.length.max : undefined,
+      min_bpm: choice.bpm.min || undefined,
+      max_bpm: choice.bpm.max < mostBpm ? choice.bpm.max : undefined,
+      not_played: choice.onlyNew ? 1 : undefined,
+      sort: choice.sort,
+      p: choice.page,
       l: beatmapsetsPerPage,
     },
     z.object({ found: z.number(), beatmapsets: z.array(foundBeatmapset) }),

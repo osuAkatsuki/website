@@ -812,6 +812,7 @@ describe("the search for beatmaps", () => {
     asked
       .filter((path) => path.startsWith("/api/v1/beatmapsets/search?"))
       .map((path) => Object.fromEntries(new URLSearchParams(path.split("?")[1])));
+  const starSlider = (tab: Tab) => tab.getByRole("group", { name: "Star Difficulty" });
 
   test("starts once somebody stops typing, and on the first page", async () => {
     const { tab, errors, asked, close } = await openTab("computer");
@@ -834,14 +835,14 @@ describe("the search for beatmaps", () => {
       const { tab, errors, asked, close } = await openTab(screen);
       await tab.goto("/beatmaps");
       await settle(tab);
-      const track = tab.locator(".star-slider-track");
+      const track = starSlider(tab).locator(".range-slider-track");
       await track.scrollIntoViewIfNeeded();
       const placeOf = async (stars: number) => {
         const box = await track.boundingBox();
         if (!box) throw new Error("The slider isn't there.");
         return [box.x + 9 + ((box.width - 18) * stars) / 10, box.y + box.height / 2] as const;
       };
-      const range = () => tab.locator(".star-slider-value").allInnerTexts();
+      const range = () => starSlider(tab).locator(".range-slider-value").allInnerTexts();
       const drag = async (from: number, to: number) => {
         await tab.mouse.move(...(await placeOf(from)));
         await tab.mouse.down();
@@ -874,7 +875,7 @@ describe("the search for beatmaps", () => {
     const { tab, errors, close } = await openTab("computer");
     await tab.goto("/beatmaps");
     await settle(tab);
-    const box = await tab.locator(".star-slider-track").boundingBox();
+    const box = await starSlider(tab).locator(".range-slider-track").boundingBox();
     if (!box) throw new Error("The slider isn't there.");
     const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
     await tab.evaluate(() => {
@@ -894,7 +895,7 @@ describe("the search for beatmaps", () => {
     await tab.mouse.move(x, y + 150);
     await tab.mouse.up();
     await tab.mouse.move(x + 60, y, { steps: 3 });
-    expect(await tab.locator(".star-slider-value").allInnerTexts()).toEqual(["5.0★", "10+★"]);
+    expect(await starSlider(tab).locator(".range-slider-value").allInnerTexts()).toEqual(["5.0★", "10+★"]);
     await tab.waitForURL("/beatmaps?mode=0&min=5");
     expect(errors).toEqual([]);
     await close();
@@ -911,7 +912,7 @@ describe("the search for beatmaps", () => {
 
   test("explains what the mouse is on, and leads to the beatmap from there too", async () => {
     const { tab, close } = await openTab("computer");
-    await tab.goto("/beatmaps");
+    await tab.goto("/beatmaps?sort=plays");
     await settle(tab);
     const card = tab.locator(".beatmapset-card").first();
     const covered = await card.locator("[title]").evaluateAll((explained) =>
@@ -924,6 +925,59 @@ describe("the search for beatmaps", () => {
     expect(covered).toEqual([]);
     await card.getByTitle("Plays on Akatsuki").click();
     await tab.waitForURL(/\/b\/\d+/);
+    await close();
+  });
+
+  test.each(["computer", "phone"] as const)("finds up to three styles at once, on a %s", async (screen) => {
+    const { tab, errors, asked, close } = await openTab(screen);
+    await tab.goto("/beatmaps");
+    await settle(tab);
+    const styles = tab.getByRole("group", { name: "Style" });
+    await styles.getByRole("link", { name: "tech" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&tags=15");
+    await settle(tab);
+    // Now it's sorted by how well the style fits.
+    expect(searchesIn(asked).at(-1)).toMatchObject({ tags: "15", sort: "match", p: "1" });
+
+    await styles.getByRole("button", { name: "More styles" }).click();
+    await tab.getByRole("searchbox", { name: "Search styles" }).fill("EDGE jumps");
+    const rows = tab.locator(".style-row");
+    expect(await rows.locator("b").allInnerTexts()).toEqual(["cross-screen"]);
+    await rows.first().click();
+    await tab.waitForURL("/beatmaps?mode=0&tags=15-52");
+    await styles.getByRole("link", { name: "alt" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&tags=15-52-34");
+    await settle(tab);
+    expect(await tab.getByText("You can choose three styles at once.").count()).toBe(1);
+    await styles.getByText("jumps", { exact: true }).click({ force: true });
+    await tab.waitForTimeout(300);
+    expect(new URL(tab.url()).search).toBe("?mode=0&tags=15-52-34");
+
+    // Those that aren't among the main ones can also be removed.
+    await styles.getByRole("link", { name: "cross-screen" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&tags=15-34");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test("shows the pp with the chosen mods, and leaves both out for loved beatmaps", async () => {
+    const { tab, errors, asked, close } = await openTab("computer");
+    await tab.goto("/beatmaps?minpp=300&mods=16");
+    await settle(tab);
+    const card = tab.locator(".beatmapset-card").first();
+    expect(await card.locator(".beatmapset-card-pp-value").innerText()).toBe("300pp");
+    expect(await tab.getByRole("group", { name: "pp", exact: true }).count()).toBe(1);
+    await tab.getByRole("group", { name: "Mods" }).getByRole("link", { name: "HDDT" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&mods=72&minpp=300");
+    await tab.getByRole("group", { name: "Status" }).getByRole("link", { name: "Loved" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&status=loved");
+    await settle(tab);
+    expect(searchesIn(asked).at(-1)).toEqual({
+      ...{ mode: "0", playstyle: "0", status: "loved", sort: "newest", p: "1", l: "24" },
+    });
+    expect(await tab.getByRole("group", { name: "pp", exact: true }).count()).toBe(0);
+    expect(await tab.locator(".beatmapset-card-pp").count()).toBe(0);
+    expect(errors).toEqual([]);
     await close();
   });
 
@@ -943,7 +997,7 @@ describe("the search for beatmaps", () => {
     const { tab, asked, close } = await openTab("phone");
     await tab.goto("/beatmaps?mode=0&min=3");
     await settle(tab);
-    const track = tab.locator(".star-slider-track");
+    const track = starSlider(tab).locator(".range-slider-track");
     const pointer = { pointerId: 1, button: 0, bubbles: true };
     // A browser only takes over a real touch, so this sends what it does then.
     await track.evaluate((element) => {
@@ -951,10 +1005,10 @@ describe("the search for beatmaps", () => {
     });
     const { x, width } = (await track.boundingBox()) ?? { x: 0, width: 0 };
     await track.dispatchEvent("pointerdown", { ...pointer, clientX: x + width / 2 });
-    expect(await tab.locator(".star-slider-value").first().innerText()).toBe("5.0★");
+    expect(await starSlider(tab).locator(".range-slider-value").first().innerText()).toBe("5.0★");
     await track.dispatchEvent("pointercancel", pointer);
     await tab.waitForTimeout(500);
-    expect(await tab.locator(".star-slider-value").allInnerTexts()).toEqual(["3.0★", "10+★"]);
+    expect(await starSlider(tab).locator(".range-slider-value").allInnerTexts()).toEqual(["3.0★", "10+★"]);
     expect(searchesIn(asked)).toEqual([]);
     await close();
   });

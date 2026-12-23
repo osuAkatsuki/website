@@ -1,32 +1,37 @@
 import { hashKey } from "@tanstack/react-query";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
+import { useState } from "react";
 import { type BeatmapSearchChoice, beatmapsetsPerPage } from "#/api/beatmapSearch";
 import { StatusIcon } from "#/components/BeatmapStatus";
 import { ChoiceLink } from "#/components/ChoiceLink";
 import { EmptyState } from "#/components/EmptyState";
 import { Loading, LoadingRows } from "#/components/Loading";
+import { ModeBar } from "#/components/ModeBar";
 import { Pagination } from "#/components/Pagination";
 import { useShownWhileLoading } from "#/components/useShownWhileLoading";
-import { modeNames, modes } from "#/domain/modes";
 import { isSamePage } from "#/domain/pages";
+import { longestLength, type ModsForPp, modsForPp, mostBpm, mostPp } from "#/domain/searches";
 import { useI18n } from "#/i18n/I18n";
 import { useBeatmapSearch } from "#/queries/beatmapSearch";
-import { addressOf, addressWith } from "./address";
+import { useSession } from "#/queries/session";
+import { addressOf, addressWith, sortsOf } from "./address";
 import { BeatmapsetCard } from "./BeatmapsetCard";
+import { BpmSlider, LengthSlider, PpSlider } from "./PpSlider";
 import { SearchField } from "./SearchField";
 import { StarSlider } from "./StarSlider";
+import { StyleChoice, StylePlaceholder } from "./StyleChoice";
+import { Toggle } from "./Toggle";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
 import "#/styles/tabs.css";
 import "#/styles/choice-group.css";
-import "#/components/ModeBar.css";
 import "./BeatmapSearch.css";
 
 interface ChoiceProps {
   choice: BeatmapSearchChoice;
 }
 
-/** Finds ranked and loved beatmaps, above all those that osu! didn't rank or love. */
+/** Finds ranked and loved beatmaps, above all those that give the pp that somebody is looking for. */
 export const BeatmapSearch = ({ choice }: ChoiceProps) => {
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -55,21 +60,21 @@ export const BeatmapSearch = ({ choice }: ChoiceProps) => {
         </div>
       </div>
       <div className="homepage-main">
-        <Modes choice={choice} />
+        <div className="beatmap-search-modes">
+          <ModeBar
+            chosen={choice}
+            // Each mode has its own tags.
+            linkTo={(wanted) =>
+              addressWith(choice, { ...wanted, ...(wanted.mode !== choice.mode && { tags: [] }) })
+            }
+          />
+        </div>
         <section className="info-card beatmap-search in-order">
           <div className="beatmap-search-filters">
-            <Origins choice={choice} />
+            <Statuses choice={choice} />
             <Sorts choice={choice} />
           </div>
-          <div className="beatmap-search-filters">
-            <Statuses choice={choice} />
-            <StarSlider
-              chosen={choice.stars}
-              onChoose={(stars) => {
-                change({ stars });
-              }}
-            />
-          </div>
+          <Filters choice={choice} change={change} />
           <Loading resetKey={hashKey([choice])} placeholder={<LoadingRows rows={12} />}>
             <div {...shownState}>
               <Results choice={shown} chosenPage={choice.page} />
@@ -97,18 +102,19 @@ const Results = ({ choice, chosenPage }: ChoiceProps & { chosenPage: number }) =
     );
   }
   if (beatmapsets.length === 0) {
-    return (
-      <EmptyState
-        title={t("No beatmaps found.")}
-        description={t("Try fewer words, or a wider range of stars.")}
-      />
-    );
+    return <EmptyState title={t("No beatmaps found.")} description={t("Try fewer words or filters.")} />;
   }
   return (
     <>
       <ul className="beatmapset-cards">
         {beatmapsets.map((beatmapset) => (
-          <BeatmapsetCard key={beatmapset.id} beatmapset={beatmapset} stars={choice.stars} />
+          <BeatmapsetCard
+            key={beatmapset.id}
+            beatmapset={beatmapset}
+            stars={choice.stars}
+            mode={choice.mode}
+            showsPlays={choice.sort === "plays"}
+          />
         ))}
       </ul>
       <Pagination
@@ -120,54 +126,149 @@ const Results = ({ choice, chosenPage }: ChoiceProps & { chosenPage: number }) =
   );
 };
 
-const Modes = ({ choice }: ChoiceProps) => {
+interface FiltersProps extends ChoiceProps {
+  change: (change: Partial<BeatmapSearchChoice>) => void;
+}
+
+const Filters = ({ choice, change }: FiltersProps) => {
   const { t } = useI18n();
+  const isLoggedIn = useSession() !== null;
+  const { length, bpm, onlyNew } = choice;
+  const more = [length.min > 0 || length.max < longestLength, bpm.min > 0 || bpm.max < mostBpm, onlyNew];
+  const chosen = more.filter(Boolean).length;
+  const [isOpen, setOpen] = useState(chosen > 0);
   return (
-    <div className="mode-bar beatmap-search-modes">
-      <div className="choice-group" role="group" aria-label={t("Mode")}>
-        {modes.map((mode) => (
-          <ChoiceLink
-            key={mode}
-            {...addressWith(choice, { mode })}
-            chosen={mode === choice.mode}
-            className="choice"
-          >
-            {modeNames[mode]}
-          </ChoiceLink>
-        ))}
+    <div className="beatmap-search-choices">
+      <div className="beatmap-search-main">
+        {choice.status === "ranked" && (
+          <>
+            <ModsChoice choice={choice} />
+            <PpSlider
+              chosen={choice.pp}
+              onChoose={(pp) => {
+                change({ pp });
+              }}
+            />
+          </>
+        )}
+        <StarSlider
+          chosen={choice.stars}
+          onChoose={(stars) => {
+            change({ stars });
+          }}
+        />
       </div>
+      <Loading
+        resetKey={String(choice.mode)}
+        placeholder={<StylePlaceholder mode={choice.mode} />}
+        failed={null}
+      >
+        <StyleChoice key={choice.mode} choice={choice} />
+      </Loading>
+      <details
+        className="beatmap-search-more"
+        open={isOpen}
+        onToggle={(event) => {
+          setOpen(event.currentTarget.open);
+        }}
+      >
+        <summary>
+          <i className="fa-solid fa-sliders" aria-hidden="true" /> {t("More filters")}
+          {chosen > 0 && <span className="beatmap-search-chosen">{chosen}</span>}
+        </summary>
+        <div className="beatmap-search-main">
+          {isLoggedIn && (
+            <Toggle choice={choice} on={{ onlyNew: true }} off={{ onlyNew: false }} isOn={onlyNew}>
+              {t("Not played yet")}
+            </Toggle>
+          )}
+          <LengthSlider
+            chosen={length}
+            onChoose={(next) => {
+              change({ length: next });
+            }}
+          />
+          <BpmSlider
+            chosen={bpm}
+            onChoose={(next) => {
+              change({ bpm: next });
+            }}
+          />
+        </div>
+      </details>
     </div>
   );
 };
 
-const Origins = ({ choice }: ChoiceProps) => {
+const modsNames: Record<ModsForPp, string> = { 0: "NM", 16: "HR", 64: "DT", 72: "HDDT" };
+
+const ModsChoice = ({ choice }: ChoiceProps) => {
   const { t } = useI18n();
   return (
-    <div className="tabs" role="group" aria-label={t("Beatmaps")}>
-      <ChoiceLink
-        {...addressWith(choice, { onlyAkatsuki: true })}
-        chosen={choice.onlyAkatsuki}
-        className="tab"
+    <div className="choice-group choice-group-inset" role="group" aria-label={t("Mods")}>
+      {[undefined, ...modsForPp].map((mods) => (
+        <ChoiceLink
+          key={mods ?? "any"}
+          {...addressWith(choice, { mods })}
+          chosen={mods === choice.mods}
+          className="choice"
+        >
+          {mods === undefined ? t("Any mods") : modsNames[mods]}
+        </ChoiceLink>
+      ))}
+    </div>
+  );
+};
+
+const Statuses = ({ choice }: ChoiceProps) => {
+  const { t } = useI18n();
+  const { status } = choice;
+  return (
+    <div className="beatmap-search-statuses">
+      <div className="tabs" role="group" aria-label={t("Status")}>
+        <ChoiceLink
+          {...addressWith(choice, { status: "ranked" })}
+          chosen={status === "ranked"}
+          className="tab"
+        >
+          <StatusIcon status={2} /> {t("Ranked")}
+        </ChoiceLink>
+        <ChoiceLink
+          {...addressWith(choice, {
+            status: "loved",
+            mods: undefined,
+            pp: { min: 0, max: mostPp },
+          })}
+          chosen={status === "loved"}
+          className="tab"
+        >
+          <StatusIcon status={5} /> {t("Loved")}
+        </ChoiceLink>
+      </div>
+      <Toggle
+        choice={choice}
+        on={{ onlyAkatsuki: true }}
+        off={{ onlyAkatsuki: false }}
+        isOn={choice.onlyAkatsuki}
       >
         {t("Only on Akatsuki")}
-      </ChoiceLink>
-      <ChoiceLink
-        {...addressWith(choice, { onlyAkatsuki: false })}
-        chosen={!choice.onlyAkatsuki}
-        className="tab"
-      >
-        {t("All ranked & loved")}
-      </ChoiceLink>
+      </Toggle>
     </div>
   );
 };
 
 const Sorts = ({ choice }: ChoiceProps) => {
   const { t } = useI18n();
-  const names = { newest: t("Newest"), plays: t("Most played"), stars: t("Hardest") } as const;
+  const names = {
+    match: t("Best match"),
+    popular: t("Most farmed"),
+    pp: t("Most pp"),
+    newest: t("Newest"),
+    plays: t("Most played"),
+  } as const;
   return (
     <div className="choice-group choice-group-inset" role="group" aria-label={t("Sorted by")}>
-      {(["newest", "plays", "stars"] as const).map((sort) => (
+      {sortsOf(choice).map((sort) => (
         <ChoiceLink
           key={sort}
           {...addressWith(choice, { sort })}
@@ -177,31 +278,6 @@ const Sorts = ({ choice }: ChoiceProps) => {
           {names[sort]}
         </ChoiceLink>
       ))}
-    </div>
-  );
-};
-
-const Statuses = ({ choice }: ChoiceProps) => {
-  const { t } = useI18n();
-  return (
-    <div className="choice-group choice-group-inset" role="group" aria-label={t("Status")}>
-      <ChoiceLink {...addressWith(choice, { status: undefined })} chosen={!choice.status} className="choice">
-        {t("Any status")}
-      </ChoiceLink>
-      <ChoiceLink
-        {...addressWith(choice, { status: "ranked" })}
-        chosen={choice.status === "ranked"}
-        className="choice"
-      >
-        <StatusIcon status={2} /> {t("Ranked")}
-      </ChoiceLink>
-      <ChoiceLink
-        {...addressWith(choice, { status: "loved" })}
-        chosen={choice.status === "loved"}
-        className="choice"
-      >
-        <StatusIcon status={5} /> {t("Loved")}
-      </ChoiceLink>
     </div>
   );
 };

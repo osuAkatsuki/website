@@ -1,8 +1,18 @@
 .beatmap-search-modes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
 }
 
-.beatmap-search-filters {
+.beatmap-search-modes > .mode-bar {
+  margin-bottom: 0;
+}
+
+.beatmap-search-filters,
+.beatmap-search-statuses {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -10,10 +20,81 @@
   gap: 12px;
 }
 
-.beatmap-search-filters + .beatmap-search-filters {
-  padding: 12px 0 1rem;
+.beatmap-search-toggle {
+  padding: 8px 10px;
+  color: var(--home-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.beatmap-search-toggle:hover,
+.beatmap-search-toggle.active {
+  color: var(--home-text);
+}
+
+.beatmap-search-toggle.active > i {
+  color: var(--home-accent);
+}
+
+.beatmap-search-choices {
+  padding: 12px 0 10px;
   margin-bottom: 1rem;
   border-bottom: 1px solid var(--home-border);
+}
+
+/* The sliders share what the choice beside them leaves. */
+.beatmap-search-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.beatmap-search-main > .range-slider {
+  flex: 1 1 280px;
+  max-width: 480px;
+}
+
+.beatmap-search-main .range-slider-track {
+  flex: 1;
+  width: auto;
+}
+
+.beatmap-search-main .range-slider-value {
+  min-width: 46px;
+}
+
+.beatmap-search-more > summary {
+  width: fit-content;
+  padding: 10px 4px 2px;
+  color: var(--home-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.beatmap-search-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.beatmap-search-more > summary:hover,
+.beatmap-search-more[open] > summary {
+  color: var(--home-text-secondary);
+}
+
+.beatmap-search-more > .beatmap-search-main {
+  padding: 8px 0 4px;
+}
+
+.beatmap-search-chosen {
+  padding: 1px 7px;
+  margin-inline-start: 6px;
+  background: var(--home-chosen);
+  border-radius: 9px;
+  color: var(--home-text);
+  font-size: 11px;
 }
 
 .beatmapset-cards {
@@ -36,7 +117,16 @@
     padding: 1rem;
   }
 
-  .beatmap-search-filters > .choice-group > .choice {
-    padding: 7px 10px;
+  .beatmap-search-main > .range-slider {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .beatmap-search .choice-group {
+    flex-wrap: wrap;
+  }
+
+  .beatmap-search .choice-group > .choice {
+    padding: 7px 8px;
   }
 }
