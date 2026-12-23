@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useId } from "react";
 import type { HistoryKind } from "#/api/playerHistory";
 import type { PlaysChoice } from "#/api/playerScores";
-import { type Profile, statisticsOf } from "#/api/profile";
+import { type ManiaKeyRank, type Profile, statisticsOf } from "#/api/profile";
 import { ChosenPart } from "#/components/ChosenPart";
 import { RankChange } from "#/components/RankChange";
 import { StatTile } from "#/components/StatTile";
@@ -32,6 +32,7 @@ export const StatTiles = ({ profile, choice, kind, onChooseKind }: StatTilesProp
   const statistics = statisticsOf(profile, choice.mode, choice.variant);
   const rank = statistics.global_leaderboard_rank;
   const countryRank = statistics.country_leaderboard_rank;
+  const keyRanks = choice.mode === 3 ? (profile.mania_key_ranks ?? []) : [];
   const { days, hours, minutes } = daysHoursMinutes(statistics.playtime);
   const playTime =
     days > 0
@@ -51,6 +52,7 @@ export const StatTiles = ({ profile, choice, kind, onChooseKind }: StatTilesProp
         <ChosenPart choice={choice} placeholder={<StatTileLine />} failed={<StatTileLine />}>
           {(shown) => <PeakRank choice={shown} />}
         </ChosenPart>
+        <KeyRanks ranks={keyRanks} of="global_rank" />
       </StatTile>
       <StatTile
         name={t("Performance")}
@@ -79,6 +81,7 @@ export const StatTiles = ({ profile, choice, kind, onChooseKind }: StatTilesProp
           <StatTileLine>
             <span id={`${countryTile}-country`}>{countryName(profile.country, language)}</span>
           </StatTileLine>
+          <KeyRanks ranks={keyRanks} of="country_rank" />
         </StatTile>
       )}
       <StatTile name={t("Accuracy")} value={formatPercent(statistics.accuracy)}>
@@ -117,6 +120,19 @@ const ShowHistory = ({ kind, name, chosen, onChoose }: ShowHistoryProps) => (
     }}
   />
 );
+
+interface KeyRanksProps {
+  ranks: readonly ManiaKeyRank[];
+  of: "global_rank" | "country_rank";
+}
+
+/** The player's places on the leaderboards of 4K and 7K, such as "4K #2 · 7K #1", or nothing without any. */
+const KeyRanks = ({ ranks, of }: KeyRanksProps) =>
+  ranks.length > 0 && (
+    <StatTileLine>
+      {ranks.map((rank) => `${rank.key_count}K #${formatNumber(rank[of])}`).join(" · ")}
+    </StatTileLine>
+  );
 
 const PeakRank = ({ choice }: { choice: PlaysChoice }) => {
   const { t, language } = useI18n();

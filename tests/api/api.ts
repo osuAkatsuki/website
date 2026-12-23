@@ -187,6 +187,16 @@ export const createApi = (loggedInAs?: number): Api => {
         : users;
       return { users: pageOf(sorted, query) };
     },
+    "/leaderboard/mania": (query) => {
+      const country = query.get("country")?.toUpperCase();
+      // Those with 7 keys are the other way round.
+      const sorted = query.get("keys") === "7" ? players.toReversed() : players;
+      const users = sorted.map((player, index) => {
+        const { pp, accuracy } = statistics(index + 1);
+        return { ...inShort(player), country: country ?? player.country, pp, accuracy };
+      });
+      return { users: pageOf(users, query) ?? [] };
+    },
     "/leaderboard/countries": () => ({ countries }),
     "/beatmapset": (query) => {
       const id = Number(query.get("beatmap_id"));
@@ -355,6 +365,10 @@ export const createApi = (loggedInAs?: number): Api => {
           },
           { std: statistics(123), taiko: noStatistics, ctb: noStatistics, mania: noStatistics },
           { std: noStatistics, taiko: noStatistics, ctb: noStatistics, mania: noStatistics },
+        ],
+        mania_key_ranks: [
+          { key_count: 4, global_rank: 1234, country_rank: 56 },
+          { key_count: 7, global_rank: 78, country_rank: 9 },
         ],
         badges: [
           { id: 67, name: "Night Shift", icon: "fa-moon", colour: "#41f8d5" },

@@ -55,6 +55,14 @@ const background = z.object({
 
 export type Background = z.infer<typeof background>;
 
+const maniaKeyRank = z.object({
+  key_count: z.number(),
+  global_rank: z.number(),
+  country_rank: z.number(),
+});
+
+export type ManiaKeyRank = z.infer<typeof maniaKeyRank>;
+
 const profile = z.object({
   id: z.number(),
   username: z.string(),
@@ -75,6 +83,8 @@ const profile = z.object({
   accent_colour: z.optional(z.string()),
   /** How many months of Akatsuki+ were bought for the player in total. Those that the team gave don't count. */
   akatsuki_plus_months: z.optional(z.number()),
+  /** On the leaderboards of 4K and 7K, without those that the player isn't on. */
+  mania_key_ranks: z.optional(z.array(maniaKeyRank)),
   /** Of vanilla, relax and autopilot. */
   stats: z.tuple([statisticsByMode, statisticsByMode, statisticsByMode]),
 });

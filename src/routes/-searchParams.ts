@@ -1,6 +1,7 @@
 import { z } from "zod/mini";
 import { isKnownCountry } from "#/domain/countries";
 import { languages } from "#/domain/languages";
+import { rankedKeyCounts } from "#/domain/modes";
 import { parseModFilter } from "#/domain/mods";
 import { safeRedirect } from "#/domain/redirects";
 import { longestSearch, mostStars } from "#/domain/searches";
@@ -10,6 +11,8 @@ const optional = <T extends z.ZodMiniType>(schema: T) => z.catch(z.optional(sche
 
 export const modeParam = optional(z.literal([0, 1, 2, 3]));
 export const variantParam = optional(z.literal([0, 1, 2]));
+/** How many keys mania beatmaps have. */
+export const keysParam = optional(z.literal(rankedKeyCounts));
 export const idParam = optional(z.int().check(z.positive()));
 /** Something that's only there if it's true. */
 export const flagParam = optional(z.literal(1));

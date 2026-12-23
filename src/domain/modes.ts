@@ -33,6 +33,10 @@ export const chooseMode = (
   return { mode, variant: isPlayable(mode, variant) ? variant : 0 };
 };
 
+/** The key counts of mania that have a leaderboard of their own. */
+export const rankedKeyCounts = [4, 7] as const;
+export type RankedKeyCount = (typeof rankedKeyCounts)[number];
+
 /** The number for both together, which profile-history-service and the database use. */
 export const statsMode = ({ mode, variant }: ModeChoice): number => mode + 4 * variant;
 

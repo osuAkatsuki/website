@@ -10,14 +10,22 @@ import { logoUrl, socialTags } from "#/domain/socialTags";
 import { Leaderboard } from "#/pages/Leaderboard/Leaderboard";
 import { canonicalPathOf, type Ranking } from "#/pages/Leaderboard/ranking";
 import { clansByFirstPlacesQuery, clansByPerformanceQuery } from "#/queries/clans";
-import { leaderboardQuery } from "#/queries/leaderboard";
+import { leaderboardQuery, maniaKeyLeaderboardQuery } from "#/queries/leaderboard";
 import { load, startLoading } from "#/queries/load";
 import { sessionQuery, useSession } from "#/queries/session";
 import { topPlaysQuery } from "#/queries/topPlays";
 import { languageLinks } from "./-languageLinks";
 import { useLiveAddress } from "./-liveAddress";
 import { pageTitle } from "./-pageTitle";
-import { countryParam, modeParam, modsParam, oneOfParam, pageParam, variantParam } from "./-searchParams";
+import {
+  countryParam,
+  keysParam,
+  modeParam,
+  modsParam,
+  oneOfParam,
+  pageParam,
+  variantParam,
+} from "./-searchParams";
 
 const searchSchema = z.object({
   /** Without it, it's the leaderboard of players. */
@@ -25,6 +33,8 @@ const searchSchema = z.object({
   mode: modeParam,
   rx: variantParam,
   sort: oneOfParam(["pp", "score", "1s"]),
+  /** Only the leaderboard of mania players by pp has it. */
+  keys: keysParam,
   country: countryParam,
   /** Only top plays have it. */
   mods: modsParam,
@@ -46,7 +56,8 @@ const toRanking = (search: z.infer<typeof searchSchema>, user: SessionUser | nul
       choice: { ...choice, page, mods: modFilterIn(choice.mode, parseModFilter(search.mods ?? "")) },
     };
   }
-  return { of: "players", choice: { ...choice, sort: board, country: search.country } };
+  const keys = choice.mode === 3 && board === "pp" ? search.keys : undefined;
+  return { of: "players", keys, choice: { ...choice, sort: board, country: search.country } };
 };
 
 export const Route = createFileRoute("/leaderboard")({
@@ -54,8 +65,11 @@ export const Route = createFileRoute("/leaderboard")({
   loaderDeps: ({ search }) => search,
   loader: async ({ context: { queryClient }, deps }) => {
     const ranking = toRanking(deps, await load(queryClient, sessionQuery));
-    if (ranking.of === "players") startLoading(queryClient, leaderboardQuery(ranking.choice));
-    else if (ranking.of === "plays") startLoading(queryClient, topPlaysQuery(ranking.choice));
+    if (ranking.of === "players") {
+      const { keys, choice } = ranking;
+      if (keys) startLoading(queryClient, maniaKeyLeaderboardQuery({ ...choice, keys }));
+      else startLoading(queryClient, leaderboardQuery(choice));
+    } else if (ranking.of === "plays") startLoading(queryClient, topPlaysQuery(ranking.choice));
     else if (ranking.sort === "1s") startLoading(queryClient, clansByFirstPlacesQuery(ranking.choice));
     else startLoading(queryClient, clansByPerformanceQuery(ranking.choice));
     // Which mode is shown can depend on who is logged in.
