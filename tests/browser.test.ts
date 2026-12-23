@@ -907,6 +907,24 @@ describe("the search for beatmaps", () => {
     await close();
   });
 
+  test("explains what the mouse is on, and leads to the beatmap from there too", async () => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto("/beatmaps");
+    await settle(tab);
+    const card = tab.locator(".beatmapset-card").first();
+    const covered = await card.locator("[title]").evaluateAll((explained) =>
+      explained.flatMap((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        const found = document.elementFromPoint(x + width / 2, y + height / 2)?.closest("[title]");
+        return found === element ? [] : [element.getAttribute("title")];
+      }),
+    );
+    expect(covered).toEqual([]);
+    await card.getByTitle("Plays on Akatsuki").click();
+    await tab.waitForURL(/\/b\/\d+/);
+    await close();
+  });
+
   test("doesn't ask for beatmaps that the mouse only passes", async () => {
     const { tab, asked, close } = await openTab("computer");
     await tab.goto("/beatmaps");

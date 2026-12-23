@@ -43,41 +43,42 @@ export const BeatmapsetCard = ({ beatmapset, stars }: BeatmapsetCardProps) => {
           params={{ beatmapId: String(chosen.beatmap_id) }}
           // The whole card is the link, so the mouse passes many of them, and each would ask osu! about the beatmap.
           preload={false}
-          className="beatmapset-card-title"
-          title={`${artist} - ${title}`}
+          className="beatmapset-card-link"
         >
-          {title}
+          <span className="beatmapset-card-title" title={`${artist} - ${title}`}>
+            {title}
+          </span>
+          <span className="beatmapset-card-artist">{artist}</span>
+          {creator && (
+            <span className="beatmapset-card-details">
+              <RichText text="mapped by <b>{{ mapper }}</b>" values={{ mapper: creator }} />
+            </span>
+          )}
+          <span className="beatmapset-card-statuses">
+            {statuses.map((status) => (
+              <span key={status} className={`beatmapset-card-status status-${status}`}>
+                <StatusIcon status={status} /> {statusNames[status]}
+              </span>
+            ))}
+            <OsuStatuses statuses={distinct(difficulties.map(({ osu_status: status }) => status))} />
+          </span>
+          <span className="beatmapset-card-facts">
+            <Stars difficulties={difficulties} isInRange={isInRange} />
+            <span title={t("Plays on Akatsuki")}>
+              <i className="fa-solid fa-play" aria-hidden="true" /> {formatNumber(plays)}
+            </span>
+            {chosen.hit_length > 0 && (
+              <span title={t("Length")}>
+                <i className="fa-solid fa-clock" aria-hidden="true" /> {formatLength(chosen.hit_length)}
+              </span>
+            )}
+            {chosen.bpm > 0 && (
+              <span>
+                {formatNumber(chosen.bpm)} {t("BPM")}
+              </span>
+            )}
+          </span>
         </Link>
-        <span className="beatmapset-card-artist">{artist}</span>
-        {creator && (
-          <span className="beatmapset-card-details">
-            <RichText text="mapped by <b>{{ mapper }}</b>" values={{ mapper: creator }} />
-          </span>
-        )}
-        <span className="beatmapset-card-statuses">
-          {statuses.map((status) => (
-            <span key={status} className={`beatmapset-card-status status-${status}`}>
-              <StatusIcon status={status} /> {statusNames[status]}
-            </span>
-          ))}
-          <OsuStatuses statuses={distinct(difficulties.map(({ osu_status: status }) => status))} />
-        </span>
-        <span className="beatmapset-card-facts">
-          <Stars difficulties={difficulties} isInRange={isInRange} />
-          <span title={t("Plays on Akatsuki")}>
-            <i className="fa-solid fa-play" aria-hidden="true" /> {formatNumber(plays)}
-          </span>
-          {chosen.hit_length > 0 && (
-            <span title={t("Length")}>
-              <i className="fa-solid fa-clock" aria-hidden="true" /> {formatLength(chosen.hit_length)}
-            </span>
-          )}
-          {chosen.bpm > 0 && (
-            <span>
-              {formatNumber(chosen.bpm)} {t("BPM")}
-            </span>
-          )}
-        </span>
         <Nomination beatmapset={beatmapset} />
       </div>
       <a

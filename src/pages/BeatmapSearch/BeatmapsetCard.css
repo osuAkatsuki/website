@@ -24,21 +24,34 @@
   padding: 14px 16px;
 }
 
-.homepage-main .beatmapset-card-title {
+.homepage-main .beatmapset-card-link {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.beatmapset-card-title {
   overflow: hidden;
   color: var(--home-text);
   font-size: 16px;
   font-weight: 600;
-  text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 /* The whole card is the link. */
-.beatmapset-card-title::after {
+.beatmapset-card-link::after {
   position: absolute;
   inset: 0;
   content: "";
+}
+
+/* Above that, so that the mouse finds what explains them */
+.beatmapset-card-text [title] {
+  position: relative;
+  z-index: 1;
 }
 
 .beatmapset-card-artist {
