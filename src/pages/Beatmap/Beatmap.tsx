@@ -33,7 +33,7 @@ export const Beatmap = ({ set, difficulty, scoresChoice }: BeatmapProps) => {
           <h1 className="page-title">
             <span className="beatmap-artist">{set.artist}</span> {set.title}
           </h1>
-          <div className="hero-buttons hero-buttons-row">
+          <div className="hero-buttons hero-buttons-row beatmap-buttons">
             <a href={`osu://dl/${set.id}`} className="btn-primary">
               <i className="fa-solid fa-download" aria-hidden="true" />
               {t("osu!direct")}

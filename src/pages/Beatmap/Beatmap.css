@@ -29,6 +29,27 @@
   color: var(--home-text-secondary);
 }
 
+/* Where the buttons don't fit next to each other in every language, everything is in the middle, with two in each row. */
+@media (max-width: 960px) {
+  .beatmap-hero > .hero-content {
+    text-align: center;
+  }
+
+  .hero-buttons.beatmap-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .beatmap-buttons > :is(.btn-primary, .btn-secondary) {
+    min-width: 0;
+    padding-inline: 10px;
+  }
+}
+
 @media (max-width: 768px) {
   .beatmap-hero > .hero-content > .page-title {
     font-size: 1.6rem;

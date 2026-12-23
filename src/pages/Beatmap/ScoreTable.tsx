@@ -44,36 +44,49 @@ export const ScoreTable = ({ choice, maxCombo }: ScoreTableProps) => {
   }
 
   return (
-    // Its columns don't fit on phones, so it scrolls sideways there.
-    <div className="beatmap-scores-scroll">
-      <table className="ranking-table beatmap-score-table">
-        <thead>
-          <tr>
-            {heading({ column: "rank", name: t("Rank"), className: "ranking-rank" })}
-            <th scope="col" className="ranking-name">
-              {t("Player")}
-            </th>
-            {heading({ column: "grade", name: t("Grade"), className: "beatmap-column beatmap-grade" })}
-            {rankedBy === "pp"
-              ? heading({ column: "score", name: names.score, className: "beatmap-column" })
-              : heading({ column: "pp", name: names.pp, className: "beatmap-column" })}
-            {heading({ column: "accuracy", name: t("Accuracy"), className: "beatmap-column" })}
-            {heading({ column: "combo", name: `${t("Combo")} (${maxCombo})`, className: "beatmap-column" })}
-            {heading({ column: "mods", name: t("Mods"), className: "beatmap-column" })}
-            {heading({ column: "time", name: t("Time"), className: "beatmap-column" })}
-            <th scope="col" className="beatmap-column">
-              {t("Replay")}
-            </th>
-            {heading({ column: rankedBy, name: names[rankedBy], className: "ranking-sorted" })}
-          </tr>
-        </thead>
-        <tbody>
-          {(sorting ? sortScores(scores, sorting) : scores).map((score) => (
-            <ScoreRow key={score.id} score={score} choice={choice} />
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <table className="ranking-table beatmap-score-table">
+      <thead>
+        <tr>
+          {heading({ column: "rank", name: t("Rank"), className: "ranking-rank" })}
+          <th scope="col" className="ranking-name">
+            {t("Player")}
+          </th>
+          {heading({
+            column: "grade",
+            name: t("Grade"),
+            className: "beatmap-column beatmap-grade beatmap-tablet-column",
+          })}
+          {rankedBy === "pp"
+            ? heading({
+                column: "score",
+                name: names.score,
+                className: "beatmap-column beatmap-tablet-column",
+              })
+            : heading({ column: "pp", name: names.pp, className: "beatmap-column beatmap-tablet-column" })}
+          {heading({
+            column: "accuracy",
+            name: t("Accuracy"),
+            className: "beatmap-column beatmap-wide-column",
+          })}
+          {heading({
+            column: "combo",
+            name: `${t("Combo")} (${maxCombo})`,
+            className: "beatmap-column beatmap-wide-column",
+          })}
+          {heading({ column: "mods", name: t("Mods"), className: "beatmap-column beatmap-wide-column" })}
+          {heading({ column: "time", name: t("Time"), className: "beatmap-column beatmap-tablet-column" })}
+          <th scope="col" className="beatmap-column beatmap-tablet-column">
+            {t("Replay")}
+          </th>
+          {heading({ column: rankedBy, name: names[rankedBy], className: "ranking-sorted" })}
+        </tr>
+      </thead>
+      <tbody>
+        {(sorting ? sortScores(scores, sorting) : scores).map((score) => (
+          <ScoreRow key={score.id} score={score} choice={choice} />
+        ))}
+      </tbody>
+    </table>
   );
 };
 

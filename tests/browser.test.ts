@@ -586,6 +586,22 @@ test("a beatmap leads to the same difficulty on osu!'s website", async () => {
   await close();
 });
 
+test.each([320, 640, 801, 961, 1061])(
+  "the scores on a beatmap fit on a screen of %d pixels",
+  async (width) => {
+    const { tab, close } = await openTab("computer");
+    await tab.setViewportSize({ width, height: 1600 });
+    await tab.goto("/b/7000002?rx=1");
+    await settle(tab);
+    const rightEdge = (part: string) =>
+      tab.locator(part).evaluate((element) => element.getBoundingClientRect().right);
+    const card = await rightEdge(".beatmap-scores");
+    expect(await rightEdge(".beatmap-score-table")).toBeLessThanOrEqual(card);
+    expect(card).toBeLessThanOrEqual(width);
+    await close();
+  },
+);
+
 test("a beatmap for taiko only has the leaderboards of taiko", async () => {
   const { tab, close } = await openTab("computer");
   await tab.goto("/b/7000006?rx=1");
