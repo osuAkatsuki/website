@@ -1,5 +1,7 @@
 import type { Beatmapset, Difficulty } from "#/api/beatmaps";
+import { type BeatmapStatus, shownStatus, StatusIcon, useStatusNames } from "#/components/BeatmapStatus";
 import { Fact } from "#/components/Fact";
+import { Nomination } from "#/components/Nomination";
 import { StatTile } from "#/components/StatTile";
 import { StatTileLine } from "#/components/StatTileLine";
 import { formatLength, formatNumber } from "#/domain/format";
@@ -18,10 +20,24 @@ export const BeatmapInfo = ({ set, difficulty }: { set: Beatmapset; difficulty: 
     <section className="info-card beatmap-info">
       <div className="beatmap-info-head">
         <DifficultyMenu difficulties={set.difficulties} chosen={difficulty} />
-        <dl className="facts beatmap-origin">
-          <Fact name={t("Creator")}>{set.creator}</Fact>
-          <Fact name={t("Source")}>{set.source || t("N/A")}</Fact>
-        </dl>
+        <div className="beatmap-origin">
+          <dl className="facts">
+            <Fact name={t("Creator")}>{set.creator}</Fact>
+            <Fact name={t("Source")}>{set.source || t("N/A")}</Fact>
+            <Fact name="Akatsuki">
+              <Status status={shownStatus(difficulty.status)} />
+            </Fact>
+            <Fact name="osu!">
+              <Status status={shownStatus(difficulty.osu_status)} />
+            </Fact>
+          </dl>
+          {/* It keeps its line, so that nothing moves when a difficulty is chosen that wasn't nominated. */}
+          {set.difficulties.some(({ nominated_by: by, nominated_at: at }) => by !== null || at !== null) && (
+            <div className="beatmap-nomination">
+              <Nomination nominator={difficulty.nominated_by} at={difficulty.nominated_at} />
+            </div>
+          )}
+        </div>
       </div>
       <dl className="stat-tiles beatmap-tiles">
         <StatTile name={t("Star Difficulty")} value={difficulty.stars.toFixed(2)} />
@@ -42,6 +58,15 @@ export const BeatmapInfo = ({ set, difficulty }: { set: Beatmapset; difficulty: 
         <Setting name={t("HP Drain")} value={difficulty.hp} />
       </dl>
     </section>
+  );
+};
+
+const Status = ({ status }: { status: BeatmapStatus }) => {
+  const names = useStatusNames();
+  return (
+    <>
+      <StatusIcon status={status} /> {names[status]}
+    </>
   );
 };
 

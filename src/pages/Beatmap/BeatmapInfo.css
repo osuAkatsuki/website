@@ -15,10 +15,18 @@
   padding: 16px 24px;
 }
 
-.facts.beatmap-origin {
+.beatmap-origin > .facts {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
+}
+
+.beatmap-nomination {
+  min-height: 18px;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--home-text-secondary);
 }
 
 .stat-tiles.beatmap-tiles {
@@ -85,6 +93,15 @@
 @media (max-width: 768px) {
   .beatmap-info-head {
     padding: 14px 16px;
+  }
+
+  /* What it's played as here stands next to what it is on osu!. */
+  .beatmap-origin {
+    flex-basis: 100%;
+  }
+
+  .beatmap-origin > .facts {
+    display: grid;
   }
 
   .beatmap-settings {

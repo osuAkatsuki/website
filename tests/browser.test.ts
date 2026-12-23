@@ -586,6 +586,20 @@ test("a beatmap leads to the same difficulty on osu!'s website", async () => {
   await close();
 });
 
+test("a beatmap has its status here and on osu!, and who nominated it", async () => {
+  const { tab, close } = await openTab("computer");
+  const facts = tab.locator(".beatmap-origin .fact > dd");
+  await tab.goto("/b/7000002");
+  await settle(tab);
+  expect((await facts.allInnerTexts()).slice(2)).toEqual(["Loved", "Unranked"]);
+  expect(await tab.locator(".beatmap-nomination").innerText()).toMatch(/^Nominated .+ by \[ Ren \]$/);
+  await tab.goto("/b/7000001");
+  await settle(tab);
+  expect((await facts.allInnerTexts()).slice(2)).toEqual(["Ranked", "Ranked"]);
+  expect(await tab.locator(".beatmap-nomination").innerText()).toBe("");
+  await close();
+});
+
 describe.each([320, 640, 801, 961, 1061])("on a screen of %d pixels", (width) => {
   test.each([
     "/b/7000002",

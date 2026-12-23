@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import type { FoundBeatmapset, FoundDifficulty } from "#/api/beatmapSearch";
-import { type BeatmapStatus, StatusIcon, useStatusNames } from "#/components/BeatmapStatus";
+import { type BeatmapStatus, shownStatus, StatusIcon, useStatusNames } from "#/components/BeatmapStatus";
+import { Nomination } from "#/components/Nomination";
 import { ModBadges } from "#/components/ModBadges";
-import { TimeAgo } from "#/components/TimeAgo";
 import { formatLength, formatNumber } from "#/domain/format";
 import type { Mode } from "#/domain/modes";
 import { mostStars, type Range } from "#/domain/searches";
@@ -18,12 +18,9 @@ const mostBars = 14;
 
 const mostTagsShown = 3;
 
-/**
- * Returns the different ones, the best first. Approved is the same as ranked, except for its name, and what osu! no
- * longer has isn't ranked there either.
- */
+/** Returns the different ones, the best first. */
 const distinct = (statuses: readonly (BeatmapStatus | 3 | -1)[]): BeatmapStatus[] => {
-  const present = statuses.map((status) => (status === 3 ? 2 : status === -1 ? 0 : status));
+  const present = statuses.map(shownStatus);
   return ([2, 5, 4, 0] as const).filter((status) => present.includes(status));
 };
 
@@ -96,7 +93,11 @@ export const BeatmapsetCard = ({ beatmapset, stars, mode, showsPlays }: Beatmaps
             </span>
           )}
         </Link>
-        <Nomination beatmapset={beatmapset} />
+        <Nomination
+          className="beatmapset-card-details beatmapset-card-nomination"
+          nominator={beatmapset.nominated_by}
+          at={beatmapset.nominated_at}
+        />
       </div>
       <a
         className="beatmapset-card-download"
@@ -227,24 +228,6 @@ const Stars = ({ difficulties, isInRange }: StarsProps) => {
         ))}
       </span>
       {[...new Set(range)].join(" – ")}★
-    </span>
-  );
-};
-
-const Nomination = ({ beatmapset }: { beatmapset: FoundBeatmapset }) => {
-  const { nominated_by: nominator, nominated_at: at } = beatmapset;
-  const time = at !== null && <TimeAgo date={new Date(at)} />;
-  const player = nominator && (
-    <Link to="/u/$user" params={{ user: String(nominator.id) }}>
-      {nominator.username}
-    </Link>
-  );
-  if (!time && !player) return null;
-  return (
-    <span className="beatmapset-card-details beatmapset-card-nomination">
-      {time && player && <RichText text="Nominated {{ time }} by {{ player }}" values={{ time, player }} />}
-      {time && !player && <RichText text="Nominated {{ time }}" values={{ time }} />}
-      {!time && player && <RichText text="Nominated by {{ player }}" values={{ player }} />}
     </span>
   );
 };

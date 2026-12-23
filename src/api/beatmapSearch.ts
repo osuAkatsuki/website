@@ -1,6 +1,7 @@
 import { z } from "zod/mini";
 import type { Mode, Variant } from "#/domain/modes";
 import { type ModsForPp, longestLength, mostBpm, mostPp, mostStars, type Range } from "#/domain/searches";
+import { nominatedBy, statusOnOsu } from "./beatmaps";
 import { get } from "./client";
 
 const foundDifficulty = z.object({
@@ -10,8 +11,7 @@ const foundDifficulty = z.object({
   stars: z.nullable(z.number()),
   /** The API's numbers for ranked, approved and loved. */
   status: z.literal([2, 3, 5]),
-  /** Also unranked and qualified, and -1 if osu! no longer has it. */
-  osu_status: z.literal([-1, 0, 2, 3, 4, 5]),
+  osu_status: statusOnOsu,
   bpm: z.number(),
   hit_length: z.number(),
 });
@@ -26,8 +26,7 @@ const foundBeatmapset = z.object({
   creator: z.string(),
   /** Of the difficulties that the search fits. It's what "Most played" sorts by. */
   play_count: z.number(),
-  /** Who last gave it a status that it doesn't have on osu!, unless nobody did or their profile is hidden. */
-  nominated_by: z.nullable(z.object({ id: z.number(), username: z.string() })),
+  nominated_by: nominatedBy,
   nominated_at: z.nullable(z.string()),
   /** At least one, from easy to hard, also those that the search doesn't fit. */
   difficulties: z.array(foundDifficulty),
