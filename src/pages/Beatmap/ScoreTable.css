@@ -1,15 +1,10 @@
 /* Ten columns instead of the leaderboard's six. The numbers, the replay and the headings are as wide as they are in each
-   language, and the name gets what's left. Below its smallest width, it scrolls sideways. */
-.beatmap-scores-scroll {
-  overflow-x: auto;
-}
-
+   language, and the name gets what's left. */
 .ranking-table.beatmap-score-table {
-  min-width: 960px;
   table-layout: auto;
 }
 
-.ranking-table.beatmap-score-table :is(.ranking-rank, .beatmap-column, .ranking-sorted) {
+.ranking-table.beatmap-score-table :is(.ranking-rank, .ranking-wide, .ranking-sorted) {
   width: 1%;
   white-space: nowrap;
 }
@@ -19,14 +14,13 @@
   max-width: 0;
 }
 
-.ranking-table.beatmap-score-table > tbody .beatmap-grade {
+.beatmap-grade {
   font-size: 16px;
   font-weight: 700;
 }
 
-.beatmap-score-table .mods {
+.beatmap-score-table .ranking-wide > .mods {
   flex-wrap: nowrap;
-  justify-content: center;
 }
 
 .beatmap-replay-link {
@@ -40,30 +34,8 @@
   color: var(--home-text);
 }
 
-/* Sorts with a click anywhere in the heading, not only on its text. */
-.beatmap-score-table > thead th {
-  position: relative;
-}
-
-.beatmap-score-table > thead th > button {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.beatmap-score-table > thead th > button::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-}
-
-.beatmap-score-table > thead th > button:hover,
-.beatmap-score-table > thead th[aria-sort] {
-  color: var(--home-text);
-}
-
 @media (max-width: 640px) {
   .homepage-main .beatmap-scores {
-    padding: 1rem;
+    padding: 0.75rem;
   }
 }

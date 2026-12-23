@@ -25,6 +25,16 @@
   border-top: 1px solid var(--home-border);
 }
 
+/* There are always four, so that two in a row leave no hole. */
+.stat-tiles.beatmap-tiles > .stat-tile:nth-child(n) {
+  grid-column: auto;
+}
+
+/* The numbers of a row stand on one line. */
+.beatmap-tiles .stat-tile-value {
+  line-height: 44px;
+}
+
 .beatmap-settings {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

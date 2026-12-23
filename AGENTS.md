@@ -109,7 +109,7 @@ or renaming a route, before `pnpm check`, and commit it with the route. Never ch
 
 - Pages have the look of the homepage, and are built from its parts: `hero.css`, `buttons.css`,
   `cards.css`, `facts.css`, `stat-tiles.css`, `fields.css` (which `Form` has), `checkbox.css`, `tabs.css`, `choice-group.css`, `player-cards.css` and
-  `ranking-table.css` in `src/styles`, `ModeBar`, `Pagination`, `Fact`, `StatTile`, `MessagePage` and `RankCell`, and the `--home-*` colours.
+  `ModeBar`, `Pagination`, `Fact`, `StatTile`, `MessagePage` and `RankingTable`, and the `--home-*` colours.
   `src/pages/Leaderboard` is the example to follow.
 - The gradient is for the mode, the main button of a page and what's switched on. What's chosen inside of a card is
   `--home-chosen` instead. A page's title band is slim, except with `hero-tall`, which is for pages that introduce

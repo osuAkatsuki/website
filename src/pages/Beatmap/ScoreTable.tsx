@@ -1,13 +1,17 @@
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import type { BeatmapScoresChoice } from "#/api/beatmaps";
 import { EmptyState } from "#/components/EmptyState";
+import { ModBadges } from "#/components/ModBadges";
+import { type MiddleColumn, RankingTable } from "#/components/RankingTable";
+import { TimeAgo } from "#/components/TimeAgo";
 import { scoresRankedBy } from "#/domain/beatmaps";
+import { formatNumber, formatPercent } from "#/domain/format";
+import { replayUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useBeatmapScores } from "#/queries/beatmaps";
-import { type Column, sortScores, type Sorting, toRankedScores } from "./rankedScores";
-import { ScoreRow } from "./ScoreRow";
+import { type Column, type RankedScore, sortScores, type Sorting, toRankedScores } from "./rankedScores";
+import { ScorePlayer } from "./ScorePlayer";
 import "#/styles/grades.css";
-import "#/styles/ranking-table.css";
 import "./ScoreTable.css";
 
 interface ScoreTableProps {
@@ -24,83 +28,86 @@ export const ScoreTable = ({ choice, maxCombo }: ScoreTableProps) => {
   const { t } = useI18n();
   const scores = toRankedScores(useBeatmapScores(choice), choice.mode);
   const [sorting, setSorting] = useState<Sorting>();
-  const rankedBy = scoresRankedBy(choice.variant);
-  const names = { score: t("Score"), pp: t("PP") };
-
-  const heading = ({ column, name, className }: { column: Column; name: string; className: string }) => (
-    <SortableHeading
-      className={className}
-      direction={sorting?.column === column ? sorting.direction : undefined}
-      onSort={(direction) => {
-        setSorting({ column, direction });
-      }}
-    >
-      {name}
-    </SortableHeading>
-  );
 
   if (scores.length === 0) {
     return <EmptyState title={t("No scores yet")} description={t("Be the first to set a score!")} />;
   }
 
+  const sortedBy = (column: Column) => ({
+    direction: sorting?.column === column ? sorting.direction : undefined,
+    onSort: (direction: Sorting["direction"]) => {
+      setSorting({ column, direction });
+    },
+  });
+
+  const score = {
+    heading: t("Score"),
+    cell: (row: RankedScore) => formatNumber(row.score),
+    sorting: sortedBy("score"),
+  };
+  const pp = {
+    heading: t("PP"),
+    cell: (row: RankedScore) => `${formatNumber(Math.round(row.pp))}pp`,
+    sorting: sortedBy("pp"),
+  };
+  const [rankedBy, other] = scoresRankedBy(choice.variant) === "pp" ? [pp, score] : [score, pp];
+
+  const middle: MiddleColumn<RankedScore>[] = [
+    { heading: t("Grade"), cell: gradeOf, sorting: sortedBy("grade") },
+    { ...other, movesBelowName: true },
+    {
+      heading: t("Accuracy"),
+      cell: ({ accuracy }) => formatPercent(accuracy),
+      sorting: sortedBy("accuracy"),
+      movesBelowName: true,
+      goesFirst: true,
+    },
+    {
+      heading: `${t("Combo")} (${maxCombo})`,
+      cell: ({ max_combo }) => `${formatNumber(max_combo)}x`,
+      sorting: sortedBy("combo"),
+      movesBelowName: true,
+      goesFirst: true,
+    },
+    {
+      heading: t("Mods"),
+      cell: ({ mods }) => <ModBadges mods={mods} mode={choice.mode} />,
+      sorting: sortedBy("mods"),
+      movesBelowName: true,
+      goesFirst: true,
+    },
+    {
+      heading: t("Time"),
+      cell: ({ time }) => <TimeAgo date={new Date(time)} short />,
+      sorting: sortedBy("time"),
+      movesBelowName: true,
+    },
+    { heading: t("Replay"), cell: ({ id }) => <ReplayLink scoreId={id} /> },
+  ];
+
   return (
-    // Its columns don't fit on phones, so it scrolls sideways there.
-    <div className="beatmap-scores-scroll">
-      <table className="ranking-table beatmap-score-table">
-        <thead>
-          <tr>
-            {heading({ column: "rank", name: t("Rank"), className: "ranking-rank" })}
-            <th scope="col" className="ranking-name">
-              {t("Player")}
-            </th>
-            {heading({ column: "grade", name: t("Grade"), className: "beatmap-column beatmap-grade" })}
-            {rankedBy === "pp"
-              ? heading({ column: "score", name: names.score, className: "beatmap-column" })
-              : heading({ column: "pp", name: names.pp, className: "beatmap-column" })}
-            {heading({ column: "accuracy", name: t("Accuracy"), className: "beatmap-column" })}
-            {heading({ column: "combo", name: `${t("Combo")} (${maxCombo})`, className: "beatmap-column" })}
-            {heading({ column: "mods", name: t("Mods"), className: "beatmap-column" })}
-            {heading({ column: "time", name: t("Time"), className: "beatmap-column" })}
-            <th scope="col" className="beatmap-column">
-              {t("Replay")}
-            </th>
-            {heading({ column: rankedBy, name: names[rankedBy], className: "ranking-sorted" })}
-          </tr>
-        </thead>
-        <tbody>
-          {(sorting ? sortScores(scores, sorting) : scores).map((score) => (
-            <ScoreRow key={score.id} score={score} choice={choice} />
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <RankingTable
+      className="beatmap-score-table"
+      rows={sorting ? sortScores(scores, sorting) : scores}
+      rankOf={({ rank }) => rank}
+      rank={{ heading: t("Rank"), sorting: sortedBy("rank") }}
+      name={{ heading: t("Player"), cell: ({ user }) => <ScorePlayer player={user} choice={choice} /> }}
+      middle={middle}
+      rankedBy={{ ...rankedBy, narrowNote: gradeOf }}
+    />
   );
 };
 
-interface SortableHeadingProps {
-  className: string;
-  /** Undefined if the table isn't sorted by this column. */
-  direction: Sorting["direction"] | undefined;
-  onSort: (direction: Sorting["direction"]) => void;
-  children: ReactNode;
-}
-
-const SortableHeading = ({ className, direction, onSort, children }: SortableHeadingProps) => (
-  <th scope="col" className={className} aria-sort={direction}>
-    <button
-      type="button"
-      className="plain"
-      onClick={() => {
-        onSort(direction === "ascending" ? "descending" : "ascending");
-      }}
-    >
-      {children}
-      {direction && (
-        <i
-          className={`fa-solid ${direction === "ascending" ? "fa-caret-up" : "fa-caret-down"}`}
-          aria-hidden="true"
-        />
-      )}
-    </button>
-  </th>
+const gradeOf = ({ grade }: RankedScore) => (
+  <span className={`beatmap-grade rank-${grade}`}>{grade.replace("HD", "+")}</span>
 );
+
+const ReplayLink = ({ scoreId }: { scoreId: string }) => {
+  const { t } = useI18n();
+  return (
+    <a href={replayUrl(scoreId)} className="beatmap-replay-link" title={t("Download Replay")}>
+      <i className="fa-solid fa-download" aria-hidden="true" />
+      {t("Get")}
+    </a>
+  );
+};

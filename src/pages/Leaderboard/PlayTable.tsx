@@ -6,13 +6,12 @@ import { FlagLink } from "#/components/FlagLink";
 import { ModBadges } from "#/components/ModBadges";
 import { Pagination } from "#/components/Pagination";
 import { PlusMark } from "#/components/PlusMark";
-import { RankCell } from "#/components/RankCell";
+import { RankingTable } from "#/components/RankingTable";
 import { TimeAgo } from "#/components/TimeAgo";
 import { formatNumber, formatPercent } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { useTopPlays } from "#/queries/topPlays";
 import type { RankingTableProps } from "./ranking";
-import "#/styles/ranking-table.css";
 import "./PlayTable.css";
 
 /** A page of the plays with the most pp. */
@@ -29,32 +28,27 @@ export const PlayTable = ({ choice, chosenPage, linkToPage, shown }: RankingTabl
   }
   return (
     <>
-      <table className="ranking-table play-table">
-        <thead>
-          <tr>
-            <th scope="col" className="ranking-rank">
-              {t("Rank")}
-            </th>
-            <th scope="col" className="ranking-name">
-              {t("Beatmap")}
-            </th>
-            <th scope="col" className="ranking-wide">
-              {t("Accuracy")}
-            </th>
-            <th scope="col" className="ranking-wide">
-              {t("When")}
-            </th>
-            <th scope="col" className="ranking-sorted">
-              {t("Performance")}
-            </th>
-          </tr>
-        </thead>
-        <tbody {...shown}>
-          {plays.map((play, index) => (
-            <PlayRow key={`${first + index} ${play.id}`} play={play} rank={first + index} choice={choice} />
-          ))}
-        </tbody>
-      </table>
+      <RankingTable
+        className="play-table"
+        shown={shown}
+        rows={plays}
+        rankOf={(_, index) => first + index}
+        rank={{ heading: t("Rank") }}
+        name={{ heading: t("Beatmap"), cell: (play) => <PlayName play={play} choice={choice} /> }}
+        middle={[
+          {
+            heading: t("Accuracy"),
+            cell: accuracyOf,
+            note: ({ max_combo }) => `${formatNumber(max_combo)}x`,
+          },
+          { heading: t("When"), cell: ({ time }) => <TimeAgo date={new Date(time)} /> },
+        ]}
+        rankedBy={{
+          heading: t("Performance"),
+          cell: ({ pp }) => `${formatNumber(Math.round(pp))}pp`,
+          narrowNote: accuracyOf,
+        }}
+      />
       <Pagination
         page={chosenPage}
         hasNext={plays.length === topPlaysPerPage && choice.page < lastTopPlaysPage}
@@ -64,51 +58,31 @@ export const PlayTable = ({ choice, chosenPage, linkToPage, shown }: RankingTabl
   );
 };
 
-interface PlayRowProps {
-  play: TopPlay;
-  rank: number;
-  choice: TopPlaysChoice;
-}
+const accuracyOf = ({ accuracy }: TopPlay) => formatPercent(accuracy);
 
-const PlayRow = ({ play, rank, choice }: PlayRowProps) => {
+/** The beatmap of a play, with who played it and the mods below its name. */
+const PlayName = ({ play, choice }: { play: TopPlay; choice: TopPlaysChoice }) => {
   const { user } = play;
   return (
-    <tr>
-      <RankCell rank={rank} />
-      <th scope="row" className="ranking-name">
-        <BeatmapName beatmap={play.beatmap}>
-          <div className="play-player">
-            <FlagLink
-              country={user.country}
-              choice={choice}
-              className="play-flag-link"
-              flagClassName="play-flag"
-            />
-            <Link
-              to="/u/$user"
-              params={{ user: String(user.id) }}
-              search={{ mode: choice.mode, rx: choice.variant }}
-              className="ranking-link"
-            >
-              {user.username}
-            </Link>
-            <PlusMark player={user} />
-          </div>
-          <ModBadges mods={play.mods} mode={play.play_mode} />
-        </BeatmapName>
-      </th>
-      <td className="ranking-wide">
-        {formatPercent(play.accuracy)}
-        <span className="ranking-level">{formatNumber(play.max_combo)}x</span>
-      </td>
-      <td className="ranking-wide">
-        <TimeAgo date={new Date(play.time)} />
-      </td>
-      <td className="ranking-sorted">
-        <span className="ranking-value">{formatNumber(Math.round(play.pp))}pp</span>
-        {/* Phones have no room for the column. */}
-        <span className="ranking-detail">{formatPercent(play.accuracy)}</span>
-      </td>
-    </tr>
+    <BeatmapName beatmap={play.beatmap}>
+      <div className="play-player">
+        <FlagLink
+          country={user.country}
+          choice={choice}
+          className="play-flag-link"
+          flagClassName="play-flag"
+        />
+        <Link
+          to="/u/$user"
+          params={{ user: String(user.id) }}
+          search={{ mode: choice.mode, rx: choice.variant }}
+          className="ranking-link"
+        >
+          {user.username}
+        </Link>
+        <PlusMark player={user} />
+      </div>
+      <ModBadges mods={play.mods} mode={play.play_mode} />
+    </BeatmapName>
   );
 };
