@@ -80,7 +80,7 @@
   opacity: 1;
 }
 
-@media (max-width: 992px) {
+@media (width < 1200px) {
   #navbar {
     margin-inline: 0;
   }

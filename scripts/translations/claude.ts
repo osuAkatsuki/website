@@ -24,6 +24,8 @@ What some texts mean:
 - "{{ player }} set {{ map }}": a player (first) set a score worth much pp on a map (second). "claimed #1 on": took the first place of the map's leaderboard.
 - "First Places" and "High PP": tabs with such scores.
 - "Length" and "{{ length }} drain": how long a map is, with and without its breaks. "Passes/Plays": how often it was passed and played.
+- "Farmed by {{ share }}" and "Most farmed": how many players get much of their pp from a map. "Style" and "styles": what a map is like to play, such as jumps, streams or tech. "Best match": the maps that fit the chosen styles best come first.
+- "Any mods": a button next to NM, HR and DT that shows maps whatever mods they're played with. "Not played yet": only maps that the player has no score on.
 - "Mutual": two players are each other's friends. "Unmutual": a button to stop being friends with someone who is your friend too.
 - "Closed", "Open" and "Invite Only": whether players can join a clan. "Kick": a button that removes a member.
 - "Get": a link that downloads a replay. "Achieved": when a score was set. "Points": the score. "Ranked?": whether it counts for the player's ranking.

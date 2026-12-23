@@ -586,6 +586,20 @@ test("a beatmap leads to the same difficulty on osu!'s website", async () => {
   await close();
 });
 
+test("a beatmap has its status here and on osu!, and who nominated it", async () => {
+  const { tab, close } = await openTab("computer");
+  const facts = tab.locator(".beatmap-origin .fact > dd");
+  await tab.goto("/b/7000002");
+  await settle(tab);
+  expect((await facts.allInnerTexts()).slice(2)).toEqual(["Loved", "Unranked"]);
+  expect(await tab.locator(".beatmap-nomination").innerText()).toMatch(/^Nominated .+ by \[ Ren \]$/);
+  await tab.goto("/b/7000001");
+  await settle(tab);
+  expect((await facts.allInnerTexts()).slice(2)).toEqual(["Ranked", "Ranked"]);
+  expect(await tab.locator(".beatmap-nomination").innerText()).toBe("");
+  await close();
+});
+
 describe.each([320, 640, 801, 961, 1061])("on a screen of %d pixels", (width) => {
   test.each([
     "/b/7000002",
@@ -843,6 +857,252 @@ describe.each(["computer", "phone"] as const)("the leaderboard of a country, on 
     await tab.getByRole("button", { name: "Brazil" }).click();
     const chosen = tab.getByRole("dialog").getByRole("link", { name: "Brazil", exact: true });
     expect(await chosen.getAttribute("aria-current")).toMatch(/true|page/);
+    expect(errors).toEqual([]);
+    await close();
+  });
+});
+
+describe("the search for beatmaps", () => {
+  const searchesIn = (asked: readonly string[]) =>
+    asked
+      .filter((path) => path.startsWith("/api/v1/beatmapsets/search?"))
+      .map((path) => Object.fromEntries(new URLSearchParams(path.split("?")[1])));
+  const starSlider = (tab: Tab) => tab.getByRole("group", { name: "Star Difficulty" });
+
+  test("starts once somebody stops typing, and on the first page", async () => {
+    const { tab, errors, asked, close } = await openTab("computer");
+    await tab.goto("/beatmaps?p=2");
+    await settle(tab);
+    const field = tab.getByRole("searchbox", { name: "Search beatmaps" });
+    await field.pressSequentially("song 12", { delay: 50 });
+    await tab.waitForURL("/beatmaps?q=song+12&mode=0");
+    await settle(tab);
+    expect(searchesIn(asked).map(({ q, p }) => ({ q, p }))).toEqual([{ q: "song 12", p: "1" }]);
+    expect(await tab.locator(".beatmapset-card-title").allInnerTexts()).toEqual(["Night Song 12"]);
+    expect(await field.evaluate((element) => element === document.activeElement)).toBe(true);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test.each(["computer", "phone"] as const)(
+    "moves the nearest thumb to where the range of stars is pressed, on a %s",
+    async (screen) => {
+      const { tab, errors, asked, close } = await openTab(screen);
+      await tab.goto("/beatmaps");
+      await settle(tab);
+      const track = starSlider(tab).locator(".range-slider-track");
+      await track.scrollIntoViewIfNeeded();
+      const placeOf = async (stars: number) => {
+        const box = await track.boundingBox();
+        if (!box) throw new Error("The slider isn't there.");
+        return [box.x + 9 + ((box.width - 18) * stars) / 10, box.y + box.height / 2] as const;
+      };
+      const range = () => starSlider(tab).locator(".range-slider-value").allInnerTexts();
+      const drag = async (from: number, to: number) => {
+        await tab.mouse.move(...(await placeOf(from)));
+        await tab.mouse.down();
+        await tab.mouse.move(...(await placeOf(to)), { steps: 3 });
+        await tab.mouse.up();
+      };
+
+      await tab.mouse.click(...(await placeOf(3)));
+      expect(await range()).toEqual(["3.0★", "10+★"]);
+      await tab.mouse.click(...(await placeOf(8)));
+      expect(await range()).toEqual(["3.0★", "8.0★"]);
+      // They can't pass each other.
+      await drag(3, 9.5);
+      expect(await range()).toEqual(["8.0★", "8.0★"]);
+      // At the same place, the way that they're dragged decides.
+      await drag(8, 6);
+      expect(await range()).toEqual(["6.0★", "8.0★"]);
+      await tab.waitForURL("/beatmaps?mode=0&min=6&max=8");
+      await settle(tab);
+      expect(searchesIn(asked).at(-1)).toMatchObject({ min_stars: "6", max_stars: "8" });
+
+      await tab.keyboard.press("ArrowLeft");
+      await tab.waitForURL("/beatmaps?mode=0&min=5.9&max=8");
+      expect(errors).toEqual([]);
+      await close();
+    },
+  );
+
+  test("lets go of a thumb even if the browser didn't say that the button was", async () => {
+    const { tab, errors, close } = await openTab("computer");
+    await tab.goto("/beatmaps");
+    await settle(tab);
+    const box = await starSlider(tab).locator(".range-slider-track").boundingBox();
+    if (!box) throw new Error("The slider isn't there.");
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await tab.evaluate(() => {
+      for (const type of ["pointerup", "lostpointercapture"]) {
+        window.addEventListener(
+          type,
+          (event) => {
+            event.stopImmediatePropagation();
+          },
+          true,
+        );
+      }
+    });
+    await tab.mouse.move(box.x + 9, y);
+    await tab.mouse.down();
+    await tab.mouse.move(x, y, { steps: 3 });
+    await tab.mouse.move(x, y + 150);
+    await tab.mouse.up();
+    await tab.mouse.move(x + 60, y, { steps: 3 });
+    expect(await starSlider(tab).locator(".range-slider-value").allInnerTexts()).toEqual(["5.0★", "10+★"]);
+    await tab.waitForURL("/beatmaps?mode=0&min=5");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test("shows every status that a set has on osu!", async () => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto("/beatmaps?q=song%208");
+    await settle(tab);
+    const card = tab.locator(".beatmapset-card", { hasText: /^Night Song 8(?!\d)/ });
+    expect(await card.locator(".beatmapset-card-osu > span").allInnerTexts()).toEqual(["Loved", "Unranked"]);
+    await close();
+  });
+
+  test("shows a set that osu! no longer has as unranked there", async () => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto("/beatmaps?q=song%206");
+    await settle(tab);
+    const card = tab.locator(".beatmapset-card", { hasText: /^Night Song 6(?!\d)/ });
+    expect(await card.locator(".beatmapset-card-osu > span").allInnerTexts()).toEqual(["Unranked"]);
+    await close();
+  });
+
+  test("explains what the mouse is on, and leads to the beatmap from there too", async () => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto("/beatmaps?sort=plays");
+    await settle(tab);
+    const card = tab.locator(".beatmapset-card").first();
+    const covered = await card.locator("[title]").evaluateAll((explained) =>
+      explained.flatMap((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        const found = document.elementFromPoint(x + width / 2, y + height / 2)?.closest("[title]");
+        return found === element ? [] : [element.getAttribute("title")];
+      }),
+    );
+    expect(covered).toEqual([]);
+    await card.getByTitle("Plays on Akatsuki").click();
+    await tab.waitForURL(/\/b\/\d+/);
+    await close();
+  });
+
+  test.each(["computer", "phone"] as const)("finds up to three styles at once, on a %s", async (screen) => {
+    const { tab, errors, asked, close } = await openTab(screen);
+    await tab.goto("/beatmaps");
+    await settle(tab);
+    const styles = tab.getByRole("group", { name: "Style" });
+    await styles.getByRole("link", { name: "tech" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&tags=15");
+    await settle(tab);
+    // Now it's sorted by how well the style fits.
+    expect(searchesIn(asked).at(-1)).toMatchObject({ tags: "15", sort: "match", p: "1" });
+
+    await styles.getByRole("button", { name: "More styles" }).click();
+    await tab.getByRole("searchbox", { name: "Search styles" }).fill("EDGE jumps");
+    const rows = tab.locator(".style-row");
+    expect(await rows.locator("b").allInnerTexts()).toEqual(["cross-screen"]);
+    await rows.first().click();
+    await tab.waitForURL("/beatmaps?mode=0&tags=15-52");
+    await styles.getByRole("link", { name: "alt" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&tags=15-52-34");
+    await settle(tab);
+    expect(await tab.getByText("You can choose three styles at once.").count()).toBe(1);
+    await styles.getByText("jumps", { exact: true }).click({ force: true });
+    await tab.waitForTimeout(300);
+    expect(new URL(tab.url()).search).toBe("?mode=0&tags=15-52-34");
+
+    // Those that aren't among the main ones can also be removed.
+    await styles.getByRole("link", { name: "cross-screen" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&tags=15-34");
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test("shows the pp with the chosen mods, and leaves both out for loved beatmaps", async () => {
+    const { tab, errors, asked, close } = await openTab("computer");
+    await tab.goto("/beatmaps?minpp=300&mods=16");
+    await settle(tab);
+    const card = tab.locator(".beatmapset-card").first();
+    expect(await card.locator(".beatmapset-card-pp-value").innerText()).toBe("300pp");
+    expect(await tab.getByRole("group", { name: "pp", exact: true }).count()).toBe(1);
+    await tab.getByRole("group", { name: "Mods" }).getByRole("link", { name: "HDDT" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&mods=72&minpp=300");
+    await tab.getByRole("group", { name: "Status" }).getByRole("link", { name: "Loved" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&status=loved");
+    await settle(tab);
+    expect(searchesIn(asked).at(-1)).toEqual({
+      ...{ mode: "0", playstyle: "0", status: "loved", sort: "newest", p: "1", l: "24" },
+    });
+    expect(await tab.getByRole("group", { name: "pp", exact: true }).count()).toBe(0);
+    expect(await tab.locator(".beatmapset-card-pp").count()).toBe(0);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test("doesn't ask for beatmaps that the mouse only passes", async () => {
+    const { tab, asked, close } = await openTab("computer");
+    await tab.goto("/beatmaps");
+    await settle(tab);
+    for (const card of (await tab.locator(".beatmapset-card").all()).slice(0, 3)) {
+      await card.hover();
+      await tab.waitForTimeout(200);
+    }
+    expect(asked.filter((path) => path.startsWith("/api/v1/beatmapset?"))).toEqual([]);
+    await close();
+  });
+
+  test("leaves the stars as they were when a finger on the slider scrolls the page", async () => {
+    const { tab, asked, close } = await openTab("phone");
+    await tab.goto("/beatmaps?mode=0&min=3");
+    await settle(tab);
+    const track = starSlider(tab).locator(".range-slider-track");
+    const pointer = { pointerId: 1, button: 0, bubbles: true };
+    // A browser only takes over a real touch, so this sends what it does then.
+    await track.evaluate((element) => {
+      element.setPointerCapture = () => undefined;
+    });
+    const { x, width } = (await track.boundingBox()) ?? { x: 0, width: 0 };
+    await track.dispatchEvent("pointerdown", { ...pointer, clientX: x + width / 2 });
+    expect(await starSlider(tab).locator(".range-slider-value").first().innerText()).toBe("5.0★");
+    await track.dispatchEvent("pointercancel", pointer);
+    await tab.waitForTimeout(500);
+    expect(await starSlider(tab).locator(".range-slider-value").allInnerTexts()).toEqual(["3.0★", "10+★"]);
+    expect(searchesIn(asked)).toEqual([]);
+    await close();
+  });
+
+  test("doesn't keep anybody from leaving right after typing", async () => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto("/beatmaps");
+    await settle(tab);
+    // The next page takes longer than the pause after which the text would be searched.
+    await tab.route("**/api/v1/**", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      await route.continue();
+    });
+    await tab.getByRole("searchbox", { name: "Search beatmaps" }).fill("song 12");
+    await tab.getByRole("link", { name: "Leaderboards" }).first().click();
+    await tab.waitForURL(/\/leaderboard/);
+    await tab.waitForTimeout(500);
+    expect(new URL(tab.url()).pathname).toBe("/leaderboard");
+    await close();
+  });
+
+  test("searches for numbers from the address, and leads back from a page after the last one", async () => {
+    const { tab, errors, close } = await openTab("computer");
+    await tab.goto("/beatmaps?q=12&p=99");
+    await settle(tab);
+    expect(await tab.getByRole("searchbox", { name: "Search beatmaps" }).inputValue()).toBe("12");
+    await tab.locator(".beatmap-search").getByRole("link", { name: "Page 1" }).click();
+    await tab.waitForURL("/beatmaps?q=%2212%22&mode=0");
+    await settle(tab);
+    expect(await tab.locator(".beatmapset-card-title").allInnerTexts()).toEqual(["Night Song 12"]);
     expect(errors).toEqual([]);
     await close();
   });

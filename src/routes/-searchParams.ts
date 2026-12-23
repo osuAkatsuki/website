@@ -4,6 +4,7 @@ import { languages } from "#/domain/languages";
 import { rankedKeyCounts } from "#/domain/modes";
 import { parseModFilter } from "#/domain/mods";
 import { safeRedirect } from "#/domain/redirects";
+import { longestLength, longestSearch, modsForPp, mostBpm, mostPp, mostStars } from "#/domain/searches";
 
 // Addresses can be typed or outdated, so whatever is wrong counts as missing.
 const optional = <T extends z.ZodMiniType>(schema: T) => z.catch(z.optional(schema), undefined);
@@ -16,7 +17,26 @@ export const idParam = optional(z.int().check(z.positive()));
 /** Something that's only there if it's true. */
 export const flagParam = optional(z.literal(1));
 export const textParam = optional(z.string());
+/** What somebody searches for. The router reads 727 as a number. */
+export const searchTextParam = optional(
+  z.pipe(
+    z.union([z.string(), z.number(), z.boolean()]),
+    z.transform((text) => String(text).slice(0, longestSearch)),
+  ),
+);
 export const pageParam = optional(z.int().check(z.positive()));
+/** One end of a range that's chosen with a slider, which goes up to `most` */
+const amountParam = (most: number) =>
+  optional(z.number().check(z.refine((amount) => amount >= 0 && amount <= most)));
+export const starsParam = amountParam(mostStars);
+export const ppParam = amountParam(mostPp);
+export const lengthParam = amountParam(longestLength);
+export const bpmParam = amountParam(mostBpm);
+/** The ids of tags, as in 15-19. The router reads a single one as a number. */
+export const tagsParam = optional(
+  z.union([z.int().check(z.positive()), z.string().check(z.regex(/^\d+(-\d+)*$/))]),
+);
+export const modsForPpParam = optional(z.literal(modsForPp));
 export const countryParam = optional(
   z.string().check(z.regex(/^[a-z]{2}$/i), z.refine(isKnownCountry), z.toLowerCase()),
 );

@@ -49,6 +49,12 @@ const sample = (stops: readonly ColourStop[], stars: number): string => {
 /** The colour that osu! gives a star rating, such as blue for an easy beatmap and purple for a hard one. */
 export const starColour = (stars: number): string => sample(spectrum, stars);
 
+/** From here on, the colours are too dark for a dark background. */
+const darkFrom = 6.7;
+
+/** Like `starColour`, but it can also be seen on our cards. */
+export const starColourOnCards = (stars: number): string => starColour(Math.min(stars, darkFrom));
+
 /** The colour of a star rating's text on its colour. */
 export const starTextColour = (stars: number): string => {
   if (stars < 6.5) return "rgb(0 0 0 / 75%)";

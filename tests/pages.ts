@@ -74,6 +74,32 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
       parts: { "/scores": "Be the first to set a score!" },
     },
   ],
+  "/beatmaps": [
+    {
+      title: "Beatmaps",
+      ...everybody("Only on Akatsuki"),
+      parts: { "/beatmapsets/search": "Night Song 12", "/beatmap_tags": "Has tiny circles." },
+    },
+    {
+      address: "/beatmaps?mods=72&tags=15-34&minpp=200&q=song%201&max=8&maxlength=120&sort=match",
+      title: "Beatmaps",
+      ...everybody("8.0★", "2:00", "Best match"),
+      parts: { "/beatmapsets/search": "250pp", "/beatmap_tags": "Has tiny circles." },
+    },
+    {
+      address: "/beatmaps?status=loved&q=song%201&min=2",
+      title: "Beatmaps",
+      ...everybody("2.0★"),
+      parts: { "/beatmapsets/search": "Night Song 13", "/beatmap_tags": "Has tiny circles." },
+    },
+    {
+      address: "/beatmaps?q=daylight",
+      title: "Beatmaps",
+      ...everybody("Most farmed"),
+      parts: { "/beatmapsets/search": "No beatmaps found.", "/beatmap_tags": "Has tiny circles." },
+    },
+    { address: "/beatmaps?max=11", leadsTo: "/beatmaps" },
+  ],
   "/c/$clan": [
     {
       address: "/c/1",

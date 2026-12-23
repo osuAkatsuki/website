@@ -1,5 +1,6 @@
 import type { GivenStatus, StatusChange } from "#/api/statusChanges";
 import { BeatmapName } from "#/components/BeatmapName";
+import { StatusIcon, useStatusNames } from "#/components/BeatmapStatus";
 import { Loading, LoadingRows } from "#/components/Loading";
 import { TimeAgo } from "#/components/TimeAgo";
 import { splitSongName } from "#/domain/beatmaps";
@@ -18,18 +19,6 @@ export const StatusChanges = ({ playerId }: { playerId: number }) => (
   <Loading placeholder={<LoadingRows rows={0} />} failed={null}>
     <Changes playerId={playerId} />
   </Loading>
-);
-
-const useStatusNames = (): Record<GivenStatus, string> => {
-  const { t } = useI18n();
-  return { 0: t("Unranked"), 2: t("Ranked"), 5: t("Loved") };
-};
-
-/** The game's icons */
-const icons: Record<GivenStatus, string> = { 0: "fa-question", 2: "fa-angles-up", 5: "fa-heart" };
-
-const StatusIcon = ({ status }: { status: GivenStatus }) => (
-  <i className={`fa-solid ${icons[status]} status-${status}`} aria-hidden="true" />
 );
 
 /** What nominators do the most comes first. */

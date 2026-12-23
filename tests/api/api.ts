@@ -19,6 +19,7 @@ import {
   premiumTitle,
   ren,
   statistics,
+  tags,
 } from "./data.ts";
 
 /** What's sent to change something. Each address gets some of these. */
@@ -202,6 +203,59 @@ export const createApi = (loggedInAs?: number): Api => {
       const id = Number(query.get("beatmap_id"));
       found(beatmapset.difficulties.find(({ beatmap_id }) => beatmap_id === id));
       return beatmapset;
+    },
+    "/beatmap_tags": () => ({ tags }),
+    "/beatmapsets/search": (query) => {
+      // Half of them have the same status on osu!, and one has two there. Nobody knows when the last ones were nominated, or how hard they are.
+      const mods = Number(query.get("mods") ?? 0);
+      const sets = Array.from({ length: 80 }, (_, index) => {
+        const nominated = index % 2 === 0;
+        const stars = 1 + (index % 10);
+        const { beatmap, time } = makePlay(index);
+        const status = ([2, 5, 3] as const)[index % 3] ?? 2;
+        return {
+          id: 5000 + index,
+          ...{
+            artist: beatmapset.artist,
+            title: `Night Song ${index}`,
+            creator: index === 6 ? "" : "Nobody 5",
+          },
+          play_count: index * 100 * (1 + (index % 20)),
+          nominated_by: nominated ? { id: ren, username: "[ Ren ]" } : null,
+          nominated_at: nominated && index < 70 ? time : null,
+          difficulties: Array.from({ length: 1 + (index % 20) }, (_, number) => ({
+            ...{ beatmap_id: beatmap.beatmap_id + number, name: `Extra ${number}` },
+            stars: index < 70 ? stars + number / 20 : null,
+            status,
+            osu_status: nominated ? (index === 6 ? -1 : index === 8 && number > 0 ? 5 : 0) : status,
+            ...{ bpm: 180, hit_length: 95 },
+          })),
+          pick: {
+            beatmap_id: beatmap.beatmap_id,
+            // Without a choice, the last ones are played with HDDT.
+            mods: query.has("mods") || index < 40 ? mods : 72,
+            pp: status === 5 || index >= 70 ? null : 100 + index * 10,
+            stars: index < 70 ? stars + 0.5 : null,
+            popularity: (80 - index) / 1000,
+            tags: tags.slice(index % 5).map(({ id, name }, place) => ({ id, name, votes: 9 - place })),
+          },
+        };
+      });
+      const words = (query.get("q") ?? "").toLowerCase().split(" ");
+      const between = (value: number | null, name: string) =>
+        (value ?? 0) >= Number(query.get(`min_${name}`) ?? 0) &&
+        (value ?? 0) <= Number(query.get(`max_${name}`) ?? Infinity);
+      const wantedTags = (query.get("tags") ?? "").split(",").filter(Boolean).map(Number);
+      const fitting = sets.filter(
+        ({ title, nominated_by, difficulties, pick }) =>
+          words.every((word) => title.toLowerCase().includes(word)) &&
+          (query.get("status") === "loved") === (difficulties[0]?.status === 5) &&
+          (nominated_by !== null || !query.has("only_akatsuki")) &&
+          difficulties.some(({ stars }) => between(stars, "stars")) &&
+          between(pick.pp, "pp") &&
+          wantedTags.every((wanted) => pick.tags.some(({ id }) => id === wanted)),
+      );
+      return { found: fitting.length, beatmapsets: pageOf(fitting, query) ?? [] };
     },
     "/scores": (query) => ({
       // Nobody has played the difficulty for taiko.

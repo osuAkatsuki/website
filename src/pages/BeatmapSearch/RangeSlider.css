@@ -1,0 +1,97 @@
+.range-slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.range-slider-value {
+  min-width: 38px;
+  color: var(--home-text);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.range-slider-track {
+  position: relative;
+  width: 240px;
+  height: 28px;
+  cursor: pointer;
+  /* Fingers can still scroll the page up and down on it. */
+  touch-action: pan-y;
+}
+
+/* All of it, and above that what's chosen. Both end where the middle of a thumb can be. */
+.range-slider-track::before,
+.range-slider-track::after {
+  position: absolute;
+  inset: 11px 9px;
+  content: "";
+  background: var(--colours);
+  border-radius: 3px;
+}
+
+.range-slider-track::before {
+  opacity: 0.18;
+}
+
+.range-slider-track::after {
+  clip-path: inset(0 calc((1 - var(--to)) * 100%) 0 calc(var(--from) * 100%));
+}
+
+/* The track says where it's pressed, so the browser's own two sliders don't. */
+.range-slider-track > input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  outline: none;
+  appearance: none;
+  pointer-events: none;
+}
+
+.range-slider-track > input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border: 4px solid #322c4c;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 50%);
+  appearance: none;
+}
+
+.range-slider-track > input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border: 4px solid #322c4c;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 50%);
+}
+
+.range-slider-track > input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 1px;
+}
+
+.range-slider-track > input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 640px) {
+  .range-slider {
+    width: 100%;
+  }
+
+  .range-slider-track {
+    flex: 1;
+    width: auto;
+  }
+}

@@ -131,6 +131,11 @@ const difficulty = (index: number, name: string, mode: number) => ({
   max_combo: 300 + index * 100,
   play_count: 1234 * index,
   pass_count: 321 * index,
+  // osu! no longer has the second one, which was loved here.
+  status: index === 1 ? 5 : 2,
+  osu_status: index === 1 ? -1 : 2,
+  nominated_by: index === 1 ? { id: ren, username: "[ Ren ]" } : null,
+  nominated_at: index === 1 ? "2026-10-01T10:20:30Z" : null,
 });
 
 export const beatmapset = {
@@ -151,6 +156,18 @@ export const beatmapset = {
 
 /** The name of an artist that has nowhere to wrap, as some real ones do. */
 const longWord = "Imaginary".repeat(6);
+
+/** Some of osu!'s tags, the most common ones first */
+export const tags = [
+  { id: 15, name: "skillset/tech", description: "Tests uncommon skills.", beatmaps: 900 },
+  { id: 19, name: "skillset/jumps", description: "Focuses heavily on jumps.", beatmaps: 800 },
+  { id: 26, name: "skillset/streams", description: "Has long streams.", beatmaps: 400 },
+  { id: 34, name: "skillset/alt", description: "Is played with alternating fingers.", beatmaps: 300 },
+  { id: 30, name: "skillset/reading", description: "Is hard to read.", beatmaps: 200 },
+  { id: 33, name: "skillset/precision", description: "Has tiny circles.", beatmaps: 100 },
+  { id: 52, name: "aim/cross-screen", description: "Has jumps from edge to edge.", beatmaps: 40 },
+  { id: 60, name: "meta/marathon", description: "Takes more than five minutes.", beatmaps: 7 },
+];
 
 /** Returns something that was played, and how. Each number stands for another song. */
 export const makePlay = (index: number) => {

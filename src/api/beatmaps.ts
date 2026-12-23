@@ -3,6 +3,15 @@ import { scoresRankedBy } from "#/domain/beatmaps";
 import { type ModeChoice, modes } from "#/domain/modes";
 import { get } from "./client";
 
+/** The API's numbers for unranked, ranked, approved, qualified and loved. */
+const statusHere = z.literal([0, 2, 3, 4, 5]);
+
+/** Also -1 if osu! no longer has it. */
+export const statusOnOsu = z.literal([-1, 0, 2, 3, 4, 5]);
+
+/** Who last gave a beatmap a status that it doesn't have on osu!, unless nobody did or their profile is hidden. */
+export const nominatedBy = z.nullable(z.object({ id: z.number(), username: z.string() }));
+
 const difficulty = z.object({
   beatmap_id: z.number(),
   name: z.string(),
@@ -19,6 +28,11 @@ const difficulty = z.object({
   max_combo: z.number(),
   play_count: z.number(),
   pass_count: z.number(),
+  status: statusHere,
+  osu_status: statusOnOsu,
+  nominated_by: nominatedBy,
+  /** Also null if the time isn't known. */
+  nominated_at: z.nullable(z.string()),
 });
 
 const beatmapset = z.object({

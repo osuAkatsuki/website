@@ -7,7 +7,7 @@ const assets = ".output/public/assets";
 // In kB, as it goes over the wire. Raise a limit only if what it buys is worth it on a phone.
 const limits = {
   /** What every page needs: React, the router, queries and the frame. */
-  shared: 145,
+  shared: 146,
   /** The biggest file that a single page adds. */
   page: 20,
   /** The texts in the biggest language. English ones are in the pages. */
