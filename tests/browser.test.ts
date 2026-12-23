@@ -576,6 +576,16 @@ test("the settings' menu shows the chosen page on a phone", async () => {
   await close();
 });
 
+test("a beatmap leads to the same difficulty on osu!'s website", async () => {
+  const { tab, close } = await openTab("computer");
+  await tab.goto("/b/7000002");
+  await settle(tab);
+  expect(await tab.getByRole("link", { name: "View on osu!" }).getAttribute("href")).toBe(
+    "https://osu.ppy.sh/beatmaps/7000002",
+  );
+  await close();
+});
+
 test("a beatmap for taiko only has the leaderboards of taiko", async () => {
   const { tab, close } = await openTab("computer");
   await tab.goto("/b/7000006?rx=1");
