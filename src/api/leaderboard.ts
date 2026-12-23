@@ -1,5 +1,5 @@
 import { z } from "zod/mini";
-import type { ModeChoice } from "#/domain/modes";
+import type { ModeChoice, RankedKeyCount } from "#/domain/modes";
 import { get } from "./client";
 
 const player = z.object({
@@ -39,6 +39,31 @@ export const fetchLeaderboard = async (
     z.object({ users: z.nullable(z.array(player)) }),
   );
   return users ?? [];
+};
+
+const maniaKeyPlayer = z.object({
+  id: z.number(),
+  username: z.string(),
+  country: z.string(),
+  privileges: z.number(),
+  pp: z.number(),
+  accuracy: z.number(),
+});
+
+export interface ManiaKeyLeaderboardChoice {
+  keys: RankedKeyCount;
+  page: number;
+  country?: string | undefined;
+}
+
+/** Returns the players with the most pp from ranked mania beatmaps with so many keys, `playersPerPage` of them. */
+export const fetchManiaKeyLeaderboard = async ({ keys, page, country }: ManiaKeyLeaderboardChoice) => {
+  const { users } = await get(
+    "/leaderboard/mania",
+    { keys, p: page, country },
+    z.object({ users: z.array(maniaKeyPlayer) }),
+  );
+  return users;
 };
 
 /** Returns the countries of our players, those with the most first. */

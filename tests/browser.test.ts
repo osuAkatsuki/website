@@ -267,6 +267,8 @@ const choices: {
   { address: "/leaderboard", choice: "Score" },
   { address: "/leaderboard", choice: "Clans", resizes: true },
   { address: "/leaderboard", choice: "Top plays", resizes: true },
+  { address: "/leaderboard?mode=3", choice: "7K" },
+  { address: "/leaderboard?mode=3&keys=4", choice: "Taiko" },
   { address: "/leaderboard?of=plays", choice: "HD", within: ".mod-filter", resizes: true },
   { address: "/leaderboard?of=clans", choice: "Taiko" },
   { address: "/leaderboard?of=clans", choice: "Performance", within: "[aria-label='Ranked by']" },
@@ -827,6 +829,10 @@ describe("the leaderboards", () => {
 
   test.each([
     ["/leaderboard?mode=0&rx=0&sort=score&p=2", ["Vanilla", "osu!", "Score"]],
+    ["/leaderboard?mode=3&rx=0&keys=7", ["Vanilla", "Mania", "Performance", "7K"]],
+    // Only mania has key counts, and only by pp.
+    ["/leaderboard?mode=1&keys=7", ["Vanilla", "Taiko", "Performance"]],
+    ["/leaderboard?mode=3&keys=7&sort=score", ["Vanilla", "Mania", "Score"]],
     ["/leaderboard?of=clans&mode=0&rx=0&sort=pp", ["Vanilla", "osu!", "Clans", "Performance"]],
     // A sort that clans don't have counts as missing.
     ["/leaderboard?of=clans&sort=score", ["Vanilla", "osu!", "Clans", "First Places"]],
