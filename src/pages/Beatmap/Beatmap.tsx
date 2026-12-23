@@ -5,7 +5,7 @@ import { ChosenPart } from "#/components/ChosenPart";
 import { LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
 import { leaderboardModes } from "#/domain/beatmaps";
-import { beatmapsetUrl, coverUrl } from "#/domain/urls";
+import { beatmapsetUrl, coverUrl, osuBeatmapUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { BeatmapInfo } from "./BeatmapInfo";
 import { PreviewButton } from "./PreviewButton";
@@ -43,6 +43,21 @@ export const Beatmap = ({ set, difficulty, scoresChoice }: BeatmapProps) => {
               {t("Download")}
             </a>
             <PreviewButton key={set.id} beatmapsetId={set.id} />
+            <a
+              href={osuBeatmapUrl(difficulty.beatmap_id)}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary"
+            >
+              <img
+                className="osu-logo"
+                src="/static/images/logos/osu-logo.png"
+                alt=""
+                width={20}
+                height={20}
+              />
+              {t("View on osu!")}
+            </a>
           </div>
         </div>
       </div>
