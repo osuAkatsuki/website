@@ -912,9 +912,9 @@ describe("the search for beatmaps", () => {
 
   test("shows a set that osu! no longer has as unranked there", async () => {
     const { tab, close } = await openTab("computer");
-    await tab.goto("/beatmaps?q=song%204");
+    await tab.goto("/beatmaps?q=song%206");
     await settle(tab);
-    const card = tab.locator(".beatmapset-card", { hasText: /^Night Song 4(?!\d)/ });
+    const card = tab.locator(".beatmapset-card", { hasText: /^Night Song 6(?!\d)/ });
     expect(await card.locator(".beatmapset-card-osu > span").allInnerTexts()).toEqual(["Unranked"]);
     await close();
   });
