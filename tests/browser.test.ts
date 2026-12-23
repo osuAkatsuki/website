@@ -910,6 +910,15 @@ describe("the search for beatmaps", () => {
     await close();
   });
 
+  test("shows a set that osu! no longer has as unranked there", async () => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto("/beatmaps?q=song%204");
+    await settle(tab);
+    const card = tab.locator(".beatmapset-card", { hasText: /^Night Song 4(?!\d)/ });
+    expect(await card.locator(".beatmapset-card-osu > span").allInnerTexts()).toEqual(["Unranked"]);
+    await close();
+  });
+
   test("explains what the mouse is on, and leads to the beatmap from there too", async () => {
     const { tab, close } = await openTab("computer");
     await tab.goto("/beatmaps?sort=plays");

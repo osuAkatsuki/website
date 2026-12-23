@@ -18,9 +18,12 @@ const mostBars = 14;
 
 const mostTagsShown = 3;
 
-/** Returns the different ones, the best first. Approved is the same as ranked, except for its name. */
-const distinct = (statuses: readonly (BeatmapStatus | 3 | null)[]): BeatmapStatus[] => {
-  const present = statuses.map((status) => (status === 3 ? 2 : status));
+/**
+ * Returns the different ones, the best first. Approved is the same as ranked, except for its name, and what osu! no
+ * longer has isn't ranked there either.
+ */
+const distinct = (statuses: readonly (BeatmapStatus | 3 | -1)[]): BeatmapStatus[] => {
+  const present = statuses.map((status) => (status === 3 ? 2 : status === -1 ? 0 : status));
   return ([2, 5, 4, 0] as const).filter((status) => present.includes(status));
 };
 

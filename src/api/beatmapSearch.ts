@@ -10,8 +10,8 @@ const foundDifficulty = z.object({
   stars: z.nullable(z.number()),
   /** The API's numbers for ranked, approved and loved. */
   status: z.literal([2, 3, 5]),
-  /** Also unranked and qualified. Null if it isn't known. */
-  osu_status: z.nullable(z.literal([0, 2, 3, 4, 5])),
+  /** Also unranked and qualified, and -1 if osu! no longer has it. */
+  osu_status: z.literal([-1, 0, 2, 3, 4, 5]),
   bpm: z.number(),
   hit_length: z.number(),
 });

@@ -227,7 +227,7 @@ export const createApi = (loggedInAs?: number): Api => {
             ...{ beatmap_id: beatmap.beatmap_id + number, name: `Extra ${number}` },
             stars: index < 70 ? stars + number / 20 : null,
             status,
-            osu_status: nominated ? (index === 4 ? null : index === 8 && number > 0 ? 5 : 0) : status,
+            osu_status: nominated ? (index === 4 ? -1 : index === 8 && number > 0 ? 5 : 0) : status,
             ...{ bpm: 180, hit_length: 95 },
           })),
           pick: {
