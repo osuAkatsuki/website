@@ -3,6 +3,12 @@
   height: 68px;
 }
 
+/* "9 months ago" can have two lines. */
+.ranking-table.play-table > tbody .ranking-wide {
+  padding-inline: 8px;
+  white-space: normal;
+}
+
 /* The name has the first line, and the player and the mods share the second. */
 .play-table .beatmap-name {
   flex: 1;
@@ -43,10 +49,6 @@
   display: block;
   width: 18px;
   height: 18px;
-}
-
-.play-table > tbody .ranking-sorted > .ranking-detail {
-  font-weight: 400;
 }
 
 @media (max-width: 640px) {

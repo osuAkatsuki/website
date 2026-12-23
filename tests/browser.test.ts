@@ -586,6 +586,37 @@ test("a beatmap leads to the same difficulty on osu!'s website", async () => {
   await close();
 });
 
+describe.each([320, 640, 801, 961, 1061])("on a screen of %d pixels", (width) => {
+  test.each([
+    "/b/7000002",
+    "/b/7000002?rx=1",
+    "/leaderboard",
+    "/leaderboard?sort=score",
+    "/leaderboard?mode=3&keys=4",
+    "/leaderboard?of=clans",
+    "/leaderboard?of=clans&sort=pp",
+    "/leaderboard?of=plays",
+  ])("the ranking on %s fits, and so does what's in it", async (address) => {
+    const { tab, close } = await openTab("computer");
+    await tab.setViewportSize({ width, height: 1600 });
+    await tab.goto(address);
+    await settle(tab);
+    const tooWide = await tab.locator(".ranking-table").evaluate((table) => {
+      const card = (table.parentElement ?? table).getBoundingClientRect();
+      // Without the headings, as long words in them are cut short.
+      const cells = [...table.querySelectorAll("tbody > tr > *")];
+      return [
+        ...(card.right > window.innerWidth || table.getBoundingClientRect().right > card.right
+          ? ["table"]
+          : []),
+        ...cells.filter((cell) => cell.scrollWidth > cell.clientWidth).map((cell) => cell.textContent),
+      ];
+    });
+    expect(tooWide).toEqual([]);
+    await close();
+  });
+});
+
 test("a beatmap for taiko only has the leaderboards of taiko", async () => {
   const { tab, close } = await openTab("computer");
   await tab.goto("/b/7000006?rx=1");
