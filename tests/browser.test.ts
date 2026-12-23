@@ -381,6 +381,19 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     await close();
   });
 
+  test("nothing moves when the icons of badges come last", async () => {
+    const { tab, close } = await openTab(screen);
+    await tab.route(/\/solid-\d+-/, async (route) => {
+      await wait(700);
+      await route.fallback();
+    });
+    await tab.goto(`/u/${ren}`);
+    await settle(tab);
+    expect(await missingIconsOn(tab)).toEqual([]);
+    expect(await shiftsOn(tab)).toEqual([]);
+    await close();
+  });
+
   test("a profile still has its rank if nobody knows the best one", async () => {
     const before = (path: string) => (path === "/profile-history/peak-rank" ? "status 500" : undefined);
     const { tab, close } = await openTab(screen, { before });

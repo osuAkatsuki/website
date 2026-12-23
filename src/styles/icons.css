@@ -1,4 +1,4 @@
-/* Our own icons, as Font Awesome has them. Players' badges can have any of them, with `PlayerIcon`. */
+/* Our own icons, as Font Awesome has them. Players' badges can have any of them, with player-icons.css. */
 @import "./icons/used.css";
 
 /* In a layer, so that every other style can change how an icon looks. */

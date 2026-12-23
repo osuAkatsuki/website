@@ -1,10 +1,10 @@
 import { useState } from "react";
 import type { Badge, TournamentBadge } from "#/api/profile";
 import { MilestoneLabel } from "#/components/MilestoneLabel";
-import { PlayerIcon } from "#/components/PlayerIcon";
-import { premiumBadge } from "#/domain/badges";
+import { iconClasses, premiumBadge } from "#/domain/badges";
 import { isColour } from "#/domain/colours";
 import { useI18n } from "#/i18n/I18n";
+import "#/styles/player-icons.css";
 import "./Badges.css";
 
 /** So that the header doesn't fill up. The others are behind a button. */
@@ -29,7 +29,11 @@ export const Badges = ({ badges, monthsOfPremium, customBadge, tournamentBadges 
   const all = [
     ...(customBadge ? [...badges, customBadge] : badges).map(({ id, name, icon, colour }, index) => (
       <li key={`badge ${index}`} className="profile-badge">
-        <PlayerIcon entered={icon} style={isColour(colour) ? { color: colour } : undefined} />
+        <i
+          className={`player-icon ${iconClasses(icon)}`}
+          aria-hidden="true"
+          style={isColour(colour) ? { color: colour } : undefined}
+        />
         {name}
         {id === premiumBadge && <MilestoneLabel months={monthsOfPremium} />}
       </li>
