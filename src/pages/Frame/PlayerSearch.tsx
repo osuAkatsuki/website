@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 import { chosenAfterKey, isSearchKey, mostResults } from "#/domain/search";
-import { avatarUrl } from "#/domain/urls";
+import { smallAvatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { usePlayerSearch } from "#/queries/players";
 import "./PlayerSearch.css";
@@ -107,7 +107,7 @@ export const PlayerSearch = () => {
               activeProps={{}}
               onClick={close}
             >
-              <img src={avatarUrl(player.id)} alt="" />
+              <img src={smallAvatarUrl(player.id)} alt="" />
               {player.username}
             </Link>
           ))}

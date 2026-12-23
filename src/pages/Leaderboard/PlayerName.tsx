@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { FlagLink } from "#/components/FlagLink";
 import { PlusMark } from "#/components/PlusMark";
 import type { ModeChoice, RankedKeyCount } from "#/domain/modes";
-import { avatarUrl } from "#/domain/urls";
+import { smallAvatarUrl } from "#/domain/urls";
 
 interface PlayerNameProps {
   player: { id: number; username: string; country: string; privileges: number };
@@ -17,7 +17,7 @@ export const PlayerName = ({ player, choice, keys }: PlayerNameProps) => {
   return (
     <div className="ranking-who">
       <FlagLink country={country} choice={choice} {...(keys && { keys })} flagClassName="ranking-flag" />
-      <img src={avatarUrl(id)} alt="" className="ranking-avatar" width="68" height="68" loading="lazy" />
+      <img src={smallAvatarUrl(id)} alt="" className="ranking-avatar" width="68" height="68" loading="lazy" />
       <div className="ranking-player">
         <Link
           to="/u/$user"

@@ -5,7 +5,7 @@ import { LoadingRows } from "#/components/Loading";
 import { ModBadges } from "#/components/ModBadges";
 import { formatNumber } from "#/domain/format";
 import type { Mode } from "#/domain/modes";
-import { avatarUrl, coverUrl } from "#/domain/urls";
+import { smallAvatarUrl, coverUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useClanPlays } from "#/queries/clans";
 import "./BestPlays.css";
@@ -49,7 +49,7 @@ const Play = ({ play: { user, beatmap, pp, mods }, mode }: { play: ClanPlay; mod
         backgroundImage: `url("${coverUrl(beatmap.beatmapset_id, "card")}"), var(--cover-placeholder)`,
       }}
     >
-      <img src={avatarUrl(user.id)} className="clan-play-avatar" loading="lazy" alt="" />
+      <img src={smallAvatarUrl(user.id)} className="clan-play-avatar" loading="lazy" alt="" />
     </div>
     <div className="clan-play-details">
       <Link to="/b/$beatmapId" params={{ beatmapId: String(beatmap.beatmap_id) }} className="clan-play-map">

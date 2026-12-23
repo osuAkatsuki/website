@@ -9,7 +9,7 @@ import { parseId } from "#/domain/ids";
 import { addressIn, type LanguageCode } from "#/domain/languages";
 import { chooseMode } from "#/domain/modes";
 import { socialTags } from "#/domain/socialTags";
-import { avatarUrl } from "#/domain/urls";
+import { avatarUrl, originalAvatarUrl } from "#/domain/urls";
 import { Profile } from "#/pages/Profile/Profile";
 import { friendshipQuery } from "#/queries/friends";
 import { load, startLoading, startLoadingList } from "#/queries/load";
@@ -116,7 +116,7 @@ export const Route = createFileRoute("/u/$user")({
         ...socialTags({
           title,
           description: describePlayer(loaderData, match.context.i18n),
-          image: avatarUrl(loaderData.id),
+          image: originalAvatarUrl(loaderData.id),
           path: addressIn(path, language),
         }),
       ],
