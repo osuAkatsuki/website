@@ -144,47 +144,143 @@
   -webkit-text-fill-color: transparent;
 }
 
-.ranking-level {
+.ranking-note {
   display: block;
   font-size: 11px;
   font-weight: 400;
   color: var(--home-text-muted);
 }
 
-.ranking-detail {
-  display: none;
+/* What narrow screens show of the columns that they have no room for: values below the name, and one below the number that
+   it's ranked by. */
+.ranking-moved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
   font-size: 12px;
   color: var(--home-text-muted);
 }
 
-@media (max-width: 640px) {
+.ranking-moved > *,
+.ranking-narrow-note {
+  display: none;
+}
+
+.ranking-narrow-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--home-text-muted);
+}
+
+/* Sorts with a click anywhere in the heading, not only on its text. */
+.ranking-table > thead th:has(> button) {
+  position: relative;
+}
+
+.ranking-table > thead th > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ranking-table > thead th > button::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.ranking-table > thead th > button:hover,
+.ranking-table > thead th[aria-sort] {
+  color: var(--home-text);
+}
+
+@media (max-width: 1060px) {
+  .ranking-table .ranking-goes-first {
+    display: none;
+  }
+
+  .ranking-moved > .ranking-moves-first {
+    display: block;
+  }
+
+  .ranking-table > tbody > tr:has(.ranking-moves-first) > * {
+    height: 60px;
+    padding-block: 8px;
+  }
+}
+
+/* Only the rank, the name and what it's ranked by, which are as wide as they have to be. The name gets what's left. */
+@media (max-width: 800px) {
+  .ranking-table {
+    table-layout: auto;
+  }
+
   .ranking-table .ranking-wide {
     display: none;
   }
 
-  .ranking-detail {
+  .ranking-moved > *,
+  .ranking-narrow-note {
     display: block;
   }
 
-  .ranking-table > tbody > tr > * {
-    padding: 0 10px;
+  .ranking-table :is(.ranking-rank, .ranking-sorted) {
+    width: 1%;
+    white-space: nowrap;
   }
 
-  .ranking-table .ranking-rank {
-    width: 72px;
+  .ranking-table .ranking-name {
+    max-width: 0;
+  }
+
+  /* Wide enough for "Performance". Longer words, which other languages have, are cut short instead of the names. */
+  .ranking-table > thead th.ranking-sorted {
+    max-width: 96px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ranking-table > tbody > tr > * {
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ranking-table > thead th {
+    padding: 4px 8px 0;
   }
 
   .ranking-table > tbody .ranking-rank {
-    padding: 0 6px;
     font-size: 13px;
   }
 
-  .ranking-table .ranking-sorted {
-    width: 108px;
+  .ranking-who {
+    gap: 8px;
   }
 
-  .ranking-table > thead th {
-    padding: 4px 8px 0;
+  .ranking-flag {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ranking-table > thead th.ranking-sorted {
+    max-width: 86px;
+    padding-inline: 4px;
+  }
+
+  .ranking-table > tbody > tr > * {
+    padding-inline: 6px;
+  }
+
+  .ranking-table > tbody .ranking-sorted {
+    font-size: 14px;
+  }
+
+  .ranking-moved {
+    column-gap: 8px;
   }
 }
 

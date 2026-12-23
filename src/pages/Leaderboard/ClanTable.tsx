@@ -1,14 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { type ClanLeaderboardChoice, clansPerPage } from "#/api/clans";
 import { Pagination } from "#/components/Pagination";
-import { RankCell } from "#/components/RankCell";
+import { RankingTable } from "#/components/RankingTable";
 import { formatNumber, formatPercent } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { useClansByFirstPlaces, useClansByPerformance } from "#/queries/clans";
 import { CompactScore } from "./CompactScore";
 import type { ClanSort } from "#/domain/rankings";
 import type { RankingTableProps } from "./ranking";
-import "#/styles/ranking-table.css";
 
 interface ClanTableProps extends RankingTableProps<ClanLeaderboardChoice> {
   sort: ClanSort;
@@ -29,33 +28,14 @@ const ByFirstPlaces = ({
   const first = (choice.page - 1) * clansPerPage + 1;
   return (
     <>
-      <table className="ranking-table">
-        <thead>
-          <tr>
-            <th scope="col" className="ranking-rank">
-              {t("Rank")}
-            </th>
-            <th scope="col" className="ranking-name">
-              {t("Clan")}
-            </th>
-            <th scope="col" className="ranking-sorted">
-              {t("First Places")}
-            </th>
-          </tr>
-        </thead>
-        <tbody {...shown}>
-          {clans.map(({ clan: id, name, tag, count }, index) => (
-            // With the rank, so that no row slides to another place if the clan is also on the next page.
-            <tr key={`${first + index} ${id}`}>
-              <RankCell rank={first + index} />
-              <ClanName clan={{ id, name, tag }} choice={choice} />
-              <td className="ranking-sorted">
-                <span className="ranking-value">{formatNumber(count)}</span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <RankingTable
+        shown={shown}
+        rows={clans.map(({ clan, ...row }) => ({ ...row, id: clan }))}
+        rankOf={(_, index) => first + index}
+        rank={{ heading: t("Rank") }}
+        name={{ heading: t("Clan"), cell: (clan) => <ClanName clan={clan} choice={choice} /> }}
+        rankedBy={{ heading: t("First Places"), cell: ({ count }) => formatNumber(count) }}
+      />
       <Pagination page={chosenPage} hasNext={clans.length === clansPerPage} linkTo={linkToPage} />
     </>
   );
@@ -72,46 +52,25 @@ const ByPerformance = ({
   const first = (choice.page - 1) * clansPerPage + 1;
   return (
     <>
-      <table className="ranking-table">
-        <thead>
-          <tr>
-            <th scope="col" className="ranking-rank">
-              {t("Rank")}
-            </th>
-            <th scope="col" className="ranking-name">
-              {t("Clan")}
-            </th>
-            <th scope="col" className="ranking-wide">
-              {t("Playcount")}
-            </th>
-            <th scope="col" className="ranking-wide">
-              {t("Accuracy")}
-            </th>
-            <th scope="col" className="ranking-wide">
-              {t("Score")}
-            </th>
-            <th scope="col" className="ranking-sorted">
-              {t("Performance")}
-            </th>
-          </tr>
-        </thead>
-        <tbody {...shown}>
-          {clans.map(({ id, name, tag, chosen_mode: stats }, index) => (
-            <tr key={`${first + index} ${id}`}>
-              <RankCell rank={first + index} />
-              <ClanName clan={{ id, name, tag }} choice={choice} />
-              <td className="ranking-wide">{formatNumber(stats.playcount)}</td>
-              <td className="ranking-wide">{formatPercent(stats.accuracy)}</td>
-              <td className="ranking-wide">
-                <CompactScore score={stats.ranked_score} />
-              </td>
-              <td className="ranking-sorted">
-                <span className="ranking-value">{formatNumber(stats.pp)}pp</span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <RankingTable
+        shown={shown}
+        rows={clans}
+        rankOf={(_, index) => first + index}
+        rank={{ heading: t("Rank") }}
+        name={{ heading: t("Clan"), cell: (clan) => <ClanName clan={clan} choice={choice} /> }}
+        middle={[
+          { heading: t("Playcount"), cell: ({ chosen_mode }) => formatNumber(chosen_mode.playcount) },
+          { heading: t("Accuracy"), cell: ({ chosen_mode }) => formatPercent(chosen_mode.accuracy) },
+          {
+            heading: t("Score"),
+            cell: ({ chosen_mode }) => <CompactScore score={chosen_mode.ranked_score} />,
+          },
+        ]}
+        rankedBy={{
+          heading: t("Performance"),
+          cell: ({ chosen_mode }) => `${formatNumber(chosen_mode.pp)}pp`,
+        }}
+      />
       <Pagination page={chosenPage} hasNext={clans.length === clansPerPage} linkTo={linkToPage} />
     </>
   );
@@ -123,17 +82,15 @@ interface ClanNameProps {
 }
 
 const ClanName = ({ clan: { id, name, tag }, choice }: ClanNameProps) => (
-  <th scope="row" className="ranking-name">
-    <div className="ranking-who">
-      {tag && <span className="clan-tag">{tag}</span>}
-      <Link
-        to="/c/$clan"
-        params={{ clan: String(id) }}
-        search={{ mode: choice.mode, rx: choice.variant }}
-        className="ranking-link"
-      >
-        {name}
-      </Link>
-    </div>
-  </th>
+  <div className="ranking-who">
+    {tag && <span className="clan-tag">{tag}</span>}
+    <Link
+      to="/c/$clan"
+      params={{ clan: String(id) }}
+      search={{ mode: choice.mode, rx: choice.variant }}
+      className="ranking-link"
+    >
+      {name}
+    </Link>
+  </div>
 );

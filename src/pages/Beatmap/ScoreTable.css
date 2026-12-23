@@ -1,10 +1,10 @@
 /* Ten columns instead of the leaderboard's six. The numbers, the replay and the headings are as wide as they are in each
-   language, and the name gets what's left. On narrower screens, some of them are below the name instead. */
+   language, and the name gets what's left. */
 .ranking-table.beatmap-score-table {
   table-layout: auto;
 }
 
-.ranking-table.beatmap-score-table :is(.ranking-rank, .beatmap-column, .ranking-sorted) {
+.ranking-table.beatmap-score-table :is(.ranking-rank, .ranking-wide, .ranking-sorted) {
   width: 1%;
   white-space: nowrap;
 }
@@ -14,27 +14,13 @@
   max-width: 0;
 }
 
-.ranking-table.beatmap-score-table > tbody .beatmap-grade {
+.beatmap-grade {
   font-size: 16px;
   font-weight: 700;
 }
 
-.beatmap-wide-column > .mods {
+.beatmap-score-table .ranking-wide > .mods {
   flex-wrap: nowrap;
-}
-
-.beatmap-score-details {
-  display: none;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 10px;
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--home-text-muted);
-}
-
-.beatmap-phone-detail {
-  display: none;
 }
 
 .beatmap-replay-link {
@@ -48,64 +34,8 @@
   color: var(--home-text);
 }
 
-/* Sorts with a click anywhere in the heading, not only on its text. */
-.beatmap-score-table > thead th {
-  position: relative;
-}
-
-.beatmap-score-table > thead th > button {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.beatmap-score-table > thead th > button::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-}
-
-.beatmap-score-table > thead th > button:hover,
-.beatmap-score-table > thead th[aria-sort] {
-  color: var(--home-text);
-}
-
-@media (max-width: 1060px) {
-  .beatmap-wide-column {
-    display: none;
-  }
-
-  .beatmap-score-details {
-    display: flex;
-  }
-
-  .ranking-table.beatmap-score-table > tbody > tr > * {
-    height: 60px;
-    padding-block: 8px;
-  }
-}
-
-@media (max-width: 800px) {
-  .beatmap-tablet-column {
-    display: none;
-  }
-
-  .beatmap-phone-detail {
-    display: block;
-  }
-}
-
 @media (max-width: 640px) {
   .homepage-main .beatmap-scores {
     padding: 0.75rem;
-  }
-
-  .beatmap-score-table .ranking-who {
-    gap: 8px;
-  }
-
-  .beatmap-score-table .ranking-flag {
-    width: 20px;
-    height: 20px;
   }
 }

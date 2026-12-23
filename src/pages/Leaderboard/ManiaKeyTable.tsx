@@ -1,14 +1,13 @@
 import { type LeaderboardChoice, playersPerPage } from "#/api/leaderboard";
 import { EmptyState } from "#/components/EmptyState";
 import { Pagination } from "#/components/Pagination";
-import { RankCell } from "#/components/RankCell";
+import { RankingTable } from "#/components/RankingTable";
 import { formatNumber, formatPercent } from "#/domain/format";
 import type { RankedKeyCount } from "#/domain/modes";
 import { useI18n } from "#/i18n/I18n";
 import { useManiaKeyLeaderboard } from "#/queries/leaderboard";
 import { PlayerName } from "./PlayerName";
 import type { RankingTableProps } from "./ranking";
-import "#/styles/ranking-table.css";
 
 interface ManiaKeyTableProps extends RankingTableProps<LeaderboardChoice> {
   keys: RankedKeyCount;
@@ -28,37 +27,20 @@ export const ManiaKeyTable = ({ keys, choice, chosenPage, linkToPage, shown }: M
   }
   return (
     <>
-      <table className="ranking-table">
-        <thead>
-          <tr>
-            <th scope="col" className="ranking-rank">
-              {t("Rank")}
-            </th>
-            <th scope="col" className="ranking-name">
-              {t("Player")}
-            </th>
-            <th scope="col" className="ranking-wide">
-              {t("Accuracy")}
-            </th>
-            <th scope="col" className="ranking-sorted">
-              {t("Performance")}
-            </th>
-          </tr>
-        </thead>
-        <tbody {...shown}>
-          {players.map((player, index) => (
-            // With the rank, so that nobody's row slides to another place if they're also on the next page.
-            <tr key={`${first + index} ${player.id}`}>
-              <RankCell rank={first + index} />
-              <PlayerName player={player} accuracy={player.accuracy} choice={choice} keys={keys} />
-              <td className="ranking-wide">{formatPercent(player.accuracy)}</td>
-              <td className="ranking-sorted">
-                <span className="ranking-value">{formatNumber(player.pp)}pp</span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <RankingTable
+        shown={shown}
+        rows={players}
+        rankOf={(_, index) => first + index}
+        rank={{ heading: t("Rank") }}
+        name={{
+          heading: t("Player"),
+          cell: (player) => <PlayerName player={player} choice={choice} keys={keys} />,
+        }}
+        middle={[
+          { heading: t("Accuracy"), cell: ({ accuracy }) => formatPercent(accuracy), movesBelowName: true },
+        ]}
+        rankedBy={{ heading: t("Performance"), cell: ({ pp }) => `${formatNumber(pp)}pp` }}
+      />
       <Pagination page={chosenPage} hasNext={players.length === playersPerPage} linkTo={linkToPage} />
     </>
   );
