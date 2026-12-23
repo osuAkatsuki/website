@@ -330,7 +330,7 @@ export const createApi = (loggedInAs?: number): Api => {
           { key_count: 7, global_rank: 78, country_rank: 9 },
         ],
         badges: [
-          { id: 67, name: "Night Shift", icon: "fa-moon", colour: "#41f8d5" },
+          { id: 67, name: "Night Shift", icon: "fa-gavel", colour: "#41f8d5" },
           ...(akatsuki_plus_months
             ? [{ id: 59, name: "Akatsuki+", icon: "fa-heart", colour: "#c940fd" }]
             : []),

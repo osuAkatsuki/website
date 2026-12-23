@@ -10,11 +10,11 @@ interface Look {
 }
 
 const looks: Partial<Record<string, Look>> = {
-  MATCH_CREATION: { colour: "green", icons: ["fas fa-plus"] },
-  MATCH_USER_JOIN: { colour: "green", icons: ["fas fa-arrow-right", "far fa-circle"] },
-  MATCH_HOST_ASSIGNMENT: { colour: "green", icons: ["fas fa-exchange-alt"] },
-  MATCH_USER_LEFT: { colour: "yellow", icons: ["fas fa-arrow-left", "far fa-circle"] },
-  MATCH_DISBAND: { colour: "yellow", icons: ["fas fa-times"] },
+  MATCH_CREATION: { colour: "green", icons: ["fa-solid fa-plus"] },
+  MATCH_USER_JOIN: { colour: "green", icons: ["fa-solid fa-arrow-right", "fa-regular fa-circle"] },
+  MATCH_HOST_ASSIGNMENT: { colour: "green", icons: ["fa-solid fa-exchange-alt"] },
+  MATCH_USER_LEFT: { colour: "yellow", icons: ["fa-solid fa-arrow-left", "fa-regular fa-circle"] },
+  MATCH_DISBAND: { colour: "yellow", icons: ["fa-solid fa-times"] },
 };
 
 /** Something other than a game, such as a player joining. */

@@ -208,6 +208,18 @@ const violationsOn = async (tab: Tab) => {
   return violations.map(({ id, nodes }) => ({ id, where: nodes.map(({ html }) => html.slice(0, 200)) }));
 };
 
+/** Returns the icons that can't be drawn, as the page doesn't have their style, or no font has them. */
+const missingIconsOn = (tab: Tab) =>
+  tab.evaluate(async () => {
+    const missing: string[] = [];
+    for (const icon of document.querySelectorAll('i[class*="fa-"]')) {
+      const { content, fontFamily, fontWeight } = getComputedStyle(icon, "::before");
+      const fonts = await document.fonts.load(`${fontWeight} 14px ${fontFamily}`, content);
+      if (!content.startsWith('"') || fonts.length === 0) missing.push(icon.className);
+    }
+    return missing;
+  });
+
 /** Opens the menus one after the other, and returns what's in them that something else covers. */
 const coveredInMenus = async (tab: Tab) => {
   const covered: string[] = [];
@@ -295,6 +307,7 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
       await tab.waitForTimeout(500);
       await settle(tab);
       expect(await shiftsOn(tab)).toEqual([]);
+      expect(await missingIconsOn(tab)).toEqual([]);
       const violations = await violationsOn(tab);
       expect(violations.map(({ id }) => id)).toEqual([]);
       expect(asked, "what the server loaded already").toEqual([]);
@@ -348,6 +361,24 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
       expect(await tab.locator("h1").count()).toBe(1);
       await close();
     });
+  });
+
+  test("only pages with badges load more icons than our code uses", async () => {
+    const { tab, close } = await openTab(screen);
+    const loaded: string[] = [];
+    tab.on("request", (request) => {
+      if (/\/(player-icons|solid-\d+)-/.test(request.url())) loaded.push(request.url());
+    });
+    await tab.goto("/leaderboard");
+    await settle(tab);
+    expect(loaded).toEqual([]);
+    await tab.goto(`/u/${ren}`);
+    await settle(tab);
+    expect(await tab.locator(".profile-badge > .player-icon.fa-gavel").count()).toBe(1);
+    expect(await missingIconsOn(tab)).toEqual([]);
+    // The styles, and only the part of the font with this icon
+    expect(loaded).toHaveLength(2);
+    await close();
   });
 
   test("a profile still has its rank if nobody knows the best one", async () => {

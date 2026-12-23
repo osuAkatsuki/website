@@ -13,7 +13,7 @@ import { ForbiddenPage } from "#/components/ForbiddenPage";
 import { MessagesProvider } from "#/components/Messages";
 import { NotFoundPage } from "#/components/NotFoundPage";
 import { languageByCode, type LanguageCode } from "#/domain/languages";
-import { fontAwesomeUrl, googleFontFilesUrl, googleFontsUrl } from "#/domain/urls";
+import { googleFontFilesUrl, googleFontsUrl } from "#/domain/urls";
 import { type I18n, I18nProvider, useI18n } from "#/i18n/I18n";
 import { Frame } from "#/pages/Frame/Frame";
 import { load } from "#/queries/load";
@@ -22,12 +22,14 @@ import { websiteQuery } from "#/queries/website";
 import rubikCyrillic from "#/styles/fonts/rubik-cyrillic.woff2?url";
 import rubikLatinExtended from "#/styles/fonts/rubik-latin-ext.woff2?url";
 import rubik from "#/styles/fonts/rubik-latin.woff2?url";
+import icons from "#/styles/icons/solid.woff2?url";
 import { obstacleOf } from "./-access";
 import { contentSecurityPolicy } from "./-contentSecurity";
 import { pageTitle } from "./-pageTitle";
 import { languageParam } from "./-searchParams";
 import "#/styles/palette.css";
 import "#/styles/fonts.css";
+import "#/styles/icons.css";
 import "#/styles/base.css";
 import "#/styles/languages.css";
 import "#/styles/tooltip.css";
@@ -103,7 +105,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       links: [
         { rel: "icon", href: "/favicon.ico" },
         ...(font ? googleFont(font) : []),
-        ...[rubik, extraLetters[language]]
+        ...[rubik, icons, extraLetters[language]]
           .filter((href) => href !== undefined)
           .map((href) => ({
             rel: "preload",
@@ -112,8 +114,6 @@ export const Route = createRootRouteWithContext<RouterContext>()({
             crossOrigin: "anonymous" as const,
             href,
           })),
-        // The router adds our styles after it: those below, and whatever the page and its components import.
-        { rel: "stylesheet", href: fontAwesomeUrl },
       ],
     };
   },

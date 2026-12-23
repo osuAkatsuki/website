@@ -123,8 +123,8 @@ or renaming a route, before `pnpm check`, and commit it with the route. Never ch
   come first. So name or nest selectors such that they only fit what they're for, never just `td` or `.row`. A rule that
   changes what another file says has to be more specific, such as `.hero-section.beatmap-hero`.
 - Players choose the icon of their badge with the words that Semantic UI 2 had for icons, such as "heart outline".
-  `src/styles/player-icons.css` has them, and only for badges. Our own icons have the classes of Font Awesome 6:
-  `fa-solid fa-star`.
+  `src/styles/player-icons.css` has them, and only `PlayerIcon` loads it. Our own icons have the classes of Font
+  Awesome 6: `fa-solid fa-star`. After using a new one, run `pnpm icons`: pages only have the icons that our code names.
 - `[hr]` in a player's BBCode has the classes of Semantic UI too, `ui divider`. The API makes this HTML, so its classes are
   only in `Bbcode.css`.
 - `scripts/unused.test.ts` fails if nothing uses a class, a variable or a file in `public/`. What others use is listed

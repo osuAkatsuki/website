@@ -1,10 +1,9 @@
 import { useState } from "react";
 import type { Settings } from "#/api/settings";
-import { iconClasses } from "#/domain/badges";
+import { PlayerIcon } from "#/components/PlayerIcon";
 import { iconListUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { Toggle } from "./Toggle";
-import "#/styles/player-icons.css";
 import "./CustomBadge.css";
 import { MessageBar } from "#/components/Messages";
 
@@ -34,7 +33,7 @@ export const CustomBadge = ({ badge }: CustomBadgeProps) => {
         </p>
         <div className="badge-fields">
           <div className="badge-preview">
-            <i className={`player-icon circular ${iconClasses(icon)} big`} />
+            <PlayerIcon entered={icon} className="circular big" />
             <b>{name}</b>
           </div>
           <div>

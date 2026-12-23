@@ -1,3 +1,7 @@
+/* Everything that Font Awesome has. It's in a layer, so that it never changes what our own styles say. */
+@import "@fortawesome/fontawesome-free/css/fontawesome.css" layer(font-awesome);
+@import "./icons/others.css";
+
 /*
  * The icons that players can choose for their badge, by the words that Semantic UI 2 had for them, such as "heart outline"
  * and "yellow star": https://semantic-ui.com/elements/icon.html. Hundreds of badges are written like this. The words come
