@@ -603,7 +603,8 @@ describe.each([320, 640, 801, 961, 1061])("on a screen of %d pixels", (width) =>
     await settle(tab);
     const tooWide = await tab.locator(".ranking-table").evaluate((table) => {
       const card = (table.parentElement ?? table).getBoundingClientRect();
-      const cells = [...table.querySelectorAll("th, td")];
+      // Without the headings, as long words in them are cut short.
+      const cells = [...table.querySelectorAll("tbody > tr > *")];
       return [
         ...(card.right > window.innerWidth || table.getBoundingClientRect().right > card.right
           ? ["table"]
