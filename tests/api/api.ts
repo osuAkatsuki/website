@@ -10,6 +10,7 @@ import {
   makeClans,
   makePlay,
   makePlayers,
+  maniaTags,
   matchEvents,
   mika,
   nobody,
@@ -204,7 +205,7 @@ export const createApi = (loggedInAs?: number): Api => {
       found(beatmapset.difficulties.find(({ beatmap_id }) => beatmap_id === id));
       return beatmapset;
     },
-    "/beatmap_tags": () => ({ tags }),
+    "/beatmap_tags": (query) => ({ tags: query.get("mode") === "3" ? maniaTags : tags }),
     "/beatmapsets/search": (query) => {
       // Half of them have the same status on osu!, and one has two there. Nobody knows when the last ones were nominated, or how hard they are.
       const mods = Number(query.get("mods") ?? 0);
@@ -220,6 +221,7 @@ export const createApi = (loggedInAs?: number): Api => {
             title: `Night Song ${index}`,
             creator: index === 6 ? "" : "Nobody 5",
           },
+          keys: 4 + (index % 7),
           play_count: index * 100 * (1 + (index % 20)),
           nominated_by: nominated ? { id: ren, username: "[ Ren ]" } : null,
           nominated_at: nominated && index < 70 ? time : null,
@@ -247,10 +249,11 @@ export const createApi = (loggedInAs?: number): Api => {
         (value ?? 0) <= Number(query.get(`max_${name}`) ?? Infinity);
       const wantedTags = (query.get("tags") ?? "").split(",").filter(Boolean).map(Number);
       const fitting = sets.filter(
-        ({ title, nominated_by, difficulties, pick }) =>
+        ({ title, nominated_by, difficulties, pick, keys }) =>
           words.every((word) => title.toLowerCase().includes(word)) &&
           (query.get("status") === "loved") === (difficulties[0]?.status === 5) &&
           (nominated_by !== null || !query.has("only_akatsuki")) &&
+          (!query.has("keys") || keys === Number(query.get("keys"))) &&
           difficulties.some(({ stars }) => between(stars, "stars")) &&
           between(pick.pp, "pp") &&
           wantedTags.every((wanted) => pick.tags.some(({ id }) => id === wanted)),

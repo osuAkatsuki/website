@@ -1109,6 +1109,24 @@ describe("the search for beatmaps", () => {
     await close();
   });
 
+  test("finds mania beatmaps with so many keys, and forgets the keys for other modes", async () => {
+    const { tab, errors, asked, close } = await openTab("computer");
+    await tab.goto("/beatmaps?mode=3");
+    await settle(tab);
+    await tab.getByRole("group", { name: "Keys" }).getByRole("link", { name: "7K" }).click();
+    await tab.waitForURL("/beatmaps?mode=3&keys=7");
+    await settle(tab);
+    expect(searchesIn(asked).at(-1)).toMatchObject({ mode: "3", keys: "7", p: "1" });
+    expect(await tab.locator(".beatmapset-card-title").first().innerText()).toBe("Night Song 3");
+    await tab.getByRole("link", { name: "Taiko" }).click();
+    await tab.waitForURL("/beatmaps?mode=1");
+    await settle(tab);
+    expect(searchesIn(asked).at(-1)).not.toHaveProperty("keys");
+    expect(await tab.getByRole("group", { name: "Keys" }).count()).toBe(0);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
   test("doesn't ask for beatmaps that the mouse only passes", async () => {
     const { tab, asked, close } = await openTab("computer");
     await tab.goto("/beatmaps");

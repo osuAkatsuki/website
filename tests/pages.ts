@@ -98,7 +98,14 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
       ...everybody("Most farmed"),
       parts: { "/beatmapsets/search": "No beatmaps found.", "/beatmap_tags": "Has tiny circles." },
     },
+    {
+      address: "/beatmaps?mode=3&keys=7",
+      title: "Beatmaps",
+      ...everybody("4K", "7K", "10K"),
+      parts: { "/beatmapsets/search": "Night Song 3", "/beatmap_tags": "Tests uncommon skills." },
+    },
     { address: "/beatmaps?max=11", leadsTo: "/beatmaps" },
+    { address: "/beatmaps?mode=3&keys=3", leadsTo: "/beatmaps?mode=3" },
   ],
   "/c/$clan": [
     {

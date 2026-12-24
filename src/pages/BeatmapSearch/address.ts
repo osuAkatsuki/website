@@ -25,6 +25,7 @@ export const addressOf = (choice: BeatmapSearchChoice) =>
       status: choice.status === "loved" ? "loved" : undefined,
       only: choice.onlyAkatsuki ? "akatsuki" : undefined,
       mods: choice.mods,
+      keys: choice.keys,
       tags: choice.tags.length > 1 ? choice.tags.join("-") : choice.tags[0],
       minpp: choice.pp.min || undefined,
       maxpp: choice.pp.max < mostPp ? choice.pp.max : undefined,

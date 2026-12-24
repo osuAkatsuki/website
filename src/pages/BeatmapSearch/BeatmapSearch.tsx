@@ -10,7 +10,14 @@ import { ModeBar } from "#/components/ModeBar";
 import { Pagination } from "#/components/Pagination";
 import { useShownWhileLoading } from "#/components/useShownWhileLoading";
 import { isSamePage } from "#/domain/pages";
-import { longestLength, type ModsForPp, modsForPp, mostBpm, mostPp } from "#/domain/searches";
+import {
+  longestLength,
+  type ModsForPp,
+  modsForPp,
+  mostBpm,
+  mostPp,
+  searchedKeyCounts,
+} from "#/domain/searches";
 import { useI18n } from "#/i18n/I18n";
 import { useBeatmapSearch } from "#/queries/beatmapSearch";
 import { useSession } from "#/queries/session";
@@ -63,9 +70,12 @@ export const BeatmapSearch = ({ choice }: ChoiceProps) => {
         <div className="beatmap-search-modes">
           <ModeBar
             chosen={choice}
-            // Each mode has its own tags.
+            // Each mode has its own tags, and only mania has keys.
             linkTo={(wanted) =>
-              addressWith(choice, { ...wanted, ...(wanted.mode !== choice.mode && { tags: [] }) })
+              addressWith(choice, {
+                ...wanted,
+                ...(wanted.mode !== choice.mode && { tags: [], keys: undefined }),
+              })
             }
           />
         </div>
@@ -158,6 +168,11 @@ const Filters = ({ choice, change }: FiltersProps) => {
           }}
         />
       </div>
+      {choice.mode === 3 && (
+        <div className="beatmap-search-main beatmap-search-keys">
+          <KeysChoice choice={choice} />
+        </div>
+      )}
       <Loading
         resetKey={String(choice.mode)}
         placeholder={<StylePlaceholder mode={choice.mode} />}
@@ -214,6 +229,24 @@ const ModsChoice = ({ choice }: ChoiceProps) => {
           className="choice"
         >
           {mods === undefined ? t("Any mods") : modsNames[mods]}
+        </ChoiceLink>
+      ))}
+    </div>
+  );
+};
+
+const KeysChoice = ({ choice }: ChoiceProps) => {
+  const { t } = useI18n();
+  return (
+    <div className="choice-group choice-group-inset" role="group" aria-label={t("Keys")}>
+      {[undefined, ...searchedKeyCounts].map((keys) => (
+        <ChoiceLink
+          key={keys ?? "all"}
+          {...addressWith(choice, { keys })}
+          chosen={keys === choice.keys}
+          className="choice"
+        >
+          {keys === undefined ? t("All") : `${keys}K`}
         </ChoiceLink>
       ))}
     </div>

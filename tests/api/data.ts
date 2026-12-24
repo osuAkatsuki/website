@@ -169,6 +169,15 @@ export const tags = [
   { id: 60, name: "meta/marathon", description: "Takes more than five minutes.", beatmaps: 7 },
 ];
 
+export const maniaTags = [
+  { id: 15, name: "skillset/tech", description: "Tests uncommon skills.", beatmaps: 90 },
+  { id: 70, name: "style/jumpstream", description: "Has streams with jumps.", beatmaps: 80 },
+  { id: 71, name: "style/chordjack", description: "Repeats chords.", beatmaps: 70 },
+  { id: 72, name: "skillset/speedjack", description: "Repeats notes fast.", beatmaps: 60 },
+  { id: 73, name: "streams/stamina", description: "Hardly has breaks.", beatmaps: 50 },
+  { id: 74, name: "style/LN coordination", description: "Holds and hits at once.", beatmaps: 40 },
+];
+
 /** Returns something that was played, and how. Each number stands for another song. */
 export const makePlay = (index: number) => {
   const title = index === 0 ? beatmapset.title : `Night Song ${index}`;
