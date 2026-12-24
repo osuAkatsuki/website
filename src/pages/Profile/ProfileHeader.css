@@ -163,6 +163,13 @@
     justify-content: center;
   }
 
+  /* On its own line, so that nothing moves when it turns out to be shorter than what it takes the space of */
+  .profile-meta > .online-status {
+    flex-basis: 100%;
+    order: 1;
+    justify-content: center;
+  }
+
   .profile-name {
     font-size: min(32px, calc(100cqi / var(--name-width)));
     overflow-wrap: normal;
