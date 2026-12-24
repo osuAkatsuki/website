@@ -7,7 +7,6 @@ import { safeRedirect } from "#/domain/redirects";
 import {
   longestLength,
   longestSearch,
-  modsForPp,
   mostBpm,
   mostPp,
   mostStars,
@@ -46,11 +45,10 @@ export const tagsParam = optional(
 );
 /** The same in a search. */
 export const searchedKeysParam = optional(z.literal(searchedKeyCounts));
-export const modsForPpParam = optional(z.literal(modsForPp));
 export const countryParam = optional(
   z.string().check(z.regex(/^[a-z]{2}$/i), z.refine(isKnownCountry), z.toLowerCase()),
 );
-/** Mods that plays have to have, such as HDDT, or NM for none. */
+/** Mods, such as HDDT, or NM for none */
 export const modsParam = optional(z.string().check(z.refine((text) => parseModFilter(text) !== undefined)));
 export const oneOfParam = <const T extends string>(values: readonly T[]) => optional(z.enum(values));
 /** Where to go after logging in. */

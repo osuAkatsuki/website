@@ -81,7 +81,7 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
       parts: { "/beatmapsets/search": "Night Song 12", "/beatmap_tags": "Has tiny circles." },
     },
     {
-      address: "/beatmaps?mods=72&tags=15-34&minpp=200&q=song%201&max=8&maxlength=120&sort=match",
+      address: "/beatmaps?mods=HDDT&tags=15-34&minpp=200&q=song%201&max=8&maxlength=120&sort=match",
       title: "Beatmaps",
       ...everybody("8.0★", "2:00", "Best match"),
       parts: { "/beatmapsets/search": "250pp", "/beatmap_tags": "Has tiny circles." },

@@ -3,8 +3,17 @@ import { z } from "zod/mini";
 import type { BeatmapSearchChoice } from "#/api/beatmapSearch";
 import type { SessionUser } from "#/api/session";
 import { addressIn } from "#/domain/languages";
-import { longestLength, mostBpm, mostPp, mostStars, mostTags, type Range } from "#/domain/searches";
+import {
+  longestLength,
+  mostBpm,
+  mostPp,
+  mostStars,
+  mostTags,
+  type Range,
+  searchedModsOf,
+} from "#/domain/searches";
 import { chooseMode } from "#/domain/modes";
+import { modFilterOf, parseModFilter } from "#/domain/mods";
 import { logoUrl, socialTags } from "#/domain/socialTags";
 import { sortsOf } from "#/pages/BeatmapSearch/address";
 import { BeatmapSearch } from "#/pages/BeatmapSearch/BeatmapSearch";
@@ -21,7 +30,7 @@ import {
   flagParam,
   lengthParam,
   modeParam,
-  modsForPpParam,
+  modsParam,
   oneOfParam,
   pageParam,
   ppParam,
@@ -40,7 +49,7 @@ const searchSchema = z.object({
   status: oneOfParam(["loved"]),
   /** Only what has another status on osu! */
   only: oneOfParam(["akatsuki"]),
-  mods: modsForPpParam,
+  mods: modsParam,
   /** Only for mania */
   keys: searchedKeysParam,
   tags: tagsParam,
@@ -78,7 +87,9 @@ const toChoice = (search: z.infer<typeof searchSchema>, user: SessionUser | null
     ...chosenMode,
     status,
     onlyAkatsuki: search.only === "akatsuki",
-    mods: isLoved ? undefined : search.mods,
+    mods: isLoved
+      ? undefined
+      : modFilterOf(searchedModsOf(chosenMode.mode), parseModFilter(search.mods ?? "")),
     keys: chosenMode.mode === 3 ? search.keys : undefined,
     pp: isLoved ? rangeOf(0, mostPp) : rangeOf(search.minpp, search.maxpp ?? mostPp),
     stars: rangeOf(search.min, search.max ?? mostStars),
