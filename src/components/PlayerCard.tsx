@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { avatarUrl } from "#/domain/urls";
+import { smallAvatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { Flag } from "./Flag";
 import { TimeAgo } from "./TimeAgo";
@@ -15,7 +15,7 @@ export const PlayerCard = ({ player: { id, username, country, registered_on } }:
   return (
     <Link className="player" to="/u/$user" params={{ user: String(id) }}>
       <div className="front">
-        <img className="user-avatar" src={avatarUrl(id)} loading="lazy" alt="" />
+        <img className="user-avatar" src={smallAvatarUrl(id)} loading="lazy" alt="" />
         <div>
           <span className="header">
             <Flag country={country} /> <span title={username}>{username}</span>

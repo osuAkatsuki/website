@@ -7,7 +7,7 @@ import { ModBadges } from "#/components/ModBadges";
 import { TimeAgo } from "#/components/TimeAgo";
 import { formatPercent } from "#/domain/format";
 import type { Mode, ModeChoice } from "#/domain/modes";
-import { avatarUrl, coverUrl } from "#/domain/urls";
+import { smallAvatarUrl, coverUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useActivity } from "#/queries/homepage";
 import "#/styles/cards.css";
@@ -118,7 +118,7 @@ const Play = ({ play, mode, describe }: { play: ActivityPlay; mode: Mode; descri
     <div className="activity-item">
       <div className="activity-pictures">
         <img src={coverUrl(play.beatmapset_id, "card")} className="activity-cover" loading="lazy" alt="" />
-        <img src={avatarUrl(play.userid)} className="activity-avatar" loading="lazy" alt="" />
+        <img src={smallAvatarUrl(play.userid)} className="activity-avatar" loading="lazy" alt="" />
       </div>
       <div className="activity-details">
         <div className="activity-row">

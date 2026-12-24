@@ -6,7 +6,7 @@ import { Flag } from "#/components/Flag";
 import { LoadingRows } from "#/components/Loading";
 import { PlusMark } from "#/components/PlusMark";
 import { formatNumber, formatPercent } from "#/domain/format";
-import { avatarUrl } from "#/domain/urls";
+import { smallAvatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useRankedMembers } from "#/queries/clans";
 import "./Members.css";
@@ -86,7 +86,7 @@ const Member = ({ player, isOwner, choice, mostPp }: MemberProps) => {
         className={`clan-member${statistics?.pp === 0 ? " clan-member-idle" : ""}`}
       >
         <img
-          src={avatarUrl(id)}
+          src={smallAvatarUrl(id)}
           className="clan-member-avatar"
           width="44"
           height="44"

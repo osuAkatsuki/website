@@ -54,6 +54,11 @@ const openAs = async (visitor: Visitor, address: string, onPart?: (html: string)
   expect(html.includes("throw 1</script>"), "what people write is a part of the page").toBe(false);
   expect(/\{\{ \w+ \}\}|\bundefined\b|\bNaN\b|\[object \w+\]/.exec(content)).toBeNull();
 
+  expect(
+    content.match(/<img [^>]*src="https:\/\/a\.akatsuki\.gg\/\d+"/g),
+    "avatars are as small as they're shown",
+  ).toBeNull();
+
   const aboutUs = content.match(/<title>.*?<\/title>|<meta (?:property|name)="[^"]*" content="[^"]*"/g) ?? [];
   expect(
     aboutUs.filter((text) => text.includes("osu!")),
