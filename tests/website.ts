@@ -4,6 +4,7 @@ import { createInterface } from "node:readline";
 import { defaultLanguage, type LanguageCode } from "#/domain/languages";
 import { type Api, createApi } from "./api/api.ts";
 import { listen } from "./api/listen.ts";
+import { ahead, setClock } from "./clock.ts";
 
 /** What can go wrong with an answer. The website has to cope with all of them. */
 export const troubles = ["status 500", "HTML instead of JSON", "no connection"] as const;
@@ -63,8 +64,9 @@ export const startWebsite = async () => {
     }
   });
 
+  const start = `(${setClock.toString()})(${ahead}); await import("./.output/server/index.mjs");`;
   // With --no-orphans, it also stops if the tests are killed before they can stop it.
-  const website = spawn("node_modules/.bin/bun", ["--no-orphans", ".output/server/index.mjs"], {
+  const website = spawn("node_modules/.bin/bun", ["--no-orphans", "--eval", start], {
     env: {
       API_URL: api.origin,
       PROFILE_HISTORY_URL: api.origin,
