@@ -1,7 +1,7 @@
 // What only a browser can show: nothing moves, menus are on top of everything, and people who can't see the page can use
 // it. It opens the website that `vite build` made, on a computer and on a phone.
 import axe from "axe-core";
-import { type Browser, chromium, type Page as Tab, type Request } from "playwright";
+import { type Locator, type Browser, chromium, type Page as Tab, type Request } from "playwright";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { languages } from "#/domain/languages";
 import { longName, mika, ren } from "./api/data.ts";
@@ -630,16 +630,19 @@ test("a beatmap leads to the same difficulty on osu!'s website", async () => {
   await close();
 });
 
+/** What each says, without the space after its icon. */
+const wordsOf = async (labels: Locator) => (await labels.allInnerTexts()).map((text) => text.trim());
+
 test("a beatmap has its status here and on osu!, and who nominated it", async () => {
   const { tab, close } = await openTab("computer");
   const facts = tab.locator(".beatmap-origin .fact > dd");
   await tab.goto("/b/7000002");
   await settle(tab);
-  expect((await facts.allInnerTexts()).slice(2)).toEqual(["Loved", "Unranked"]);
+  expect((await wordsOf(facts)).slice(2)).toEqual(["Loved", "Unranked"]);
   expect(await tab.locator(".beatmap-nomination").innerText()).toMatch(/^Nominated .+ by \[ Ren \]$/);
   await tab.goto("/b/7000001");
   await settle(tab);
-  expect((await facts.allInnerTexts()).slice(2)).toEqual(["Ranked", "Ranked"]);
+  expect((await wordsOf(facts)).slice(2)).toEqual(["Ranked", "Ranked"]);
   expect(await tab.locator(".beatmap-nomination").innerText()).toBe("");
   await close();
 });
@@ -1005,7 +1008,7 @@ describe("the search for beatmaps", () => {
     await tab.goto("/beatmaps?q=song%208");
     await settle(tab);
     const card = tab.locator(".beatmapset-card", { hasText: /^Night Song 8(?!\d)/ });
-    expect(await card.locator(".beatmapset-card-osu > span").allInnerTexts()).toEqual(["Loved", "Unranked"]);
+    expect(await wordsOf(card.locator(".beatmapset-card-osu > span"))).toEqual(["Loved", "Unranked"]);
     await close();
   });
 
@@ -1014,7 +1017,7 @@ describe("the search for beatmaps", () => {
     await tab.goto("/beatmaps?q=song%206");
     await settle(tab);
     const card = tab.locator(".beatmapset-card", { hasText: /^Night Song 6(?!\d)/ });
-    expect(await card.locator(".beatmapset-card-osu > span").allInnerTexts()).toEqual(["Unranked"]);
+    expect(await wordsOf(card.locator(".beatmapset-card-osu > span"))).toEqual(["Unranked"]);
     await close();
   });
 
