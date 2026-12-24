@@ -4,7 +4,7 @@ import path from "node:path";
 import ts from "typescript";
 
 /** Takes the place of a value in a template, such as `rank-${grade}`. */
-const value = "\0";
+export const value = "\0";
 
 const isText = (node: ts.Node) =>
   (ts.isCallExpression(node.parent) && /(^|\.)t$/.test(node.parent.expression.getText())) ||

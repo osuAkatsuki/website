@@ -24,6 +24,18 @@
   gap: 8px;
 }
 
+/* Next to each other on most phones, so that the ranking stays where it is when somebody chooses another mode */
+@media (max-width: 480px) {
+  .player-filters {
+    gap: 8px;
+  }
+
+  .player-filters > .choice-group > .choice,
+  .player-filters > .country-picker {
+    padding-inline: 10px;
+  }
+}
+
 .country-flag {
   width: 20px;
   height: 20px;

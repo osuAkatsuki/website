@@ -4,3 +4,4 @@
 /src/i18n/translations/** linguist-generated
 /docs/** linguist-generated
 /docs/en/** -linguist-generated
+/src/styles/icons/** linguist-generated
