@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { languages } from "#/domain/languages";
 import { longName, mika, ren } from "./api/data.ts";
 import { type Page, pages } from "./pages.ts";
+import { ahead, setClock } from "./clock.ts";
 import { startWebsite, userAgent, type VisitorOptions } from "./website.ts";
 
 let website: Awaited<ReturnType<typeof startWebsite>>;
@@ -73,6 +74,7 @@ const openTab = async (screen: keyof typeof screens, options: VisitorOptions = {
   await context.addCookies(
     Object.entries(cookies).map(([name, value]) => ({ name, value, url: website.origin })),
   );
+  await context.addInitScript(setClock, ahead);
   await context.addInitScript(takeNotes);
   context.setDefaultTimeout(10_000);
   context.on("page", countRequests);
@@ -378,6 +380,21 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     expect(await missingIconsOn(tab)).toEqual([]);
     // The styles, and only the part of the font with this icon
     expect(loaded).toHaveLength(2);
+    await close();
+  });
+
+  test("nothing moves when it's known last whether a player is online", async () => {
+    const before = (path: string) => (path === "/isOnline" ? wait(700) : undefined);
+    const { tab, close } = await openTab(screen, { before });
+    await tab.goto("/patcher");
+    await settle(tab);
+    await tab.evaluate((next) => {
+      window.notes = { shifts: [], transitions: 0 };
+      history.pushState({}, "", next);
+    }, `/u/${mika}`);
+    await settle(tab);
+    expect(await tab.locator(".online-status").innerText()).toBe("Online");
+    expect(await shiftsOn(tab)).toEqual([]);
     await close();
   });
 

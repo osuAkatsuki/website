@@ -163,6 +163,13 @@
     justify-content: center;
   }
 
+  /* On a line of its own, as "Online" is much shorter than when they were, and we only know later which it is */
+  .online-status {
+    flex-basis: 100%;
+    justify-content: center;
+    order: 1;
+  }
+
   .profile-name {
     font-size: min(32px, calc(100cqi / var(--name-width)));
     overflow-wrap: normal;
