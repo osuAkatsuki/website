@@ -1,3 +1,6 @@
+import type { Mode } from "./modes";
+import type { FilterMod } from "./mods";
+
 /** How many characters the API accepts in a search, whatever they are */
 export const longestSearch = 100;
 
@@ -24,6 +27,6 @@ export type SearchedKeyCount = (typeof searchedKeyCounts)[number];
 /** As many tags as can be searched for at once */
 export const mostTags = 3;
 
-/** The mods that we know the pp for: none, HR, DT, and HD with DT, with the numbers of the game. */
-export const modsForPp = [0, 16, 64, 72] as const;
-export type ModsForPp = (typeof modsForPp)[number];
+/** Returns the mods that beatmaps can be searched with. We know the pp for each combination of them that the game allows. */
+export const searchedModsOf = (mode: Mode): readonly FilterMod[] =>
+  mode === 3 ? ["HT", "DT"] : ["EZ", "HT", "HD", "DT", "HR"];

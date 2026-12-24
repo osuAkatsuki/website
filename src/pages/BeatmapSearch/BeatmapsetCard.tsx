@@ -6,6 +6,7 @@ import { Nomination } from "#/components/Nomination";
 import { ModBadges } from "#/components/ModBadges";
 import { formatLength, formatNumber } from "#/domain/format";
 import type { Mode } from "#/domain/modes";
+import { speedOf } from "#/domain/mods";
 import { mostStars, type Range } from "#/domain/searches";
 import { starColourOnCards } from "#/domain/starRatings";
 import { beatmapsetUrl, coverUrl } from "#/domain/urls";
@@ -139,8 +140,7 @@ interface ForPpProps {
 /** Which difficulty and mods give the most here, and how many players use it for that. */
 const ForPp = ({ pick: { mods, stars, popularity }, pp, difficulty, mode, plays }: ForPpProps) => {
   const { t } = useI18n();
-  // DT makes it faster and shorter.
-  const speed = mods & 64 ? 1.5 : 1;
+  const speed = speedOf(mods);
   const share = `${Math.round(popularity * 100)}%`;
   return (
     <>

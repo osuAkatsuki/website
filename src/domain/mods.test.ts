@@ -2,11 +2,12 @@ import { expect, test } from "vitest";
 import {
   filterModsOf,
   modFilterBits,
-  modFilterIn,
+  modFilterOf,
   modFilterText,
   modsOf,
   parseModFilter,
   scoreMultiplier,
+  speedOf,
   toggleMod,
 } from "./mods";
 
@@ -15,7 +16,7 @@ const acronyms = (bits: number) =>
     .map((mod) => mod.acronym)
     .join("");
 
-const bits = { NF: 1, TD: 4, HD: 8, HR: 16, SD: 32, DT: 64, RX: 128, NC: 512, PF: 16384 };
+const bits = { NF: 1, TD: 4, HD: 8, HR: 16, SD: 32, DT: 64, RX: 128, HT: 1 << 8, NC: 512, PF: 16384 };
 
 test("no mods", () => {
   expect(modsOf(0)).toEqual([]);
@@ -77,7 +78,11 @@ test("a mod can be added and removed, and replaces what it doesn't go with", () 
 test("only plays of mania can be filtered by Fade In", () => {
   expect(filterModsOf(3)).toContain("FI");
   expect(filterModsOf(0)).not.toContain("FI");
-  expect(modFilterIn(3, ["FI", "DT"])).toEqual(["FI", "DT"]);
-  expect(modFilterIn(0, ["FI", "DT"])).toBeUndefined();
-  expect(modFilterIn(0, [])).toEqual([]);
+  expect(modFilterOf(filterModsOf(3), ["FI", "DT"])).toEqual(["FI", "DT"]);
+  expect(modFilterOf(filterModsOf(0), ["FI", "DT"])).toBeUndefined();
+  expect(modFilterOf(filterModsOf(0), [])).toEqual([]);
+});
+
+test("mods change how fast a beatmap is", () => {
+  expect([bits.HD | bits.DT, bits.HT, bits.HR, 0].map(speedOf)).toEqual([1.5, 0.75, 1, 1]);
 });

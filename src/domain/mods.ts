@@ -93,11 +93,9 @@ export const filterModsOf = (mode: Mode): FilterMod[] =>
 /** Exactly these mods, or none if it's empty. */
 export type ModFilter = readonly FilterMod[];
 
-/** Returns the filter if plays of the mode can have it, and otherwise none. */
-export const modFilterIn = (mode: Mode, mods?: ModFilter): ModFilter | undefined => {
-  const possible = filterModsOf(mode);
-  return mods?.every((mod) => possible.includes(mod)) ? mods : undefined;
-};
+/** Returns the filter if all of its mods are possible, and otherwise none. */
+export const modFilterOf = (possible: readonly FilterMod[], mods?: ModFilter): ModFilter | undefined =>
+  mods?.every((mod) => possible.includes(mod)) ? mods : undefined;
 
 /** How addresses write that a play has no mods. */
 const noMods = "NM";
@@ -116,6 +114,12 @@ export const modFilterText = (mods: ModFilter): string => (mods.length === 0 ? n
 /** Returns the bits of the mods. Nightcore also has the one of Double Time. */
 export const modFilterBits = (mods: ModFilter): number =>
   mods.reduce((bits, mod) => bits | (1 << allMods.indexOf(modNamed(mod))), 0);
+
+/** Returns how much faster the bits of mods make a beatmap. */
+export const speedOf = (bits: number): number => {
+  if (bits & modFilterBits(["DT"])) return 1.5;
+  return bits & modFilterBits(["HT"]) ? 0.75 : 1;
+};
 
 /** Mods that the game doesn't allow together. */
 const exclusive = [

@@ -29,8 +29,10 @@ const searchOf = ({ search }: ReturnType<typeof addressOf>) =>
 
 test("only what differs from a search without a choice is in the address", () => {
   expect(searchOf(addressOf({ ...choice, page: 1 }))).toEqual({});
-  expect(searchOf(addressOf({ ...choice, mods: 0, stars: { min: 5, max: mostStars } }))).toEqual({
-    ...{ mods: 0, min: 5, p: 3 },
+  expect(
+    searchOf(addressOf({ ...choice, mods: ["HD", "DT", "HR"], stars: { min: 5, max: mostStars } })),
+  ).toEqual({
+    ...{ mods: "HDDTHR", min: 5, p: 3 },
   });
 });
 

@@ -1090,13 +1090,21 @@ describe("the search for beatmaps", () => {
 
   test("shows the pp with the chosen mods, and leaves both out for loved beatmaps", async () => {
     const { tab, errors, asked, close } = await openTab("computer");
-    await tab.goto("/beatmaps?minpp=300&mods=16");
+    await tab.goto("/beatmaps?minpp=300&mods=HR");
     await settle(tab);
     const card = tab.locator(".beatmapset-card").first();
     expect(await card.locator(".beatmapset-card-pp-value").innerText()).toBe("300pp");
     expect(await tab.getByRole("group", { name: "pp", exact: true }).count()).toBe(1);
-    await tab.getByRole("group", { name: "Mods" }).getByRole("link", { name: "HDDT" }).click();
-    await tab.waitForURL("/beatmaps?mode=0&mods=72&minpp=300");
+    const mods = tab.getByRole("group", { name: "Mods" });
+    await mods.getByRole("link", { name: "HD" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&mods=HDHR&minpp=300");
+    await mods.getByRole("link", { name: "DT" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&mods=HDDTHR&minpp=300");
+    await settle(tab);
+    expect(searchesIn(asked).at(-1)).toMatchObject({ mods: "88" });
+    // The game doesn't allow it with HR.
+    await mods.getByRole("link", { name: "EZ" }).click();
+    await tab.waitForURL("/beatmaps?mode=0&mods=EZHDDT&minpp=300");
     await tab.getByRole("group", { name: "Status" }).getByRole("link", { name: "Loved" }).click();
     await tab.waitForURL("/beatmaps?mode=0&status=loved");
     await settle(tab);
@@ -1111,15 +1119,15 @@ describe("the search for beatmaps", () => {
 
   test("finds mania beatmaps with so many keys, and forgets the keys for other modes", async () => {
     const { tab, errors, asked, close } = await openTab("computer");
-    await tab.goto("/beatmaps?mode=3");
+    await tab.goto("/beatmaps?mode=3&mods=DT");
     await settle(tab);
     await tab.getByRole("group", { name: "Keys" }).getByRole("link", { name: "7K" }).click();
-    await tab.waitForURL("/beatmaps?mode=3&keys=7");
+    await tab.waitForURL("/beatmaps?mode=3&mods=DT&keys=7");
     await settle(tab);
     expect(searchesIn(asked).at(-1)).toMatchObject({ mode: "3", keys: "7", p: "1" });
     expect(await tab.locator(".beatmapset-card-title").first().innerText()).toBe("Night Song 3");
     await tab.getByRole("link", { name: "Taiko" }).click();
-    await tab.waitForURL("/beatmaps?mode=1");
+    await tab.waitForURL("/beatmaps?mode=1&mods=DT");
     await settle(tab);
     expect(searchesIn(asked).at(-1)).not.toHaveProperty("keys");
     expect(await tab.getByRole("group", { name: "Keys" }).count()).toBe(0);

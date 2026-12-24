@@ -4,7 +4,7 @@ import type { SessionUser } from "#/api/session";
 import { lastTopPlaysPage } from "#/api/topPlays";
 import { addressIn } from "#/domain/languages";
 import { chooseMode, modeInTitles } from "#/domain/modes";
-import { modFilterIn, parseModFilter } from "#/domain/mods";
+import { filterModsOf, modFilterOf, parseModFilter } from "#/domain/mods";
 import { boardOf, clanSortOf } from "#/domain/rankings";
 import { logoUrl, socialTags } from "#/domain/socialTags";
 import { Leaderboard } from "#/pages/Leaderboard/Leaderboard";
@@ -53,7 +53,11 @@ const toRanking = (search: z.infer<typeof searchSchema>, user: SessionUser | nul
     const page = choice.page > lastTopPlaysPage ? 1 : choice.page;
     return {
       of: "plays",
-      choice: { ...choice, page, mods: modFilterIn(choice.mode, parseModFilter(search.mods ?? "")) },
+      choice: {
+        ...choice,
+        page,
+        mods: modFilterOf(filterModsOf(choice.mode), parseModFilter(search.mods ?? "")),
+      },
     };
   }
   const keys = choice.mode === 3 && board === "pp" ? search.keys : undefined;

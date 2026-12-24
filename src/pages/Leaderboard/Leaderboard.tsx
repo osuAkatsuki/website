@@ -2,14 +2,15 @@ import { hashKey } from "@tanstack/react-query";
 import { ChoiceLink } from "#/components/ChoiceLink";
 import { Loading, LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
+import { ModFilterPicker } from "#/components/ModFilterPicker";
 import { useShownWhileLoading } from "#/components/useShownWhileLoading";
 import { rankedKeyCounts } from "#/domain/modes";
+import { filterModsOf } from "#/domain/mods";
 import { defaultSorts } from "#/domain/rankings";
 import { useI18n } from "#/i18n/I18n";
 import { ClanTable } from "./ClanTable";
 import { CountryPicker } from "./CountryPicker";
 import { ManiaKeyTable } from "./ManiaKeyTable";
-import { ModFilterPicker } from "./ModFilterPicker";
 import { PlayTable } from "./PlayTable";
 import { PlayerTable } from "./PlayerTable";
 import {
@@ -62,7 +63,13 @@ export const Leaderboard = ({ ranking }: { ranking: Ranking }) => {
               </div>
             )}
             {ranking.of === "clans" && <ClanSorts ranking={ranking} />}
-            {ranking.of === "plays" && <ModFilterPicker ranking={ranking} />}
+            {ranking.of === "plays" && (
+              <ModFilterPicker
+                possible={filterModsOf(ranking.choice.mode)}
+                chosen={ranking.choice.mods}
+                linkTo={(mods) => addressOf(playsWith(ranking, mods))}
+              />
+            )}
           </div>
           <Loading resetKey={hashKey([ranking])} placeholder={<LoadingRows rows={25} />}>
             {shown.of === "players" &&

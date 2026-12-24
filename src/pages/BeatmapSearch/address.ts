@@ -1,5 +1,6 @@
 import type { LinkProps } from "@tanstack/react-router";
 import type { BeatmapSearchChoice } from "#/api/beatmapSearch";
+import { modFilterText } from "#/domain/mods";
 import { longestLength, mostBpm, mostPp, mostStars } from "#/domain/searches";
 
 type Sort = BeatmapSearchChoice["sort"];
@@ -24,7 +25,7 @@ export const addressOf = (choice: BeatmapSearchChoice) =>
       rx: choice.variant || undefined,
       status: choice.status === "loved" ? "loved" : undefined,
       only: choice.onlyAkatsuki ? "akatsuki" : undefined,
-      mods: choice.mods,
+      mods: choice.mods && modFilterText(choice.mods),
       keys: choice.keys,
       tags: choice.tags.length > 1 ? choice.tags.join("-") : choice.tags[0],
       minpp: choice.pp.min || undefined,

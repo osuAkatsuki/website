@@ -4,7 +4,7 @@ import type { LeaderboardChoice } from "#/api/leaderboard";
 import type { TopPlaysChoice } from "#/api/topPlays";
 import type { useShownWhileLoading } from "#/components/useShownWhileLoading";
 import type { ModeChoice, RankedKeyCount } from "#/domain/modes";
-import { type ModFilter, modFilterIn, modFilterText } from "#/domain/mods";
+import { filterModsOf, type ModFilter, modFilterOf, modFilterText } from "#/domain/mods";
 import { type ClanSort, defaultSorts } from "#/domain/rankings";
 
 /** Which leaderboard is shown, and what's chosen on it. */
@@ -16,7 +16,6 @@ export type Ranking =
 
 export type PlayerRanking = Extract<Ranking, { of: "players" }>;
 export type ClanRanking = Extract<Ranking, { of: "clans" }>;
-export type PlayRanking = Extract<Ranking, { of: "plays" }>;
 
 /** What the tables of all leaderboards get. */
 export interface RankingTableProps<Choice> {
@@ -65,7 +64,7 @@ export const inMode = (ranking: Ranking, { mode, variant }: ModeChoice): Ranking
   const choice = { mode, variant, page: 1 };
   if (ranking.of === "players") return { of: "players", choice: { ...ranking.choice, ...choice } };
   if (ranking.of === "clans") return withChoice(ranking, choice);
-  return { of: "plays", choice: { ...choice, mods: modFilterIn(mode, ranking.choice.mods) } };
+  return { of: "plays", choice: { ...choice, mods: modFilterOf(filterModsOf(mode), ranking.choice.mods) } };
 };
 
 export const onPage = (ranking: Ranking, page: number) => withChoice(ranking, { page });

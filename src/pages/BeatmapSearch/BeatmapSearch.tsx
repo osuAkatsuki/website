@@ -7,17 +7,12 @@ import { ChoiceLink } from "#/components/ChoiceLink";
 import { EmptyState } from "#/components/EmptyState";
 import { Loading, LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
+import { ModFilterPicker } from "#/components/ModFilterPicker";
 import { Pagination } from "#/components/Pagination";
 import { useShownWhileLoading } from "#/components/useShownWhileLoading";
+import { modFilterOf } from "#/domain/mods";
 import { isSamePage } from "#/domain/pages";
-import {
-  longestLength,
-  type ModsForPp,
-  modsForPp,
-  mostBpm,
-  mostPp,
-  searchedKeyCounts,
-} from "#/domain/searches";
+import { longestLength, mostBpm, mostPp, searchedKeyCounts, searchedModsOf } from "#/domain/searches";
 import { useI18n } from "#/i18n/I18n";
 import { useBeatmapSearch } from "#/queries/beatmapSearch";
 import { useSession } from "#/queries/session";
@@ -70,11 +65,15 @@ export const BeatmapSearch = ({ choice }: ChoiceProps) => {
         <div className="beatmap-search-modes">
           <ModeBar
             chosen={choice}
-            // Each mode has its own tags, and only mania has keys.
+            // Each mode has its own tags and mods, and only mania has keys.
             linkTo={(wanted) =>
               addressWith(choice, {
                 ...wanted,
-                ...(wanted.mode !== choice.mode && { tags: [], keys: undefined }),
+                ...(wanted.mode !== choice.mode && {
+                  tags: [],
+                  keys: undefined,
+                  mods: modFilterOf(searchedModsOf(wanted.mode), choice.mods),
+                }),
               })
             }
           />
@@ -152,7 +151,11 @@ const Filters = ({ choice, change }: FiltersProps) => {
       <div className="beatmap-search-main">
         {choice.status === "ranked" && (
           <>
-            <ModsChoice choice={choice} />
+            <ModFilterPicker
+              possible={searchedModsOf(choice.mode)}
+              chosen={choice.mods}
+              linkTo={(mods) => addressWith(choice, { mods })}
+            />
             <PpSlider
               chosen={choice.pp}
               onChoose={(pp) => {
@@ -211,26 +214,6 @@ const Filters = ({ choice, change }: FiltersProps) => {
           />
         </div>
       </details>
-    </div>
-  );
-};
-
-const modsNames: Record<ModsForPp, string> = { 0: "NM", 16: "HR", 64: "DT", 72: "HDDT" };
-
-const ModsChoice = ({ choice }: ChoiceProps) => {
-  const { t } = useI18n();
-  return (
-    <div className="choice-group choice-group-inset" role="group" aria-label={t("Mods")}>
-      {[undefined, ...modsForPp].map((mods) => (
-        <ChoiceLink
-          key={mods ?? "any"}
-          {...addressWith(choice, { mods })}
-          chosen={mods === choice.mods}
-          className="choice"
-        >
-          {mods === undefined ? t("Any mods") : modsNames[mods]}
-        </ChoiceLink>
-      ))}
     </div>
   );
 };
