@@ -10,6 +10,7 @@ const choice: BeatmapSearchChoice = {
   status: "ranked",
   onlyAkatsuki: false,
   mods: undefined,
+  keys: undefined,
   tags: [],
   pp: { min: 0, max: mostPp },
   stars: { min: 0, max: mostStars },

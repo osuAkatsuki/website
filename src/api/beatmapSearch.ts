@@ -1,6 +1,14 @@
 import { z } from "zod/mini";
 import type { Mode, Variant } from "#/domain/modes";
-import { type ModsForPp, longestLength, mostBpm, mostPp, mostStars, type Range } from "#/domain/searches";
+import {
+  longestLength,
+  type ModsForPp,
+  mostBpm,
+  mostPp,
+  mostStars,
+  type Range,
+  type SearchedKeyCount,
+} from "#/domain/searches";
 import { nominatedBy, statusOnOsu } from "./beatmaps";
 import { get } from "./client";
 
@@ -57,6 +65,8 @@ export interface BeatmapSearchChoice {
   onlyAkatsuki: boolean;
   /** Without it, each beatmap is shown with the mods that most players farm it with. */
   mods: ModsForPp | undefined;
+  /** Only mania beatmaps have them. Without it, they're all found. */
+  keys: SearchedKeyCount | undefined;
   /** The ids of osu!'s tags that a difficulty has to have, each of them */
   tags: readonly number[];
   /** These are all with the mods. */
@@ -84,6 +94,7 @@ export const searchBeatmapsets = (choice: BeatmapSearchChoice) =>
       status: choice.status,
       only_akatsuki: choice.onlyAkatsuki ? 1 : undefined,
       mods: choice.mods,
+      keys: choice.keys,
       tags: choice.tags.join(",") || undefined,
       min_pp: choice.pp.min || undefined,
       max_pp: choice.pp.max < mostPp ? choice.pp.max : undefined,

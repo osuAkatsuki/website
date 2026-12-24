@@ -17,6 +17,10 @@ export const longestLength = 360;
 /** With the speed of the mods */
 export const mostBpm = 400;
 
+/** The key counts that enough mania beatmaps have to search for them. */
+export const searchedKeyCounts = [4, 5, 6, 7, 8, 9, 10] as const;
+export type SearchedKeyCount = (typeof searchedKeyCounts)[number];
+
 /** As many tags as can be searched for at once */
 export const mostTags = 3;
 

@@ -25,6 +25,7 @@ import {
   oneOfParam,
   pageParam,
   ppParam,
+  searchedKeysParam,
   searchTextParam,
   starsParam,
   tagsParam,
@@ -40,6 +41,8 @@ const searchSchema = z.object({
   /** Only what has another status on osu! */
   only: oneOfParam(["akatsuki"]),
   mods: modsForPpParam,
+  /** Only for mania */
+  keys: searchedKeysParam,
   tags: tagsParam,
   minpp: ppParam,
   maxpp: ppParam,
@@ -69,12 +72,14 @@ const toChoice = (search: z.infer<typeof searchSchema>, user: SessionUser | null
     ),
   ].slice(0, mostTags);
   const sorts = sortsOf({ status, tags });
+  const chosenMode = chooseMode({ mode: search.mode, variant: search.rx }, user?.favourite_mode);
   return {
     text: search.q ?? "",
-    ...chooseMode({ mode: search.mode, variant: search.rx }, user?.favourite_mode),
+    ...chosenMode,
     status,
     onlyAkatsuki: search.only === "akatsuki",
     mods: isLoved ? undefined : search.mods,
+    keys: chosenMode.mode === 3 ? search.keys : undefined,
     pp: isLoved ? rangeOf(0, mostPp) : rangeOf(search.minpp, search.maxpp ?? mostPp),
     stars: rangeOf(search.min, search.max ?? mostStars),
     length: rangeOf(search.minlength, search.maxlength ?? longestLength),

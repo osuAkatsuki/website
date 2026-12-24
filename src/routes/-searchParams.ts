@@ -4,14 +4,22 @@ import { languages } from "#/domain/languages";
 import { rankedKeyCounts } from "#/domain/modes";
 import { parseModFilter } from "#/domain/mods";
 import { safeRedirect } from "#/domain/redirects";
-import { longestLength, longestSearch, modsForPp, mostBpm, mostPp, mostStars } from "#/domain/searches";
+import {
+  longestLength,
+  longestSearch,
+  modsForPp,
+  mostBpm,
+  mostPp,
+  mostStars,
+  searchedKeyCounts,
+} from "#/domain/searches";
 
 // Addresses can be typed or outdated, so whatever is wrong counts as missing.
 const optional = <T extends z.ZodMiniType>(schema: T) => z.catch(z.optional(schema), undefined);
 
 export const modeParam = optional(z.literal([0, 1, 2, 3]));
 export const variantParam = optional(z.literal([0, 1, 2]));
-/** How many keys mania beatmaps have. */
+/** How many keys mania beatmaps have, on a leaderboard. */
 export const keysParam = optional(z.literal(rankedKeyCounts));
 export const idParam = optional(z.int().check(z.positive()));
 /** Something that's only there if it's true. */
@@ -36,6 +44,8 @@ export const bpmParam = amountParam(mostBpm);
 export const tagsParam = optional(
   z.union([z.int().check(z.positive()), z.string().check(z.regex(/^\d+(-\d+)*$/))]),
 );
+/** The same in a search. */
+export const searchedKeysParam = optional(z.literal(searchedKeyCounts));
 export const modsForPpParam = optional(z.literal(modsForPp));
 export const countryParam = optional(
   z.string().check(z.regex(/^[a-z]{2}$/i), z.refine(isKnownCountry), z.toLowerCase()),
