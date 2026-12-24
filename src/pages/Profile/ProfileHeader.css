@@ -163,11 +163,11 @@
     justify-content: center;
   }
 
-  /* On a line of its own, as "Online" is much shorter than when they were, and we only know later which it is */
-  .online-status {
+  /* On its own line, so that nothing moves when it turns out to be shorter than what it takes the space of */
+  .profile-meta > .online-status {
     flex-basis: 100%;
-    justify-content: center;
     order: 1;
+    justify-content: center;
   }
 
   .profile-name {
