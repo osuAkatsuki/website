@@ -48,7 +48,8 @@ or renaming a route, before `pnpm check`, and commit it with the route. Never ch
 
 - Only another page has a transition and the line at the top. `isSamePage` says what counts as another page.
 - What's chosen on a page, such as a mode, reacts right away: read it with `useLiveAddress`, not with `useSearch`.
-  Parts that need new data use `useShownWhileLoading`. They stay, dimmed, and are replaced in one step.
+  Parts that need new data use `useShownWhileLoading`. They stay, dimmed, and are replaced in one step. The new ones fade
+  in, also if they were loaded before.
 - Nothing that's shown may move because something else arrives. Pictures have a `width` and a `height`, or both in CSS.
   A placeholder is as high as what it stands for. If nobody can know that, the parts are in an element with the class
   `in-order`, with `LoadingRows` as their placeholders: each one shows up after those above it.
