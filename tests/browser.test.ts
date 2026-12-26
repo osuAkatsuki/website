@@ -173,11 +173,13 @@ const waitForRequests = async (tab: Tab) => {
 
 /** Skips to the end of everything that moves or fades in, and returns if there was nothing. */
 const finishAnimations = () => {
-  const running = document
-    .getAnimations()
-    .filter(
-      ({ playState, effect }) => playState === "running" && effect?.getTiming().iterations !== Infinity,
-    );
+  const running = document.getAnimations().filter(
+    ({ playState, effect, timeline }) =>
+      playState === "running" &&
+      effect?.getTiming().iterations !== Infinity &&
+      // Not what follows scrolling, which has no end
+      timeline === document.timeline,
+  );
   for (const animation of running) animation.finish();
   return running.length === 0;
 };
@@ -530,11 +532,53 @@ describe("another leaderboard", () => {
     await settle(tab);
     const places = await placesOn(tab, rows);
     expect(places).toHaveLength(rows);
-    for (const choice of ["Score", "Clans", "Top plays"]) {
+    for (const choice of ["Score", "Clans", "Top plays", "Mania", "Performance", "4K"]) {
       await tab.getByRole("link", { name: choice, exact: true }).click();
       await settle(tab);
       expect(await placesOn(tab, rows), choice).toEqual(places);
     }
+    await close();
+  });
+});
+
+describe("the filter for mods on the leaderboard of plays", () => {
+  /** On which sides it fades out. */
+  const fadesOn = (tab: Tab) =>
+    tab.locator(".mod-filter").evaluate(async (filter) => {
+      // Fades follow in the next frame.
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+      const { maskImage } = getComputedStyle(filter);
+      if (maskImage === "none") throw new Error("It never fades.");
+      const isHidden = (side: string) =>
+        getComputedStyle(filter).getPropertyValue(`--hidden-${side}`) !== "0px";
+      return { left: isHidden("before"), right: isHidden("after") };
+    });
+  const scrollTo = (tab: Tab, position: number) =>
+    tab.locator(".mod-filter").evaluate((filter, left) => {
+      filter.scrollLeft = left;
+    }, position);
+
+  test.each(["no-preference", "reduce"] as const)("fades where there's more, motion: %s", async (motion) => {
+    const { tab, close } = await openTab("phone");
+    await tab.emulateMedia({ reducedMotion: motion });
+    await tab.goto("/leaderboard");
+    await settle(tab);
+    await tab.getByRole("link", { name: "Top plays", exact: true }).click();
+    await settle(tab);
+    expect(await fadesOn(tab)).toEqual({ left: false, right: true });
+    await scrollTo(tab, 45);
+    expect(await fadesOn(tab)).toEqual({ left: true, right: true });
+    await scrollTo(tab, 1000);
+    expect(await fadesOn(tab)).toEqual({ left: true, right: false });
+    await close();
+  });
+
+  test("doesn't fade where everything fits", async () => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto("/leaderboard?of=plays");
+    await settle(tab);
+    expect(await fadesOn(tab)).toEqual({ left: false, right: false });
     await close();
   });
 });

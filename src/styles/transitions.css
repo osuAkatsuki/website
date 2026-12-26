@@ -38,7 +38,7 @@ a[data-transitioning] {
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*),
-  .navigation-progress ~ #app * {
+  .navigation-progress ~ #app :not(.edge-fade) {
     animation: none !important;
   }
 }

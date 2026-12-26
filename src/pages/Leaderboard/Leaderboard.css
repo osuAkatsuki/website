@@ -12,7 +12,7 @@
   border-bottom: 1px solid var(--home-border);
 }
 
-/* On one line, which can be swiped if it's too long. It's next to the tabs wherever the choice of the country is. */
+/* On one line, which can be swiped if it's too long */
 .leaderboard-head > .mod-filter {
   flex: 1 1 0;
   flex-wrap: nowrap;
@@ -37,6 +37,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* What mania players can be filtered by doesn't fit next to the tabs in every language, so no leaderboard has anything there. */
+@media (max-width: 800px) {
+  .leaderboard-head > .tabs {
+    flex-basis: 100%;
+  }
 }
 
 /* Next to each other on most phones, so that the ranking stays where it is when somebody chooses another mode */
