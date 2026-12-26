@@ -473,20 +473,20 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
 });
 
 describe("a choice that was loaded before", () => {
-  /** Chooses it, and returns how faint what's about it was at most. */
-  const faintestAfter = async (tab: Tab, choice: string) => {
+  /** Chooses it, and returns if what's about it fades in. Being dimmed until it's there is a transition instead. */
+  const fadesInAfter = async (tab: Tab, choice: string) => {
     const link = await tab.getByRole("link", { name: choice, exact: true }).first().elementHandle();
     return tab.evaluate(async (chosen) => {
       if (!(chosen instanceof HTMLElement)) throw new Error("There's no such choice.");
       chosen.click();
-      let faintest = 1;
       for (let frame = 0; frame < 20; frame += 1) {
         await new Promise(requestAnimationFrame);
-        for (const part of document.querySelectorAll("[data-shown]")) {
-          faintest = Math.min(faintest, Number(getComputedStyle(part).opacity));
+        for (const part of document.querySelectorAll("[data-shown=current]")) {
+          const isAnimated = part.getAnimations().some((animation) => !(animation instanceof CSSTransition));
+          if (isAnimated && Number(getComputedStyle(part).opacity) < 1) return true;
         }
       }
-      return faintest;
+      return false;
     }, link);
   };
 
@@ -496,10 +496,10 @@ describe("a choice that was loaded before", () => {
     await settle(tab);
     await tab.getByRole("link", { name: "Relax", exact: true }).first().click();
     await settle(tab);
-    expect(await faintestAfter(tab, "Vanilla")).toBeLessThan(0.7);
+    expect(await fadesInAfter(tab, "Vanilla")).toBe(true);
     await settle(tab);
     await tab.emulateMedia({ reducedMotion: "reduce" });
-    expect(await faintestAfter(tab, "Relax")).toBe(1);
+    expect(await fadesInAfter(tab, "Relax")).toBe(false);
     await close();
   });
 });
