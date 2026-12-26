@@ -504,6 +504,41 @@ describe("a choice that was loaded before", () => {
   });
 });
 
+describe("another leaderboard", () => {
+  /** Where the first rows are, and their columns that every leaderboard has. */
+  const placesOn = (tab: Tab, rows: number) =>
+    tab.evaluate(
+      (count) =>
+        [...document.querySelectorAll(".ranking-table > tbody > tr")].slice(0, count).map((row) =>
+          [".ranking-rank", ".ranking-name", ".ranking-sorted"].map((column) => {
+            const { x, y } = row.querySelector(column)?.getBoundingClientRect() ?? {};
+            return [x, y];
+          }),
+        ),
+      rows,
+    );
+
+  test.each([
+    { width: 1200, rows: 2 },
+    { width: 768, rows: 2 },
+    // The rows of plays are higher there.
+    { width: 390, rows: 1 },
+  ])("has its rows in the same place, $width pixels wide", async ({ width, rows }) => {
+    const { tab, close } = await openTab("computer");
+    await tab.setViewportSize({ width, height: 1600 });
+    await tab.goto("/leaderboard");
+    await settle(tab);
+    const places = await placesOn(tab, rows);
+    expect(places).toHaveLength(rows);
+    for (const choice of ["Score", "Clans", "Top plays"]) {
+      await tab.getByRole("link", { name: choice, exact: true }).click();
+      await settle(tab);
+      expect(await placesOn(tab, rows), choice).toEqual(places);
+    }
+    await close();
+  });
+});
+
 describe("what a mod is called", () => {
   test.each([
     ["a beatmap", "/b/7000002"],

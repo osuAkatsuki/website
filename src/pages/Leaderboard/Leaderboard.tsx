@@ -119,7 +119,7 @@ const Tabs = ({ ranking }: { ranking: Ranking }) => {
 const ClanSorts = ({ ranking }: { ranking: ClanRanking }) => {
   const { t } = useI18n();
   return (
-    <div className="choice-group" role="group" aria-label={t("Ranked by")}>
+    <div className="choice-group choice-group-inset" role="group" aria-label={t("Ranked by")}>
       <ChoiceLink {...addressOf(clansBy(ranking, "1s"))} chosen={ranking.sort === "1s"} className="choice">
         {t("First Places")}
       </ChoiceLink>
