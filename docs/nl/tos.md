@@ -1,11 +1,12 @@
 ---
 title: "Servicevoorwaarden"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Bedankt dat je op Akatsuki speelt! Door deel te nemen aan onze community ga je ermee akkoord dat je je aan de onderstaande algemene voorwaarden houdt.
 
 - Botten, cheaten en hacken zijn absoluut verboden. Hieronder valt elke methode waarmee je jezelf een oneerlijk voordeel geeft ten opzichte van andere spelers, of dat nu met tools van derden is of op een andere manier.
+- Als je Relax met een tablet speelt, gebruik dan alleen de [tabletfilters](/doc/tablet_filters) die we toestaan. Als je een verboden filter gebruikt, is dat reden voor een beperking (restriction).
 - Als je weet dat iemand de regels overtreedt, meld dit dan in-game of in onze Discord. Als je bewust iemand helpt die onze servicevoorwaarden overtreedt, kan dat ertoe leiden dat je van onze diensten wordt verwijderd.
 - Je mag maar één account op Akatsuki hebben. Als je meerdere accounts aanmaakt of gebruikt, worden die accounts uitgeschakeld en wordt je eerste account beperkt (restricted). Heb je om een of andere reden meer dan één account nodig, neem dan rechtstreeks contact met ons op.
 - Probeer geen misbruik te maken van bugs die je op de server vindt, maar meld ze onmiddellijk bij een developer voor een eerlijke beloning.

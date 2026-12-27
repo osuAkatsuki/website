@@ -1,6 +1,6 @@
 ---
 title: "Cara Connect"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Cara Connect ke Akatsuki: Patcher
@@ -51,6 +51,10 @@ Kalau kamu hanya bermain di Akatsuki, kamu bisa mengganti `"$@"` dengan `-devser
 - Hapus perintah `-devserver akatsuki.gg` dari shortcut yang kamu pakai untuk membuka osu!.
 
 Sebaiknya kamu punya minimal dua shortcut: satu untuk [server resmi](https://osu.ppy.sh) dan satu lagi untuk Akatsuki. Demi keamanan, kamu harus memasukkan ulang data login setiap kali berpindah server.
+
+## Bermain Relax dengan Tablet:
+
+- Beberapa filter tablet dilarang di mode permainan Relax kami. Sebelum bermain, cek dulu filter yang kamu pakai di daftar [filter tablet](/doc/tablet_filters) kami.
 
 ## Mengatasi Masalah:
 

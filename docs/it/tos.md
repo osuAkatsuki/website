@@ -1,11 +1,12 @@
 ---
 title: "Termini di servizio"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Grazie per giocare su Akatsuki! Partecipando alla nostra community, accetti di rispettare i Termini e condizioni riportati qui sotto.
 
 - Sono assolutamente vietati bot, cheat e hack. Questo include qualsiasi metodo che ti dia un vantaggio sleale sugli altri giocatori, che sia con strumenti di terze parti o in qualunque altro modo.
+- Se giochi in Relax con una tavoletta grafica, usa solo i [filtri per tavoletta](/doc/tablet_filters) che consentiamo. Usarne uno vietato è un motivo sufficiente per mettere il tuo account in modalità limitata.
 - Se sai che qualcuno sta infrangendo le regole, segnalalo in gioco o sul nostro Discord. Aiutare consapevolmente chi viola i nostri termini di servizio può portare alla rimozione dai nostri servizi.
 - Puoi avere un solo account su Akatsuki. Se crei altri account o accedi ad altri account, questi verranno disattivati e il tuo primo account verrà messo in modalità limitata. Se per qualche motivo ti serve più di un account, contattaci direttamente.
 - Non cercare di sfruttare i bug che trovi sul server: segnalali immediatamente a uno sviluppatore per ricevere un'equa ricompensa.

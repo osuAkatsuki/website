@@ -1,6 +1,6 @@
 ---
 title: "Cum te conectezi"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Cum te conectezi la Akatsuki: Patcher
@@ -11,15 +11,15 @@ reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 
 Patcherul ne trimite informații tehnice, așa cum este descris în [politica noastră de confidențialitate](/doc/privacy).
 
-## Cum te conectezi la Akatsuki: scurtătură Windows
+## Cum te conectezi la Akatsuki: comandă rapidă Windows
 
 - Găsește aplicația `osu!.exe` pe calculatorul tău.
 - Dă clic dreapta pe fișierul `osu!.exe` și selectează **Creare comandă rapidă** (Create Shortcut).
-- Dă clic dreapta pe scurtătura nou creată și selectează **Proprietăți** (Properties).
+- Dă clic dreapta pe comanda rapidă nou creată și selectează **Proprietăți** (Properties).
 - În **Proprietăți**, adaugă `-devserver akatsuki.gg` în câmpul **Țintă** (Target).
-- Apasă pe butonul **Se aplică** (Apply) ca să salvezi modificările.
+- Apasă pe butonul **Aplicare** (Apply) ca să salvezi modificările.
 - Închide fereastra **Proprietăți**.
-- Pornește jocul de la scurtătură.
+- Pornește jocul din comanda rapidă.
 - Distracție plăcută cu osu! pe Akatsuki!
 
 Găsești și un tutorial video [aici](https://youtu.be/vN8zqgmN_kI)!
@@ -48,9 +48,13 @@ Dacă joci exclusiv pe Akatsuki, poți înlocui `"$@"` cu `-devserver akatsuki.g
 
 ## Cum te întorci pe Bancho:
 
-- Șterge comanda `-devserver akatsuki.gg` din scurtătura cu care lansezi osu!.
+- Șterge comanda `-devserver akatsuki.gg` din comanda rapidă cu care lansezi osu!.
 
-Îți recomandăm să ai cel puțin două scurtături: una pentru [serverul oficial](https://osu.ppy.sh) și alta pentru Akatsuki. Din motive de securitate, de fiecare dată când schimbi serverul va trebui să-ți introduci din nou datele de conectare.
+Îți recomandăm să ai cel puțin două comenzi rapide: una pentru [serverul oficial](https://osu.ppy.sh) și alta pentru Akatsuki. Din motive de securitate, de fiecare dată când schimbi serverul va trebui să-ți introduci din nou datele de conectare.
+
+## Cum joci Relax cu o tabletă:
+
+- Unele filtre pentru tabletă sunt interzise în modurile de joc Relax. Înainte să joci, verifică dacă al tău este în lista noastră de [filtre pentru tabletă](/doc/tablet_filters).
 
 ## Rezolvarea problemelor:
 

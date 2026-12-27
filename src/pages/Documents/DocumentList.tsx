@@ -34,6 +34,8 @@ const describe = (slug: string, t: I18n["t"]): { icon: string; about?: string } 
       };
     case "restrictions_appeals":
       return { icon: "scale-balanced", about: t("What a restriction means, and how to appeal it.") };
+    case "tablet_filters":
+      return { icon: "sliders", about: t("Which tablet filters you may use on Relax.") };
     case "tos":
       return { icon: "file-contract", about: t("The rules you agree to by playing on Akatsuki.") };
     default:

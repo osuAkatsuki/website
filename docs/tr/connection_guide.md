@@ -1,6 +1,6 @@
 ---
 title: "Nasıl Bağlanılır"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Akatsuki'ye Nasıl Bağlanılır: Patcher
@@ -51,6 +51,10 @@ Yalnızca Akatsuki'de oynuyorsan `"$@"` yerine `-devserver akatsuki.gg` yazabili
 - osu!'yu başlatmak için kullandığın kısayoldan `-devserver akatsuki.gg` komutunu kaldır.
 
 En az iki kısayol bulundurman önerilir: biri [resmî sunucu](https://osu.ppy.sh), diğeri Akatsuki için. Güvenlik nedeniyle, her sunucu değiştirdiğinde giriş bilgilerini yeniden girmen gerekir.
+
+## Tabletle Relax Oynamak:
+
+- Relax oyun modlarımızda bazı tablet filtreleri yasaktır. Oynamadan önce kullandığın filtreyi [tablet filtreleri](/doc/tablet_filters) listemizden kontrol et.
 
 ## Sorun Giderme:
 

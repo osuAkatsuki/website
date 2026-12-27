@@ -1,6 +1,6 @@
 ---
 title: "Näin yhdistät"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Näin yhdistät Akatsukiin: Patcher
@@ -51,6 +51,10 @@ Jos pelaat ainoastaan Akatsukissa, voit korvata merkinnän `"$@"` tekstillä `-d
 - Poista `-devserver akatsuki.gg` -komento pikakuvakkeesta, jolla käynnistät osu!n.
 
 Suosittelemme pitämään vähintään kahta pikakuvaketta: yhtä [viralliselle palvelimelle](https://osu.ppy.sh) ja toista Akatsukille. Turvallisuussyistä sinun täytyy antaa kirjautumistietosi uudelleen aina, kun vaihdat palvelinta.
+
+## Relaxin pelaaminen piirtopöydällä:
+
+- Jotkin piirtopöydän suodattimet on kielletty Relax-pelimuodoissamme. Tarkista omasi ennen pelaamista [piirtopöytäsuodattimien](/doc/tablet_filters) listastamme.
 
 ## Vianmääritys:
 

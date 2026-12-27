@@ -1,6 +1,6 @@
 ---
 title: "So verbindest du dich"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## So verbindest du dich mit Akatsuki: Patcher
@@ -51,6 +51,10 @@ Wenn du ausschließlich auf Akatsuki spielst, kannst du `"$@"` durch `-devserver
 - Entferne den Befehl `-devserver akatsuki.gg` aus der Verknüpfung, mit der du osu! startest.
 
 Wir empfehlen dir, mindestens zwei Verknüpfungen zu haben: eine für den [offiziellen Server](https://osu.ppy.sh) und eine für Akatsuki. Aus Sicherheitsgründen musst du deine Anmeldedaten bei jedem Serverwechsel neu eingeben.
+
+## Relax mit einem Tablet spielen:
+
+- Einige Tablet-Filter sind in unseren Relax-Spielmodi verboten. Sieh vor dem Spielen in unserer Liste der [Tablet-Filter](/doc/tablet_filters) nach, ob deiner dazugehört.
 
 ## Problemlösung:
 

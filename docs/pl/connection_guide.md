@@ -1,6 +1,6 @@
 ---
 title: "Jak się połączyć"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Jak połączyć się z Akatsuki: Patcher
@@ -51,6 +51,10 @@ Jeśli grasz wyłącznie na Akatsuki, możesz zastąpić `"$@"` tekstem `-devser
 - Usuń polecenie `-devserver akatsuki.gg` ze skrótu, którym uruchamiasz osu!.
 
 Zalecamy mieć co najmniej dwa skróty: jeden do [oficjalnego serwera](https://osu.ppy.sh), a drugi do Akatsuki. Ze względów bezpieczeństwa przy każdej zmianie serwera trzeba ponownie wpisać dane logowania.
+
+## Gra w trybie Relax na tablecie:
+
+- Niektóre filtry do tabletów są zakazane w naszych trybach gry Relax. Zanim zaczniesz grać, sprawdź swój filtr na naszej liście [filtrów do tabletów](/doc/tablet_filters).
 
 ## Rozwiązywanie problemów:
 

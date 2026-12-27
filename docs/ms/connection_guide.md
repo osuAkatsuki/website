@@ -1,6 +1,6 @@
 ---
 title: "Cara Menyambung"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Cara Menyambung ke Akatsuki: Patcher
@@ -51,6 +51,10 @@ Jika anda hanya bermain di Akatsuki, anda boleh menggantikan `"$@"` dengan `-dev
 - Buang command `-devserver akatsuki.gg` daripada shortcut yang anda gunakan untuk melancarkan osu!.
 
 Anda disyorkan menyimpan sekurang-kurangnya dua shortcut: satu untuk [server rasmi](https://osu.ppy.sh) dan satu lagi untuk Akatsuki. Atas sebab keselamatan, anda perlu memasukkan semula maklumat log masuk anda setiap kali bertukar server.
+
+## Bermain Relax dengan Tablet:
+
+- Sesetengah penapis tablet diharamkan dalam mod permainan Relax kami. Sebelum bermain, semak penapis anda dalam senarai [penapis tablet](/doc/tablet_filters) kami.
 
 ## Penyelesaian masalah:
 

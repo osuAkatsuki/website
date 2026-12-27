@@ -1,6 +1,6 @@
 ---
 title: "접속 방법"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Akatsuki 접속 방법: 패처
@@ -51,6 +51,10 @@ Akatsuki에서만 플레이한다면 `"$@"`를 `-devserver akatsuki.gg`로 바�
 - osu!를 실행할 때 쓰는 바로 가기에서 `-devserver akatsuki.gg` 명령어를 삭제하세요.
 
 바로 가기를 최소 2개 만들어 두는 걸 추천해요. 하나는 [공식 서버](https://osu.ppy.sh)용, 다른 하나는 Akatsuki용으로요. 보안상의 이유로 서버를 바꿀 때마다 로그인 정보를 다시 입력해야 해요.
+
+## 태블릿으로 Relax 플레이하기:
+
+- 일부 태블릿 필터는 Akatsuki의 Relax 게임 모드에서 금지되어 있어요. 플레이하기 전에 [태블릿 필터](/doc/tablet_filters) 목록에서 사용 중인 필터를 확인하세요.
 
 ## 문제 해결:
 

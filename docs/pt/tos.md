@@ -1,11 +1,12 @@
 ---
 title: "Termos de Serviço"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Agradecemos por você jogar no Akatsuki! Ao participar da nossa comunidade, você concorda em seguir os Termos e Condições listados abaixo.
 
 - É absolutamente proibido usar bots, cheats ou hacks. Isso inclui qualquer método que dê a você uma vantagem injusta sobre outros jogadores, seja com ferramentas de terceiros ou de qualquer outra forma.
+- Se você joga Relax com mesa digitalizadora, use apenas os [filtros de mesa digitalizadora](/doc/tablet_filters) que permitimos. Usar um filtro proibido é motivo para restrição.
 - Se você souber de alguém quebrando as regras, denuncie no jogo ou no nosso Discord. Ajudar conscientemente alguém que viola nossos termos de serviço pode levar à sua remoção dos nossos serviços.
 - Você só pode ter uma conta no Akatsuki. Se você criar ou acessar várias contas, essas contas serão desativadas e sua primeira conta será restrita. Se por algum motivo você precisar de mais de uma conta, entre em contato diretamente com a gente.
 - Não tente explorar bugs encontrados no servidor; informe-os imediatamente a um desenvolvedor para receber uma recompensa justa.

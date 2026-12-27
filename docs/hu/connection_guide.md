@@ -1,6 +1,6 @@
 ---
 title: "Csatlakozási útmutató"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Csatlakozás az Akatsukihoz: Patcher
@@ -51,6 +51,10 @@ Ha kizárólag az Akatsukin játszol, a `"$@"` helyére beírhatod a `-devserver
 - Töröld a `-devserver akatsuki.gg` parancsot abból a parancsikonból, amellyel az osu!-t indítod.
 
 Érdemes legalább két parancsikont tartanod: egyet a [hivatalos szerverhez](https://osu.ppy.sh), egy másikat pedig az Akatsukihoz. Biztonsági okokból minden szerverváltáskor újra meg kell adnod a bejelentkezési adataidat.
+
+## Relax játék tablettel:
+
+- Egyes tabletszűrők tiltottak a Relax játékmódjainkban. Mielőtt játszol, ellenőrizd a sajátodat a [tabletszűrők](/doc/tablet_filters) listáján.
 
 ## Hibaelhárítás:
 

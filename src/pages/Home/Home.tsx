@@ -1,7 +1,7 @@
 import type { ModeChoice } from "#/domain/modes";
+import { Announcement } from "#/components/Announcement";
 import { ModeBar } from "#/components/ModeBar";
 import { StatTile } from "#/components/StatTile";
-import { TrustedHtml } from "#/components/TrustedHtml";
 import { formatNumber } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { useHomepage } from "#/queries/homepage";
@@ -20,7 +20,7 @@ export const Home = ({ activity }: { activity: ModeChoice }) => {
   return (
     <div className="homepage-main wide-main">
       <HomeHero beatmap={trending[0]} />
-      {alert && <TrustedHtml className="message-bar warning" html={alert} />}
+      {alert && <Announcement place="homepage" html={alert} />}
       <Numbers />
       <Trending beatmaps={trending} />
       <div>

@@ -1,7 +1,7 @@
 import { useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { Announcement } from "#/components/Announcement";
 import { MessageBar, ShownMessage } from "#/components/Messages";
-import { TrustedHtml } from "#/components/TrustedHtml";
 import { accountStateOf } from "#/domain/privileges";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useReloadForOtherPlayer, useSession } from "#/queries/session";
@@ -56,11 +56,7 @@ const Announcements = () => {
   const website = useWebsite();
   return (
     <>
-      {website.alert && (
-        <MessageBar type="info">
-          <TrustedHtml html={website.alert} />
-        </MessageBar>
-      )}
+      {website.alert && <Announcement place="everywhere" html={website.alert} />}
       {website.game_maintenance && (
         <MessageBar type="warning">
           {t(

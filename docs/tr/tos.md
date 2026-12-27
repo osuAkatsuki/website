@@ -1,11 +1,12 @@
 ---
 title: "Hizmet Şartları"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Akatsuki'de oynadığın için teşekkürler! Topluluğumuza katılarak aşağıda listelenen Şartlar ve Koşullar'a uymayı kabul etmiş olursun.
 
 - Bot kullanmak, hile yapmak ve hack kullanmak kesinlikle yasaktır. Üçüncü taraf araçlarla ya da başka bir şekilde, kendine diğer oyunculara karşı haksız avantaj sağlamanın her yolu buna dahildir.
+- Relax'ı tablet ile oynuyorsan yalnızca izin verdiğimiz [tablet filtrelerini](/doc/tablet_filters) kullan. Yasaklı bir filtre kullanmak, kısıtlanman için yeterli bir sebeptir.
 - Kuralları çiğneyen birini biliyorsan oyun içinden veya Discord sunucumuzdan bildir. Hizmet şartlarımızı ihlal eden birine bilerek yardım etmek, hizmetlerimizden çıkarılmana yol açabilir.
 - Akatsuki'de yalnızca bir hesabın olabilir. Birden fazla hesap açarsan veya birden fazla hesaba erişirsen bu hesaplar devre dışı bırakılır ve ilk hesabın kısıtlanır. Herhangi bir nedenle birden fazla hesaba ihtiyacın varsa lütfen doğrudan bizimle iletişime geç.
 - Sunucuda bulduğun hatalardan (bug) yararlanmaya çalışma; adil bir ödül karşılığında bunları hemen bir geliştiriciye bildir.

@@ -1,11 +1,12 @@
 ---
 title: "Regulamin"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Dziękujemy, że grasz na Akatsuki! Biorąc udział w naszej społeczności, zgadzasz się przestrzegać poniższego regulaminu.
 
 - Bezwzględny zakaz botowania, cheatowania i hakowania. Dotyczy to każdego sposobu na zdobycie nieuczciwej przewagi nad innymi graczami, czy to za pomocą zewnętrznych narzędzi, czy w inny sposób.
+- Jeśli grasz w trybie Relax na tablecie, używaj tylko tych [filtrów tabletu](/doc/tablet_filters), na które pozwalamy. Używanie zakazanego filtra jest podstawą do ograniczenia konta.
 - Jeśli wiesz, że ktoś łamie zasady, zgłoś to w grze lub na naszym Discordzie. Świadome pomaganie komuś, kto łamie nasz regulamin, może prowadzić do usunięcia z naszych usług.
 - Możesz mieć tylko jedno konto na Akatsuki. Zakładanie wielu kont lub korzystanie z nich skończy się wyłączeniem tych kont i ograniczeniem Twojego pierwszego konta. Jeśli z jakiegoś powodu potrzebujesz więcej niż jednego konta, skontaktuj się z nami bezpośrednio.
 - Nie próbuj wykorzystywać błędów znalezionych na serwerze. Natychmiast zgłoś je deweloperowi, a otrzymasz uczciwą nagrodę.

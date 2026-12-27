@@ -52,6 +52,10 @@ If you exclusively play on Akatsuki, you can replace `"$@"` with `-devserver aka
 
 It is recommended to maintain at least two shortcuts: one for the [official server](https://osu.ppy.sh) and another one for Akatsuki. For security reasons, each time you switch servers, you'll need to re-enter your login credentials.
 
+## Playing Relax with a Tablet:
+
+- Some tablet filters are banned in our Relax gamemodes. Before you play, check yours in our list of [tablet filters](/doc/tablet_filters).
+
 ## Troubleshooting:
 
 - If you have any issues, feel free to contact us through our [Discord](/discord)!
