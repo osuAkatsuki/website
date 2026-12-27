@@ -1,4 +1,4 @@
-import { CopyButton } from "./CopyButton";
+import { CopyButton } from "#/components/CopyButton";
 import { RichText, useI18n } from "#/i18n/I18n";
 
 const launchOption = "-devserver akatsuki.gg";
