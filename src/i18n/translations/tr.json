@@ -144,7 +144,7 @@
   "Download": "İndir",
   "Download Replay": "Tekrarı İndir",
   "Download for Windows": "Windows için indir",
-  "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "Patcher'ı indir ve aç. Windows .NET'in eksik olduğunu söylerse önce <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>Microsoft'tan indir</a>.",
+  "Download the patcher and open it.": "Patcher'ı indir ve aç.",
   "Download your data": "Verilerini indir",
   "Download {{ title }}": "{{ title }} indir",
   "Download {{ title }} with osu!direct": "osu!direct ile indir: {{ title }}",

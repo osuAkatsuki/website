@@ -144,7 +144,7 @@
   "Download": "Letöltés",
   "Download Replay": "Visszajátszás letöltése",
   "Download for Windows": "Letöltés Windowsra",
-  "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "Töltsd le a patchert, és nyisd meg. Ha a Windows szerint hiányzik a .NET, előbb <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>töltsd le a Microsofttól</a>.",
+  "Download the patcher and open it.": "Töltsd le a patchert, és nyisd meg.",
   "Download your data": "Adataid letöltése",
   "Download {{ title }}": "{{ title }} letöltése",
   "Download {{ title }} with osu!direct": "{{ title }} letöltése osu!directtel",

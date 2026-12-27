@@ -144,7 +144,7 @@
   "Download": "Descarcă",
   "Download Replay": "Descarcă reluarea",
   "Download for Windows": "Descarcă pentru Windows",
-  "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "Descarcă patcherul și deschide-l. Dacă Windows spune că lipsește .NET, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>ia-l de la Microsoft</a> mai întâi.",
+  "Download the patcher and open it.": "Descarcă patcherul și deschide-l.",
   "Download your data": "Descarcă-ți datele",
   "Download {{ title }}": "Descarcă {{ title }}",
   "Download {{ title }} with osu!direct": "Descarcă {{ title }} cu osu!direct",
