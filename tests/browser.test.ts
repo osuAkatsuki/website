@@ -472,6 +472,38 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
   );
 });
 
+describe("a choice that was loaded before", () => {
+  /** Chooses it, and returns if what's about it fades in. Being dimmed until it's there is a transition instead. */
+  const fadesInAfter = async (tab: Tab, choice: string) => {
+    const link = await tab.getByRole("link", { name: choice, exact: true }).first().elementHandle();
+    return tab.evaluate(async (chosen) => {
+      if (!(chosen instanceof HTMLElement)) throw new Error("There's no such choice.");
+      chosen.click();
+      for (let frame = 0; frame < 20; frame += 1) {
+        await new Promise(requestAnimationFrame);
+        for (const part of document.querySelectorAll("[data-shown=current]")) {
+          const isAnimated = part.getAnimations().some((animation) => !(animation instanceof CSSTransition));
+          if (isAnimated && Number(getComputedStyle(part).opacity) < 1) return true;
+        }
+      }
+      return false;
+    }, link);
+  };
+
+  test.each(["/", "/leaderboard", "/b/7000002", `/u/${ren}`])("fades in on %s", async (address) => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto(address);
+    await settle(tab);
+    await tab.getByRole("link", { name: "Relax", exact: true }).first().click();
+    await settle(tab);
+    expect(await fadesInAfter(tab, "Vanilla")).toBe(true);
+    await settle(tab);
+    await tab.emulateMedia({ reducedMotion: "reduce" });
+    expect(await fadesInAfter(tab, "Relax")).toBe(false);
+    await close();
+  });
+});
+
 describe("what a mod is called", () => {
   test.each([
     ["a beatmap", "/b/7000002"],
