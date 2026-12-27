@@ -144,7 +144,7 @@
   "Download": "ダウンロード",
   "Download Replay": "リプレイをダウンロード",
   "Download for Windows": "Windows版をダウンロード",
-  "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "パッチャーをダウンロードして開きます。.NETがないとWindowsに表示されたら、先に<a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>Microsoftから入手</a>してください。",
+  "Download the patcher and open it.": "パッチャーをダウンロードして開きます。",
   "Download your data": "データをダウンロード",
   "Download {{ title }}": "{{ title }}をダウンロード",
   "Download {{ title }} with osu!direct": "osu!directで{{ title }}をダウンロード",

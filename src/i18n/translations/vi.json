@@ -144,7 +144,7 @@
   "Download": "Tải về",
   "Download Replay": "Tải replay",
   "Download for Windows": "Tải về cho Windows",
-  "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "Tải patcher về rồi mở lên. Nếu Windows báo thiếu .NET, hãy <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>tải .NET từ Microsoft</a> trước nhé.",
+  "Download the patcher and open it.": "Tải patcher về rồi mở lên.",
   "Download your data": "Tải dữ liệu của bạn",
   "Download {{ title }}": "Tải về {{ title }}",
   "Download {{ title }} with osu!direct": "Tải {{ title }} qua osu!direct",
