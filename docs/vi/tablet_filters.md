@@ -1,96 +1,21 @@
 ---
-title: "Bộ lọc cho bảng vẽ"
-reference_version: 266dca9f4abc2d8063ae4d284d2c95b1
+title: "Bộ lọc bảng vẽ"
+reference_version: 816fbaeb076366f4e9eb636d3779b65b
 ---
 
-Đây là danh sách các bộ lọc (filter) cho OpenTabletDriver, kèm theo việc bạn có được dùng chúng trong các chế độ chơi **Relax** của chúng mình hay không.
+Nếu bạn chơi bằng bảng vẽ với OpenTabletDriver, không phải bộ lọc nào cũng được phép dùng trong các chế độ chơi **Relax** của chúng tôi.
 
-- Không được dùng bộ lọc từ bất kỳ nguồn nào khác, trừ khi đội ngũ Akatsuki đã kiểm tra chúng cho bạn. Bạn có thể yêu cầu kiểm tra bằng cách mở ticket hỗ trợ trên [Discord](/discord) của chúng mình.
-- Đội ngũ Akatsuki có thể thay đổi các quyết định này khi thử nghiệm thêm.
+**[Xem danh sách bộ lọc bảng vẽ](https://docs.google.com/document/d/1FBt93VrdnDQh31RjEnKeDmsGzPaZgr2CAB7P6hewP4c)**
 
-## Bị cấm
+Danh sách này được viết bằng tiếng Anh và chia thành bốn nhóm:
 
-Sử dụng bất kỳ bộ lọc nào dưới đây, dưới bất kỳ hình thức nào, đều là lý do để tài khoản bị hạn chế.
+- `Banned` (Bị cấm): dùng các bộ lọc này dưới bất kỳ hình thức nào đều là căn cứ để hạn chế tài khoản.
+- `Allowed with Exceptions` (Được phép, có ngoại lệ): bạn có thể dùng các bộ lọc này trong giới hạn mà danh sách đưa ra cho từng bộ lọc.
+- `Use at Own Risk` (Tự chịu rủi ro khi dùng): chúng tôi vẫn đang thử nghiệm và thảo luận về các bộ lọc này.
+- `100% Legal` (Hoàn toàn hợp lệ): chúng tôi thấy các bộ lọc này không có vấn đề gì, nhưng nhiều tổ hợp giữa chúng vẫn chưa được thử nghiệm.
 
-- `Chatter Generator`
-- `sin(cursor)`
-- `SpringInterpolator`
-- `MeL` (toàn bộ gói)
-- `Windows Ink`
-- `Saturn` (Position Interpolation và Velocity Interpolation)
-- `Stroke Snapping`
-- `BezierInterpolator`
+## Trước khi chơi
 
-## Được phép có điều kiện
-
-Bạn có thể dùng những bộ lọc này trong một số giới hạn nhất định.
-
-### `Temporal Resampler`
-
-- Mọi giá trị `Prediction Ratio` lớn hơn 0 đều bị cấm.
-- Mọi giá trị `Frame Time Shift` lớn hơn 0 đều bị cấm.
-- Mọi giá trị `Reverse EMA` nhỏ hơn 0.6 đều bị cấm.
-- Dùng `Reverse EMA` cùng với cài đặt EMA của bất kỳ bộ lọc nào khác đều bị cấm.
-
-### `Reconstructor`
-
-- Mọi giá trị `EMA Weight` nhỏ hơn 0.6 đều bị cấm.
-- Dùng `Reconstructor` cùng với cài đặt EMA của bất kỳ bộ lọc nào khác đều bị cấm.
-
-### `jaaakb's ScuffedInter/Extrapolator`
-
-- Mọi giá trị `Interpolation` nhỏ hơn 1 đều bị cấm.
-
-### `Devochub Antichatter`
-
-- Mọi hình thức sử dụng `Prediction` đều bị cấm.
-
-### `Saturn` (không có interpolation)
-
-- Mọi giá trị `Reverse EMA` nhỏ hơn 0.6 đều bị cấm.
-- Dùng `Reverse EMA` cùng với cài đặt EMA của bất kỳ bộ lọc nào khác đều bị cấm.
-- Mọi giá trị `Stock EMA weight` nhỏ hơn 1 đều bị cấm.
-
-## Tự chịu rủi ro khi sử dụng
-
-Đây là những bộ lọc mà chúng mình vẫn đang thử nghiệm và thảo luận nhiều hơn cả.
-
-- `MouseUtils`
-- `ScriptRunner`
-
-## Được phép
-
-Chúng mình thấy những bộ lọc này không có vấn đề gì, nhưng vẫn còn nhiều cách kết hợp giữa chúng chưa được thử nghiệm.
-
-- `Kuuube's CHATTER EXTERMINATOR` (toàn bộ gói)
-- `AbstractQbit's Radial Follow Smoothing` (toàn bộ gói)
-- `Wireless Kit Addon`
-- `Touch Gestures Installer`
-- `Tablet Debounce`
-- `Scroll Bindings`
-- `nzbasic's Hand Speed Viewer`
-- `Monitor Toggle`
-- `MabletMapping`
-- `LED Sandbox`
-- `Hover Distance Limiter`
-- `Flip Axes` (toàn bộ gói)
-- `BetterCalibrator`
-- `OpenKneeboard OTD-IPC`
-- `Precision Control`
-- `PSSA`
-- `Relative Mode Area`
-- `Tablet Calibration` (toàn bộ gói)
-- `Tilt Calibration`
-- `HawkuFilters` (toàn bộ gói)
-- `Tablet Area Randomizer`
-- `TouchEmu`
-- `Circular Area` (toàn bộ gói)
-- `SlimyScylla`
-- `Cycle Keybind`
-- `DragThreshold`
-- `Additional Keys`
-- `DualActionBinds`
-- `Enhanced Output modes`
-- `Erase button`
-- `Ux remote`
-- `VMultiMode`
+- Hãy kiểm tra mọi bộ lọc bạn dùng, cùng với cài đặt của chúng. Một số bộ lọc chỉ được phép với những giá trị nhất định.
+- Các bộ lọc không đi kèm OpenTabletDriver đều không được phép, trừ khi đội ngũ Akatsuki đã kiểm tra chúng cho bạn. Bạn có thể yêu cầu việc này bằng cách mở ticket hỗ trợ trên [Discord](/discord) của chúng tôi.
+- Thỉnh thoảng hãy xem lại danh sách. Đội ngũ Akatsuki có thể thay đổi danh sách khi thử nghiệm thêm.

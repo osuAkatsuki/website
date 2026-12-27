@@ -1,96 +1,21 @@
 ---
 title: "Tabletszűrők"
-reference_version: 266dca9f4abc2d8063ae4d284d2c95b1
+reference_version: 816fbaeb076366f4e9eb636d3779b65b
 ---
 
-Ez az OpenTabletDriver szűrőinek listája, és itt láthatod azt is, hogy melyiket használhatod a **Relax** játékmódjainkban.
+Ha tablettel és OpenTabletDriverrel játszol, a **Relax** játékmódjainkban nem minden szűrő engedélyezett.
 
-- Máshonnan származó szűrőket nem használhatsz, kivéve ha az Akatsuki stábja ellenőrizte őket neked. Ezt egy support tickettel kérheted a [Discord](/discord)-szerverünkön.
-- Az Akatsuki stábja a további tesztek alapján megváltoztathatja ezeket a döntéseket.
+**[A tabletszűrők listája](https://docs.google.com/document/d/1FBt93VrdnDQh31RjEnKeDmsGzPaZgr2CAB7P6hewP4c)**
 
-## Tiltott
+A lista angol nyelvű, és négy csoportra oszlik:
 
-Ha ezek bármelyikét bármilyen módon használod, az okot ad a fiókod korlátozására.
+- `Banned` (tiltott): ezek bármilyen használata elegendő ok a korlátozásra.
+- `Allowed with Exceptions` (kivételekkel engedélyezett): ezeket azokon a határokon belül használhatod, amelyeket a lista mindegyiknél megad.
+- `Use at Own Risk` (csak saját felelősségre): ezeket még teszteljük és megvitatjuk.
+- `100% Legal` (100%-ban szabályos): ezeket rendben lévőnek találtuk, de sok kombinációjukat még nem teszteltük.
 
-- `Chatter Generator`
-- `sin(cursor)`
-- `SpringInterpolator`
-- `MeL` (a teljes csomag)
-- `Windows Ink`
-- `Saturn` (Position Interpolation és Velocity Interpolation)
-- `Stroke Snapping`
-- `BezierInterpolator`
+## Mielőtt játszol
 
-## Kivételekkel engedélyezett
-
-Ezeket bizonyos határokon belül használhatod.
-
-### `Temporal Resampler`
-
-- A `Prediction Ratio` bármely 0 feletti értéke tiltott.
-- A `Frame Time Shift` bármely 0 feletti értéke tiltott.
-- A `Reverse EMA` bármely 0,6 alatti értéke tiltott.
-- Tilos a `Reverse EMA` használata bármely más szűrő EMA-beállításaival együtt.
-
-### `Reconstructor`
-
-- Az `EMA Weight` bármely 0,6 alatti értéke tiltott.
-- Tilos a `Reconstructor` használata bármely más szűrő EMA-beállításaival együtt.
-
-### `jaaakb's ScuffedInter/Extrapolator`
-
-- Az `Interpolation` bármely 1 alatti értéke tiltott.
-
-### `Devochub Antichatter`
-
-- A `Prediction` bármilyen használata tiltott.
-
-### `Saturn` (interpoláció nélkül)
-
-- A `Reverse EMA` bármely 0,6 alatti értéke tiltott.
-- Tilos a `Reverse EMA` használata bármely más szűrő EMA-beállításaival együtt.
-- A `Stock EMA weight` bármely 1 alatti értéke tiltott.
-
-## Saját felelősségre
-
-Ezeket minden másnál alaposabban teszteljük és vitatjuk meg még.
-
-- `MouseUtils`
-- `ScriptRunner`
-
-## Engedélyezett
-
-Ezeket rendben lévőnek találtuk, de sok kombinációjukat még nem teszteltük.
-
-- `Kuuube's CHATTER EXTERMINATOR` (a teljes csomag)
-- `AbstractQbit's Radial Follow Smoothing` (a teljes csomag)
-- `Wireless Kit Addon`
-- `Touch Gestures Installer`
-- `Tablet Debounce`
-- `Scroll Bindings`
-- `nzbasic's Hand Speed Viewer`
-- `Monitor Toggle`
-- `MabletMapping`
-- `LED Sandbox`
-- `Hover Distance Limiter`
-- `Flip Axes` (a teljes csomag)
-- `BetterCalibrator`
-- `OpenKneeboard OTD-IPC`
-- `Precision Control`
-- `PSSA`
-- `Relative Mode Area`
-- `Tablet Calibration` (a teljes csomag)
-- `Tilt Calibration`
-- `HawkuFilters` (a teljes csomag)
-- `Tablet Area Randomizer`
-- `TouchEmu`
-- `Circular Area` (a teljes csomag)
-- `SlimyScylla`
-- `Cycle Keybind`
-- `DragThreshold`
-- `Additional Keys`
-- `DualActionBinds`
-- `Enhanced Output modes`
-- `Erase button`
-- `Ux remote`
-- `VMultiMode`
+- Ellenőrizd az összes szűrődet és azok beállításait. Némelyik csak bizonyos értékekkel engedélyezett.
+- Azok a szűrők, amelyek nem az OpenTabletDriverrel együtt érkeznek, nem engedélyezettek, hacsak az Akatsuki stábja nem ellenőrizte őket neked. Ezt egy támogatási jeggyel kérheted a [Discordunkon](/discord).
+- Időnként nézd meg újra a listát. Az Akatsuki stábja módosíthatja, ahogy újabb teszteket végzünk.

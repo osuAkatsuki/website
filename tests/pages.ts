@@ -143,7 +143,7 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
     {
       address: "/doc/tablet_filters?lang=en",
       title: "Tablet Filters",
-      ...everybody("Temporal Resampler"),
+      ...everybody("See the list of tablet filters"),
     },
     { address: "/doc/9", leadsTo: "/doc/tos", forever: true },
   ],

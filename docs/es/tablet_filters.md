@@ -1,96 +1,21 @@
 ---
 title: "Filtros de tableta"
-reference_version: 266dca9f4abc2d8063ae4d284d2c95b1
+reference_version: 816fbaeb076366f4e9eb636d3779b65b
 ---
 
-Esta es una lista de los filtros de OpenTabletDriver en la que se indica si puedes usarlos en nuestros modos de juego **Relax**.
+Si juegas con tableta y OpenTabletDriver, no todos los filtros están permitidos en nuestros modos de juego **Relax**.
 
-- No se permiten filtros de ninguna otra fuente, salvo que el staff de Akatsuki los haya revisado por ti. Puedes pedirlo abriendo un ticket de soporte en nuestro [Discord](/discord).
-- El staff de Akatsuki puede cambiar estas decisiones a medida que hagamos más pruebas.
+**[Consulta la lista de filtros de tableta](https://docs.google.com/document/d/1FBt93VrdnDQh31RjEnKeDmsGzPaZgr2CAB7P6hewP4c)**
 
-## Prohibidos
+La lista está en inglés y tiene cuatro grupos:
 
-Usar cualquiera de estos, de cualquier forma, es motivo de restricción.
+- `Banned` (prohibidos): usarlos de cualquier forma es motivo de restricción.
+- `Allowed with Exceptions` (permitidos con excepciones): puedes usarlos dentro de los límites que la lista indica para cada uno.
+- `Use at Own Risk` (bajo tu propio riesgo): todavía los estamos probando y discutiendo.
+- `100% Legal` (totalmente legales): hemos comprobado que no hay problema con ellos, pero todavía no hemos probado muchas de sus combinaciones.
 
-- `Chatter Generator`
-- `sin(cursor)`
-- `SpringInterpolator`
-- `MeL` (todo el paquete)
-- `Windows Ink`
-- `Saturn` (Position Interpolation y Velocity Interpolation)
-- `Stroke Snapping`
-- `BezierInterpolator`
+## Antes de jugar
 
-## Permitidos con excepciones
-
-Puedes usar estos dentro de ciertos límites.
-
-### `Temporal Resampler`
-
-- Se prohíbe cualquier valor de `Prediction Ratio` mayor que 0.
-- Se prohíbe cualquier valor de `Frame Time Shift` mayor que 0.
-- Se prohíbe cualquier valor de `Reverse EMA` menor que 0.6.
-- Se prohíbe usar `Reverse EMA` junto con los ajustes de EMA de cualquier otro filtro.
-
-### `Reconstructor`
-
-- Se prohíbe cualquier valor de `EMA Weight` menor que 0.6.
-- Se prohíbe usar `Reconstructor` junto con los ajustes de EMA de cualquier otro filtro.
-
-### `jaaakb's ScuffedInter/Extrapolator`
-
-- Se prohíbe cualquier valor de `Interpolation` menor que 1.
-
-### `Devochub Antichatter`
-
-- Se prohíbe cualquier uso de `Prediction`.
-
-### `Saturn` (sin interpolación)
-
-- Se prohíbe cualquier valor de `Reverse EMA` menor que 0.6.
-- Se prohíbe usar `Reverse EMA` junto con los ajustes de EMA de cualquier otro filtro.
-- Se prohíbe cualquier valor de `Stock EMA weight` menor que 1.
-
-## Úsalos bajo tu propio riesgo
-
-Todavía estamos probando y debatiendo estos, más que cualquier otro.
-
-- `MouseUtils`
-- `ScriptRunner`
-
-## Permitidos
-
-No hemos encontrado problemas con estos, pero todavía no hemos probado muchas combinaciones entre ellos.
-
-- `Kuuube's CHATTER EXTERMINATOR` (todo el paquete)
-- `AbstractQbit's Radial Follow Smoothing` (todo el paquete)
-- `Wireless Kit Addon`
-- `Touch Gestures Installer`
-- `Tablet Debounce`
-- `Scroll Bindings`
-- `nzbasic's Hand Speed Viewer`
-- `Monitor Toggle`
-- `MabletMapping`
-- `LED Sandbox`
-- `Hover Distance Limiter`
-- `Flip Axes` (todo el paquete)
-- `BetterCalibrator`
-- `OpenKneeboard OTD-IPC`
-- `Precision Control`
-- `PSSA`
-- `Relative Mode Area`
-- `Tablet Calibration` (todo el paquete)
-- `Tilt Calibration`
-- `HawkuFilters` (todo el paquete)
-- `Tablet Area Randomizer`
-- `TouchEmu`
-- `Circular Area` (todo el paquete)
-- `SlimyScylla`
-- `Cycle Keybind`
-- `DragThreshold`
-- `Additional Keys`
-- `DualActionBinds`
-- `Enhanced Output modes`
-- `Erase button`
-- `Ux remote`
-- `VMultiMode`
+- Revisa cada filtro que uses y su configuración. Algunos solo están permitidos con ciertos valores.
+- Los filtros que no vienen con OpenTabletDriver no están permitidos, a menos que el equipo de Akatsuki los haya revisado por ti. Puedes pedirlo con un ticket de soporte en nuestro [Discord](/discord).
+- Vuelve a mirar la lista de vez en cuando. El equipo de Akatsuki puede cambiarla a medida que probemos más filtros.

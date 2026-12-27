@@ -1,96 +1,21 @@
 ---
 title: "Tabletfilters"
-reference_version: 266dca9f4abc2d8063ae4d284d2c95b1
+reference_version: 816fbaeb076366f4e9eb636d3779b65b
 ---
 
-Dit is een lijst van de filters voor OpenTabletDriver, met daarbij of je ze in onze **Relax**-spelmodi mag gebruiken.
+Speel je met een tablet en OpenTabletDriver? Dan is niet elk filter toegestaan in onze **Relax**-spelmodi.
 
-- Filters van ergens anders zijn niet toegestaan, tenzij het Akatsuki-team ze voor je heeft gecontroleerd. Je kunt daarom vragen met een supportticket op onze [Discord](/discord).
-- Het Akatsuki-team kan deze beslissingen veranderen naarmate we meer testen.
+**[Bekijk de lijst met tabletfilters](https://docs.google.com/document/d/1FBt93VrdnDQh31RjEnKeDmsGzPaZgr2CAB7P6hewP4c)**
 
-## Verboden
+De lijst is in het Engels en heeft vier groepen:
 
-Als je een van deze filters gebruikt, op welke manier dan ook, is dat reden voor een beperking van je account.
+- `Banned` (verboden): als je deze op welke manier dan ook gebruikt, kan dat een beperking van je account opleveren.
+- `Allowed with Exceptions` (toegestaan met uitzonderingen): je mag deze gebruiken binnen de grenzen die de lijst voor elk ervan aangeeft.
+- `Use at Own Risk` (gebruik op eigen risico): deze zijn we nog aan het testen en bespreken.
+- `100% Legal` (100% toegestaan): deze vinden we prima, maar veel combinaties ervan zijn nog niet getest.
 
-- `Chatter Generator`
-- `sin(cursor)`
-- `SpringInterpolator`
-- `MeL` (de hele suite)
-- `Windows Ink`
-- `Saturn` (Position Interpolation en Velocity Interpolation)
-- `Stroke Snapping`
-- `BezierInterpolator`
+## Voordat je speelt
 
-## Toegestaan met uitzonderingen
-
-Deze kun je binnen bepaalde grenzen gebruiken.
-
-### `Temporal Resampler`
-
-- Elke waarde van `Prediction Ratio` boven 0 is verboden.
-- Elke waarde van `Frame Time Shift` boven 0 is verboden.
-- Elke waarde van `Reverse EMA` onder 0.6 is verboden.
-- `Reverse EMA` samen gebruiken met de EMA-instellingen van een ander filter is verboden.
-
-### `Reconstructor`
-
-- Elke waarde van `EMA Weight` onder 0.6 is verboden.
-- `Reconstructor` samen gebruiken met de EMA-instellingen van een ander filter is verboden.
-
-### `jaaakb's ScuffedInter/Extrapolator`
-
-- Elke waarde van `Interpolation` onder 1 is verboden.
-
-### `Devochub Antichatter`
-
-- Elk gebruik van `Prediction` is verboden.
-
-### `Saturn` (zonder interpolatie)
-
-- Elke waarde van `Reverse EMA` onder 0.6 is verboden.
-- `Reverse EMA` samen gebruiken met de EMA-instellingen van een ander filter is verboden.
-- Elke waarde van `Stock EMA weight` onder 1 is verboden.
-
-## Gebruik op eigen risico
-
-Deze testen en bespreken we nog, meer dan alle andere.
-
-- `MouseUtils`
-- `ScriptRunner`
-
-## Toegestaan
-
-Deze vonden we in orde, maar veel combinaties ervan zijn nog niet getest.
-
-- `Kuuube's CHATTER EXTERMINATOR` (de hele suite)
-- `AbstractQbit's Radial Follow Smoothing` (de hele suite)
-- `Wireless Kit Addon`
-- `Touch Gestures Installer`
-- `Tablet Debounce`
-- `Scroll Bindings`
-- `nzbasic's Hand Speed Viewer`
-- `Monitor Toggle`
-- `MabletMapping`
-- `LED Sandbox`
-- `Hover Distance Limiter`
-- `Flip Axes` (de hele suite)
-- `BetterCalibrator`
-- `OpenKneeboard OTD-IPC`
-- `Precision Control`
-- `PSSA`
-- `Relative Mode Area`
-- `Tablet Calibration` (de hele suite)
-- `Tilt Calibration`
-- `HawkuFilters` (de hele suite)
-- `Tablet Area Randomizer`
-- `TouchEmu`
-- `Circular Area` (de hele suite)
-- `SlimyScylla`
-- `Cycle Keybind`
-- `DragThreshold`
-- `Additional Keys`
-- `DualActionBinds`
-- `Enhanced Output modes`
-- `Erase button`
-- `Ux remote`
-- `VMultiMode`
+- Controleer elk filter dat je gebruikt, en ook de instellingen ervan. Sommige zijn alleen met bepaalde waarden toegestaan.
+- Filters die niet bij OpenTabletDriver horen, zijn niet toegestaan, tenzij het Akatsuki-team ze voor je heeft gecontroleerd. Je kunt daarom vragen met een supportticket op onze [Discord](/discord).
+- Kijk af en toe opnieuw naar de lijst. Het Akatsuki-team kan hem aanpassen naarmate we meer testen.

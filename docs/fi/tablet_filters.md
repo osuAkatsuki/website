@@ -1,96 +1,21 @@
 ---
 title: "Piirtopöydän suodattimet"
-reference_version: 266dca9f4abc2d8063ae4d284d2c95b1
+reference_version: 816fbaeb076366f4e9eb636d3779b65b
 ---
 
-Tämä on luettelo OpenTabletDriverin suodattimista ja siitä, saako niitä käyttää **Relax**-pelitiloissamme.
+Jos pelaat piirtopöydällä ja käytät OpenTabletDriveria, kaikki suodattimet eivät ole sallittuja **Relax**-pelitiloissamme.
 
-- Muualta peräisin olevat suodattimet eivät ole sallittuja, ellei Akatsukin henkilökunta ole tarkistanut niitä sinulle. Voit pyytää tarkistusta tukipyynnöllä [Discordissamme](/discord).
-- Akatsukin henkilökunta voi muuttaa näitä päätöksiä testauksen edetessä.
+**[Katso piirtopöydän suodattimien lista](https://docs.google.com/document/d/1FBt93VrdnDQh31RjEnKeDmsGzPaZgr2CAB7P6hewP4c)**
 
-## Kielletyt
+Lista on englanniksi, ja siinä on neljä ryhmää:
 
-Minkä tahansa näistä käyttäminen millä tahansa tavalla on peruste tilin rajoittamiselle.
+- `Banned` (kielletyt): näiden käyttäminen millään tavalla on peruste rajoitukselle.
+- `Allowed with Exceptions` (sallitut poikkeuksin): voit käyttää näitä niissä rajoissa, jotka lista antaa kullekin niistä.
+- `Use at Own Risk` (käytä omalla vastuullasi): testaamme ja käsittelemme näitä vielä.
+- `100% Legal` (täysin sallitut): olemme todenneet nämä hyväksyttäviksi, mutta monia niiden yhdistelmiä ei ole vielä testattu.
 
-- `Chatter Generator`
-- `sin(cursor)`
-- `SpringInterpolator`
-- `MeL` (koko paketti)
-- `Windows Ink`
-- `Saturn` (Position Interpolation ja Velocity Interpolation)
-- `Stroke Snapping`
-- `BezierInterpolator`
+## Ennen kuin pelaat
 
-## Sallitut poikkeuksin
-
-Näitä saa käyttää tietyissä rajoissa.
-
-### `Temporal Resampler`
-
-- Mikä tahansa 0:aa suurempi `Prediction Ratio` -arvo on kielletty.
-- Mikä tahansa 0:aa suurempi `Frame Time Shift` -arvo on kielletty.
-- Mikä tahansa 0,6:ta pienempi `Reverse EMA` -arvo on kielletty.
-- `Reverse EMA` -asetuksen käyttäminen yhdessä minkä tahansa muun suodattimen EMA-asetusten kanssa on kielletty.
-
-### `Reconstructor`
-
-- Mikä tahansa 0,6:ta pienempi `EMA Weight` -arvo on kielletty.
-- `Reconstructor`-suodattimen käyttäminen yhdessä minkä tahansa muun suodattimen EMA-asetusten kanssa on kielletty.
-
-### `jaaakb's ScuffedInter/Extrapolator`
-
-- Mikä tahansa 1:tä pienempi `Interpolation`-arvo on kielletty.
-
-### `Devochub Antichatter`
-
-- Kaikenlainen `Prediction`-asetuksen käyttö on kielletty.
-
-### `Saturn` (ilman interpolointia)
-
-- Mikä tahansa 0,6:ta pienempi `Reverse EMA` -arvo on kielletty.
-- `Reverse EMA` -asetuksen käyttäminen yhdessä minkä tahansa muun suodattimen EMA-asetusten kanssa on kielletty.
-- Mikä tahansa 1:tä pienempi `Stock EMA weight` -arvo on kielletty.
-
-## Käyttö omalla vastuulla
-
-Näitä testaamme ja käsittelemme vielä enemmän kuin mitään muita.
-
-- `MouseUtils`
-- `ScriptRunner`
-
-## Sallitut
-
-Totesimme nämä hyväksyttäviksi, mutta monia niiden yhdistelmiä ei ole vielä testattu.
-
-- `Kuuube's CHATTER EXTERMINATOR` (koko paketti)
-- `AbstractQbit's Radial Follow Smoothing` (koko paketti)
-- `Wireless Kit Addon`
-- `Touch Gestures Installer`
-- `Tablet Debounce`
-- `Scroll Bindings`
-- `nzbasic's Hand Speed Viewer`
-- `Monitor Toggle`
-- `MabletMapping`
-- `LED Sandbox`
-- `Hover Distance Limiter`
-- `Flip Axes` (koko paketti)
-- `BetterCalibrator`
-- `OpenKneeboard OTD-IPC`
-- `Precision Control`
-- `PSSA`
-- `Relative Mode Area`
-- `Tablet Calibration` (koko paketti)
-- `Tilt Calibration`
-- `HawkuFilters` (koko paketti)
-- `Tablet Area Randomizer`
-- `TouchEmu`
-- `Circular Area` (koko paketti)
-- `SlimyScylla`
-- `Cycle Keybind`
-- `DragThreshold`
-- `Additional Keys`
-- `DualActionBinds`
-- `Enhanced Output modes`
-- `Erase button`
-- `Ux remote`
-- `VMultiMode`
+- Tarkista jokainen käyttämäsi suodatin ja sen asetukset. Osa on sallittu vain tietyillä arvoilla.
+- Suodattimet, jotka eivät tule OpenTabletDriverin mukana, eivät ole sallittuja, ellei Akatsukin henkilökunta ole tarkistanut niitä sinulle. Voit pyytää tarkistusta tukipyynnöllä [Discordissamme](/discord).
+- Katso listaa uudelleen aika ajoin. Akatsukin henkilökunta voi muuttaa sitä, kun testaamme lisää.

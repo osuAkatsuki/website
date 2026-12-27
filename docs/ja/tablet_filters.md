@@ -1,96 +1,21 @@
 ---
-title: "タブレットフィルター"
-reference_version: 266dca9f4abc2d8063ae4d284d2c95b1
+title: "タブレットのフィルター"
+reference_version: 816fbaeb076366f4e9eb636d3779b65b
 ---
 
-OpenTabletDriver のフィルターの一覧です。それぞれ、Akatsuki の Relax ゲームモードで使ってよいかどうかをまとめています。
+タブレットとOpenTabletDriverでプレイする場合、AkatsukiのRelaxモードではすべてのフィルターが使えるわけではありません。
 
-- この一覧以外で手に入れたフィルターは使用できません。ただし、Akatsuki のスタッフが確認したものは例外です。確認は [Discord](/discord) のサポートチケットで依頼できます。
-- テストを進めるなかで、Akatsuki のスタッフがこれらの判断を変更することがあります。
+**[タブレットのフィルター一覧を見る](https://docs.google.com/document/d/1FBt93VrdnDQh31RjEnKeDmsGzPaZgr2CAB7P6hewP4c)**
 
-## 禁止
+一覧は英語で書かれていて、次の4つのグループに分かれています。
 
-以下のフィルターを使った場合は、使い方に関係なく制限の対象となります。
+- `Banned`（禁止）：どのような形でも、使用すると制限の対象になります。
+- `Allowed with Exceptions`（条件付きで許可）：一覧にそれぞれ書かれている条件の範囲内で使用できます。
+- `Use at Own Risk`（自己責任で使用）：現在テストと検討を続けているフィルターです。
+- `100% Legal`（完全に許可）：問題ないと判断したフィルターですが、組み合わせについてはまだ多くがテストされていません。
 
-- `Chatter Generator`
-- `sin(cursor)`
-- `SpringInterpolator`
-- `MeL`（スイート全体）
-- `Windows Ink`
-- `Saturn`（Position Interpolation と Velocity Interpolation）
-- `Stroke Snapping`
-- `BezierInterpolator`
+## プレイする前に
 
-## 条件付きで許可
-
-以下のフィルターは、一定の範囲内であれば使用できます。
-
-### `Temporal Resampler`
-
-- `Prediction Ratio` を 0 より大きい値にすることは禁止です。
-- `Frame Time Shift` を 0 より大きい値にすることは禁止です。
-- `Reverse EMA` を 0.6 未満の値にすることは禁止です。
-- `Reverse EMA` を他のフィルターの EMA 設定と併用することは禁止です。
-
-### `Reconstructor`
-
-- `EMA Weight` を 0.6 未満の値にすることは禁止です。
-- `Reconstructor` を他のフィルターの EMA 設定と併用することは禁止です。
-
-### `jaaakb's ScuffedInter/Extrapolator`
-
-- `Interpolation` を 1 未満の値にすることは禁止です。
-
-### `Devochub Antichatter`
-
-- `Prediction` の使用は、どのような形でも禁止です。
-
-### `Saturn`（補間なし）
-
-- `Reverse EMA` を 0.6 未満の値にすることは禁止です。
-- `Reverse EMA` を他のフィルターの EMA 設定と併用することは禁止です。
-- `Stock EMA weight` を 1 未満の値にすることは禁止です。
-
-## 自己責任で使用
-
-以下のフィルターは、ほかのどのフィルターよりもテストと検討がまだ続いている段階です。
-
-- `MouseUtils`
-- `ScriptRunner`
-
-## 許可
-
-以下のフィルターは問題ないことを確認していますが、組み合わせの多くはまだテストしていません。
-
-- `Kuuube's CHATTER EXTERMINATOR`（スイート全体）
-- `AbstractQbit's Radial Follow Smoothing`（スイート全体）
-- `Wireless Kit Addon`
-- `Touch Gestures Installer`
-- `Tablet Debounce`
-- `Scroll Bindings`
-- `nzbasic's Hand Speed Viewer`
-- `Monitor Toggle`
-- `MabletMapping`
-- `LED Sandbox`
-- `Hover Distance Limiter`
-- `Flip Axes`（スイート全体）
-- `BetterCalibrator`
-- `OpenKneeboard OTD-IPC`
-- `Precision Control`
-- `PSSA`
-- `Relative Mode Area`
-- `Tablet Calibration`（スイート全体）
-- `Tilt Calibration`
-- `HawkuFilters`（スイート全体）
-- `Tablet Area Randomizer`
-- `TouchEmu`
-- `Circular Area`（スイート全体）
-- `SlimyScylla`
-- `Cycle Keybind`
-- `DragThreshold`
-- `Additional Keys`
-- `DualActionBinds`
-- `Enhanced Output modes`
-- `Erase button`
-- `Ux remote`
-- `VMultiMode`
+- 使っているフィルターとその設定をすべて確認しましょう。特定の値でしか許可されていないものもあります。
+- OpenTabletDriverに付属していないフィルターは、Akatsukiのスタッフが確認したものを除いて使用できません。確認の依頼は、[Discord](/discord)でサポートチケットを作成して行えます。
+- 一覧はときどき見直しましょう。テストが進むにつれて、Akatsukiのスタッフが内容を変更することがあります。

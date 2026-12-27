@@ -1,96 +1,21 @@
 ---
 title: "Tablet-Filter"
-reference_version: 266dca9f4abc2d8063ae4d284d2c95b1
+reference_version: 816fbaeb076366f4e9eb636d3779b65b
 ---
 
-Dies ist eine Liste der Filter für OpenTabletDriver und ob du sie in unseren **Relax**-Spielmodi verwenden darfst.
+Wenn du mit einem Tablet und OpenTabletDriver spielst, ist in unseren **Relax**-Spielmodi nicht jeder Filter erlaubt.
 
-- Filter aus anderen Quellen sind nicht erlaubt, es sei denn, das Akatsuki-Team hat sie für dich überprüft. Das kannst du über ein Support-Ticket auf unserem [Discord](/discord) anfragen.
-- Das Akatsuki-Team kann diese Entscheidungen ändern, wenn wir weitere Tests durchführen.
+**[Zur Liste der Tablet-Filter](https://docs.google.com/document/d/1FBt93VrdnDQh31RjEnKeDmsGzPaZgr2CAB7P6hewP4c)**
 
-## Verboten
+Die Liste ist auf Englisch und in vier Gruppen eingeteilt:
 
-Die Verwendung eines dieser Filter, egal auf welche Weise, ist ein Grund für eine Einschränkung deines Accounts.
+- `Banned` (verboten): Jede Verwendung dieser Filter ist ein Grund für eine Einschränkung deines Accounts.
+- `Allowed with Exceptions` (mit Ausnahmen erlaubt): Du darfst diese Filter innerhalb der Grenzen verwenden, die die Liste für jeden einzelnen davon angibt.
+- `Use at Own Risk` (auf eigenes Risiko): Diese Filter testen und besprechen wir noch.
+- `100% Legal` (zu 100 % erlaubt): Diese Filter haben wir für unbedenklich befunden, viele Kombinationen davon sind aber noch nicht getestet.
 
-- `Chatter Generator`
-- `sin(cursor)`
-- `SpringInterpolator`
-- `MeL` (gesamte Sammlung)
-- `Windows Ink`
-- `Saturn` (Position Interpolation und Velocity Interpolation)
-- `Stroke Snapping`
-- `BezierInterpolator`
+## Bevor du spielst
 
-## Mit Einschränkungen erlaubt
-
-Diese Filter darfst du innerhalb bestimmter Grenzen verwenden.
-
-### `Temporal Resampler`
-
-- Jeder Wert von `Prediction Ratio` über 0 ist verboten.
-- Jeder Wert von `Frame Time Shift` über 0 ist verboten.
-- Jeder Wert von `Reverse EMA` unter 0.6 ist verboten.
-- `Reverse EMA` zusammen mit den EMA-Einstellungen eines anderen Filters zu verwenden, ist verboten.
-
-### `Reconstructor`
-
-- Jeder Wert von `EMA Weight` unter 0.6 ist verboten.
-- `Reconstructor` zusammen mit den EMA-Einstellungen eines anderen Filters zu verwenden, ist verboten.
-
-### `jaaakb's ScuffedInter/Extrapolator`
-
-- Jeder Wert von `Interpolation` unter 1 ist verboten.
-
-### `Devochub Antichatter`
-
-- Jede Verwendung von `Prediction` ist verboten.
-
-### `Saturn` (ohne Interpolation)
-
-- Jeder Wert von `Reverse EMA` unter 0.6 ist verboten.
-- `Reverse EMA` zusammen mit den EMA-Einstellungen eines anderen Filters zu verwenden, ist verboten.
-- Jeder Wert von `Stock EMA weight` unter 1 ist verboten.
-
-## Verwendung auf eigenes Risiko
-
-Diese Filter testen und diskutieren wir noch, mehr als alle anderen.
-
-- `MouseUtils`
-- `ScriptRunner`
-
-## Erlaubt
-
-Diese Filter haben sich als unbedenklich erwiesen, viele Kombinationen davon wurden aber noch nicht getestet.
-
-- `Kuuube's CHATTER EXTERMINATOR` (gesamte Sammlung)
-- `AbstractQbit's Radial Follow Smoothing` (gesamte Sammlung)
-- `Wireless Kit Addon`
-- `Touch Gestures Installer`
-- `Tablet Debounce`
-- `Scroll Bindings`
-- `nzbasic's Hand Speed Viewer`
-- `Monitor Toggle`
-- `MabletMapping`
-- `LED Sandbox`
-- `Hover Distance Limiter`
-- `Flip Axes` (gesamte Sammlung)
-- `BetterCalibrator`
-- `OpenKneeboard OTD-IPC`
-- `Precision Control`
-- `PSSA`
-- `Relative Mode Area`
-- `Tablet Calibration` (gesamte Sammlung)
-- `Tilt Calibration`
-- `HawkuFilters` (gesamte Sammlung)
-- `Tablet Area Randomizer`
-- `TouchEmu`
-- `Circular Area` (gesamte Sammlung)
-- `SlimyScylla`
-- `Cycle Keybind`
-- `DragThreshold`
-- `Additional Keys`
-- `DualActionBinds`
-- `Enhanced Output modes`
-- `Erase button`
-- `Ux remote`
-- `VMultiMode`
+- Überprüfe jeden Filter, den du verwendest, und seine Einstellungen. Manche sind nur mit bestimmten Werten erlaubt.
+- Filter, die nicht mit OpenTabletDriver mitgeliefert werden, sind nicht erlaubt, außer das Akatsuki-Team hat sie für dich überprüft. Darum kannst du mit einem Support-Ticket auf unserem [Discord](/discord) bitten.
+- Schau dir die Liste ab und zu noch einmal an. Das Akatsuki-Team kann sie ändern, wenn wir weitere Filter testen.
