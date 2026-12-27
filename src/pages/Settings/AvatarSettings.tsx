@@ -1,16 +1,16 @@
 import { useState } from "react";
 import type { ImageRefusal } from "#/api/personalisation";
+import { ImageForm } from "#/components/ImageForm";
 import { useFailureMessage, useMessages } from "#/components/Messages";
+import { PreviewImage } from "#/components/PreviewImage";
 import { SettingsLayout } from "#/components/SettingsLayout";
+import { useImageRefusals } from "#/components/useImageRefusals";
 import { imageTypes } from "#/domain/images";
 import { avatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useSaveAvatar } from "#/queries/personalisation";
 import { usePlayer } from "#/queries/session";
-import { ImageForm } from "./ImageForm";
-import { PreviewImage } from "./PreviewImage";
-import { useImageRefusals } from "./useImageRefusals";
-import "./ImageSettings.css";
+import "#/styles/image-settings.css";
 
 export const AvatarSettings = () => {
   const { t } = useI18n();

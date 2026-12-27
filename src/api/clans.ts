@@ -1,7 +1,8 @@
 import { z } from "zod/mini";
 import { parseId } from "#/domain/ids";
 import type { ModeChoice } from "#/domain/modes";
-import { get, send, sendOnly } from "./client";
+import { get, send, sendOnly, upload } from "./client";
+import type { ImageRefusal } from "./personalisation";
 
 export interface ClanLeaderboardChoice extends ModeChoice {
   page: number;
@@ -180,6 +181,8 @@ const ownClan = z.object({
   name: z.string(),
   tag: enteredText,
   description: enteredText,
+  /** The address of a picture. It's empty without one. */
+  icon: enteredText,
   background: enteredText,
   status: z.number(),
   /** Empty if there's none. */
@@ -198,7 +201,6 @@ export interface NewClan {
   name: string;
   tag: string;
   description: string;
-  icon: string;
 }
 
 /** What can be wrong with a clan's name and tag. */
@@ -224,6 +226,11 @@ export interface ClanChanges {
 /** Changes the clan that the player owns. */
 export const changeClan = ({ name, tag, description, status, background }: ClanChanges) =>
   sendOnly("/clans/settings", { name, tag, desc: description, status, bg: background });
+
+export type ClanIconRefusal = ImageRefusal | "not_clan_owner";
+
+/** Saves an image as the icon of the clan that the player owns. */
+export const saveClanIcon = (image: File) => upload("/clans/self/icon", image);
 
 /** Replaces the invite of the clan that the player owns. */
 export const generateInvite = () => sendOnly("/clans/invite", {});

@@ -3,6 +3,7 @@ import { useI18n } from "#/i18n/I18n";
 import { useOwnClan } from "#/queries/clans";
 import { usePlayer } from "#/queries/session";
 import { ClanForm } from "./ClanForm";
+import { ClanIcon } from "./ClanIcon";
 import { ClanInvite } from "./ClanInvite";
 import { ClanMembers } from "./ClanMembers";
 
@@ -17,6 +18,7 @@ export const ClanSettings = () => {
             <h2>{t("Clan Settings")}</h2>
             <ClanForm clan={clan} />
           </section>
+          <ClanIcon icon={clan.icon} />
           <section className="info-card">
             <h2>{t("Invite")}</h2>
             <ClanInvite invite={clan.invite} />

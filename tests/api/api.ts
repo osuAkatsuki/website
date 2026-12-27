@@ -549,15 +549,20 @@ export const createApi = (loggedInAs?: number): Api => {
       else leaveClan(id);
       return undefined;
     },
-    "/clans/create": ({ name = "", tag = "", description = "", icon = "" }) => {
+    "/clans/create": ({ name = "", tag = "", description = "" }) => {
       const { id: owner } = me();
       const id = clans.length + 1;
       const rest = { owner, status: 0, background: "", invite: "", members: [owner] };
-      clans.push({ id, name, tag, description, icon, ...rest });
+      clans.push({ id, name, tag, description, icon: "", ...rest });
       return { clan_id: id };
     },
     "/clans/settings": ({ name, tag, desc: description, status, bg: background = "" }) =>
       void Object.assign(ownClan(), { name, tag, description, status, background }),
+    "/clans/self/icon": () => {
+      const clan = ownClan();
+      clan.icon = `https://a.akatsuki.gg/clan-icons/${clan.id}.png?v=1800000000`;
+      return undefined;
+    },
     "/clans/invite": () => void Object.assign(ownClan(), { invite: "qrstuvwx" }),
     "/clans/kick": ({ user = 0 }) => {
       leaveClan(user);

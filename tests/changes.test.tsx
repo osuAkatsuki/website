@@ -13,6 +13,7 @@ import {
   useJoinClan,
   useKickMember,
   useLeaveClan,
+  useSaveClanIcon,
   useTransferClan,
 } from "#/queries/clans";
 import { useUnlink } from "#/queries/connections";
@@ -71,7 +72,8 @@ const change = <T,>(
 
 const osu = { playerId: mika, mode: 0, variant: 0 } as const;
 const account = { username: "Nobody 1", email: "nobody@example.com", password: "12345678", captcha: "" };
-const clan = { name: "Insomniacs", tag: "ZZZ", description: "No sleep.", icon: "", status: 1 };
+const clan = { name: "Insomniacs", tag: "ZZZ", description: "No sleep.", status: 1 };
+const picture = new File(["not really a picture"], "icon.png", { type: "image/png" });
 
 /** Each mutation of src/queries, by its name, with examples of what it's used for. */
 const changes: Record<string, Change[]> = {
@@ -111,6 +113,7 @@ const changes: Record<string, Change[]> = {
     change(useLeaveClan, { id: 1, disband: true }),
   ],
   useChangeClan: [change(useChangeClan, clan)],
+  useSaveClanIcon: [change(useSaveClanIcon, picture)],
   useKickMember: [change(useKickMember, ren)],
   useTransferClan: [change(useTransferClan, ren)],
   useGenerateInvite: [change(useGenerateInvite, undefined)],
