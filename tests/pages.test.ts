@@ -450,6 +450,7 @@ test("the sitemap lists the pages that search engines should know", async () => 
     expect.arrayContaining(
       [
         "/",
+        "/beatmaps",
         "/leaderboard?mode=0&rx=0",
         "/leaderboard?mode=0&rx=2",
         "/leaderboard?of=clans&mode=3&rx=0",

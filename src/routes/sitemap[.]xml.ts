@@ -22,8 +22,9 @@ const playableModes: readonly ModeChoice[] = variants.flatMap((variant) =>
 );
 
 /**
- * Lists the pages that search engines should know: the homepage, the leaderboards, the documents, and the profiles and
- * clans at the top of the leaderboards. The other pages show these in other modes or sorts, or are for players.
+ * Lists the pages that search engines should know: the homepage, the beatmap search, the leaderboards, the documents,
+ * and the profiles and clans at the top of the leaderboards. The other pages show these in other modes or sorts, or are
+ * for players.
  */
 const makeSitemap = async (): Promise<string> => {
   const [documents, players, clans] = await Promise.all([
@@ -39,6 +40,7 @@ const makeSitemap = async (): Promise<string> => {
   const clanIds = new Set(clans.flat().map(({ clan }) => clan));
   return sitemapOf([
     "/",
+    "/beatmaps",
     ...playableModes.flatMap((choice) => [
       canonicalPathOf("players", choice),
       canonicalPathOf("clans", choice),
