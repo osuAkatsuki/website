@@ -1414,3 +1414,21 @@ describe("the leaderboards", () => {
     await close();
   });
 });
+
+test("the patcher's pictures without and with it can be compared", async () => {
+  const { tab, errors, close } = await openTab("computer");
+  await tab.goto("/patcher");
+  await settle(tab);
+  const comparison = tab.getByRole("slider", { name: "Compare without and with the patcher" });
+  const shownFrom = () =>
+    tab
+      .getByAltText("With the patcher, a red cross marks the miss")
+      .evaluate((image) => getComputedStyle(image).clipPath);
+  const before = await shownFrom();
+  await comparison.focus();
+  await tab.keyboard.press("End");
+  expect(await comparison.inputValue()).toBe("100");
+  expect(await shownFrom()).not.toBe(before);
+  expect(errors).toEqual([]);
+  await close();
+});

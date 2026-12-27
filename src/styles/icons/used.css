@@ -8,7 +8,7 @@
   font-weight: 900;
   font-display: block;
   src: url("./solid.woff2") format("woff2");
-  unicode-range: U+20, U+2b, U+30, U+e561, U+f001, U+f002, U+f004, U+f005, U+f00c, U+f00d, U+f017, U+f019, U+f023, U+f02d, U+f03a, U+f044, U+f04b, U+f04c, U+f053, U+f057, U+f059, U+f060, U+f061, U+f062, U+f068, U+f06d, U+f077, U+f078, U+f07c, U+f08d, U+f0c0, U+f0c7, U+f0d7, U+f0d8, U+f0e0, U+f102, U+f105, U+f107, U+f111, U+f140, U+f14a, U+f15b, U+f15c, U+f186, U+f1ce, U+f1de, U+f1e6, U+f201, U+f245, U+f24e, U+f2c2, U+f2ea, U+f2f6, U+f362, U+f3c1, U+f4fc, U+f500, U+f505, U+f521, U+f544, U+f559, U+f56c, U+f57d, U+f6d5, U+f6e2, U+f7b6, U+f7d9;
+  unicode-range: U+20, U+2b, U+30, U+e561, U+f001, U+f002, U+f004, U+f005, U+f00c, U+f00d, U+f017, U+f019, U+f023, U+f02d, U+f03a, U+f044, U+f04b, U+f04c, U+f053, U+f059, U+f060, U+f061, U+f062, U+f068, U+f06d, U+f06e, U+f077, U+f078, U+f07c, U+f08d, U+f0c0, U+f0c5, U+f0c7, U+f0d7, U+f0d8, U+f0e0, U+f102, U+f105, U+f107, U+f111, U+f140, U+f14a, U+f15b, U+f15c, U+f186, U+f192, U+f1ce, U+f1de, U+f1e6, U+f24e, U+f2c2, U+f2ea, U+f2f6, U+f362, U+f3c1, U+f3ed, U+f4fc, U+f500, U+f505, U+f521, U+f544, U+f559, U+f56c, U+f57d, U+f6a9, U+f6d5, U+f6e2, U+f7b6, U+f7d9;
 }
 
 @font-face {
@@ -100,10 +100,6 @@
   content: "\f053";
 }
 
-.fa-circle-xmark::before {
-  content: "\f057";
-}
-
 .fa-circle-question::before {
   content: "\f059";
 }
@@ -128,6 +124,10 @@
   content: "\f06d";
 }
 
+.fa-eye::before {
+  content: "\f06e";
+}
+
 .fa-chevron-up::before {
   content: "\f077";
 }
@@ -150,6 +150,10 @@
 
 .fa-users::before {
   content: "\f0c0";
+}
+
+.fa-copy::before {
+  content: "\f0c5";
 }
 
 .fa-floppy-disk::before {
@@ -212,6 +216,10 @@
   content: "\f186";
 }
 
+.fa-circle-dot::before {
+  content: "\f192";
+}
+
 .fa-circle-notch::before {
   content: "\f1ce";
 }
@@ -230,14 +238,6 @@
 
 .fa-paypal::before {
   content: "\f1ed";
-}
-
-.fa-chart-line::before {
-  content: "\f201";
-}
-
-.fa-arrow-pointer::before {
-  content: "\f245";
 }
 
 .fa-scale-balanced::before {
@@ -266,6 +266,10 @@
 
 .fa-lock-open::before {
   content: "\f3c1";
+}
+
+.fa-shield-halved::before {
+  content: "\f3ed";
 }
 
 .fa-react::before {
@@ -302,6 +306,10 @@
 
 .fa-earth-americas::before {
   content: "\f57d";
+}
+
+.fa-volume-xmark::before {
+  content: "\f6a9";
 }
 
 .fa-dragon::before {

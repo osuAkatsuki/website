@@ -1,0 +1,91 @@
+/* Left of the line is the picture without the patcher, right of it the one with it. */
+.miss-comparison {
+  --handle: 36px;
+  /* Where browsers put the middle of the handle, which never reaches past the ends */
+  --position: calc(var(--handle) / 2 + (100% - var(--handle)) * var(--share));
+
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+  /* Pictures aren't mirrored in languages that are written from right to left. */
+  direction: ltr;
+}
+
+.miss-comparison > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.miss-comparison > .miss-comparison-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--position));
+}
+
+.miss-comparison::after {
+  position: absolute;
+  inset-block: 0;
+  left: var(--position);
+  width: 2px;
+  margin-left: -1px;
+  content: "";
+  background: #fff;
+  pointer-events: none;
+}
+
+.miss-comparison-label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  background: rgb(16 13 26 / 75%);
+  border-radius: 8px;
+}
+
+.miss-comparison-label.miss-comparison-label-after {
+  right: 12px;
+  left: auto;
+}
+
+/* Covers the pictures, so that they can be dragged anywhere. Only its handle can be seen, on top of the line. */
+.miss-comparison > input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  cursor: ew-resize;
+  background: none;
+  touch-action: pan-y;
+}
+
+.miss-comparison > input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--handle);
+  height: var(--handle);
+  appearance: none;
+  background: var(--home-gradient);
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.miss-comparison > input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--handle);
+  height: var(--handle);
+  background: var(--home-gradient);
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.miss-comparison:has(input:focus-visible) {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 2px;
+}

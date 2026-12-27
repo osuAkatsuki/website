@@ -86,6 +86,9 @@ export const gameServerUrl = "https://c.akatsuki.gg";
 
 export const patcherUrl = "https://air_conditioning.akatsuki.gg/loader";
 
+/** Our page about it, whole, for opening it on another device. */
+export const patcherPageUrl = "https://akatsuki.gg/patcher";
+
 const adminPages = { overview: "100", player: "103", username: "104", clan: "141" } as const;
 
 /** Returns the address of a page of the admin panel, for the player or the clan with an ID. */

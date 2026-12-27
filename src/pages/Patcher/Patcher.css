@@ -1,29 +1,151 @@
-.hero-buttons.patcher-buttons {
-  align-items: stretch;
-  width: max-content;
-  min-width: min(250px, 100%);
-  max-width: 100%;
-  margin-inline: auto;
+.patcher-hero > .hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding-block: 1.5rem;
 }
 
-.patcher-privacy {
-  margin: 1.5rem 0 0;
-  font-size: 13px;
+.patcher-intro > .page-title {
+  margin: 0 0 0.75rem;
+}
+
+.patcher-intro > .page-tagline {
+  margin: 0 0 1.75rem;
+}
+
+.patcher-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+}
+
+.patcher-hero .patcher-picture {
+  box-shadow: 0 16px 48px rgb(0 0 0 / 45%);
+}
+
+.patcher-download {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+
+.patcher-download > a:not(.btn-primary) {
   color: var(--home-text-secondary);
+  text-decoration: underline;
 }
 
-.card-grid.patcher-features {
-  margin-bottom: 3rem;
+.patcher-on-phone {
+  display: none;
 }
 
-@media (min-width: 769px) {
-  .card-grid.patcher-steps {
-    grid-template-columns: repeat(3, 1fr);
+/* Without a mouse it's a phone or a tablet, which can't open the patcher. */
+@media (hover: none) and (pointer: coarse) {
+  .patcher-download {
+    display: none;
+  }
+
+  .patcher-on-phone {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: rgb(16 13 26 / 60%);
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 12px;
+  }
+
+  .patcher-on-phone > p {
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .patcher-on-phone > .btn-small {
+    flex: none;
   }
 }
 
+.patcher-privacy {
+  margin: 1.25rem 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--home-text-secondary);
+}
+
+.patcher-feature {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+/* Every other picture is on the left. */
+.patcher-feature:nth-of-type(even) > div:first-child {
+  order: 1;
+}
+
+.patcher-feature:nth-of-type(even) {
+  grid-template-columns: 1.6fr 1fr;
+}
+
+.patcher-feature > div > .page-heading {
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.patcher-feature > div > p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--home-text-secondary);
+}
+
+.homepage-main > .patcher-antivirus {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin: 1.5rem 0 0;
+  line-height: 1.5;
+  color: var(--home-text-secondary);
+}
+
+.patcher-antivirus > i {
+  color: var(--home-accent);
+}
+
 @media (max-width: 768px) {
-  .card-grid.patcher-features {
-    margin-bottom: 2rem;
+  .patcher-hero > .hero-content,
+  .patcher-feature,
+  .patcher-feature:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .patcher-feature {
+    margin-bottom: 2.25rem;
+  }
+
+  .patcher-feature:nth-of-type(even) > div:first-child {
+    order: 0;
+  }
+
+  .card-grid.patcher-steps {
+    gap: 0.75rem;
+  }
+
+  .patcher-steps > .info-card {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    padding: 1rem;
+  }
+
+  .patcher-steps > .info-card > .card-icon {
+    grid-row: span 2;
+    margin: 0;
   }
 }
