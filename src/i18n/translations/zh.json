@@ -142,6 +142,7 @@
   "Download the patcher and open it. There's nothing to install.": "下载补丁程序并打开,无需安装。",
   "Download your data": "下载你的数据",
   "Download {{ title }}": "下载 {{ title }}",
+  "Download {{ title }} with osu!direct": "通过 osu!direct 下载 {{ title }}",
   "Droplet misses": "漏小果",
   "Droplets": "小果",
   "Earned by passing a dan course": "通过段位考试即可获得",

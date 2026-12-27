@@ -142,6 +142,7 @@
   "Download the patcher and open it. There's nothing to install.": "패처를 다운로드해서 여세요. 설치할 건 없어요.",
   "Download your data": "내 데이터 다운로드",
   "Download {{ title }}": "{{ title }} 다운로드",
+  "Download {{ title }} with osu!direct": "osu!direct로 {{ title }} 다운로드",
   "Droplet misses": "드롭렛 미스",
   "Droplets": "드롭렛",
   "Earned by passing a dan course": "단위 코스를 클리어하면 얻을 수 있어요",
