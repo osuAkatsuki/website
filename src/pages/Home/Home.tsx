@@ -2,6 +2,7 @@ import type { ModeChoice } from "#/domain/modes";
 import { Announcement } from "#/components/Announcement";
 import { ModeBar } from "#/components/ModeBar";
 import { StatTile } from "#/components/StatTile";
+import { Trending } from "#/components/Trending";
 import { formatNumber } from "#/domain/format";
 import { useI18n } from "#/i18n/I18n";
 import { useHomepage } from "#/queries/homepage";
@@ -9,12 +10,12 @@ import { useWebsite } from "#/queries/website";
 import { Activity } from "./Activity";
 import { HomeHero } from "./HomeHero";
 import { TopPlayers } from "./TopPlayers";
-import { Trending } from "./Trending";
 import "#/styles/hero.css";
 import "./Home.css";
 
 /** `activity` is the mode whose recent plays and best players are shown. */
 export const Home = ({ activity }: { activity: ModeChoice }) => {
+  const { t } = useI18n();
   const { homepage_alert: alert } = useWebsite();
   const { trending_beatmaps: trending } = useHomepage();
   return (
@@ -22,7 +23,7 @@ export const Home = ({ activity }: { activity: ModeChoice }) => {
       <HomeHero beatmap={trending[0]} />
       {alert && <Announcement place="homepage" html={alert} />}
       <Numbers />
-      <Trending beatmaps={trending} />
+      <Trending title={t("Trending This Week")} beatmaps={trending} />
       <div>
         <ModeBar
           chosen={activity}

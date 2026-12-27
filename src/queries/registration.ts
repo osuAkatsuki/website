@@ -29,9 +29,10 @@ export const verificationQuery = (userId: number | undefined) =>
     queryFn: userId === undefined ? skipToken : () => fetchVerification(userId),
   });
 
-/** Asks every few seconds if a new account was verified, as that happens in the game. */
+/** Asks if a new account was verified, which happens in the game: every few seconds, and when the visitor comes back. */
 export const useVerification = (userId: number | undefined) =>
   useQuery({
     ...verificationQuery(userId),
     refetchInterval: ({ state }) => (state.data === null ? false : 5000),
+    refetchOnWindowFocus: ({ state }) => (state.data === null ? false : "always"),
   }).data;

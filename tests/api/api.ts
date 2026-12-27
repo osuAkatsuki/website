@@ -13,6 +13,7 @@ import {
   maniaTags,
   matchEvents,
   mika,
+  newcomer,
   nobody,
   noStatistics,
   noTitle,
@@ -468,8 +469,9 @@ export const createApi = (loggedInAs?: number): Api => {
     }),
     "/registration": () => ({ open: true, key_needed: false, has_account: hasAccount }),
     "/registration/verification": (query) => {
-      if (query.get("user_id") !== String(nobody)) throw new Refused(403, "not_yours");
-      return { verified: true, allowed: true };
+      const id = Number(query.get("user_id"));
+      if (id !== nobody && id !== newcomer) throw new Refused(403, "not_yours");
+      return { username: "Newcomer", verified: id === nobody, allowed: true };
     },
     "/password-recovery": (query) => {
       if (query.get("key") !== "right") throw new Refused(404, "unknown_key");

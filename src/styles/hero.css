@@ -172,7 +172,7 @@
   }
 
   .hero-tall .hero-buttons {
-    margin: 0 auto;
+    margin-inline: auto;
   }
 
   .hero-buttons > :is(.btn-primary, .btn-secondary) {

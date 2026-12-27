@@ -1,8 +1,8 @@
-.home-trending {
+.trending {
   margin: 16px 0;
 }
 
-.home-trending > .page-heading {
+.trending > .page-heading {
   margin-bottom: 14px;
   font-size: 18px;
 }

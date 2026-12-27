@@ -7,12 +7,17 @@ import { useI18n } from "#/i18n/I18n";
 import "#/styles/cards.css";
 import "./Trending.css";
 
+interface TrendingProps {
+  title: string;
+  beatmaps: readonly TrendingBeatmap[];
+}
+
 /** The beatmaps that are played the most, whatever the mode. */
-export const Trending = ({ beatmaps }: { beatmaps: readonly TrendingBeatmap[] }) => {
+export const Trending = ({ title, beatmaps }: TrendingProps) => {
   const { t } = useI18n();
   return (
-    <section className="home-trending">
-      <h2 className="page-heading">{t("Trending This Week")}</h2>
+    <section className="trending">
+      <h2 className="page-heading">{title}</h2>
       {beatmaps.length === 0 && <p className="no-activity">{t("No trending maps")}</p>}
       <div className="trending-grid">
         {beatmaps.map((beatmap, index) => (

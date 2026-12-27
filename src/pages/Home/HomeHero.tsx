@@ -10,6 +10,7 @@ import { useI18n } from "#/i18n/I18n";
 import { useOnlineCount } from "#/queries/homepage";
 import { useSession } from "#/queries/session";
 import "#/styles/buttons.css";
+import "#/styles/pulse-dot.css";
 import "./HomeHero.css";
 
 /** What Akatsuki is and how to start, on the picture of the beatmap that's played the most this week. */
