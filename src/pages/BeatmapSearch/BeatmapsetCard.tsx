@@ -9,7 +9,7 @@ import type { Mode } from "#/domain/modes";
 import { speedOf } from "#/domain/mods";
 import { mostStars, type Range } from "#/domain/searches";
 import { starColourOnCards } from "#/domain/starRatings";
-import { beatmapsetUrl, coverUrl } from "#/domain/urls";
+import { beatmapsetUrl, coverUrl, osuDirectUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { tagName } from "./StyleChoice";
 import "./BeatmapsetCard.css";
@@ -100,14 +100,16 @@ export const BeatmapsetCard = ({ beatmapset, stars, mode, showsPlays }: Beatmaps
           at={beatmapset.nominated_at}
         />
       </div>
-      <a
-        className="beatmapset-card-download"
-        href={beatmapsetUrl(id)}
-        aria-label={t("Download {{ title }}", { title })}
-        title={t("Download")}
-      >
-        <i className="fa-solid fa-download" aria-hidden="true" />
-      </a>
+      <div className="beatmapset-card-downloads">
+        <a href={beatmapsetUrl(id)} aria-label={t("Download {{ title }}", { title })}>
+          <i className="fa-solid fa-download" aria-hidden="true" />
+          {t("Download")}
+        </a>
+        <a href={osuDirectUrl(id)} aria-label={t("Download {{ title }} with osu!direct", { title })}>
+          <i className="fa-solid fa-download" aria-hidden="true" />
+          {t("osu!direct")}
+        </a>
+      </div>
     </li>
   );
 };

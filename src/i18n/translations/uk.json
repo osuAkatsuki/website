@@ -147,6 +147,7 @@
   "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "Завантаж патчер і відкрий його. Якщо Windows повідомить, що бракує .NET, спершу <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>завантаж його з сайту Microsoft</a>.",
   "Download your data": "Завантажити свої дані",
   "Download {{ title }}": "Завантажити {{ title }}",
+  "Download {{ title }} with osu!direct": "Завантажити {{ title }} через osu!direct",
   "Droplet misses": "Промахи по дроплетах",
   "Droplets": "Дроплети",
   "Earned by passing a dan course": "Отримується за проходження дан-курсу",

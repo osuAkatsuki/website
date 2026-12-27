@@ -147,6 +147,7 @@
   "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "Scarica il patcher e aprilo. Se Windows dice che manca .NET, prima <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>scaricalo da Microsoft</a>.",
   "Download your data": "Scarica i tuoi dati",
   "Download {{ title }}": "Scarica {{ title }}",
+  "Download {{ title }} with osu!direct": "Scarica {{ title }} con osu!direct",
   "Droplet misses": "Droplet mancati",
   "Droplets": "Droplet",
   "Earned by passing a dan course": "Si ottiene completando un corso dan",

@@ -147,6 +147,7 @@
   "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "ดาวน์โหลด patcher แล้วเปิดได้เลย ถ้า Windows แจ้งว่าไม่มี .NET ให้<a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>โหลดจาก Microsoft</a> มาติดตั้งก่อนนะ",
   "Download your data": "ดาวน์โหลดข้อมูลของคุณ",
   "Download {{ title }}": "ดาวน์โหลด {{ title }}",
+  "Download {{ title }} with osu!direct": "ดาวน์โหลด {{ title }} ผ่าน osu!direct",
   "Droplet misses": "Droplet ที่พลาด",
   "Droplets": "Droplet",
   "Earned by passing a dan course": "ได้จากการผ่านคอร์ส Dan",

@@ -147,6 +147,7 @@
   "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "Patcher'ı indir ve aç. Windows .NET'in eksik olduğunu söylerse önce <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>Microsoft'tan indir</a>.",
   "Download your data": "Verilerini indir",
   "Download {{ title }}": "{{ title }} indir",
+  "Download {{ title }} with osu!direct": "osu!direct ile indir: {{ title }}",
   "Droplet misses": "Droplet ıskası",
   "Droplets": "Droplet",
   "Earned by passing a dan course": "Bir dan kursunu geçerek kazanılır",

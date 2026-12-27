@@ -1202,6 +1202,19 @@ describe("the search for beatmaps", () => {
     await close();
   });
 
+  test("downloads a set with the browser or the game", async () => {
+    const { tab, close } = await openTab("computer");
+    await tab.goto("/beatmaps?q=song%208");
+    await settle(tab);
+    const card = tab.locator(".beatmapset-card", { hasText: /^Night Song 8(?!\d)/ });
+    const addresses = await card
+      .locator(".beatmapset-card-downloads > a")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    const [, id] = /(\d+)$/.exec(addresses[0] ?? "") ?? [];
+    expect(addresses).toEqual([`https://beatmaps.akatsuki.gg/api/d/${id}`, `osu://dl/${id}`]);
+    await close();
+  });
+
   test("explains what the mouse is on, and leads to the beatmap from there too", async () => {
     const { tab, close } = await openTab("computer");
     await tab.goto("/beatmaps?sort=plays");

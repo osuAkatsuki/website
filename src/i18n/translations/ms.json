@@ -147,6 +147,7 @@
   "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "Muat turun patcher dan buka. Kalau Windows kata .NET tiada, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>dapatkannya daripada Microsoft</a> dahulu.",
   "Download your data": "Muat turun data anda",
   "Download {{ title }}": "Muat turun {{ title }}",
+  "Download {{ title }} with osu!direct": "Muat turun {{ title }} dengan osu!direct",
   "Droplet misses": "Droplet terlepas",
   "Droplets": "Droplet",
   "Earned by passing a dan course": "Diperoleh dengan melepasi kursus Dan",

@@ -111,7 +111,7 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  margin: 0 56px 8px 0;
+  margin: 0 0 8px;
   font-size: 13px;
   text-shadow: 0 1px 4px rgb(0 0 0 / 80%);
 }
@@ -194,25 +194,50 @@
   font-size: 11px;
 }
 
-.beatmapset-card-download {
+/* Above the card's link */
+.beatmapset-card-downloads {
   position: relative;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   flex-shrink: 0;
+  gap: 8px;
   align-self: center;
-  place-items: center;
-  width: 42px;
-  height: 42px;
   margin-inline-end: 14px;
+}
+
+.homepage-main .beatmapset-card-downloads > a {
+  display: flex;
+  flex: 1;
+  gap: 7px;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--home-text);
+  text-decoration: none;
   background: rgb(21 18 35 / 65%);
   border: 1px solid rgb(255 255 255 / 14%);
-  border-radius: 12px;
+  border-radius: 10px;
   transition: background 0.2s ease;
 }
 
-.homepage-main .beatmapset-card-download {
-  color: var(--home-text);
+.homepage-main .beatmapset-card-downloads > a:hover {
+  background: rgb(70 64 98 / 90%);
 }
 
-.beatmapset-card-download:hover {
-  background: rgb(70 64 98 / 90%);
+/* Next to each other below the text, which would have too little room next to them */
+@media (max-width: 640px) {
+  .beatmapset-card {
+    flex-direction: column;
+  }
+
+  .beatmapset-card-downloads {
+    flex-direction: row;
+    align-self: stretch;
+    margin: 0 16px 14px;
+  }
+
+  .homepage-main .beatmapset-card-downloads > a {
+    justify-content: center;
+  }
 }

@@ -147,6 +147,7 @@
   "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "Lataa patcher ja avaa se. Jos Windows ilmoittaa, että .NET puuttuu, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>hae se ensin Microsoftilta</a>.",
   "Download your data": "Lataa tietosi",
   "Download {{ title }}": "Lataa {{ title }}",
+  "Download {{ title }} with osu!direct": "Lataa {{ title }} osu!directillä",
   "Droplet misses": "Droplet-hudit",
   "Droplets": "Dropletit",
   "Earned by passing a dan course": "Saat tämän, kun läpäiset dan-kurssin",

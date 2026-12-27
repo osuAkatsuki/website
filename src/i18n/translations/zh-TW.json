@@ -147,6 +147,7 @@
   "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "下載 Patcher 並開啟。如果 Windows 提示缺少 .NET,請先<a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>從 Microsoft 下載</a>。",
   "Download your data": "下載你的資料",
   "Download {{ title }}": "下載 {{ title }}",
+  "Download {{ title }} with osu!direct": "用 osu!direct 下載 {{ title }}",
   "Droplet misses": "Droplet Miss",
   "Droplets": "Droplet",
   "Earned by passing a dan course": "通過段位課程就能取得",

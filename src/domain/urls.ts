@@ -75,6 +75,9 @@ export const previewUrl = (beatmapsetId: number): string => `https://b.ppy.sh/pr
 export const beatmapsetUrl = (beatmapsetId: number): string =>
   `https://beatmaps.akatsuki.gg/api/d/${beatmapsetId}`;
 
+/** Returns what makes the game download a beatmapset by itself, which it calls osu!direct. */
+export const osuDirectUrl = (beatmapsetId: number): string => `osu://dl/${beatmapsetId}`;
+
 /** Returns the page of a beatmap on osu!'s own website, with the same difficulty chosen. */
 export const osuBeatmapUrl = (beatmapId: number): string => `https://osu.ppy.sh/beatmaps/${beatmapId}`;
 

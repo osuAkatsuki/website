@@ -147,6 +147,7 @@
   "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "Tải patcher về rồi mở lên. Nếu Windows báo thiếu .NET, hãy <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>tải .NET từ Microsoft</a> trước nhé.",
   "Download your data": "Tải dữ liệu của bạn",
   "Download {{ title }}": "Tải về {{ title }}",
+  "Download {{ title }} with osu!direct": "Tải {{ title }} qua osu!direct",
   "Droplet misses": "Miss droplet",
   "Droplets": "Droplet",
   "Earned by passing a dan course": "Đạt được khi qua một bài Dan",
