@@ -1,6 +1,11 @@
-/* Higher than other rows, for the beatmap's name with the player and the mods below it */
+/* Two lines, the beatmap's name and the player with the mods, fit into a row that's as high as on the other leaderboards. */
 .ranking-table.play-table > tbody > tr > * {
-  height: 68px;
+  padding-block: 0;
+}
+
+.play-table .beatmap-name-cover {
+  width: 74px;
+  height: 40px;
 }
 
 /* "9 months ago" can have two lines. */
@@ -56,6 +61,7 @@
     display: none;
   }
 
+  /* Higher than on the other leaderboards, as three lines don't fit otherwise */
   .ranking-table.play-table > tbody > tr > * {
     height: 84px;
   }

@@ -2,6 +2,7 @@ import type { LinkProps } from "@tanstack/react-router";
 import { type FilterMod, type ModFilter, modNamed, toggleMod } from "#/domain/mods";
 import { useI18n } from "#/i18n/I18n";
 import { ChoiceLink } from "./ChoiceLink";
+import "#/styles/edge-fade.css";
 import "./ModBadges.css";
 import "./ModFilterPicker.css";
 
@@ -16,7 +17,7 @@ interface ModFilterPickerProps {
 export const ModFilterPicker = ({ possible, chosen, linkTo }: ModFilterPickerProps) => {
   const { t } = useI18n();
   return (
-    <div className="choice-group choice-group-inset mod-filter" role="group" aria-label={t("Mods")}>
+    <div className="choice-group choice-group-inset mod-filter edge-fade" role="group" aria-label={t("Mods")}>
       <ChoiceLink {...linkTo(undefined)} chosen={!chosen} className="choice">
         {t("All")}
       </ChoiceLink>

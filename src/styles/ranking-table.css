@@ -210,7 +210,8 @@
   }
 }
 
-/* Only the rank, the name and what it's ranked by, which are as wide as they have to be. The name gets what's left. */
+/* Only the rank, the name and what it's ranked by. The name gets what's left. The others are only wider than this if their
+   numbers need it, so that the columns stay where they are when somebody chooses another ranking. */
 @media (max-width: 800px) {
   .ranking-table {
     table-layout: auto;
@@ -225,8 +226,15 @@
     display: block;
   }
 
-  .ranking-table :is(.ranking-rank, .ranking-sorted) {
-    width: 1%;
+  .ranking-table .ranking-rank {
+    width: 56px;
+  }
+
+  .ranking-table .ranking-sorted {
+    width: 96px;
+  }
+
+  .ranking-table > thead :is(.ranking-rank, .ranking-sorted) {
     white-space: nowrap;
   }
 
@@ -237,6 +245,7 @@
   /* Wide enough for "Performance". Longer words, which other languages have, are cut short instead of the names. */
   .ranking-table > thead th.ranking-sorted {
     max-width: 96px;
+    padding-inline: 8px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -249,6 +258,10 @@
 @media (max-width: 640px) {
   .ranking-table > thead th {
     padding: 4px 8px 0;
+  }
+
+  .ranking-table .ranking-rank {
+    width: 50px;
   }
 
   .ranking-table > tbody .ranking-rank {
@@ -266,6 +279,10 @@
 }
 
 @media (max-width: 380px) {
+  .ranking-table .ranking-sorted {
+    width: 86px;
+  }
+
   .ranking-table > thead th.ranking-sorted {
     max-width: 86px;
     padding-inline: 4px;

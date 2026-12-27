@@ -1,0 +1,45 @@
+/* A row that can be swiped sideways. Where there's more of it, it fades out. That follows the finger, so it's also for
+   people who want less motion. Without anything to swipe, or in browsers that can't do it, nothing fades. */
+
+@property --hidden-before {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --hidden-after {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@supports (animation-timeline: scroll(self inline)) {
+  .edge-fade {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--hidden-before) calc(100% - var(--hidden-after)),
+      transparent
+    );
+    /* How long doesn't matter, as they follow the scrolling. But the build makes it 0s if it's missing, which skips them. */
+    animation:
+      fade-before 1s linear both,
+      fade-after 1s linear both;
+    animation-timeline: scroll(self inline);
+    animation-range:
+      0 48px,
+      calc(100% - 48px) 100%;
+  }
+}
+
+@keyframes fade-before {
+  to {
+    --hidden-before: 48px;
+  }
+}
+
+@keyframes fade-after {
+  from {
+    --hidden-after: 48px;
+  }
+}
