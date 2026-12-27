@@ -1,0 +1,56 @@
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti > span {
+  position: absolute;
+  top: 65vh;
+  left: calc(50% - var(--side) * 52%);
+  width: 9px;
+  height: 14px;
+  background: var(--colour);
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti 3.6s calc(0.25s + var(--delay) * 0.5s) both;
+}
+
+.confetti > span:nth-child(3n) {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* Up fast and slower towards the top, then down faster and faster */
+@keyframes confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+    animation-timing-function: cubic-bezier(0.1, 0.7, 0.4, 1);
+  }
+
+  30% {
+    transform: translate(calc(var(--side) * (4vw + var(--reach) * 46vw)), calc(-18vh - var(--height) * 45vh))
+      rotate3d(1, 0.6, 0.3, calc(var(--turns) * 720deg));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.7);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--side) * (6vw + var(--reach) * 54vw)), 40vh)
+      rotate3d(1, 0.6, 0.3, calc(720deg + var(--turns) * 1440deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+}

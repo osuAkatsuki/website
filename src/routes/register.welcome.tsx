@@ -2,6 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { z } from "zod/mini";
 import { Welcome } from "#/pages/Register/Welcome";
 import { load } from "#/queries/load";
+import { homepageQuery } from "#/queries/homepage";
 import { verificationQuery } from "#/queries/registration";
 import { requireGuest } from "./-access";
 import { pageTitle } from "./-pageTitle";
@@ -15,16 +16,20 @@ export const Route = createFileRoute("/register/welcome")({
     const verification = u === undefined ? null : await load(queryClient, verificationQuery(u));
     if (!verification) throw redirect({ to: "/" });
     if (!verification.verified) throw redirect({ to: "/register/verify", search: { u } });
-    return { allowed: verification.allowed };
+    if (verification.allowed) await load(queryClient, homepageQuery);
+    return { allowed: verification.allowed, username: verification.username };
   },
   head: ({ match, loaderData }) => {
     const { t } = match.context.i18n;
     if (!loaderData) return {};
-    return { meta: [pageTitle(loaderData.allowed ? t("Welcome!") : t("Welcome back!"))] };
+    const title = loaderData.allowed
+      ? t("Welcome to Akatsuki, {{ player }}!", { player: loaderData.username })
+      : t("Welcome back!");
+    return { meta: [pageTitle(title)] };
   },
   component: WelcomeRoute,
 });
 
 function WelcomeRoute() {
-  return <Welcome allowed={Route.useLoaderData().allowed} />;
+  return <Welcome {...Route.useLoaderData()} />;
 }

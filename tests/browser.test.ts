@@ -4,7 +4,7 @@ import axe from "axe-core";
 import { type Locator, type Browser, chromium, type Page as Tab, type Request } from "playwright";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { languages } from "#/domain/languages";
-import { longName, mika, ren } from "./api/data.ts";
+import { longName, mika, newcomer, ren } from "./api/data.ts";
 import { type Page, pages } from "./pages.ts";
 import { ahead, setClock } from "./clock.ts";
 import { startWebsite, userAgent, type VisitorOptions } from "./website.ts";
@@ -601,6 +601,37 @@ describe("an announcement", () => {
     expect(await announcement(tab, other).count()).toBe(1);
     expect(await shiftsOn(tab)).toEqual([]);
     expect(errors).toEqual([]);
+    await close();
+  });
+});
+
+describe("a new player", () => {
+  test("is welcomed as soon as they come back from the game", async () => {
+    const { tab, errors, close } = await openTab("computer");
+    let inGame = false;
+    await tab.route("**/api/v1/registration/verification?*", (route) =>
+      route.fulfill({ json: { code: 200, username: "Newcomer", verified: inGame, allowed: true } }),
+    );
+    await tab.goto(`/register/verify?u=${newcomer}`);
+    await settle(tab);
+    await tab.getByText("Waiting for you in the game").waitFor();
+    inGame = true;
+    await tab.evaluate(() => window.dispatchEvent(new Event("visibilitychange")));
+    // Sooner than the page asks by itself, which is every 5 seconds
+    await tab.waitForURL("**/register/welcome?*", { timeout: 3000 });
+    await tab.getByRole("heading", { name: "Welcome to Akatsuki, Newcomer!" }).waitFor();
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test("can copy what connects them", async () => {
+    const { tab, close } = await openTab("computer");
+    await tab.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await tab.goto(`/register/verify?u=${newcomer}`);
+    await settle(tab);
+    await tab.getByRole("button", { name: "Copy" }).click();
+    await tab.getByRole("button", { name: "Copied" }).waitFor();
+    expect(await tab.evaluate(() => navigator.clipboard.readText())).toBe("-devserver akatsuki.gg");
     await close();
   });
 });

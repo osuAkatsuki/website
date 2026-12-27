@@ -1,7 +1,7 @@
 // All pages of the website, for the tests of whole pages and those in a browser. Types make sure that no route is missing.
 import type { Values } from "#/i18n/translate";
 import type { FileRouteTypes } from "#/routeTree.gen";
-import { mika, nobody, ren } from "./api/data.ts";
+import { mika, newcomer, nobody, ren } from "./api/data.ts";
 
 /** Texts are in English, as in the code. In other languages, the tests look for their translations. */
 export interface Page {
@@ -233,12 +233,17 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
     ...everybody("Mika"),
   },
   "/register": { title: "Register", guests: ["Confirm Password"] },
-  "/register/verify": { title: "Welcome to Akatsuki!", guests: ["Create a shortcut of osu!.exe."] },
+  "/register/verify": {
+    address: `/register/verify?u=${newcomer}`,
+    title: "One step left",
+    guests: ["Waiting for you in the game. This page goes on by itself.", "-devserver akatsuki.gg"],
+  },
   "/register/welcome": [
     {
       address: `/register/welcome?u=${nobody}`,
-      title: "Welcome!",
-      guests: ["Welcome to Akatsuki", "Tablet filters"],
+      title: "Welcome to Akatsuki, {{ player }}!",
+      values: { player: "Newcomer" },
+      guests: ["Something to play first", "Allowed tablet filters"],
     },
   ],
   "/rx/u/$user": { address: `/rx/u/${ren}`, leadsTo: `/u/${ren}?rx=1`, forever: true },

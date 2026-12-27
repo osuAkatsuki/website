@@ -38,6 +38,8 @@ export const ren = 9_000_002;
 export const longName = 9_000_003;
 /** Is in no clan. */
 export const nobody = 9_000_010;
+/** Has registered, but not logged in to the game yet. */
+export const newcomer = 9_000_013;
 /** Has Mika as a friend, but isn't one of hers. */
 export const follower = 9_000_012;
 

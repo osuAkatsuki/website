@@ -41,6 +41,7 @@ export const register = async (account: NewAccount) => {
 };
 
 const verification = z.object({
+  username: z.string(),
   verified: z.boolean(),
   /** False if the game found out that the person had an account already. */
   allowed: z.boolean(),

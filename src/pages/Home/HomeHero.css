@@ -62,25 +62,6 @@
   border-radius: 15px;
 }
 
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--color-green);
-  border-radius: 50%;
-  animation: pulse 2s ease-out infinite;
-}
-
-@keyframes pulse {
-  from {
-    box-shadow: 0 0 0 0 rgb(74 222 128 / 60%);
-  }
-
-  70%,
-  to {
-    box-shadow: 0 0 0 8px rgb(74 222 128 / 0%);
-  }
-}
-
 .home-hero-title {
   margin: 0;
   font-size: inherit;

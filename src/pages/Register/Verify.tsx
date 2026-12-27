@@ -1,9 +1,13 @@
-import { Navigate } from "@tanstack/react-router";
+import { Link, Navigate } from "@tanstack/react-router";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useVerification } from "#/queries/registration";
+import { useWebsite } from "#/queries/website";
+import { ConnectWithPatcher } from "./ConnectWithPatcher";
+import { ConnectWithShortcut } from "./ConnectWithShortcut";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
-import "./RegisterGuide.css";
+import "#/styles/pulse-dot.css";
+import "./Verify.css";
 
 interface VerifyProps {
   /** Who has just registered, or tried to log in. Without it, the page doesn't notice that they're verified. */
@@ -13,46 +17,44 @@ interface VerifyProps {
 /** Explains how to log in with the game, which verifies a new account. */
 export const Verify = ({ userId }: VerifyProps) => {
   const { t } = useI18n();
+  const { patcher_available: patcherAvailable } = useWebsite();
   const verification = useVerification(userId);
   if (verification?.verified) return <Navigate to="/register/welcome" search={{ u: userId }} />;
 
   return (
     <>
-      <div className="hero-section">
+      <div className="hero-section hero-tall">
         <div className="hero-content">
-          <h1 className="page-title">{t("Welcome to Akatsuki!")}</h1>
+          <h1 className="page-title">{t("One step left")}</h1>
+          <p className="page-tagline">
+            {t("Log in to the game with your new account, and you're ready to play on Akatsuki.")}
+          </p>
+          {verification && (
+            <p className="verify-waiting">
+              <span className="pulse-dot" />
+              {t("Waiting for you in the game. This page goes on by itself.")}
+            </p>
+          )}
         </div>
       </div>
-      <div className="homepage-main narrow-main">
-        <section className="info-card register-guide">
-          <h2>{t("Connecting to Akatsuki's servers")}</h2>
-          <p className="register-guide-lead">
-            {t("To switch to akatsuki, you must run your osu with the -devserver command line argument.")}
-            <br />
-            {t("The simplest way to do this is probably with a shortcut:")}
-          </p>
-          <ol>
-            <li>
-              <a href="/static/images/connection/conn_1.png">{t("Create a shortcut of osu!.exe.")}</a>
-            </li>
-            <li>
-              <a href="/static/images/connection/conn_2.png">{t("Edit the shortcut's properties.")}</a>
-            </li>
-            <li>
-              <a href="/static/images/connection/conn_3.png">
-                {t("Add ` -devserver akatsuki.gg` to the Target path (the space matters).")}
-              </a>
-            </li>
-            <li>
-              {t(
-                "Run the new shortcut to launch Akatsuki - no need to use anything like a switcher, and you can rename it whatever you'd like.",
-              )}
-            </li>
-          </ol>
+      <div className="homepage-main">
+        <p className="verify-needs">
+          {t("You need osu!(stable) on a computer. osu!(lazer) can't connect to Akatsuki.")}
+        </p>
+        <div className="verify-ways">
+          {patcherAvailable && <ConnectWithPatcher />}
+          <ConnectWithShortcut />
+        </div>
+        <div className="verify-help">
           <p>
-            <RichText text="If you have any problems connecting, feel free to join our <a href='/discord'>Discord server</a> and move to the #help channel.<br>Please provide as much information as you can in your message!" />
+            <Link to="/doc/$slug" params={{ slug: "connection_guide" }}>
+              {t("How to connect on Linux and macOS")}
+            </Link>
           </p>
-        </section>
+          <p>
+            <RichText text="Stuck? Ask on our <a href='/discord'>Discord server</a>." />
+          </p>
+        </div>
       </div>
     </>
   );
