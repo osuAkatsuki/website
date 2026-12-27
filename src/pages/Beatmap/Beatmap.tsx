@@ -5,7 +5,7 @@ import { ChosenPart } from "#/components/ChosenPart";
 import { LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
 import { leaderboardModes } from "#/domain/beatmaps";
-import { beatmapsetUrl, coverUrl, osuBeatmapUrl } from "#/domain/urls";
+import { beatmapsetUrl, coverUrl, osuBeatmapUrl, osuDirectUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { BeatmapInfo } from "./BeatmapInfo";
 import { PreviewButton } from "./PreviewButton";
@@ -34,7 +34,7 @@ export const Beatmap = ({ set, difficulty, scoresChoice }: BeatmapProps) => {
             <span className="beatmap-artist">{set.artist}</span> {set.title}
           </h1>
           <div className="hero-buttons hero-buttons-row beatmap-buttons">
-            <a href={`osu://dl/${set.id}`} className="btn-primary">
+            <a href={osuDirectUrl(set.id)} className="btn-primary">
               <i className="fa-solid fa-download" aria-hidden="true" />
               {t("osu!direct")}
             </a>

@@ -142,6 +142,7 @@
   "Download the patcher and open it. There's nothing to install.": "Patcher'ı indir ve aç. Kurulum gerekmez.",
   "Download your data": "Verilerini indir",
   "Download {{ title }}": "{{ title }} indir",
+  "Download {{ title }} with osu!direct": "osu!direct ile indir: {{ title }}",
   "Droplet misses": "Droplet ıskası",
   "Droplets": "Droplet",
   "Earned by passing a dan course": "Bir dan kursunu geçerek kazanılır",

@@ -13,14 +13,12 @@ export const useStatusNames = (): Record<BeatmapStatus, string> => {
   return { 0: t("Unranked"), 2: t("Ranked"), 4: t("Qualified"), 5: t("Loved") };
 };
 
-/** The game's icons */
-const icons: Record<BeatmapStatus, string> = {
-  0: "fa-question",
+/** The game's icons. Unranked goes without its question mark. */
+const icons: Record<Exclude<BeatmapStatus, 0>, string> = {
   2: "fa-angles-up",
   4: "fa-check",
   5: "fa-heart",
 };
 
-export const StatusIcon = ({ status }: { status: BeatmapStatus }) => (
-  <i className={`fa-solid ${icons[status]} status-${status}`} aria-hidden="true" />
-);
+export const StatusIcon = ({ status }: { status: BeatmapStatus }) =>
+  status !== 0 && <i className={`fa-solid ${icons[status]} status-${status}`} aria-hidden="true" />;
