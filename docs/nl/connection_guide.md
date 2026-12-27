@@ -1,6 +1,6 @@
 ---
 title: "Hoe je verbinding maakt"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Verbinding maken met Akatsuki: patcher
@@ -51,6 +51,10 @@ Speel je alleen op Akatsuki, dan kun je `"$@"` vervangen door `-devserver akatsu
 - Verwijder `-devserver akatsuki.gg` uit de snelkoppeling waarmee je osu! start.
 
 We raden je aan om minstens twee snelkoppelingen te hebben: één voor de [officiële server](https://osu.ppy.sh) en één voor Akatsuki. Om veiligheidsredenen moet je je inloggegevens opnieuw invoeren, elke keer dat je van server wisselt.
+
+## Relax spelen met een tablet:
+
+- Sommige tabletfilters zijn verboden in onze Relax-spelmodi. Zoek je eigen filter op in onze lijst met [tabletfilters](/doc/tablet_filters) voordat je gaat spelen.
 
 ## Problemen oplossen:
 

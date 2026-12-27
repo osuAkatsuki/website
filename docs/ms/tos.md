@@ -1,11 +1,12 @@
 ---
 title: "Terma Perkhidmatan"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Terima kasih kerana bermain di Akatsuki! Dengan menyertai komuniti kami, anda bersetuju untuk mematuhi Terma dan Syarat yang disenaraikan di bawah.
 
 - Dilarang sama sekali menggunakan bot, menipu (cheat) atau menggodam (hack). Ini termasuk apa-apa cara yang memberi anda kelebihan tidak adil berbanding pemain lain, sama ada dengan alat pihak ketiga atau cara lain.
+- Jika anda bermain Relax dengan tablet, gunakan hanya [penapis tablet (tablet filter)](/doc/tablet_filters) yang kami benarkan. Menggunakan penapis yang dilarang menjadi alasan untuk akaun anda di-restrict.
 - Jika anda tahu ada seseorang yang melanggar peraturan, laporkan mereka dalam game atau di Discord kami. Dengan sedar membantu seseorang yang melanggar terma perkhidmatan kami boleh menyebabkan anda disingkirkan daripada perkhidmatan kami.
 - Anda hanya boleh mempunyai satu akaun di Akatsuki. Jika anda mencipta atau mengakses lebih daripada satu akaun, akaun-akaun itu akan dinyahaktifkan dan akaun pertama anda akan di-restrict. Jika anda memerlukan lebih daripada satu akaun atas sebab tertentu, sila hubungi kami secara terus.
 - Jangan cuba mengeksploitasi bug yang ditemui di server. Laporkan segera kepada developer untuk mendapat ganjaran yang setimpal.

@@ -1,6 +1,6 @@
 ---
 title: "Cómo conectarse"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Cómo conectarse a Akatsuki: Patcher
@@ -51,6 +51,10 @@ Si solo juegas en Akatsuki, puedes reemplazar `"$@"` por `-devserver akatsuki.gg
 - Elimina el comando `-devserver akatsuki.gg` del acceso directo que usas para iniciar osu!.
 
 Se recomienda tener al menos dos accesos directos: uno para el [servidor oficial](https://osu.ppy.sh) y otro para Akatsuki. Por motivos de seguridad, cada vez que cambies de servidor tendrás que volver a introducir tus datos de inicio de sesión.
+
+## Jugar a Relax con una tableta:
+
+- Algunos filtros de tableta están prohibidos en nuestros modos de juego Relax. Antes de jugar, comprueba el tuyo en nuestra lista de [filtros de tableta](/doc/tablet_filters).
 
 ## Solución de problemas:
 

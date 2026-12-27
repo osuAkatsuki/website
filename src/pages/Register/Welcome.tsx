@@ -52,6 +52,14 @@ const FirstSteps = () => {
         </li>
         <li>
           <b>
+            <Link to="/doc/$slug" params={{ slug: "tablet_filters" }}>
+              {t("Tablet filters")}
+            </Link>
+          </b>{" "}
+          {t(" - which ones you may use on Relax")}
+        </li>
+        <li>
+          <b>
             <Link to="/doc">{t("Documentation")}</Link>
           </b>{" "}
           {t(" - for when you're stuck")}

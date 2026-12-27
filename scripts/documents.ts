@@ -15,6 +15,7 @@ const order = [
   "patcher_troubleshooting.md",
   "faq.md",
   "tos.md",
+  "tablet_filters.md",
   "restrictions_appeals.md",
   "nomination_criteria.md",
   "aika.md",

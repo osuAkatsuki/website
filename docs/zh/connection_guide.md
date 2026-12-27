@@ -1,6 +1,6 @@
 ---
 title: "如何连接"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## 如何连接到 Akatsuki:补丁程序
@@ -14,11 +14,11 @@ reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ## 如何连接到 Akatsuki:Windows 快捷方式
 
 - 在电脑上找到 `osu!.exe` 应用程序。
-- 右键点击 `osu!.exe` 文件,选择**创建快捷方式**。
-- 右键点击刚创建的快捷方式,选择**属性**。
-- 在**属性**窗口中,将 `-devserver akatsuki.gg` 添加到**目标**栏的末尾。
-- 点击**应用**按钮保存更改。
-- 关闭**属性**窗口。
+- 右键点击 `osu!.exe` 文件,选择“创建快捷方式”。
+- 右键点击刚创建的快捷方式,选择“属性”。
+- 在“属性”窗口中,将 `-devserver akatsuki.gg` 添加到“目标”栏的末尾。
+- 点击“应用”按钮保存更改。
+- 关闭“属性”窗口。
 - 通过这个快捷方式启动游戏。
 - 尽情在 Akatsuki 上玩 osu! 吧!
 
@@ -35,13 +35,13 @@ reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 ## 如何连接到 Akatsuki:macOS
 
 ### 如果你直接运行 `osu!.exe`:
-- 在文件属性中找到 **EXE Flags**。
+- 在文件属性中找到“EXE Flags”。
 - 在参数框中添加 `-devserver akatsuki.gg`。
 - 保存更改,然后照常运行。
 - 尽情在 Akatsuki 上玩 osu! 吧!
 
 ### 如果你通过 bat 文件(`execute.bat`)运行 `osu!.exe`:
-- 用文件编辑器打开这个 **bat 文件**。
+- 用文本编辑器打开这个 bat 文件。
 - 在 start `C:\osu!\osu!.exe` 所在的那一行添加 `-devserver akatsuki.gg`。
 - 保存更改,然后照常运行。
 - 尽情在 Akatsuki 上玩 osu! 吧!
@@ -51,6 +51,10 @@ reference_version: 36c6476c8dfce5a87e3fa39584f5e188
 - 从你用来启动 osu! 的快捷方式中删除 `-devserver akatsuki.gg` 命令。
 
 建议至少保留两个快捷方式:一个用于[官方服务器](https://osu.ppy.sh),另一个用于 Akatsuki。出于安全原因,每次切换服务器时,你都需要重新输入登录信息。
+
+## 使用数位板玩 Relax:
+
+- 我们的 Relax 模式禁止使用部分数位板过滤器。开始游戏前,请在我们的[数位板过滤器](/doc/tablet_filters)列表中查一下你用的过滤器。
 
 ## 疑难解答:
 

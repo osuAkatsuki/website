@@ -47,6 +47,6 @@
 }
 
 /* Room for the button that closes it */
-#messages-container > .message-bar:has(.message-close) {
+:is(.message-bar, #messages-container > .message-bar):has(.message-close) {
   padding-inline: 44px;
 }

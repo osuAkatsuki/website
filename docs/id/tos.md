@@ -1,11 +1,12 @@
 ---
 title: "Ketentuan Layanan"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Terima kasih sudah bermain di Akatsuki! Dengan ikut serta dalam komunitas kami, kamu setuju untuk mengikuti Syarat dan Ketentuan di bawah ini.
 
 - Dilarang keras memakai bot, cheat, atau hack. Ini mencakup cara apa pun yang memberimu keuntungan tidak adil atas pemain lain, baik dengan alat pihak ketiga maupun dengan cara lain.
+- Kalau kamu bermain Relax dengan tablet, gunakan hanya [filter tablet](/doc/tablet_filters) yang kami izinkan. Memakai filter yang dilarang bisa menjadi alasan akunmu di-restrict.
 - Kalau kamu tahu ada yang melanggar peraturan, laporkan di dalam game atau di Discord kami. Dengan sengaja membantu orang yang melanggar ketentuan layanan kami bisa membuatmu dikeluarkan dari layanan kami.
 - Kamu hanya boleh punya satu akun di Akatsuki. Jika kamu membuat atau mengakses lebih dari satu akun, akun-akun tersebut akan dinonaktifkan dan akun pertamamu akan di-restrict. Kalau karena alasan tertentu kamu butuh lebih dari satu akun, silakan hubungi kami langsung.
 - Jangan mencoba mengeksploitasi bug yang ditemukan di server. Segera laporkan ke developer untuk mendapat imbalan yang pantas.

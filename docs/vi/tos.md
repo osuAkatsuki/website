@@ -1,11 +1,12 @@
 ---
 title: "Điều khoản dịch vụ"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Cảm ơn bạn đã chơi trên Akatsuki! Khi tham gia cộng đồng của chúng mình, bạn đồng ý tuân theo các Điều khoản và Điều kiện dưới đây.
 
 - Tuyệt đối không dùng bot, gian lận hay hack. Điều này bao gồm mọi cách thức giúp bạn có lợi thế không công bằng so với người chơi khác, dù là bằng công cụ của bên thứ ba hay bằng cách nào khác.
+- Nếu bạn chơi Relax bằng bảng vẽ (tablet), chỉ được dùng các [bộ lọc tablet](/doc/tablet_filters) mà chúng mình cho phép. Dùng bộ lọc bị cấm là lý do để tài khoản của bạn bị hạn chế.
 - Nếu bạn biết ai đó vi phạm luật, hãy báo cáo trong game hoặc trên Discord của chúng mình. Cố ý giúp đỡ người vi phạm điều khoản dịch vụ của chúng mình có thể khiến bạn bị loại khỏi các dịch vụ của chúng mình.
 - Bạn chỉ được có một tài khoản trên Akatsuki. Nếu bạn tạo hoặc truy cập nhiều tài khoản, các tài khoản đó sẽ bị vô hiệu hóa và tài khoản đầu tiên của bạn sẽ bị hạn chế. Nếu vì lý do nào đó bạn cần nhiều hơn một tài khoản, hãy liên hệ trực tiếp với chúng mình.
 - Không tìm cách lợi dụng các lỗi phát hiện được trên máy chủ, hãy báo ngay cho nhà phát triển để nhận phần thưởng xứng đáng.

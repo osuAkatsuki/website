@@ -1,12 +1,13 @@
 ---
 title: "Nutzungsbedingungen"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Danke, dass du auf Akatsuki spielst! Indem du an unserer Community teilnimmst, erklärst du dich damit einverstanden, die folgenden Nutzungsbedingungen einzuhalten.
 
 - Botting, Cheaten und Hacken sind absolut verboten. Dazu zählt jede Methode, mit der du dir einen unfairen Vorteil gegenüber anderen Spielern verschaffst, ob mit Tools von Drittanbietern oder auf andere Weise.
-- Wenn du siehst, dass jemand gegen die Regeln verstößt, melde die Person im Spiel oder auf unserem Discord. Wer wissentlich jemandem hilft, der gegen unsere Nutzungsbedingungen verstößt, kann von unseren Diensten ausgeschlossen werden.
+- Wenn du Relax mit einem Tablet spielst, verwende nur die [Tablet-Filter](/doc/tablet_filters), die wir erlauben. Die Verwendung eines verbotenen Filters ist ein Grund für eine Einschränkung deines Accounts.
+- Wenn du weißt, dass jemand gegen die Regeln verstößt, melde die Person im Spiel oder auf unserem Discord. Wer wissentlich jemandem hilft, der gegen unsere Nutzungsbedingungen verstößt, kann von unseren Diensten ausgeschlossen werden.
 - Du darfst nur einen Account auf Akatsuki haben. Erstellst du mehrere Accounts oder greifst du auf mehrere Accounts zu, werden diese Accounts deaktiviert und dein erster Account wird eingeschränkt. Falls du aus irgendeinem Grund mehr als einen Account brauchst, kontaktiere uns bitte direkt.
 - Versuche nicht, Bugs auszunutzen, die du auf dem Server findest. Melde sie sofort einem Entwickler, dann bekommst du eine faire Belohnung.
 - Auf unserem Discord und in den öffentlichen Chats im Spiel darf nur auf Englisch kommuniziert werden. Ausgenommen ist der Kanal #mr-worldwide auf dem Discord-Server.

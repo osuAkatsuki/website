@@ -1,11 +1,12 @@
 ---
 title: "Felhasználási feltételek"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Köszönjük, hogy az Akatsukin játszol! Azzal, hogy részt veszel a közösségünkben, elfogadod, hogy betartod az alábbi felhasználási feltételeket.
 
 - Szigorúan tilos a botolás, a csalás és a hackelés. Ide tartozik minden olyan módszer, amellyel tisztességtelen előnyhöz jutsz a többi játékossal szemben, akár külső programokkal, akár más módon.
+- Ha rajztáblával játszol Relax módban, csak az általunk engedélyezett [rajztábla-szűrőket](/doc/tablet_filters) használd. Egy tiltott szűrő használata már elég ok a korlátozásra.
 - Ha tudsz valakiről, aki megszegi a szabályokat, jelentsd a játékban vagy a Discord-szerverünkön. Ha tudatosan segítesz valakinek, aki megszegi a felhasználási feltételeinket, az a szolgáltatásainkból való eltávolításodhoz vezethet.
 - Csak egy fiókod lehet az Akatsukin. Ha több fiókot hozol létre vagy használsz, azokat letiltjuk, az első fiókodat pedig korlátozzuk. Ha valamilyen okból egynél több fiókra van szükséged, fordulj közvetlenül hozzánk.
 - Ne próbáld kihasználni a szerveren talált hibákat, hanem azonnal jelentsd őket egy fejlesztőnek, méltányos jutalomért cserébe.

@@ -1,11 +1,12 @@
 ---
 title: "Käyttöehdot"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Kiitos, että pelaat Akatsukissa! Osallistumalla yhteisöömme sitoudut noudattamaan alla lueteltuja käyttöehtoja.
 
 - Bottien käyttö, huijaaminen ja hakkerointi on ehdottomasti kielletty. Tämä koskee kaikkia tapoja, joilla hankit itsellesi epäreilun edun muihin pelaajiin nähden, olipa kyse kolmannen osapuolen työkaluista tai jostain muusta.
+- Jos pelaat Relaxia piirtopöydällä, käytä vain sallimiamme [piirtopöytäsuodattimia](/doc/tablet_filters). Kielletyn suodattimen käyttö on riittävä syy tilisi rajoittamiseen.
 - Jos tiedät jonkun rikkovan sääntöjä, ilmoita hänestä pelissä tai Discordissamme. Jos autat tietoisesti jotakuta, joka rikkoo käyttöehtojamme, pääsysi palveluihimme voidaan evätä.
 - Sinulla saa olla vain yksi tili Akatsukissa. Jos luot useamman tilin tai käytät niitä, ne poistetaan käytöstä ja ensimmäinen tilisi rajoitetaan. Jos tarvitset jostain syystä useamman kuin yhden tilin, ota yhteyttä suoraan meihin.
 - Älä yritä hyödyntää palvelimelta löytyviä bugeja, vaan ilmoita niistä heti kehittäjälle, niin saat reilun palkkion.

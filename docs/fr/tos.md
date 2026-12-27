@@ -1,11 +1,12 @@
 ---
 title: "Conditions d'utilisation"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Merci de jouer sur Akatsuki ! En participant à notre communauté, tu acceptes de respecter les conditions générales ci-dessous.
 
 - Les bots, la triche et le hack sont strictement interdits. Cela comprend toute méthode te donnant un avantage déloyal sur les autres joueurs, que ce soit avec des outils tiers ou autrement.
+- Si tu joues en Relax avec une tablette, n'utilise que les [filtres de tablette](/doc/tablet_filters) que nous autorisons. Utiliser un filtre interdit constitue un motif de restriction.
 - Si tu sais que quelqu'un enfreint les règles, signale-le en jeu ou sur notre Discord. Aider sciemment quelqu'un qui enfreint nos conditions d'utilisation peut entraîner ton exclusion de nos services.
 - Tu ne peux avoir qu'un seul compte sur Akatsuki. Si tu crées plusieurs comptes ou que tu accèdes à plusieurs comptes, ceux-ci seront désactivés et ton premier compte sera restreint. Si, pour une raison ou une autre, tu as besoin de plus d'un compte, contacte-nous directement.
 - N'essaie pas d'exploiter les bugs que tu trouves sur le serveur : signale-les immédiatement à un développeur pour recevoir une juste récompense.

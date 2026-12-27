@@ -1,6 +1,6 @@
 ---
 title: "Så ansluter du"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Så ansluter du till Akatsuki: Patcher
@@ -51,6 +51,10 @@ Om du bara spelar på Akatsuki kan du ersätta `"$@"` med `-devserver akatsuki.g
 - Ta bort kommandot `-devserver akatsuki.gg` från genvägen som du startar osu! med.
 
 Vi rekommenderar att du har minst två genvägar: en för den [officiella servern](https://osu.ppy.sh) och en för Akatsuki. Av säkerhetsskäl måste du ange dina inloggningsuppgifter på nytt varje gång du byter server.
+
+## Spela Relax med ritplatta:
+
+- Vissa filter för ritplattor är förbjudna i våra Relax-spellägen. Kontrollera ditt filter i vår lista över [filter för ritplattor](/doc/tablet_filters) innan du spelar.
 
 ## Felsökning:
 

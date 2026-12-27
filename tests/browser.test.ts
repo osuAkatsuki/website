@@ -583,6 +583,28 @@ describe("the filter for mods on the leaderboard of plays", () => {
   });
 });
 
+describe("an announcement", () => {
+  const announcement = (tab: Tab, place: string) => tab.locator(place).filter({ hasText: "Discord server" });
+
+  test.each([
+    ["on the homepage", ".homepage-main > .message-bar", "#messages-container > .message-bar"],
+    ["on every page", "#messages-container > .message-bar", ".homepage-main > .message-bar"],
+  ])("%s stays closed, without closing the other", async (_, place, other) => {
+    const { tab, errors, close } = await openTab("computer");
+    await tab.goto("/");
+    await settle(tab);
+    await announcement(tab, place).getByRole("button", { name: "Close", exact: true }).click();
+    expect(await announcement(tab, place).count()).toBe(0);
+    await tab.reload();
+    await settle(tab);
+    expect(await announcement(tab, place).count()).toBe(0);
+    expect(await announcement(tab, other).count()).toBe(1);
+    expect(await shiftsOn(tab)).toEqual([]);
+    expect(errors).toEqual([]);
+    await close();
+  });
+});
+
 describe("what a mod is called", () => {
   test.each([
     ["a beatmap", "/b/7000002"],

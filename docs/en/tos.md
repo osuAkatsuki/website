@@ -6,6 +6,7 @@ old_id: 9
 Thank you for playing on Akatsuki! By participating in our community, you agree to follow the Terms and Conditions listed below.
 
 - Absolutely no botting, cheating, or hacking. This includes any method that involves giving yourself an unfair advantage over other players, be that with third-party tools or otherwise.
+- If you play Relax with a tablet, only use the [tablet filters](/doc/tablet_filters) that we allow. Using a banned one is grounds for restriction.
 - If you know of someone breaking the rules, report them in-game or in our discord. Knowingly helping someone who breaks our terms of service may lead to removal from our services.
 - You may only have one account on Akatsuki. Creating or accessing multiple accounts will lead to those accounts being disabled and your first account being restricted. If for some reason you need more than one account, please contact us directly.
 - Do not try to exploit bugs found on the server, report them to a developer immediately for a fair reward.

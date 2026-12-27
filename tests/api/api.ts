@@ -138,7 +138,7 @@ export const createApi = (loggedInAs?: number): Api => {
       website_maintenance: false,
       game_maintenance: false,
       alert: 'Applications are open! Read more on our <a href="/discord">Discord server</a>.',
-      homepage_alert: "",
+      homepage_alert: 'We are looking for nominators. Ask on our <a href="/discord">Discord server</a>.',
       clan_creation_open: true,
       patcher_available: true,
       captcha_site_key: "",

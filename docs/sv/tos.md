@@ -1,11 +1,12 @@
 ---
 title: "Användarvillkor"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Tack för att du spelar på Akatsuki! Genom att delta i vår community godkänner du att följa villkoren nedan.
 
 - Absolut inget bottande, fuskande eller hackande. Det gäller alla metoder som ger dig en orättvis fördel gentemot andra spelare, oavsett om det sker med tredjepartsverktyg eller på något annat sätt.
+- Om du spelar Relax med ritplatta får du bara använda de [ritplattefilter](/doc/tablet_filters) som vi tillåter. Om du använder ett förbjudet filter kan ditt konto begränsas.
 - Om du vet att någon bryter mot reglerna ska du rapportera det i spelet eller på vår Discord. Om du medvetet hjälper någon som bryter mot våra användarvillkor kan du bli avstängd från våra tjänster.
 - Du får bara ha ett konto på Akatsuki. Om du skapar eller använder flera konton kommer de att inaktiveras och ditt första konto att begränsas. Om du av någon anledning behöver mer än ett konto ska du kontakta oss direkt.
 - Försök inte utnyttja buggar som du hittar på servern, utan rapportera dem omedelbart till en utvecklare så får du en skälig belöning.

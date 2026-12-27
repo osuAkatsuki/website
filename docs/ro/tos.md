@@ -1,11 +1,12 @@
 ---
 title: "Termenii și condițiile"
-reference_version: 845580e1ce2a656ded096496f8f8c32f
+reference_version: a07f61078cc7845447ba36b5c0ca97b6
 ---
 
 Îți mulțumim că joci pe Akatsuki! Participând la comunitatea noastră, ești de acord să respecți Termenii și condițiile de mai jos.
 
 - Sunt strict interzise boturile, cheaturile și hackurile. Asta include orice metodă prin care îți oferi un avantaj necinstit față de ceilalți jucători, fie cu ajutorul unor programe terțe, fie în alt mod.
+- Dacă joci Relax cu o tabletă, folosește doar [filtrele de tabletă](/doc/tablet_filters) pe care le permitem. Folosirea unui filtru interzis este motiv de restricționare.
 - Dacă știi pe cineva care încalcă regulile, raportează-l în joc sau pe Discordul nostru. Dacă ajuți cu bună știință pe cineva care ne încalcă termenii și condițiile, poți fi exclus din serviciile noastre.
 - Poți avea un singur cont pe Akatsuki. Dacă creezi sau accesezi mai multe conturi, acestea vor fi dezactivate, iar primul tău cont va fi restricționat. Dacă dintr-un anumit motiv ai nevoie de mai mult de un cont, contactează-ne direct.
 - Nu încerca să exploatezi bugurile găsite pe server; raportează-le imediat unui dezvoltator pentru o recompensă corectă.

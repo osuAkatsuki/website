@@ -1,6 +1,6 @@
 ---
 title: "接続方法"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Akatsukiへの接続方法：Patcher
@@ -51,6 +51,10 @@ Akatsukiでしかプレイしないなら、`"$@"`を`-devserver akatsuki.gg`に
 - osu!の起動に使っているショートカットから`-devserver akatsuki.gg`を削除します。
 
 [公式サーバー](https://osu.ppy.sh)用とAkatsuki用に、少なくとも2つのショートカットを用意しておくのがおすすめです。セキュリティ上の理由から、サーバーを切り替えるたびにログイン情報を入力し直す必要があります。
+
+## タブレットでRelaxをプレイする場合：
+
+- AkatsukiのRelaxのゲームモードでは、一部のタブレットフィルターが禁止されています。プレイする前に、[タブレットフィルター](/doc/tablet_filters)の一覧で自分が使っているものを確認してください。
 
 ## 困ったときは：
 

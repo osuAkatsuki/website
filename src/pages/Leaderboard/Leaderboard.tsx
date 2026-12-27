@@ -1,4 +1,5 @@
 import { hashKey } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { ChoiceLink } from "#/components/ChoiceLink";
 import { Loading, LoadingRows } from "#/components/Loading";
 import { ModeBar } from "#/components/ModeBar";
@@ -48,6 +49,14 @@ export const Leaderboard = ({ ranking }: { ranking: Ranking }) => {
           <h1 className="page-title">{t("Leaderboards")}</h1>
           <p className="page-tagline">
             {t("Players and clans, ranked by performance, score and first places.")}
+            {ranking.choice.variant === 1 && (
+              <>
+                {" "}
+                <Link to="/doc/$slug" params={{ slug: "tablet_filters" }}>
+                  {t("Allowed tablet filters")}
+                </Link>
+              </>
+            )}
           </p>
         </div>
       </div>

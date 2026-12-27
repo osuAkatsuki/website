@@ -1,6 +1,6 @@
 ---
 title: "Cách kết nối"
-reference_version: 36c6476c8dfce5a87e3fa39584f5e188
+reference_version: 828cbf345ff54b95b02092dbb826c091
 ---
 
 ## Cách kết nối tới Akatsuki: Patcher
@@ -51,6 +51,10 @@ Nếu chỉ chơi trên Akatsuki, bạn có thể thay `"$@"` bằng `-devserver
 - Xóa lệnh `-devserver akatsuki.gg` khỏi shortcut mà bạn dùng để mở osu!.
 
 Bạn nên có ít nhất 2 shortcut: một cho [máy chủ chính thức](https://osu.ppy.sh) và một cho Akatsuki. Vì lý do bảo mật, mỗi lần chuyển máy chủ, bạn sẽ phải nhập lại thông tin đăng nhập.
+
+## Chơi Relax bằng tablet:
+
+- Một số bộ lọc tablet bị cấm trong các chế độ chơi Relax của chúng mình. Trước khi chơi, hãy kiểm tra bộ lọc bạn đang dùng trong [danh sách bộ lọc tablet](/doc/tablet_filters) của chúng mình.
 
 ## Khắc phục sự cố:
 
