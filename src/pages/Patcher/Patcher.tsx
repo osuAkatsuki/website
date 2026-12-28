@@ -91,7 +91,7 @@ export const Patcher = ({ available }: { available: boolean }) => {
         <h2 className="page-heading">{t("How to start")}</h2>
         <ol className="card-grid patcher-steps">
           <Step number={1} title={t("Download")}>
-            {t("Download the patcher and open it.")}
+            <RichText text="Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first." />
           </Step>
           <Step number={2} title={t("Launch")}>
             {t("Press Launch. It starts osu! and connects you to Akatsuki.")}

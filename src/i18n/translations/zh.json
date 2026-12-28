@@ -144,7 +144,7 @@
   "Download": "下载",
   "Download Replay": "下载回放",
   "Download for Windows": "下载 Windows 版",
-  "Download the patcher and open it.": "下载补丁程序并打开。",
+  "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "下载补丁程序并打开。如果 Windows 提示缺少 .NET,请先<a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>从微软下载</a>。",
   "Download your data": "下载你的数据",
   "Download {{ title }}": "下载 {{ title }}",
   "Download {{ title }} with osu!direct": "通过 osu!direct 下载 {{ title }}",

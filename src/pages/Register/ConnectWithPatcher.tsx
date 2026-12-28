@@ -11,7 +11,9 @@ export const ConnectWithPatcher = () => {
       </h2>
       <p>{t("It connects you, and shows your misses and live pp on Relax and Autopilot.")}</p>
       <ol>
-        <li>{t("Download the patcher and open it.")}</li>
+        <li>
+          <RichText text="Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first." />
+        </li>
         <li>{t("Press Launch. It starts osu! and connects you to Akatsuki.")}</li>
         <li>{t("Log in with your new account.")}</li>
       </ol>
