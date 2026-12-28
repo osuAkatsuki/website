@@ -144,7 +144,7 @@
   "Download": "Pobierz",
   "Download Replay": "Pobierz powtórkę",
   "Download for Windows": "Pobierz na Windowsa",
-  "Download the patcher and open it.": "Pobierz patcher i go otwórz.",
+  "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "Pobierz patcher i go otwórz. Jeśli Windows zgłosi brak .NET, najpierw <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>pobierz go od Microsoftu</a>.",
   "Download your data": "Pobierz swoje dane",
   "Download {{ title }}": "Pobierz {{ title }}",
   "Download {{ title }} with osu!direct": "Pobierz {{ title }} przez osu!direct",

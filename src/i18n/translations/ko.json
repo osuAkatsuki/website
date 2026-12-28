@@ -144,7 +144,7 @@
   "Download": "다운로드",
   "Download Replay": "리플레이 다운로드",
   "Download for Windows": "Windows용 다운로드",
-  "Download the patcher and open it.": "패처를 다운로드해서 여세요.",
+  "Download the patcher and open it. If Windows says that .NET is missing, <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>get it from Microsoft</a> first.": "패처를 다운로드해서 여세요. Windows에서 .NET이 없다고 나오면 먼저 <a href='https://aka.ms/dotnet/6.0/windowsdesktop-runtime-win-x86.exe'>Microsoft에서 받아</a> 주세요.",
   "Download your data": "내 데이터 다운로드",
   "Download {{ title }}": "{{ title }} 다운로드",
   "Download {{ title }} with osu!direct": "osu!direct로 {{ title }} 다운로드",
