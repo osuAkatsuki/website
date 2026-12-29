@@ -259,7 +259,8 @@ export const createApi = (loggedInAs?: number): Api => {
           between(pick.pp, "pp") &&
           wantedTags.every((wanted) => pick.tags.some(({ id }) => id === wanted)),
       );
-      return { found: fitting.length, beatmapsets: pageOf(fitting, query) ?? [] };
+      const shownUntilHere = Number(query.get("p") ?? 1) * Number(query.get("l") ?? 50);
+      return { has_more: shownUntilHere < fitting.length, beatmapsets: pageOf(fitting, query) ?? [] };
     },
     "/scores": (query) => ({
       // Nobody has played the difficulty for taiko.

@@ -32,7 +32,7 @@ const foundBeatmapset = z.object({
   title: z.string(),
   /** Empty if it isn't known. */
   creator: z.string(),
-  /** Of the difficulties that the search fits. It's what "Most played" sorts by. */
+  /** Of all its ranked or all its loved difficulties, whether they fit or not. It's what "Most played" sorts by. */
   play_count: z.number(),
   nominated_by: nominatedBy,
   nominated_at: z.nullable(z.string()),
@@ -81,9 +81,9 @@ export interface BeatmapSearchChoice {
   page: number;
 }
 
-export const beatmapsetsPerPage = 24;
+const beatmapsetsPerPage = 24;
 
-/** Returns a page of the beatmapsets with a difficulty that fits, and how many there are on all pages. */
+/** Returns a page of the beatmapsets with a difficulty that fits, and whether there are more after it. */
 export const searchBeatmapsets = (choice: BeatmapSearchChoice) =>
   get(
     "/beatmapsets/search",
@@ -109,5 +109,5 @@ export const searchBeatmapsets = (choice: BeatmapSearchChoice) =>
       p: choice.page,
       l: beatmapsetsPerPage,
     },
-    z.object({ found: z.number(), beatmapsets: z.array(foundBeatmapset) }),
+    z.object({ has_more: z.boolean(), beatmapsets: z.array(foundBeatmapset) }),
   );
