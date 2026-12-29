@@ -257,7 +257,7 @@ const routes: Record<Exclude<FileRouteTypes["to"], "/_health" | "/sitemap.xml">,
   "/settings/profbackground": { title: "Profile background", players: ["Solid colour"] },
   "/settings/username": { title: "Change Username", players: ["Username"] },
   "/settings/userpage": { title: "Userpage", players: ["I only play at night"] },
-  "/team": { title: "Team", ...everybody("Product Management Team", "[ Ren ]") },
+  "/team": { title: "Team", ...everybody("Directors", "[ Ren ]") },
   "/terms": { leadsTo: "/doc/tos", forever: true },
   "/u/$user": [
     {

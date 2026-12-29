@@ -27,28 +27,40 @@ export const Team = () => {
         </div>
       </div>
       <div className="homepage-main">
-        <Group badge={teamBadges.productManagement} title={t("Product Management Team")}>
+        <Group badge={teamBadges.directors} title={t("Directors")}>
           {t("They decide where Akatsuki is heading, and come up with ideas for the server.")}
         </Group>
-        <Group badge={teamBadges.productDevelopment} title={t("Product Development Team")}>
+        <Group badge={teamBadges.developers} title={t("Developers")}>
           {t("They build and maintain everything that Akatsuki runs on, and keep the server online.")}
         </Group>
-        <Group badge={teamBadges.communityManagement} title={t("Community Management Team")}>
+        <Group badge={teamBadges.communityManagers} title={t("Community Managers")}>
           {t("They're in charge of the community, and of the management team too.")}
         </Group>
-        <Group badge={teamBadges.communitySupport} title={t("Community Support Team")}>
+        <Group badge={teamBadges.accountManagers} title={t("Account Managers")}>
+          {t("They look into reports, and take care of restrictions and appeals.")}
+        </Group>
+        <Group badge={teamBadges.communitySupport} title={t("Community Support")}>
           {t("They answer players' questions, and make sure that everybody feels at home.")}
         </Group>
-        <Group badge={teamBadges.nominationQuality} title={t("Nomination Quality Assurance Team")}>
+        <Group badge={teamBadges.designers} title={t("Designers")}>
+          {t("They design what Akatsuki looks like.")}
+        </Group>
+        <Group badge={teamBadges.nominationQuality} title={t("Nomination Quality Assurance")}>
           {t(
-            "They help the Beatmap Nomination Team to do its best, and suggest changes to the Ranking Criteria when it needs them.",
+            "They help the Beatmap Nominators to do their best, and suggest changes to the Ranking Criteria when it needs them.",
           )}
         </Group>
-        <Group badge={teamBadges.beatmapNomination} title={t("Beatmap Nomination Team")}>
+        <Group badge={teamBadges.beatmapNominators} title={t("Beatmap Nominators")}>
           {t("They take care of everything about beatmaps, such as requests to change a beatmap's status.")}
         </Group>
-        <Group badge={teamBadges.socialMedia} title={t("Social Media Management Team")}>
+        <Group badge={teamBadges.socialMediaManagers} title={t("Social Media Managers")}>
           <RichText text="They run Akatsuki's social media, such as our <a href='https://youtube.com/@akatsuki_osu'>YouTube</a> and <a href='https://twitter.com/@akatsuki_osu'>Twitter</a> accounts." />
+        </Group>
+        <Group badge={teamBadges.scorewatch} title={t("Scorewatch")}>
+          {t("They vote on the videos for our YouTube channel, and upload them.")}
+        </Group>
+        <Group badge={teamBadges.eventManagers} title={t("Event Managers")}>
+          {t("They run our tournaments and other events.")}
         </Group>
         <section className="info-card team-thanks">
           <h2>{t("Special thanks")}</h2>
@@ -106,19 +118,19 @@ interface GroupProps {
   children: ReactNode;
 }
 
+/** One team. It's only shown while somebody is in it. */
 const Group = ({ badge, title, children }: GroupProps) => {
   const members = useBadgeMembers(badge);
+  if (members.length === 0) return null;
   return (
     <section className="team-group">
       <h2 className="page-heading">{title}</h2>
       <p className="team-about">{children}</p>
-      {members.length > 0 && (
-        <div className="player-grid">
-          {members.map((member) => (
-            <PlayerCard key={member.id} player={member} />
-          ))}
-        </div>
-      )}
+      <div className="player-grid">
+        {members.map((member) => (
+          <PlayerCard key={member.id} player={member} />
+        ))}
+      </div>
     </section>
   );
 };
