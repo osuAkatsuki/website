@@ -8,11 +8,15 @@ import {
   useRef,
   useState,
 } from "react";
+import { useDebouncedValue } from "#/components/useDebouncedValue";
 import { chosenAfterKey, isSearchKey, mostResults } from "#/domain/search";
 import { smallAvatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { usePlayerSearch } from "#/queries/players";
 import "./PlayerSearch.css";
+
+/** Long enough to finish most names, and short enough that it feels immediate, in milliseconds */
+const typingPause = 300;
 
 /**
  * Finds a player by name. The focus stays in the field: the arrow keys choose a result, and Enter opens it, or the
@@ -26,11 +30,13 @@ export const PlayerSearch = () => {
   const [name, setName] = useState("");
   const [open, setOpen] = useState(false);
   const [chosenId, setChosenId] = useState<number>();
-  const found = usePlayerSearch(name)?.slice(0, mostResults);
+  const typed = name.trim();
+  const searched = useDebouncedValue(typed, typingPause);
+  // An empty field has no results right away, and nobody needs any after leaving or choosing.
+  const found = usePlayerSearch(open && typed ? searched : "")?.slice(0, mostResults);
   useSearchKey(field);
 
-  // The answer for the last letter can come after somebody has chosen, with the player somewhere else or gone.
-  const players = open ? (found ?? []) : [];
+  const players = found ?? [];
   const chosen = players.findIndex((player) => player.id === chosenId);
   const optionId = (index: number) => `${id}-${index}`;
 
@@ -41,7 +47,7 @@ export const PlayerSearch = () => {
 
   const openProfile = (event: SubmitEvent) => {
     event.preventDefault();
-    const user = chosen === -1 ? name.trim() : String(chosenId);
+    const user = chosen === -1 ? typed : String(chosenId);
     if (!user) return;
     close();
     void navigate({ to: "/u/$user", params: { user } });
@@ -113,7 +119,7 @@ export const PlayerSearch = () => {
           ))}
         </div>
       )}
-      {open && found?.length === 0 && (
+      {searched === typed && found?.length === 0 && (
         <div className="player-search-results">
           <div className="player-search-nothing" role="status">
             <b>{t("No Results")}</b>

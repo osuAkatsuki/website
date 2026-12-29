@@ -748,6 +748,30 @@ test("the email is only sent if it was changed since it was saved", async () => 
   await close();
 });
 
+test("the player search asks once somebody stops typing, and Enter doesn't wait for that", async () => {
+  const { tab, asked, close } = await openTab("computer");
+  const searches = () => asked.filter((address) => address.includes("/users/lookup"));
+  await tab.goto("/");
+  await settle(tab);
+  const field = tab.getByRole("combobox", { name: "Looking for someone?" });
+  await field.pressSequentially("mika", { delay: 50 });
+  const results = tab.getByRole("listbox", { name: "Player" });
+  await results.getByRole("option", { name: "Mika" }).first().waitFor();
+  expect(searches()).toEqual(["/api/v1/users/lookup?name=mika"]);
+
+  await field.fill("");
+  expect(await results.count()).toBe(0);
+
+  await field.fill("nobody at all");
+  await tab.getByRole("status").getByText("No Results", { exact: true }).waitFor();
+
+  await field.fill("Mika");
+  await field.press("Enter");
+  await tab.waitForURL("/u/Mika");
+  expect(searches()).toHaveLength(2);
+  await close();
+});
+
 test("a form that's submitted before our scripts are there is sent once they are", async () => {
   const { tab, close } = await openTab("computer");
   const { promise: canLoad, resolve: letLoad } = Promise.withResolvers<undefined>();

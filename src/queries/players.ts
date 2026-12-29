@@ -1,5 +1,4 @@
 import { keepPreviousData, queryOptions, skipToken, useMutation, useQuery } from "@tanstack/react-query";
-import { useDeferredValue } from "react";
 import { findPlayerId, findPlayers } from "#/api/players";
 
 const playerSearchQuery = (name: string) =>
@@ -10,13 +9,15 @@ const playerSearchQuery = (name: string) =>
   });
 
 /**
- * Returns the players whose names contain a text, while it's typed. Until they're there, it's those for the text before,
- * or undefined if there were none.
+ * Returns the players whose names contain a text. Until they're there, it's those for the text before, or undefined if
+ * there were none.
  */
 export const usePlayerSearch = (name: string) => {
-  const choice = playerSearchQuery(useDeferredValue(name.trim()));
-  const { data, isPlaceholderData } = useQuery({ ...choice, placeholderData: keepPreviousData });
-  const isUnknown = !name.trim() || (isPlaceholderData && data.length === 0);
+  const { data, isPlaceholderData } = useQuery({
+    ...playerSearchQuery(name),
+    placeholderData: keepPreviousData,
+  });
+  const isUnknown = !name || (isPlaceholderData && data.length === 0);
   return isUnknown ? undefined : data;
 };
 
