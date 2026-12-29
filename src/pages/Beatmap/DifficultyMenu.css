@@ -46,12 +46,8 @@
 
 .difficulty-mode {
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-}
-
-.menu .difficulty-mode {
-  margin-right: 0.78571429rem;
+  width: 16px;
+  height: 16px;
 }
 
 .difficulty-name {

@@ -41,11 +41,11 @@ export const DifficultyMenu = ({ difficulties, chosen }: DifficultyMenuProps) =>
 const DifficultyName = ({ difficulty: { mode, name, stars } }: { difficulty: Difficulty }) => (
   <>
     <img
-      src={`/static/images/modes/${mode}.webp`}
+      src={`/static/images/mode-icons/${mode}.webp`}
       className="difficulty-mode"
       alt={modeNames[mode]}
-      width="52"
-      height="52"
+      width="32"
+      height="32"
     />{" "}
     <span className="difficulty-name">{name}</span>{" "}
     <span
