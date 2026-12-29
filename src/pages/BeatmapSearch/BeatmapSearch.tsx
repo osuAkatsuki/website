@@ -1,7 +1,7 @@
 import { hashKey } from "@tanstack/react-query";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
-import { type BeatmapSearchChoice, beatmapsetsPerPage } from "#/api/beatmapSearch";
+import type { BeatmapSearchChoice } from "#/api/beatmapSearch";
 import { StatusIcon } from "#/components/BeatmapStatus";
 import { ChoiceLink } from "#/components/ChoiceLink";
 import { EmptyState } from "#/components/EmptyState";
@@ -97,7 +97,7 @@ export const BeatmapSearch = ({ choice }: ChoiceProps) => {
 
 const Results = ({ choice, chosenPage }: ChoiceProps & { chosenPage: number }) => {
   const { t } = useI18n();
-  const { found, beatmapsets } = useBeatmapSearch(choice);
+  const { has_more: hasMore, beatmapsets } = useBeatmapSearch(choice);
   if (beatmapsets.length === 0 && choice.page > 1) {
     return (
       <>
@@ -126,11 +126,7 @@ const Results = ({ choice, chosenPage }: ChoiceProps & { chosenPage: number }) =
           />
         ))}
       </ul>
-      <Pagination
-        page={chosenPage}
-        hasNext={chosenPage * beatmapsetsPerPage < found}
-        linkTo={(page) => addressOf({ ...choice, page })}
-      />
+      <Pagination page={chosenPage} hasNext={hasMore} linkTo={(page) => addressOf({ ...choice, page })} />
     </>
   );
 };
