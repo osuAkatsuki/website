@@ -27,27 +27,27 @@ export const Team = () => {
         </div>
       </div>
       <div className="homepage-main">
-        <Group badge={teamBadges.productManagement} title={t("Product Management Team")}>
+        <Group badge={teamBadges.directors} title={t("Directors")}>
           {t("They decide where Akatsuki is heading, and come up with ideas for the server.")}
         </Group>
-        <Group badge={teamBadges.productDevelopment} title={t("Product Development Team")}>
+        <Group badge={teamBadges.developers} title={t("Developers")}>
           {t("They build and maintain everything that Akatsuki runs on, and keep the server online.")}
         </Group>
-        <Group badge={teamBadges.communityManagement} title={t("Community Management Team")}>
+        <Group badge={teamBadges.communityManagement} title={t("Community Management")}>
           {t("They're in charge of the community, and of the management team too.")}
         </Group>
-        <Group badge={teamBadges.communitySupport} title={t("Community Support Team")}>
+        <Group badge={teamBadges.communitySupport} title={t("Community Support")}>
           {t("They answer players' questions, and make sure that everybody feels at home.")}
         </Group>
-        <Group badge={teamBadges.nominationQuality} title={t("Nomination Quality Assurance Team")}>
+        <Group badge={teamBadges.nominationQuality} title={t("Nomination Quality Assurance")}>
           {t(
-            "They help the Beatmap Nomination Team to do its best, and suggest changes to the Ranking Criteria when it needs them.",
+            "They help the Beatmap Nominators to do their best, and suggest changes to the Ranking Criteria when it needs them.",
           )}
         </Group>
-        <Group badge={teamBadges.beatmapNomination} title={t("Beatmap Nomination Team")}>
+        <Group badge={teamBadges.beatmapNomination} title={t("Beatmap Nominators")}>
           {t("They take care of everything about beatmaps, such as requests to change a beatmap's status.")}
         </Group>
-        <Group badge={teamBadges.socialMedia} title={t("Social Media Management Team")}>
+        <Group badge={teamBadges.socialMedia} title={t("Social Media Management")}>
           <RichText text="They run Akatsuki's social media, such as our <a href='https://youtube.com/@akatsuki_osu'>YouTube</a> and <a href='https://twitter.com/@akatsuki_osu'>Twitter</a> accounts." />
         </Group>
         <section className="info-card team-thanks">

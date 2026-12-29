@@ -1,7 +1,7 @@
 /** The badges of our teams, in the order in which the team page has them. */
 export const teamBadges = {
-  productManagement: 30,
-  productDevelopment: 2,
+  directors: 30,
+  developers: 2,
   communityManagement: 97,
   communitySupport: 99,
   nominationQuality: 100,
