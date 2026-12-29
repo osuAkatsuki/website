@@ -4,7 +4,7 @@ import { Form } from "#/components/Form";
 import { useFailureMessage, useMessages } from "#/components/Messages";
 import { SettingsLayout } from "#/components/SettingsLayout";
 import { SubmitButton } from "#/components/SubmitButton";
-import { useSettled } from "#/components/useSettled";
+import { useDebouncedValue } from "#/components/useDebouncedValue";
 import { bbcodeHelpUrl } from "#/domain/urls";
 import { isTooLongForUserpage } from "#/domain/userpages";
 import { useI18n } from "#/i18n/I18n";
@@ -91,9 +91,9 @@ interface PreviewProps {
 }
 
 const Preview = ({ text, saved }: PreviewProps) => {
-  const settledText = useSettled(text, typingPause);
-  const isSaved = settledText === saved.text;
-  const { data: html, isFetching } = useUserpagePreview(isSaved ? undefined : settledText);
+  const debouncedText = useDebouncedValue(text, typingPause);
+  const isSaved = debouncedText === saved.text;
+  const { data: html, isFetching } = useUserpagePreview(isSaved ? undefined : debouncedText);
   return (
     <section
       className="info-card"

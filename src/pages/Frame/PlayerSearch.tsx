@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useSettled } from "#/components/useSettled";
+import { useDebouncedValue } from "#/components/useDebouncedValue";
 import { chosenAfterKey, isSearchKey, mostResults } from "#/domain/search";
 import { smallAvatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
@@ -31,7 +31,7 @@ export const PlayerSearch = () => {
   const [open, setOpen] = useState(false);
   const [chosenId, setChosenId] = useState<number>();
   const typed = name.trim();
-  const searched = useSettled(typed, typingPause);
+  const searched = useDebouncedValue(typed, typingPause);
   // An empty field has no results right away, and nobody needs any after leaving or choosing.
   const found = usePlayerSearch(open && typed ? searched : "")?.slice(0, mostResults);
   useSearchKey(field);
