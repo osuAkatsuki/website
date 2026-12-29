@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Bbcode } from "#/components/Bbcode";
 import { Form } from "#/components/Form";
 import { useFailureMessage, useMessages } from "#/components/Messages";
 import { SettingsLayout } from "#/components/SettingsLayout";
 import { SubmitButton } from "#/components/SubmitButton";
+import { useSettled } from "#/components/useSettled";
 import { bbcodeHelpUrl } from "#/domain/urls";
 import { isTooLongForUserpage } from "#/domain/userpages";
 import { useI18n } from "#/i18n/I18n";
@@ -90,7 +91,7 @@ interface PreviewProps {
 }
 
 const Preview = ({ text, saved }: PreviewProps) => {
-  const settledText = useSettled(text);
+  const settledText = useSettled(text, typingPause);
   const isSaved = settledText === saved.text;
   const { data: html, isFetching } = useUserpagePreview(isSaved ? undefined : settledText);
   return (
@@ -103,18 +104,4 @@ const Preview = ({ text, saved }: PreviewProps) => {
       <Bbcode html={isSaved ? saved.html : (html ?? saved.html)} />
     </section>
   );
-};
-
-/** Returns a text once it hasn't changed for a moment. */
-const useSettled = (text: string) => {
-  const [settled, setSettled] = useState(text);
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setSettled(text);
-    }, typingPause);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [text]);
-  return settled;
 };
