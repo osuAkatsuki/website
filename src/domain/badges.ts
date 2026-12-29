@@ -2,14 +2,15 @@
 export const teamBadges = {
   directors: 30,
   developers: 2,
-  designers: 101,
-  communityManagement: 97,
-  communitySupport: 99,
+  communityManagers: 97,
   accountManagers: 32,
+  communitySupport: 99,
+  designers: 101,
   nominationQuality: 100,
   beatmapNominators: 53,
+  socialMediaManagers: 86,
+  scorewatch: 104,
   eventManagers: 78,
-  socialMedia: 86,
   specialThanks: 42,
 } as const;
 
