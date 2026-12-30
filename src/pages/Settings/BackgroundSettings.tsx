@@ -8,7 +8,6 @@ import { Form } from "#/components/Form";
 import { ImageInput, SaveButton } from "#/components/ImageForm";
 import { useFailureMessage, useMessages } from "#/components/Messages";
 import { ProfileHero } from "#/components/ProfileHero";
-import { SettingsLayout } from "#/components/SettingsLayout";
 import { useImageRefusals } from "#/components/useImageRefusals";
 import { withSixDigits } from "#/domain/colours";
 import { nameWidth } from "#/domain/names";
@@ -31,14 +30,9 @@ const kindOf = (background: Background | null | undefined): Kind => {
 };
 
 export const BackgroundSettings = () => {
-  const { t } = useI18n();
   const player = usePlayer();
   const { background } = useProfile(player.id);
-  return (
-    <SettingsLayout title={t("Profile background")} player={player}>
-      <BackgroundCard player={player} saved={background} />
-    </SettingsLayout>
-  );
+  return <BackgroundCard player={player} saved={background} />;
 };
 
 interface BackgroundCardProps {

@@ -15,8 +15,8 @@ export const sessionQuery = queryOptions({ queryKey: ["session"], queryFn: fetch
 export const useSession = () => useSuspenseQuery(sessionQuery).data;
 
 /**
- * Returns who is logged in, on pages whose route has `requireLogin` or `requirePermission`. While somebody logs out,
- * it's still who they were until they have left the page.
+ * Returns who is logged in, on pages whose route, or one above it, has `requireLogin` or `requirePermission`. While
+ * somebody logs out, it's still who they were until they have left the page.
  */
 export const usePlayer = (): SessionUser => {
   const user = useSession();

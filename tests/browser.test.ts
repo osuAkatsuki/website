@@ -824,17 +824,63 @@ test("data that was asked for is saved, also from another page", async () => {
   await close();
 });
 
-test("the settings' menu shows the chosen page on a phone", async () => {
-  const { tab, close } = await openTab("phone", { player: mika });
-  await tab.goto("/settings/profbackground");
-  await settle(tab);
-  const shown = await tab.evaluate(() => {
-    const menu = document.querySelector(".settings-menu")?.getBoundingClientRect();
-    const chosen = document.querySelector('.settings-menu [aria-current="page"]')?.getBoundingClientRect();
-    return menu && chosen && chosen.left >= menu.left && chosen.right <= menu.right;
+describe("the settings' menu", () => {
+  test("shows the chosen page on a phone", async () => {
+    const { tab, close } = await openTab("phone", { player: mika });
+    const isChosenShown = () =>
+      tab.evaluate(() => {
+        const menu = document.querySelector(".settings-menu")?.getBoundingClientRect();
+        const chosen = document
+          .querySelector('.settings-menu [aria-current="page"]')
+          ?.getBoundingClientRect();
+        return menu && chosen && chosen.left >= menu.left && chosen.right <= menu.right;
+      });
+    await tab.goto("/settings/profbackground");
+    await settle(tab);
+    expect(await isChosenShown()).toBe(true);
+    // This link is outside of the menu, which still has to scroll to the page that it leads to.
+    await tab.goto("/settings");
+    await settle(tab);
+    await tab.locator(".settings-content").getByRole("link", { name: "Username" }).click();
+    await tab.waitForURL("/settings/username");
+    await settle(tab);
+    expect(await isChosenShown()).toBe(true);
+    await close();
   });
-  expect(shown).toBe(true);
-  await close();
+
+  test("keeps the keyboard's focus when a page is chosen", async () => {
+    const { tab, errors, close } = await openTab("computer", { player: mika });
+    await tab.goto("/settings");
+    await settle(tab);
+    const link = tab.locator(".settings-menu").getByRole("link", { name: "Avatar" });
+    await link.focus();
+    await tab.keyboard.press("Enter");
+    await tab.getByRole("heading", { level: 1, name: "Avatar" }).waitFor();
+    await settle(tab);
+    expect(await tab.title()).toBe("Avatar - Akatsuki");
+    expect(await link.evaluate((element) => element === document.activeElement)).toBe(true);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
+  test("gives way to an error, and to the next page", async () => {
+    const before = (path: string) => (path === "/users/self/settings" ? "status 500" : undefined);
+    const { tab, close } = await openTab("computer", { player: mika, before });
+    await tab.goto("/settings/avatar");
+    await settle(tab);
+    const menu = tab.locator(".settings-menu");
+    await menu.getByRole("link", { name: "Email & Password" }).click();
+    await tab.getByRole("heading", { level: 1, name: "Internal Server Error" }).waitFor();
+    await settle(tab);
+    expect([await menu.count(), await tab.locator("h1").count()]).toEqual([0, 1]);
+    await tab.goBack();
+    await tab.getByRole("heading", { level: 1, name: "Avatar" }).waitFor();
+    await tab.getByRole("link", { name: "Leaderboards" }).click();
+    await tab.waitForURL("/leaderboard");
+    await settle(tab);
+    expect([await menu.count(), await tab.locator("h1").count()]).toEqual([0, 1]);
+    await close();
+  });
 });
 
 test("a profile background is shown before it's saved", async () => {

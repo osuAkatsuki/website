@@ -23,6 +23,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as LogoutRouteImport } from './routes/logout'
 import { Route as PatcherRouteImport } from './routes/patcher'
 import { Route as PremiumRouteImport } from './routes/premium'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -122,6 +123,11 @@ const PremiumRoute = PremiumRouteImport.update({
   path: '/premium',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -198,54 +204,54 @@ const RegisterWelcomeRoute = RegisterWelcomeRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsIndexRoute = SettingsIndexRouteImport.update({
-  id: '/settings/',
-  path: '/settings/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => SettingsRoute,
 } as any)
 const SettingsAvatarRoute = SettingsAvatarRouteImport.update({
-  id: '/settings/avatar',
-  path: '/settings/avatar',
-  getParentRoute: () => rootRouteImport,
+  id: '/avatar',
+  path: '/avatar',
+  getParentRoute: () => SettingsRoute,
 } as any)
 const SettingsClansettingsRoute = SettingsClansettingsRouteImport.update({
-  id: '/settings/clansettings',
-  path: '/settings/clansettings',
-  getParentRoute: () => rootRouteImport,
+  id: '/clansettings',
+  path: '/clansettings',
+  getParentRoute: () => SettingsRoute,
 } as any)
 const SettingsConnectionsRoute = SettingsConnectionsRouteImport.update({
-  id: '/settings/connections',
-  path: '/settings/connections',
-  getParentRoute: () => rootRouteImport,
+  id: '/connections',
+  path: '/connections',
+  getParentRoute: () => SettingsRoute,
 } as any)
 const SettingsDataRoute = SettingsDataRouteImport.update({
-  id: '/settings/data',
-  path: '/settings/data',
-  getParentRoute: () => rootRouteImport,
+  id: '/data',
+  path: '/data',
+  getParentRoute: () => SettingsRoute,
 } as any)
 const SettingsDiscordRoute = SettingsDiscordRouteImport.update({
-  id: '/settings/discord',
-  path: '/settings/discord',
-  getParentRoute: () => rootRouteImport,
+  id: '/discord',
+  path: '/discord',
+  getParentRoute: () => SettingsRoute,
 } as any)
 const SettingsPasswordRoute = SettingsPasswordRouteImport.update({
-  id: '/settings/password',
-  path: '/settings/password',
-  getParentRoute: () => rootRouteImport,
+  id: '/password',
+  path: '/password',
+  getParentRoute: () => SettingsRoute,
 } as any)
 const SettingsProfbackgroundRoute = SettingsProfbackgroundRouteImport.update({
-  id: '/settings/profbackground',
-  path: '/settings/profbackground',
-  getParentRoute: () => rootRouteImport,
+  id: '/profbackground',
+  path: '/profbackground',
+  getParentRoute: () => SettingsRoute,
 } as any)
 const SettingsUsernameRoute = SettingsUsernameRouteImport.update({
-  id: '/settings/username',
-  path: '/settings/username',
-  getParentRoute: () => rootRouteImport,
+  id: '/username',
+  path: '/username',
+  getParentRoute: () => SettingsRoute,
 } as any)
 const SettingsUserpageRoute = SettingsUserpageRouteImport.update({
-  id: '/settings/userpage',
-  path: '/settings/userpage',
-  getParentRoute: () => rootRouteImport,
+  id: '/userpage',
+  path: '/userpage',
+  getParentRoute: () => SettingsRoute,
 } as any)
 const UUserRoute = UUserRouteImport.update({
   id: '/u/$user',
@@ -273,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/logout': typeof LogoutRoute
   '/patcher': typeof PatcherRoute
   '/premium': typeof PremiumRoute
+  '/settings': typeof SettingsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
@@ -359,6 +366,7 @@ export interface FileRoutesById {
   '/logout': typeof LogoutRoute
   '/patcher': typeof PatcherRoute
   '/premium': typeof PremiumRoute
+  '/settings': typeof SettingsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
@@ -404,6 +412,7 @@ export interface FileRouteTypes {
     | '/logout'
     | '/patcher'
     | '/premium'
+    | '/settings'
     | '/sitemap.xml'
     | '/team'
     | '/terms'
@@ -489,6 +498,7 @@ export interface FileRouteTypes {
     | '/logout'
     | '/patcher'
     | '/premium'
+    | '/settings'
     | '/sitemap.xml'
     | '/team'
     | '/terms'
@@ -533,6 +543,7 @@ export interface RootRouteChildren {
   LogoutRoute: typeof LogoutRoute
   PatcherRoute: typeof PatcherRoute
   PremiumRoute: typeof PremiumRoute
+  SettingsRoute: typeof SettingsRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
@@ -543,20 +554,10 @@ export interface RootRouteChildren {
   PwresetContinueRoute: typeof PwresetContinueRoute
   RegisterVerifyRoute: typeof RegisterVerifyRoute
   RegisterWelcomeRoute: typeof RegisterWelcomeRoute
-  SettingsAvatarRoute: typeof SettingsAvatarRoute
-  SettingsClansettingsRoute: typeof SettingsClansettingsRoute
-  SettingsConnectionsRoute: typeof SettingsConnectionsRoute
-  SettingsDataRoute: typeof SettingsDataRoute
-  SettingsDiscordRoute: typeof SettingsDiscordRoute
-  SettingsPasswordRoute: typeof SettingsPasswordRoute
-  SettingsProfbackgroundRoute: typeof SettingsProfbackgroundRoute
-  SettingsUsernameRoute: typeof SettingsUsernameRoute
-  SettingsUserpageRoute: typeof SettingsUserpageRoute
   UUserRoute: typeof UUserRoute
   ClansIndexRoute: typeof ClansIndexRoute
   PwresetIndexRoute: typeof PwresetIndexRoute
   RegisterIndexRoute: typeof RegisterIndexRoute
-  SettingsIndexRoute: typeof SettingsIndexRoute
   RxUUserRoute: typeof RxUUserRoute
 }
 
@@ -658,6 +659,13 @@ declare module '@tanstack/react-router' {
       path: '/premium'
       fullPath: '/premium'
       preLoaderRoute: typeof PremiumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -767,73 +775,73 @@ declare module '@tanstack/react-router' {
     }
     '/settings/': {
       id: '/settings/'
-      path: '/settings'
+      path: '/'
       fullPath: '/settings/'
       preLoaderRoute: typeof SettingsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SettingsRoute
     }
     '/settings/avatar': {
       id: '/settings/avatar'
-      path: '/settings/avatar'
+      path: '/avatar'
       fullPath: '/settings/avatar'
       preLoaderRoute: typeof SettingsAvatarRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SettingsRoute
     }
     '/settings/clansettings': {
       id: '/settings/clansettings'
-      path: '/settings/clansettings'
+      path: '/clansettings'
       fullPath: '/settings/clansettings'
       preLoaderRoute: typeof SettingsClansettingsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SettingsRoute
     }
     '/settings/connections': {
       id: '/settings/connections'
-      path: '/settings/connections'
+      path: '/connections'
       fullPath: '/settings/connections'
       preLoaderRoute: typeof SettingsConnectionsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SettingsRoute
     }
     '/settings/data': {
       id: '/settings/data'
-      path: '/settings/data'
+      path: '/data'
       fullPath: '/settings/data'
       preLoaderRoute: typeof SettingsDataRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SettingsRoute
     }
     '/settings/discord': {
       id: '/settings/discord'
-      path: '/settings/discord'
+      path: '/discord'
       fullPath: '/settings/discord'
       preLoaderRoute: typeof SettingsDiscordRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SettingsRoute
     }
     '/settings/password': {
       id: '/settings/password'
-      path: '/settings/password'
+      path: '/password'
       fullPath: '/settings/password'
       preLoaderRoute: typeof SettingsPasswordRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SettingsRoute
     }
     '/settings/profbackground': {
       id: '/settings/profbackground'
-      path: '/settings/profbackground'
+      path: '/profbackground'
       fullPath: '/settings/profbackground'
       preLoaderRoute: typeof SettingsProfbackgroundRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SettingsRoute
     }
     '/settings/username': {
       id: '/settings/username'
-      path: '/settings/username'
+      path: '/username'
       fullPath: '/settings/username'
       preLoaderRoute: typeof SettingsUsernameRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SettingsRoute
     }
     '/settings/userpage': {
       id: '/settings/userpage'
-      path: '/settings/userpage'
+      path: '/userpage'
       fullPath: '/settings/userpage'
       preLoaderRoute: typeof SettingsUserpageRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SettingsRoute
     }
     '/u/$user': {
       id: '/u/$user'
@@ -864,6 +872,36 @@ const DocRouteChildren: DocRouteChildren = {
 
 const DocRouteWithChildren = DocRoute._addFileChildren(DocRouteChildren)
 
+interface SettingsRouteChildren {
+  SettingsAvatarRoute: typeof SettingsAvatarRoute
+  SettingsClansettingsRoute: typeof SettingsClansettingsRoute
+  SettingsConnectionsRoute: typeof SettingsConnectionsRoute
+  SettingsDataRoute: typeof SettingsDataRoute
+  SettingsDiscordRoute: typeof SettingsDiscordRoute
+  SettingsPasswordRoute: typeof SettingsPasswordRoute
+  SettingsProfbackgroundRoute: typeof SettingsProfbackgroundRoute
+  SettingsUsernameRoute: typeof SettingsUsernameRoute
+  SettingsUserpageRoute: typeof SettingsUserpageRoute
+  SettingsIndexRoute: typeof SettingsIndexRoute
+}
+
+const SettingsRouteChildren: SettingsRouteChildren = {
+  SettingsAvatarRoute: SettingsAvatarRoute,
+  SettingsClansettingsRoute: SettingsClansettingsRoute,
+  SettingsConnectionsRoute: SettingsConnectionsRoute,
+  SettingsDataRoute: SettingsDataRoute,
+  SettingsDiscordRoute: SettingsDiscordRoute,
+  SettingsPasswordRoute: SettingsPasswordRoute,
+  SettingsProfbackgroundRoute: SettingsProfbackgroundRoute,
+  SettingsUsernameRoute: SettingsUsernameRoute,
+  SettingsUserpageRoute: SettingsUserpageRoute,
+  SettingsIndexRoute: SettingsIndexRoute,
+}
+
+const SettingsRouteWithChildren = SettingsRoute._addFileChildren(
+  SettingsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HealthRoute: HealthRoute,
@@ -879,6 +917,7 @@ const rootRouteChildren: RootRouteChildren = {
   LogoutRoute: LogoutRoute,
   PatcherRoute: PatcherRoute,
   PremiumRoute: PremiumRoute,
+  SettingsRoute: SettingsRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
@@ -889,20 +928,10 @@ const rootRouteChildren: RootRouteChildren = {
   PwresetContinueRoute: PwresetContinueRoute,
   RegisterVerifyRoute: RegisterVerifyRoute,
   RegisterWelcomeRoute: RegisterWelcomeRoute,
-  SettingsAvatarRoute: SettingsAvatarRoute,
-  SettingsClansettingsRoute: SettingsClansettingsRoute,
-  SettingsConnectionsRoute: SettingsConnectionsRoute,
-  SettingsDataRoute: SettingsDataRoute,
-  SettingsDiscordRoute: SettingsDiscordRoute,
-  SettingsPasswordRoute: SettingsPasswordRoute,
-  SettingsProfbackgroundRoute: SettingsProfbackgroundRoute,
-  SettingsUsernameRoute: SettingsUsernameRoute,
-  SettingsUserpageRoute: SettingsUserpageRoute,
   UUserRoute: UUserRoute,
   ClansIndexRoute: ClansIndexRoute,
   PwresetIndexRoute: PwresetIndexRoute,
   RegisterIndexRoute: RegisterIndexRoute,
-  SettingsIndexRoute: SettingsIndexRoute,
   RxUUserRoute: RxUUserRoute,
 }
 export const routeTree = rootRouteImport
