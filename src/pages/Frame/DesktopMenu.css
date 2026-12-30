@@ -47,6 +47,7 @@
 .desktop-menu .menu-dropdown img {
   width: 2em;
   height: 2em;
+  object-fit: cover;
   margin-right: 0.25em;
   border-radius: 50%;
 }
