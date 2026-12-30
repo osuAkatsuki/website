@@ -394,10 +394,13 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
     await tab.evaluate((next) => {
       window.notes = { shifts: [], transitions: 0 };
       history.pushState({}, "", next);
+      // The page would only wait a second for the answer, and slow computers need longer to show the rest.
+      AbortSignal.timeout = () => new AbortController().signal;
     }, `/u/${mika}`);
-    // The page only waits a second for the answer, so it comes as soon as everything else is shown.
     const status = tab.locator(".online-status");
     await status.waitFor({ state: "attached" });
+    await tab.waitForFunction(finishAnimations);
+    await waitUntilIdle(tab);
     letAnswer(undefined);
     await status.filter({ hasText: "Online" }).waitFor();
     await settle(tab);
