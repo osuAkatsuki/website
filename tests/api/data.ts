@@ -16,7 +16,7 @@ export interface Player {
   custom_badge: { name: string; icon: string; colour: string; show: boolean };
   /** Staff can take the badge away. */
   may_have_custom_badge: boolean;
-  background: { type: number; value: string; urls: Urls | null } | null;
+  background: { colour: string; urls: Urls | null } | null;
   accent_colour: string;
   akatsuki_plus_months: number;
   userpage: string;
@@ -90,7 +90,7 @@ export const makePlayers = (): Player[] => [
     // With those of supporters and Akatsuki+
     privileges: 3 | (1 << 2) | (1 << 23),
     user_title: premiumTitle,
-    background: { type: 2, value: "#336699", urls: null },
+    background: { colour: "#336699", urls: null },
     accent_colour: "#ff66aa",
     akatsuki_plus_months: 14,
     userpage: "I only play at night",

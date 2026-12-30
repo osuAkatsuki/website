@@ -16,17 +16,18 @@ import "#/styles/buttons.css";
 import "#/styles/image-settings.css";
 import "./BackgroundSettings.css";
 
-/** By the types of the API. An animated picture is chosen like any other. */
-const kinds = { 0: "none", 1: "image", 2: "colour", 3: "image" } as const;
-type Kind = (typeof kinds)[keyof typeof kinds];
+const kinds = ["none", "image", "colour"] as const;
+type Kind = (typeof kinds)[number];
 
-const isKind = (value: string): value is Kind => Object.values<string>(kinds).includes(value);
+const isKind = (value: string): value is Kind => kinds.some((kind) => kind === value);
+
+const kindOf = ({ urls }: Background): Kind => (urls ? "image" : "colour");
 
 export const BackgroundSettings = () => {
   const { t } = useI18n();
   const player = usePlayer();
   const { background } = useProfile(player.id);
-  const [kind, setKind] = useState<Kind | "">(background ? kinds[background.type] : "");
+  const [kind, setKind] = useState<Kind | "">(background ? kindOf(background) : "");
   return (
     <SettingsLayout title={t("Profile background")} player={player}>
       <section className="info-card image-settings">
@@ -65,7 +66,6 @@ const BackgroundForm = ({ kind, saved }: BackgroundFormProps) => {
     // The input only gives colours that are one.
     wrong_colour: undefined,
   });
-  const current = saved && kinds[saved.type] === kind ? saved : undefined;
   const busy = save.isPending;
   const handleSave = (background: File | string) => {
     save.mutate(background, {
@@ -87,13 +87,17 @@ const BackgroundForm = ({ kind, saved }: BackgroundFormProps) => {
       return (
         <ColourForm busy={busy} onSave={handleSave}>
           <label className="colour-field">
-            <input type="color" name="colour" defaultValue={withSixDigits(current?.value ?? "#000000")} />
+            <input
+              type="color"
+              name="colour"
+              defaultValue={withSixDigits(saved && kindOf(saved) === "colour" ? saved.colour : "#000000")}
+            />
             {t("Choose a colour")}
           </label>
         </ColourForm>
       );
     case "image":
-      return <PictureForm saved={current?.urls?.small ?? ""} busy={busy} onSave={handleSave} />;
+      return <PictureForm saved={saved?.urls?.small ?? ""} busy={busy} onSave={handleSave} />;
   }
 };
 

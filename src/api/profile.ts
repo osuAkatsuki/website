@@ -46,12 +46,11 @@ const tournamentBadge = z.object({ name: z.string(), icon: z.string() });
 
 export type TournamentBadge = z.infer<typeof tournamentBadge>;
 
+/** A colour or a picture. */
 const background = z.object({
-  /** Nothing, a picture, a colour or an animated picture. */
-  type: z.literal([0, 1, 2, 3]),
-  /** A colour, if it's one. */
-  value: z.string(),
-  /** Null if it isn't a picture. */
+  /** Such as "#ff66aa". It's empty if it's a picture. */
+  colour: z.string(),
+  /** Null if it's a colour. */
   urls: z.nullable(backgroundUrls),
 });
 

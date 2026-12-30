@@ -531,10 +531,10 @@ export const createApi = (loggedInAs?: number): Api => {
     "/users/self/irc-token": () => ({ token: "made-up-token" }),
     "/users/self/data": () => undefined,
     "/users/self/avatar": () => void Object.assign(me(), { avatar_urls: avatarUrls("new") }),
-    "/users/self/background": ({ colour: value = "" }) =>
-      void Object.assign(me(), { background: { type: 2, value, urls: null } }),
+    "/users/self/background": ({ colour }) =>
+      void Object.assign(me(), { background: colour ? { colour, urls: null } : null }),
     "/users/self/background/image": () =>
-      void Object.assign(me(), { background: { type: 1, value: "", urls: backgroundUrls("new") } }),
+      void Object.assign(me(), { background: { colour: "", urls: backgroundUrls("new") } }),
     "/users/self/userpage": ({ data: userpage }) => void Object.assign(me(), { userpage }),
     "/userpage/preview": ({ text: html }) => ({ html }),
     "/users/self/connections/unlink-discord": () => {

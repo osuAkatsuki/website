@@ -934,18 +934,18 @@ test("pinned scores are above the others, as long as there are any", async () =>
   await close();
 });
 
-test("a clan whose pictures are gone has its tag and the cover of its best play instead", async () => {
+test("a clan without pictures has its tag and the cover of its best play instead", async () => {
   const { tab, close } = await openTab("computer");
+  const pictures = tab.locator(".clan-icon, .clan-background");
   await tab.goto("/c/1");
   await settle(tab);
-  expect(await tab.locator(".clan-icon, .clan-background").count()).toBe(2);
+  expect(await pictures.count()).toBe(2);
   expect(await tab.locator(".clan-hero-cover").count()).toBe(0);
-  await tab.route(/owl/, (route) => route.abort());
-  await tab.reload();
+  await tab.goto("/c/2");
   await tab.locator(".clan-hero-cover").waitFor();
   await settle(tab);
-  expect(await tab.locator(".clan-icon, .clan-background").count()).toBe(0);
-  expect(await tab.locator(".clan-crest").innerText()).toBe("OWL");
+  expect(await pictures.count()).toBe(0);
+  expect(await tab.locator(".clan-crest").innerText()).toBe("早起き");
   await close();
 });
 

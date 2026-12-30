@@ -58,8 +58,8 @@ export const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
   );
 };
 
-const colourOf = ({ type, value }: Background) =>
-  type === 2 && isColour(value) ? customProperty("--user-bg", value) : undefined;
+const colourOf = ({ colour }: Background) =>
+  isColour(colour) ? customProperty("--user-bg", colour) : undefined;
 
 const customProperty = (name: `--${string}`, value: string | number) => ({ [name]: value }) as CSSProperties;
 
