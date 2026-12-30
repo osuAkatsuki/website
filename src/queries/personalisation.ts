@@ -18,8 +18,9 @@ import { startOver } from "./session";
 
 export const useSaveAvatar = () => {
   const queryClient = useQueryClient();
-  // Its address is in almost everything that was loaded.
-  return useMutation({ mutationFn: saveAvatar, onSuccess: () => startOver(queryClient) });
+  // Its address is in almost everything that was loaded. Even after an error, the website can have the new one already,
+  // when only the game's copy couldn't be stored.
+  return useMutation({ mutationFn: saveAvatar, onSettled: () => startOver(queryClient) });
 };
 
 /** Saves an image or a colour as the background of the player's profile. An empty colour removes it. */
