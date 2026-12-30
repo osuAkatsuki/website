@@ -386,7 +386,8 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
   });
 
   test("nothing moves when it's known last whether a player is online", async () => {
-    const before = (path: string) => (path === "/isOnline" ? wait(400) : undefined);
+    const { promise: canAnswer, resolve: letAnswer } = Promise.withResolvers<undefined>();
+    const before = (path: string) => (path === "/isOnline" ? canAnswer : undefined);
     const { tab, close } = await openTab(screen, { before });
     await tab.goto("/patcher");
     await settle(tab);
@@ -394,8 +395,12 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
       window.notes = { shifts: [], transitions: 0 };
       history.pushState({}, "", next);
     }, `/u/${mika}`);
+    // The page only waits a second for the answer, so it comes as soon as everything else is shown.
+    const status = tab.locator(".online-status");
+    await status.waitFor({ state: "attached" });
+    letAnswer(undefined);
+    await status.filter({ hasText: "Online" }).waitFor();
     await settle(tab);
-    expect(await tab.locator(".online-status").innerText()).toBe("Online");
     expect(await shiftsOn(tab)).toEqual([]);
     await close();
   });
