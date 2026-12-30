@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Bbcode } from "#/components/Bbcode";
 import { Form } from "#/components/Form";
 import { useFailureMessage, useMessages } from "#/components/Messages";
-import { SettingsLayout } from "#/components/SettingsLayout";
 import { SubmitButton } from "#/components/SubmitButton";
 import { useDebouncedValue } from "#/components/useDebouncedValue";
 import { bbcodeHelpUrl } from "#/domain/urls";
@@ -19,14 +18,10 @@ const typingPause = 800;
 export const UserpageSettings = () => {
   const { t } = useI18n();
   const player = usePlayer();
-  return (
-    <SettingsLayout title={t("Userpage")} player={player}>
-      {player.may_have_userpage ? (
-        <UserpageForm playerId={player.id} />
-      ) : (
-        <p className="info-card">{t("Your userpage privileges have been revoked by an Administrator.")}</p>
-      )}
-    </SettingsLayout>
+  return player.may_have_userpage ? (
+    <UserpageForm playerId={player.id} />
+  ) : (
+    <p className="info-card">{t("Your userpage privileges have been revoked by an Administrator.")}</p>
   );
 };
 

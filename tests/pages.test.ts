@@ -279,8 +279,12 @@ test("the game's server says who is online", async () => {
   expect(opened.lacks(['class="online-status online"'])).toEqual([]);
 });
 
-test("what isn't a page doesn't exist", async () => {
-  const opened = await open("/nothing");
+test.each([
+  ["/nothing", {}],
+  ["/settings/nothing", {}],
+  ["/settings/nothing", { player: mika }],
+])("%s doesn't exist for %o", async (address, visitor) => {
+  const opened = await open(address, visitor);
   expect(opened).toMatchObject({ status: 404, title: "Not Found - Akatsuki", headings: 1 });
 });
 

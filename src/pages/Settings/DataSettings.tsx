@@ -2,7 +2,6 @@ import type { ExportRefusal } from "#/api/dataExport";
 import { Field } from "#/components/Field";
 import { Form } from "#/components/Form";
 import { useFailureMessage } from "#/components/Messages";
-import { SettingsLayout } from "#/components/SettingsLayout";
 import { SubmitButton } from "#/components/SubmitButton";
 import { useAccountRefusals } from "#/components/useAccountRefusals";
 import { RichText, useI18n } from "#/i18n/I18n";
@@ -31,7 +30,7 @@ export const DataSettings = () => {
   });
 
   return (
-    <SettingsLayout title={t("Your data")} player={player}>
+    <>
       <section className="info-card">
         <h2>{t("Download your data")}</h2>
         <p>
@@ -67,6 +66,6 @@ export const DataSettings = () => {
           <RichText text="Write to support@akatsuki.gg or open a ticket on our <a href='/discord'>Discord server</a>. Our <a href='/doc/privacy'>privacy policy</a> explains what we delete and what we keep." />
         </p>
       </section>
-    </SettingsLayout>
+    </>
   );
 };

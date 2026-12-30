@@ -1,8 +1,8 @@
-import { Link, type LinkProps } from "@tanstack/react-router";
+import { Link, type LinkProps, useRouterState } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useRef } from "react";
-import type { SessionUser } from "#/api/session";
 import { may } from "#/domain/privileges";
 import { useI18n } from "#/i18n/I18n";
+import { usePlayer } from "#/queries/session";
 import "#/styles/hero.css";
 import "#/styles/cards.css";
 import "#/styles/tabs.css";
@@ -10,27 +10,33 @@ import "./SettingsLayout.css";
 
 interface SettingsLayoutProps {
   title: string;
-  player: SessionUser;
   children: ReactNode;
 }
 
-/** A settings page: the menu with all of them, and next to it what's on this one, in cards. */
-export const SettingsLayout = ({ title, player, children }: SettingsLayoutProps) => (
+/**
+ * What's around every settings page: its title, and the menu with all of them. The page is in cards next to it. Only the
+ * menu stays when another page is chosen. The rest has a key, so that it comes in as on any other page.
+ */
+export const SettingsLayout = ({ title, children }: SettingsLayoutProps) => (
   <>
     <div className="hero-section">
-      <div className="hero-content">
+      <div key={title} className="hero-content">
         <h1 className="page-title">{title}</h1>
       </div>
     </div>
     <div className="homepage-main settings-main">
-      <SettingsMenu player={player} />
-      <div className="settings-content">{children}</div>
+      <SettingsMenu />
+      <div key={title} className="settings-content">
+        {children}
+      </div>
     </div>
   </>
 );
 
-const SettingsMenu = ({ player }: { player: SessionUser }) => {
+const SettingsMenu = () => {
   const { t } = useI18n();
+  const player = usePlayer();
+  const page = useRouterState({ select: ({ matches }) => matches.at(-1)?.pathname });
   const menu = useRef<HTMLElement>(null);
   // On phones the menu is a row, which scrolls to the chosen page.
   useEffect(() => {
@@ -38,7 +44,7 @@ const SettingsMenu = ({ player }: { player: SessionUser }) => {
     const chosen = menu.current?.querySelector(".active")?.getBoundingClientRect();
     if (!menu.current || !row || !chosen) return;
     menu.current.scrollLeft += chosen.left - row.left - (row.width - chosen.width) / 2;
-  }, []);
+  }, [page]);
   return (
     <nav ref={menu} className="info-card tabs settings-menu" aria-label={t("Settings")}>
       <MenuLink to="/settings">{t("Profile")}</MenuLink>

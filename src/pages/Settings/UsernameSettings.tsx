@@ -3,7 +3,6 @@ import type { RenameRefusal } from "#/api/settings";
 import { Field } from "#/components/Field";
 import { Form } from "#/components/Form";
 import { MessageBar, useFailureMessage, useMessages } from "#/components/Messages";
-import { SettingsLayout } from "#/components/SettingsLayout";
 import { SubmitButton } from "#/components/SubmitButton";
 import { useAccountRefusals } from "#/components/useAccountRefusals";
 import { usernamePattern } from "#/domain/accounts";
@@ -16,19 +15,17 @@ export const UsernameSettings = () => {
   const { t } = useI18n();
   const player = usePlayer();
   return (
-    <SettingsLayout title={t("Change Username")} player={player}>
-      <section className="info-card">
-        <h2>{t("Username")}</h2>
-        {!may(player, "renameAnytime") && (
-          <MessageBar type="warning">
-            {mayRename(player)
-              ? t("Careful: this uses up your free username change!")
-              : t("You have already used your free username change.")}
-          </MessageBar>
-        )}
-        {mayRename(player) && <UsernameForm playerId={player.id} />}
-      </section>
-    </SettingsLayout>
+    <section className="info-card">
+      <h2>{t("Username")}</h2>
+      {!may(player, "renameAnytime") && (
+        <MessageBar type="warning">
+          {mayRename(player)
+            ? t("Careful: this uses up your free username change!")
+            : t("You have already used your free username change.")}
+        </MessageBar>
+      )}
+      {mayRename(player) && <UsernameForm playerId={player.id} />}
+    </section>
   );
 };
 

@@ -5,7 +5,6 @@ import { Field } from "#/components/Field";
 import { Form } from "#/components/Form";
 import { useFailureMessage, useMessages } from "#/components/Messages";
 import { SelectField } from "#/components/SelectField";
-import { SettingsLayout } from "#/components/SettingsLayout";
 import { SubmitButton } from "#/components/SubmitButton";
 import { usualLeaderboardSize } from "#/domain/leaderboards";
 import { modeNames, modes } from "#/domain/modes";
@@ -29,45 +28,43 @@ export const ProfileSettings = () => {
   const isBadgeRevoked = settings.may_have_custom_badge === false;
 
   return (
-    <SettingsLayout title={t("Settings")} player={player}>
-      <Form
-        fields={[
-          "favourite_mode",
-          "user_title",
-          "leaderboard_size",
-          "badge_icon",
-          "badge_name",
-          "accent_colour",
-        ]}
-        checkboxes={["vanilla_pp_leaderboards", "badge_shown", "accent_shown"]}
-        busy={save.isPending}
-        onSubmit={(entered) => {
-          const badge = { show: entered.badge_shown, icon: entered.badge_icon, name: entered.badge_name };
-          const changed = {
-            favourite_mode: Number(entered.favourite_mode),
-            user_title: entered.user_title,
-            vanilla_pp_leaderboards: entered.vanilla_pp_leaderboards,
-            ...(may(player, "chooseLeaderboardSize") && {
-              leaderboard_size: Number(entered.leaderboard_size) || usualLeaderboardSize,
-            }),
-            ...(canHaveAccent && { accent_colour: entered.accent_shown ? entered.accent_colour : "" }),
-            ...(may(player, "haveCustomBadge") && !isBadgeRevoked && { custom_badge: badge }),
-          };
-          save.mutate(changed, {
-            onSuccess: () => {
-              show("success", t("Your new settings have been saved."));
-            },
-            onError: showFailure,
-          });
-        }}
-      >
-        <General player={player} settings={settings} />
-        {canHaveAccent && <AccentColour saved={settings.accent_colour ?? ""} />}
-        {may(player, "haveCustomBadge") &&
-          (isBadgeRevoked ? <RevokedBadge /> : <CustomBadge badge={settings.custom_badge} />)}
-        <SubmitButton>{t("Save")}</SubmitButton>
-      </Form>
-    </SettingsLayout>
+    <Form
+      fields={[
+        "favourite_mode",
+        "user_title",
+        "leaderboard_size",
+        "badge_icon",
+        "badge_name",
+        "accent_colour",
+      ]}
+      checkboxes={["vanilla_pp_leaderboards", "badge_shown", "accent_shown"]}
+      busy={save.isPending}
+      onSubmit={(entered) => {
+        const badge = { show: entered.badge_shown, icon: entered.badge_icon, name: entered.badge_name };
+        const changed = {
+          favourite_mode: Number(entered.favourite_mode),
+          user_title: entered.user_title,
+          vanilla_pp_leaderboards: entered.vanilla_pp_leaderboards,
+          ...(may(player, "chooseLeaderboardSize") && {
+            leaderboard_size: Number(entered.leaderboard_size) || usualLeaderboardSize,
+          }),
+          ...(canHaveAccent && { accent_colour: entered.accent_shown ? entered.accent_colour : "" }),
+          ...(may(player, "haveCustomBadge") && !isBadgeRevoked && { custom_badge: badge }),
+        };
+        save.mutate(changed, {
+          onSuccess: () => {
+            show("success", t("Your new settings have been saved."));
+          },
+          onError: showFailure,
+        });
+      }}
+    >
+      <General player={player} settings={settings} />
+      {canHaveAccent && <AccentColour saved={settings.accent_colour ?? ""} />}
+      {may(player, "haveCustomBadge") &&
+        (isBadgeRevoked ? <RevokedBadge /> : <CustomBadge badge={settings.custom_badge} />)}
+      <SubmitButton>{t("Save")}</SubmitButton>
+    </Form>
   );
 };
 

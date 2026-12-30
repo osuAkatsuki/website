@@ -35,6 +35,9 @@ Each layer may only use the ones below it.
 `src/routeTree.gen.ts` is the list of all routes. `pnpm dev` and `pnpm build` write it, so run one of them after adding
 or renaming a route, before `pnpm check`, and commit it with the route. Never change it by hand.
 
+What several pages below the same address share is in a route of its own, such as `src/routes/settings.tsx`: it checks the
+login, and shows the menu around whichever page is chosen. Pages below it only add their `settingsTitle`.
+
 ## Data
 
 - A route's `loader` waits only for what the page can't start without: whatever decides its title, or if it exists.
@@ -57,8 +60,9 @@ or renaming a route, before `pnpm check`, and commit it with the route. Never ch
 - What can be linked to or reloaded is in the address: the mode, the page, a filter. The route's `validateSearch`
   checks it, with the helpers in `src/routes/-searchParams.ts`. Something wrong counts as missing.
 - Pages that need a login have `beforeLoad: requireLogin`, and those that only some players may see
-  `requirePermission("…")`, both from `src/routes/-access.ts`. They read who is logged in with `usePlayer`, and all others
-  with `useSession`. Pages that make no sense for players have `requireGuest`.
+  `requirePermission("…")`, both from `src/routes/-access.ts`. Pages below one that has it don't repeat it. They read who
+  is logged in with `usePlayer`, and all others with `useSession`. Pages that make no sense for players have
+  `requireGuest`.
 - What players may do with Akatsuki+ or as staff has a name in `src/domain/privileges.ts`: ask `may(player, "…")`, and
   never for a privilege.
 - Changes are mutations in `src/queries`. They invalidate or set the queries that they change.

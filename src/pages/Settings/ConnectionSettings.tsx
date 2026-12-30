@@ -1,8 +1,6 @@
 import { linkUrl, type Service, services } from "#/api/connections";
-import { SettingsLayout } from "#/components/SettingsLayout";
 import { useI18n } from "#/i18n/I18n";
 import { useConnections } from "#/queries/connections";
-import { usePlayer } from "#/queries/session";
 import { LinkedAccount } from "./LinkedAccount";
 import { useServiceDescription } from "./useServiceDescription";
 import "./ConnectionSettings.css";
@@ -17,7 +15,7 @@ export const ConnectionSettings = () => {
   });
   const others = services.filter((service) => !connections[service]);
   return (
-    <SettingsLayout title={t("Connections")} player={usePlayer()}>
+    <>
       {linked.length > 0 && (
         <section className="info-card">
           <h2>{t("Linked accounts")}</h2>
@@ -38,7 +36,7 @@ export const ConnectionSettings = () => {
           </div>
         </section>
       )}
-    </SettingsLayout>
+    </>
   );
 };
 
