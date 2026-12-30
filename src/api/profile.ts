@@ -1,6 +1,7 @@
 import { z } from "zod/mini";
 import { type Mode, type ModeChoice, statsMode, type Variant } from "#/domain/modes";
 import { avatarUrls } from "./avatarUrls";
+import { backgroundUrls } from "./backgroundUrls";
 import { get, orNull } from "./client";
 
 const statistics = z.object({
@@ -45,13 +46,12 @@ const tournamentBadge = z.object({ name: z.string(), icon: z.string() });
 
 export type TournamentBadge = z.infer<typeof tournamentBadge>;
 
+/** A colour or a picture. */
 const background = z.object({
-  /** Nothing, a picture, a colour or a GIF. */
-  type: z.literal([0, 1, 2, 3]),
-  /** The name of a file, or a colour. */
-  value: z.string(),
-  /** When it was changed. */
-  time: z.number(),
+  /** Such as "#ff66aa". It's empty if it's a picture. */
+  colour: z.string(),
+  /** Null if it's a colour. */
+  urls: z.nullable(backgroundUrls),
 });
 
 export type Background = z.infer<typeof background>;

@@ -21,6 +21,8 @@ import {
   joinClan,
   kickMember,
   leaveClan,
+  saveClanBackground,
+  saveClanIcon,
   transferClan,
 } from "#/api/clans";
 import { refreshProfiles } from "./profile";
@@ -92,6 +94,8 @@ export const useJoinClan = () => useClanMutation(joinClan);
 export const useLeaveClan = () => useClanMutation(leaveClan);
 export const useCreateClan = () => useClanMutation(createClan);
 export const useChangeClan = () => useClanMutation(changeClan);
+export const useSaveClanIcon = () => useClanMutation(saveClanIcon);
+export const useSaveClanBackground = () => useClanMutation(saveClanBackground);
 export const useKickMember = () => useClanMutation(kickMember);
 export const useTransferClan = () => useClanMutation(transferClan);
 

@@ -6,26 +6,23 @@ import { SelectField } from "#/components/SelectField";
 import { SubmitButton } from "#/components/SubmitButton";
 import { useClanRefusals } from "#/components/useClanRefusals";
 import { joinPolicies } from "#/domain/clans";
-import { may } from "#/domain/privileges";
 import { useI18n } from "#/i18n/I18n";
 import { useChangeClan } from "#/queries/clans";
-import { usePlayer } from "#/queries/session";
 
 /** What others see of a clan, and who can join it. */
 export const ClanForm = ({ clan }: { clan: OwnClan }) => {
   const { t } = useI18n();
-  const mayHaveBackground = may(usePlayer(), "haveClanBackground");
   const { show } = useMessages();
   const { mutate: change, isPending } = useChangeClan();
   const showFailure = useFailureMessage<ChangeClanRefusal>(useClanRefusals());
 
   return (
     <Form
-      fields={["name", "tag", "description", "status", "background"]}
+      fields={["name", "tag", "description", "status"]}
       busy={isPending}
-      onSubmit={({ status, background, ...texts }) => {
+      onSubmit={({ status, ...texts }) => {
         change(
-          { ...texts, status: Number(status), ...(mayHaveBackground && { background }) },
+          { ...texts, status: Number(status) },
           {
             onSuccess: () => {
               show("success", t("Clan Settings have been saved."));
@@ -62,16 +59,6 @@ export const ClanForm = ({ clan }: { clan: OwnClan }) => {
         <option value={joinPolicies.open}>{t("Open")}</option>
         <option value={joinPolicies.inviteOnly}>{t("Invite Only")}</option>
       </SelectField>
-      {mayHaveBackground && (
-        <Field
-          label={t("Background URL")}
-          name="background"
-          type="url"
-          placeholder={t("Background URL")}
-          defaultValue={clan.background}
-          maxLength={1024}
-        />
-      )}
       <SubmitButton>{t("Save")}</SubmitButton>
     </Form>
   );

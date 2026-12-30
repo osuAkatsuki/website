@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 import type { Clan, ClanStatsChoice } from "#/api/clans";
+import { BackgroundPicture } from "#/components/BackgroundPicture";
 import { ChosenPart } from "#/components/ChosenPart";
 import { joinPolicies } from "#/domain/clans";
 import { coverUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useClanPlays } from "#/queries/clans";
 import { ClanCrest, clanHue } from "./ClanCrest";
-import { ClanPicture } from "./ClanPicture";
 import { Membership } from "./Membership";
 import "./ClanHero.css";
 
@@ -25,15 +25,13 @@ export const ClanHero = ({ clan, choice }: ClanHeroProps) => {
   return (
     <section className="clan-hero" style={{ "--clan-hue": clanHue(clan.id) } as CSSProperties}>
       <div className="clan-hero-picture">
-        <ClanPicture
-          address={clan.background}
-          className="clan-background"
-          instead={
-            <ChosenPart choice={choice} placeholder={null} failed={null}>
-              {(shown) => <BestPlayCover choice={shown} />}
-            </ChosenPart>
-          }
-        />
+        {clan.background_urls ? (
+          <BackgroundPicture urls={clan.background_urls} className="clan-background" />
+        ) : (
+          <ChosenPart choice={choice} placeholder={null} failed={null}>
+            {(shown) => <BestPlayCover choice={shown} />}
+          </ChosenPart>
+        )}
       </div>
       <div className="clan-hero-content">
         <ClanCrest clan={clan} />

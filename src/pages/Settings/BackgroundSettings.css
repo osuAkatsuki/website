@@ -26,9 +26,3 @@
   background: none;
   border: 0;
 }
-
-/* Tall pictures are cut off. */
-.image-preview.background-preview {
-  max-width: 400px;
-  max-height: 700px;
-}

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { type CSSProperties, Suspense } from "react";
-import { preload } from "react-dom";
 import type { Background, Profile } from "#/api/profile";
+import { BackgroundPicture } from "#/components/BackgroundPicture";
 import { Flag } from "#/components/Flag";
 import { TimeAgo } from "#/components/TimeAgo";
 import { useTimeZone } from "#/components/useTimeZone";
@@ -10,7 +10,6 @@ import { countryName } from "#/domain/countries";
 import { nameWidth } from "#/domain/names";
 import { may } from "#/domain/privileges";
 import { formatExactTime, formatMonth } from "#/domain/time";
-import { profileBackgroundUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useIsOnline } from "#/queries/profile";
 import { Badges } from "./Badges";
@@ -26,15 +25,11 @@ interface ProfileHeaderProps {
 export const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
   const { id, avatar_urls, background } = profile;
   const shownBackground = background && may(profile, "haveProfileBackground") ? background : undefined;
-  const picture = shownBackground && pictureOf(shownBackground);
+  const picture = shownBackground?.urls;
   const colour = shownBackground && colourOf(shownBackground);
-  // It's the biggest thing on the page, and browsers would only find it after the styles.
-  if (picture) preload(picture, { as: "image", fetchPriority: "high" });
   return (
-    <section
-      className={`profile-hero${picture ? " profile-hero-picture" : ""}`}
-      style={picture ? customProperty("--user-bg", `url("${picture}")`) : colour}
-    >
+    <section className="profile-hero" style={colour}>
+      {picture && <BackgroundPicture urls={picture} className="profile-hero-picture" />}
       {!picture && !colour && (
         <img src={avatar_urls.large} alt="" className="profile-hero-backdrop" aria-hidden="true" />
       )}
@@ -63,11 +58,8 @@ export const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
   );
 };
 
-const pictureOf = ({ type, value, time }: Background) =>
-  type === 1 || type === 3 ? profileBackgroundUrl(value, time) : undefined;
-
-const colourOf = ({ type, value }: Background) =>
-  type === 2 && isColour(value) ? customProperty("--user-bg", value) : undefined;
+const colourOf = ({ colour }: Background) =>
+  isColour(colour) ? customProperty("--user-bg", colour) : undefined;
 
 const customProperty = (name: `--${string}`, value: string | number) => ({ [name]: value }) as CSSProperties;
 
