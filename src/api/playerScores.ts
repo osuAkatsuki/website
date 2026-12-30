@@ -44,15 +44,18 @@ export type ScoreList = "pinned" | "best" | "first" | "recent";
 
 export const scoresPerPage = 10;
 
-/** Returns a page of scores. `total` says how many there are, but only for first places. */
+/**
+ * Returns the first page of scores, or the one after the score with the id `after`. `total` says how many there are, but
+ * only for first places.
+ */
 export const fetchPlayerScores = async (
   list: ScoreList,
   { playerId, mode, variant }: PlaysChoice,
-  page: number,
+  after?: string,
 ) => {
   const { scores, total } = await get(
     `/users/scores/${list}`,
-    { id: playerId, mode, rx: variant, p: page, l: scoresPerPage },
+    { id: playerId, mode, rx: variant, after, l: scoresPerPage },
     z.object({ scores: z.nullable(z.array(playerScore)), total: z.optional(z.number()) }),
   );
   return { scores: scores ?? [], total };

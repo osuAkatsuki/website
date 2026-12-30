@@ -22,8 +22,8 @@ export const scoresQuery = (list: ScoreList, choice: PlaysChoice) =>
   infiniteQueryOptions({
     queryKey: [...scoresKey(choice.playerId), list, choice],
     queryFn: ({ pageParam }) => fetchPlayerScores(list, choice, pageParam),
-    initialPageParam: 1,
-    getNextPageParam: ({ scores }, _, page) => (scores.length === scoresPerPage ? page + 1 : undefined),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: ({ scores }) => (scores.length === scoresPerPage ? scores.at(-1)?.id : undefined),
   });
 
 /** Returns the loaded scores of a list, and how to load more. */
