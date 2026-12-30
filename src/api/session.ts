@@ -1,10 +1,12 @@
 import { z } from "zod/mini";
+import { avatarUrls } from "./avatarUrls";
 import { get, sendOnly } from "./client";
 
 const sessionUser = z.object({
   id: z.number(),
   username: z.string(),
   country: z.string(),
+  avatar_urls: avatarUrls,
   privileges: z.number(),
   favourite_mode: z.literal([0, 1, 2, 3]),
   clan_id: z.number(),

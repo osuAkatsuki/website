@@ -1,5 +1,6 @@
 import { z } from "zod/mini";
 import type { ModeChoice } from "#/domain/modes";
+import { avatarUrls } from "./avatarUrls";
 import { get } from "./client";
 
 const trendingBeatmap = z.object({
@@ -26,6 +27,7 @@ export const fetchHomepage = () => get("/homepage", {}, homepage);
 const play = {
   userid: z.number(),
   username: z.string(),
+  avatar_urls: avatarUrls,
   beatmap_id: z.number(),
   beatmapset_id: z.number(),
   song_name: z.string(),

@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ListedPlayer } from "#/api/friends";
 import { Flag } from "#/components/Flag";
-import { smallAvatarUrl } from "#/domain/urls";
 import { FriendButton } from "./FriendButton";
 import "#/styles/player-cards.css";
 
@@ -12,11 +11,11 @@ interface FriendCardProps {
 }
 
 export const FriendCard = ({ player, isFollower }: FriendCardProps) => {
-  const { id, username, country } = player;
+  const { id, username, country, avatar_urls } = player;
   return (
     <div className="player">
       <div className="front">
-        <img className="user-avatar" src={smallAvatarUrl(id)} loading="lazy" alt="" />
+        <img className="user-avatar" src={avatar_urls.small} loading="lazy" alt="" />
         <div>
           <Link className="header" to="/u/$user" params={{ user: String(id) }}>
             <Flag country={country} /> <span title={username}>{username}</span>

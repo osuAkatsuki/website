@@ -10,7 +10,7 @@ import { countryName } from "#/domain/countries";
 import { nameWidth } from "#/domain/names";
 import { may } from "#/domain/privileges";
 import { formatExactTime, formatMonth } from "#/domain/time";
-import { avatarUrl, profileBackgroundUrl } from "#/domain/urls";
+import { profileBackgroundUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import { useIsOnline } from "#/queries/profile";
 import { Badges } from "./Badges";
@@ -24,7 +24,7 @@ interface ProfileHeaderProps {
 
 /** Who a player is, on the background that supporters can choose, or else on their blurred avatar. */
 export const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
-  const { id, background } = profile;
+  const { id, avatar_urls, background } = profile;
   const shownBackground = background && may(profile, "haveProfileBackground") ? background : undefined;
   const picture = shownBackground && pictureOf(shownBackground);
   const colour = shownBackground && colourOf(shownBackground);
@@ -36,10 +36,10 @@ export const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
       style={picture ? customProperty("--user-bg", `url("${picture}")`) : colour}
     >
       {!picture && !colour && (
-        <img src={avatarUrl(id)} alt="" className="profile-hero-backdrop" aria-hidden="true" />
+        <img src={avatar_urls.large} alt="" className="profile-hero-backdrop" aria-hidden="true" />
       )}
       <div className="profile-hero-content">
-        <img src={avatarUrl(id)} alt="" className="profile-avatar" width="138" height="138" />
+        <img src={avatar_urls.large} alt="" className="profile-avatar" width="138" height="138" />
         <div className="profile-identity">
           <NameAndTitle profile={profile} />
           <div className="profile-meta">

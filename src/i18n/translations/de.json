@@ -609,7 +609,7 @@
   "Your Twitch account has been unlinked.": "Die Verknüpfung mit deinem Twitch-Account wurde aufgehoben.",
   "Your account is ready": "Dein Account ist bereit",
   "Your account is restricted, so some things don't work, and other players can't see your profile. Our page about <a href='/doc/restrictions_appeals'>restrictions & appeals</a> says what you can do now.": "Dein Account ist eingeschränkt, deshalb funktionieren manche Dinge nicht und andere Spieler können dein Profil nicht sehen. Auf unserer Seite zu <a href='/doc/restrictions_appeals'>Einschränkungen & Einsprüchen</a> steht, was du jetzt tun kannst.",
-  "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.": "Dein Avatar wurde erfolgreich geändert. Es kann etwas dauern, bis er überall aktualisiert ist. Mit STRG+F5 kannst du den Cache sofort neu laden.",
+  "Your avatar was successfully changed.": "Dein Avatar wurde erfolgreich geändert.",
   "Your clans name must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.": "Der Name deines Clans darf nur Buchstaben, Zahlen, Leerzeichen und die Zeichen <code>_[]-</code> enthalten.",
   "Your custom badge privileges have been revoked by an Administrator.": "Ein Administrator hat dir die Rechte für dein eigenes Abzeichen entzogen.",
   "Your data": "Deine Daten",

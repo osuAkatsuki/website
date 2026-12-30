@@ -1,21 +1,28 @@
 import { Link } from "@tanstack/react-router";
-import { smallAvatarUrl } from "#/domain/urls";
+import type { AvatarUrls } from "#/api/avatarUrls";
 import { useI18n } from "#/i18n/I18n";
 import { Flag } from "./Flag";
 import { TimeAgo } from "./TimeAgo";
 import "#/styles/player-cards.css";
 
 interface PlayerCardProps {
-  player: { id: number; username: string; country: string; registered_on: string };
+  player: {
+    id: number;
+    username: string;
+    country: string;
+    avatar_urls: AvatarUrls;
+    registered_on: string;
+  };
 }
 
 /** A link to a player, with their picture and since when they play here. */
-export const PlayerCard = ({ player: { id, username, country, registered_on } }: PlayerCardProps) => {
+export const PlayerCard = ({ player }: PlayerCardProps) => {
+  const { id, username, country, avatar_urls, registered_on } = player;
   const { t } = useI18n();
   return (
     <Link className="player" to="/u/$user" params={{ user: String(id) }}>
       <div className="front">
-        <img className="user-avatar" src={smallAvatarUrl(id)} loading="lazy" alt="" />
+        <img className="user-avatar" src={avatar_urls.small} loading="lazy" alt="" />
         <div>
           <span className="header">
             <Flag country={country} /> <span title={username}>{username}</span>

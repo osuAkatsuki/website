@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { SessionUser } from "#/api/session";
-import { avatarUrl, guestAvatarUrl } from "#/domain/urls";
+import { guestAvatarUrl } from "#/domain/urls";
 import { RichText, useI18n } from "#/i18n/I18n";
 import "#/styles/choice-group.css";
 import "./ProfileSample.css";
@@ -18,7 +18,7 @@ export const ProfileSample = ({ player }: ProfileSampleProps) => {
     <figure className="premium-sample">
       <div className={`sample-profile${isMember ? " sample-profile-plus" : ""}`}>
         <img
-          src={player ? avatarUrl(player.id) : guestAvatarUrl}
+          src={player?.avatar_urls.large ?? guestAvatarUrl}
           alt=""
           className="sample-avatar"
           width="92"

@@ -1,11 +1,13 @@
 import { z } from "zod/mini";
 import type { ModeChoice, RankedKeyCount } from "#/domain/modes";
+import { avatarUrls } from "./avatarUrls";
 import { get } from "./client";
 
 const player = z.object({
   id: z.number(),
   username: z.string(),
   country: z.string(),
+  avatar_urls: avatarUrls,
   privileges: z.number(),
   chosen_mode: z.object({
     ranked_score: z.number(),
@@ -45,6 +47,7 @@ const maniaKeyPlayer = z.object({
   id: z.number(),
   username: z.string(),
   country: z.string(),
+  avatar_urls: avatarUrls,
   privileges: z.number(),
   pp: z.number(),
   accuracy: z.number(),

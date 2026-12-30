@@ -1,8 +1,14 @@
 import { z } from "zod/mini";
 import { type Friendship, friendshipOf } from "#/domain/friendship";
+import { avatarUrls } from "./avatarUrls";
 import { get, send } from "./client";
 
-const player = z.object({ id: z.number(), username: z.string(), country: z.string() });
+const player = z.object({
+  id: z.number(),
+  username: z.string(),
+  country: z.string(),
+  avatar_urls: avatarUrls,
+});
 
 export interface ListedPlayer extends z.infer<typeof player> {
   friendship: Friendship;
