@@ -848,17 +848,28 @@ describe("the settings' menu", () => {
     await close();
   });
 
-  test("keeps the keyboard's focus when a page is chosen", async () => {
+  test("stays when a page is chosen, with the keyboard's focus, and the rest comes in", async () => {
     const { tab, errors, close } = await openTab("computer", { player: mika });
     await tab.goto("/settings");
     await settle(tab);
     const link = tab.locator(".settings-menu").getByRole("link", { name: "Avatar" });
     await link.focus();
+    await tab.evaluate(() => {
+      document.addEventListener("animationstart", ({ animationName, target, pseudoElement }) => {
+        if (animationName !== "fade-up" || pseudoElement || !(target instanceof Element)) return;
+        target.setAttribute("data-came-in", target.className);
+      });
+    });
     await tab.keyboard.press("Enter");
     await tab.getByRole("heading", { level: 1, name: "Avatar" }).waitFor();
     await settle(tab);
     expect(await tab.title()).toBe("Avatar - Akatsuki");
     expect(await link.evaluate((element) => element === document.activeElement)).toBe(true);
+    const cameIn = await tab.locator("[data-came-in]").all();
+    expect(await Promise.all(cameIn.map((element) => element.getAttribute("data-came-in")))).toEqual([
+      "hero-content",
+      "settings-content",
+    ]);
     expect(errors).toEqual([]);
     await close();
   });

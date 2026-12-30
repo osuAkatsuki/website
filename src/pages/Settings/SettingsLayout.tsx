@@ -13,17 +13,22 @@ interface SettingsLayoutProps {
   children: ReactNode;
 }
 
-/** What's around every settings page: its title, and the menu with all of them. The page is in cards next to it. */
+/**
+ * What's around every settings page: its title, and the menu with all of them. The page is in cards next to it. Only the
+ * menu stays when another page is chosen. The rest has a key, so that it comes in as on any other page.
+ */
 export const SettingsLayout = ({ title, children }: SettingsLayoutProps) => (
   <>
     <div className="hero-section">
-      <div className="hero-content">
+      <div key={title} className="hero-content">
         <h1 className="page-title">{title}</h1>
       </div>
     </div>
     <div className="homepage-main settings-main">
       <SettingsMenu />
-      <div className="settings-content">{children}</div>
+      <div key={title} className="settings-content">
+        {children}
+      </div>
     </div>
   </>
 );
