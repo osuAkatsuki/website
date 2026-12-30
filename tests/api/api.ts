@@ -60,8 +60,10 @@ const pageOf = <T>(items: readonly T[], query: URLSearchParams): T[] | null => {
 const pageOfScores = <T extends { id: string }>(items: readonly T[], query: URLSearchParams): T[] | null => {
   if (Number(query.get("p") ?? 1) > 1) throw new Refused(400, "bad_request");
   const after = query.get("after");
-  const start = after === null ? 0 : items.findIndex(({ id }) => id === after) + 1;
-  return pageOf(items.slice(start), query);
+  if (after === null) return pageOf(items, query);
+  const last = items.findIndex(({ id }) => id === after);
+  if (last === -1) throw new Refused(400, "bad_request");
+  return pageOf(items.slice(last + 1), query);
 };
 
 /** Returns the id of a player's score. */
