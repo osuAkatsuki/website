@@ -386,16 +386,24 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
   });
 
   test("nothing moves when it's known last whether a player is online", async () => {
-    const before = (path: string) => (path === "/isOnline" ? wait(700) : undefined);
+    const { promise: canAnswer, resolve: letAnswer } = Promise.withResolvers<undefined>();
+    const before = (path: string) => (path === "/isOnline" ? canAnswer : undefined);
     const { tab, close } = await openTab(screen, { before });
     await tab.goto("/patcher");
     await settle(tab);
     await tab.evaluate((next) => {
       window.notes = { shifts: [], transitions: 0 };
       history.pushState({}, "", next);
+      // The page would only wait a second for the answer, and slow computers need longer to show the rest.
+      AbortSignal.timeout = () => new AbortController().signal;
     }, `/u/${mika}`);
+    const status = tab.locator(".online-status");
+    await status.waitFor({ state: "attached" });
+    await tab.waitForFunction(finishAnimations);
+    await waitUntilIdle(tab);
+    letAnswer(undefined);
+    await status.filter({ hasText: "Online" }).waitFor();
     await settle(tab);
-    expect(await tab.locator(".online-status").innerText()).toBe("Online");
     expect(await shiftsOn(tab)).toEqual([]);
     await close();
   });
