@@ -1,5 +1,4 @@
-/* A checkbox with its label, or a switch with the class `toggle`. The label draws the box: the real one is on top of it,
-   but can't be seen. */
+/* A switch with its label, which draws it: the real checkbox is on top of it, but can't be seen. */
 .labelled-checkbox {
   position: relative;
   display: inline-block;
@@ -40,28 +39,6 @@
   width: 17px;
   height: 17px;
   content: "";
-}
-
-/* Its edge can be seen on a card before it's chosen. */
-.labelled-checkbox:not(.toggle) label::before {
-  background: var(--home-row-dark);
-  border: 1px solid #7d7699;
-  border-radius: 5px;
-}
-
-.labelled-checkbox:not(.toggle) label:hover::before {
-  border-color: var(--color-link);
-}
-
-.labelled-checkbox:not(.toggle) input:checked ~ label::before {
-  background: var(--home-gradient) border-box;
-  border-color: transparent;
-}
-
-.labelled-checkbox:not(.toggle) input:checked ~ label::after {
-  font: 900 11px/17px "Font Awesome 6 Free";
-  text-align: center;
-  content: "\f00c";
 }
 
 .labelled-checkbox.toggle,

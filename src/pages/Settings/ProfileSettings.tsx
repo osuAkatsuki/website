@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
 import type { SessionUser } from "#/api/session";
 import type { Settings } from "#/api/settings";
 import { Field } from "#/components/Field";
@@ -16,7 +15,6 @@ import { usePlayer } from "#/queries/session";
 import { useSaveSettings, useSettings } from "#/queries/settings";
 import { AccentColour } from "./AccentColour";
 import { CustomBadge, RevokedBadge } from "./CustomBadge";
-import { PlayStyles } from "./PlayStyles";
 import { Toggle } from "./Toggle";
 
 export const ProfileSettings = () => {
@@ -26,7 +24,6 @@ export const ProfileSettings = () => {
   const player = usePlayer();
   const settings = useSettings();
   const save = useSaveSettings();
-  const [playStyle, setPlayStyle] = useState(settings.play_style);
   /** Without it, the API can't save one yet. */
   const canHaveAccent = may(player, "haveAccentColour") && settings.accent_colour !== undefined;
   const isBadgeRevoked = settings.may_have_custom_badge === false;
@@ -49,7 +46,6 @@ export const ProfileSettings = () => {
           const changed = {
             favourite_mode: Number(entered.favourite_mode),
             user_title: entered.user_title,
-            play_style: playStyle,
             vanilla_pp_leaderboards: entered.vanilla_pp_leaderboards,
             ...(may(player, "chooseLeaderboardSize") && {
               leaderboard_size: Number(entered.leaderboard_size) || usualLeaderboardSize,
@@ -69,10 +65,6 @@ export const ProfileSettings = () => {
         {canHaveAccent && <AccentColour saved={settings.accent_colour ?? ""} />}
         {may(player, "haveCustomBadge") &&
           (isBadgeRevoked ? <RevokedBadge /> : <CustomBadge badge={settings.custom_badge} />)}
-        <section className="info-card">
-          <h2>{t("Playstyle")}</h2>
-          <PlayStyles chosen={playStyle} onChange={setPlayStyle} />
-        </section>
         <SubmitButton>{t("Save")}</SubmitButton>
       </Form>
     </SettingsLayout>

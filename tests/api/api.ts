@@ -28,7 +28,7 @@ import {
 type Changes = Partial<
   Record<"username" | "email" | "user_title" | "data" | "text" | "colour" | "accent_colour", string> &
     Record<"name" | "tag" | "desc" | "description" | "icon" | "invite" | "bg", string> &
-    Record<"favourite_mode" | "play_style" | "status" | "user" | "new_owner_user_id" | "clan_id", number> &
+    Record<"favourite_mode" | "status" | "user" | "new_owner_user_id" | "clan_id", number> &
     Pick<Player, "custom_badge"> & { id: number | string; disband: boolean }
 >;
 
@@ -110,10 +110,10 @@ export const createApi = (loggedInAs?: number): Api => {
     Number(query.get("mode")) < 4 ? { status: "success", data } : { status: "error" };
 
   const settings = () => {
-    const { id, username, user_title, favourite_mode, play_style, accent_colour } = me();
+    const { id, username, user_title, favourite_mode, accent_colour } = me();
     const { custom_badge, may_have_custom_badge } = me();
     return {
-      ...{ id, username, user_title, favourite_mode, play_style, accent_colour, email },
+      ...{ id, username, user_title, favourite_mode, accent_colour, email },
       ...{ custom_badge, may_have_custom_badge },
       eligible_titles: [premiumTitle],
       vanilla_pp_leaderboards: false,
@@ -368,12 +368,12 @@ export const createApi = (loggedInAs?: number): Api => {
     },
     "/users/full": (query) => {
       const player = playerWith(Number(query.get("id")));
-      const { id, favourite_mode, play_style, background, custom_badge } = player;
+      const { id, favourite_mode, background, custom_badge } = player;
       const { accent_colour, akatsuki_plus_months } = player;
       const clan = clanOf(id);
       return {
         ...inShort(player),
-        ...{ favourite_mode, play_style, background, accent_colour, akatsuki_plus_months },
+        ...{ favourite_mode, background, accent_colour, akatsuki_plus_months },
         stats: [
           {
             std: statistics(7),
@@ -501,9 +501,9 @@ export const createApi = (loggedInAs?: number): Api => {
       session = undefined;
       return undefined;
     },
-    "/users/self/settings": ({ favourite_mode, play_style, custom_badge, user_title, accent_colour }) => {
+    "/users/self/settings": ({ favourite_mode, custom_badge, user_title, accent_colour }) => {
       const player = me();
-      Object.assign(player, { favourite_mode, play_style, user_title: user_title ? premiumTitle : noTitle });
+      Object.assign(player, { favourite_mode, user_title: user_title ? premiumTitle : noTitle });
       player.accent_colour = accent_colour ?? player.accent_colour;
       Object.assign(player.custom_badge, custom_badge);
       return settings();
