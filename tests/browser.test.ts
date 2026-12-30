@@ -1017,6 +1017,25 @@ test("pinned scores are above the others, as long as there are any", async () =>
   await close();
 });
 
+test("a player's best scores can all be shown, a few at a time", async () => {
+  const { tab, close } = await openTab("computer");
+  await tab.goto(`/u/${mika}`);
+  await settle(tab);
+  const best = tab.locator(".info-card", { has: tab.locator(".profile-score-tabs") });
+  const scores = best.locator(".profile-score");
+  const names = () => scores.locator("a").allTextContents();
+  expect(await scores.count()).toBe(10);
+  const first = await names();
+  for (const shown of [20, 25]) {
+    await best.getByRole("button", { name: "Show more" }).click();
+    await scores.nth(shown - 1).waitFor();
+    expect(await scores.count()).toBe(shown);
+  }
+  expect((await names()).slice(0, first.length)).toEqual(first);
+  expect(await best.getByRole("button", { name: "Show more" }).count()).toBe(0);
+  await close();
+});
+
 test("a clan without pictures has its tag and the cover of its best play instead", async () => {
   const { tab, close } = await openTab("computer");
   const pictures = tab.locator(".clan-icon, .clan-background");

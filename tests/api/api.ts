@@ -56,6 +56,14 @@ const pageOf = <T>(items: readonly T[], query: URLSearchParams): T[] | null => {
   return start < items.length ? items.slice(start, start + length) : null;
 };
 
+/** Returns the first page of a list of scores, or the one after a score. The API refuses other page numbers. */
+const pageOfScores = <T extends { id: string }>(items: readonly T[], query: URLSearchParams): T[] | null => {
+  if (Number(query.get("p") ?? 1) > 1) throw new Refused(400, "bad_request");
+  const after = query.get("after");
+  const start = after === null ? 0 : items.findIndex(({ id }) => id === after) + 1;
+  return pageOf(items.slice(start), query);
+};
+
 /** Returns the id of a player's score. */
 export const scoreId = (playerId: number, index: number) => String((playerId - 9_000_000) * 1000 + index);
 
@@ -420,14 +428,14 @@ export const createApi = (loggedInAs?: number): Api => {
       return { userpage, userpage_compiled: userpage && `<div class="bbcode-container">${userpage}</div>` };
     },
     "/users/scores/pinned": (query) => ({
-      scores: pageOf(
+      scores: pageOfScores(
         scores(query, 0, 100).filter((score) => score.pinned),
         query,
       ),
     }),
-    "/users/scores/best": (query) => ({ scores: pageOf(scores(query, 0, 25), query) }),
-    "/users/scores/first": (query) => ({ total: 12, scores: pageOf(scores(query, 40, 12), query) }),
-    "/users/scores/recent": (query) => ({ scores: pageOf(scores(query, 60, 3), query) }),
+    "/users/scores/best": (query) => ({ scores: pageOfScores(scores(query, 0, 25), query) }),
+    "/users/scores/first": (query) => ({ total: 12, scores: pageOfScores(scores(query, 40, 12), query) }),
+    "/users/scores/recent": (query) => ({ scores: pageOfScores(scores(query, 60, 3), query) }),
     "/users/most_played": (query) => {
       const played = scores(query, 80, 12).map(({ beatmap }, index) => ({ playcount: 99 - index, beatmap }));
       return { most_played_beatmaps: pageOf(played, query) };
