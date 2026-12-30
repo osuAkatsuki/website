@@ -1,28 +1,42 @@
-#background-type {
-  min-width: 14em;
+/* What can be chosen is in one row, with the button to save it at the end. */
+.background-settings .background-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
 }
 
-.home-form .colour-field {
+/* On narrow phones, some languages need two rows. */
+.background-choices > .choice-group {
+  flex-wrap: wrap;
+}
+
+.background-choices > [type="submit"] {
+  margin-left: auto;
+}
+
+.home-form .background-colour {
   display: flex;
-  flex-direction: column;
+  gap: 10px;
   align-items: center;
-  gap: 8px;
-  width: max-content;
-  margin: 0 auto 1rem;
-  padding: 10px;
+  margin: 0;
   cursor: pointer;
   color: var(--home-text-secondary);
-  background: var(--home-row-dark);
-  border: 1px solid var(--home-border);
-  border-radius: 12px;
 }
 
-.colour-field > input[type="color"] {
-  display: block;
-  width: 175px;
-  height: 100px;
-  padding: 0;
+.background-colour > input[type="color"] {
+  width: 52px;
+  height: 34px;
+  padding: 3px;
   cursor: pointer;
-  background: none;
-  border: 0;
+  background: var(--home-row-dark);
+  border: 1px solid var(--home-border);
+  border-radius: 10px;
+}
+
+.home-form .background-hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--home-text-muted);
 }

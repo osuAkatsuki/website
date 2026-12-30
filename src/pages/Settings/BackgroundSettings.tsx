@@ -1,62 +1,53 @@
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import type { BackgroundRefusal } from "#/api/personalisation";
 import type { Background } from "#/api/profile";
+import type { SessionUser } from "#/api/session";
+import { BackgroundPicture } from "#/components/BackgroundPicture";
+import { customProperty } from "#/components/customProperty";
 import { Form } from "#/components/Form";
-import { ImageForm } from "#/components/ImageForm";
+import { ImageInput, SaveButton } from "#/components/ImageForm";
 import { useFailureMessage, useMessages } from "#/components/Messages";
-import { PreviewImage } from "#/components/PreviewImage";
+import { ProfileHero } from "#/components/ProfileHero";
 import { SettingsLayout } from "#/components/SettingsLayout";
 import { useImageRefusals } from "#/components/useImageRefusals";
 import { withSixDigits } from "#/domain/colours";
+import { nameWidth } from "#/domain/names";
 import { useI18n } from "#/i18n/I18n";
 import { useSaveBackground } from "#/queries/personalisation";
 import { useProfile } from "#/queries/profile";
 import { usePlayer } from "#/queries/session";
-import "#/styles/buttons.css";
-import "#/styles/image-settings.css";
+import "#/styles/choice-group.css";
 import "./BackgroundSettings.css";
+
+/** What the browser's colour picker begins with */
+const usualColour = "#4a2a6a";
 
 const kinds = ["none", "image", "colour"] as const;
 type Kind = (typeof kinds)[number];
 
-const isKind = (value: string): value is Kind => kinds.some((kind) => kind === value);
-
-const kindOf = ({ urls }: Background): Kind => (urls ? "image" : "colour");
+const kindOf = (background: Background | null | undefined): Kind => {
+  if (!background) return "none";
+  return background.urls ? "image" : "colour";
+};
 
 export const BackgroundSettings = () => {
   const { t } = useI18n();
   const player = usePlayer();
   const { background } = useProfile(player.id);
-  const [kind, setKind] = useState<Kind | "">(background ? kindOf(background) : "");
   return (
     <SettingsLayout title={t("Profile background")} player={player}>
-      <section className="info-card image-settings">
-        <select
-          id="background-type"
-          className="home-input"
-          aria-label={t("Background type")}
-          value={kind}
-          onChange={({ target }) => {
-            setKind(isKind(target.value) ? target.value : "");
-          }}
-        >
-          <option value="">{t("Background type")}</option>
-          <option value="none">{t("None")}</option>
-          <option value="image">{t("Image")}</option>
-          <option value="colour">{t("Solid colour")}</option>
-        </select>
-        {kind && <BackgroundForm key={kind} kind={kind} saved={background} />}
-      </section>
+      <BackgroundCard player={player} saved={background} />
     </SettingsLayout>
   );
 };
 
-interface BackgroundFormProps {
-  kind: Kind;
+interface BackgroundCardProps {
+  player: SessionUser;
   saved: Background | null | undefined;
 }
 
-const BackgroundForm = ({ kind, saved }: BackgroundFormProps) => {
+/** Shows the top of the player's profile with what they choose, before it's saved. */
+const BackgroundCard = ({ player, saved }: BackgroundCardProps) => {
   const { t } = useI18n();
   const { show } = useMessages();
   const save = useSaveBackground();
@@ -66,84 +57,96 @@ const BackgroundForm = ({ kind, saved }: BackgroundFormProps) => {
     // The input only gives colours that are one.
     wrong_colour: undefined,
   });
-  const busy = save.isPending;
-  const handleSave = (background: File | string) => {
-    save.mutate(background, {
-      onSuccess: () => {
-        show("success", t("Your profile background has been saved."));
-      },
-      onError: showFailure,
-    });
+  const savedKind = kindOf(saved);
+  const savedColour = withSixDigits(saved?.colour ?? "").toLowerCase();
+  const [kind, setKind] = useState(savedKind);
+  const [colour, setColour] = useState(savedColour || usualColour);
+  const [image, setImage] = useState<{ file: File; url: string }>();
+  const choose = (file: File | undefined) => {
+    // Frees the memory of the one before.
+    if (image) URL.revokeObjectURL(image.url);
+    setImage(file && { file, url: URL.createObjectURL(file) });
   };
 
-  switch (kind) {
-    case "none":
-      return (
-        <ColourForm busy={busy} onSave={handleSave}>
-          <input type="hidden" name="colour" value="" />
-        </ColourForm>
-      );
-    case "colour":
-      return (
-        <ColourForm busy={busy} onSave={handleSave}>
-          <label className="colour-field">
-            <input
-              type="color"
-              name="colour"
-              defaultValue={withSixDigits(saved && kindOf(saved) === "colour" ? saved.colour : "#000000")}
-            />
-            {t("Choose a colour")}
-          </label>
-        </ColourForm>
-      );
-    case "image":
-      return <PictureForm saved={saved?.urls?.small ?? ""} busy={busy} onSave={handleSave} />;
-  }
-};
-
-interface ColourFormProps {
-  busy: boolean;
-  onSave: (colour: string) => void;
-  children: ReactNode;
-}
-
-const ColourForm = ({ busy, onSave, children }: ColourFormProps) => {
-  const { t } = useI18n();
-  return (
-    <Form
-      fields={["colour"]}
-      busy={busy}
-      onSubmit={({ colour }) => {
-        onSave(colour);
-      }}
-    >
-      {children}
-      <div className="image-buttons">
-        <button type="submit" className="btn-primary btn-small">
-          <i className="fa-solid fa-floppy-disk" aria-hidden="true" />
-          {t("Save")}
-        </button>
-      </div>
-    </Form>
+  const chosen = { none: "", image: image?.file, colour }[kind];
+  const isNew =
+    kind === "image"
+      ? image !== undefined
+      : kind !== savedKind || (kind === "colour" && colour !== savedColour);
+  const picture = image ? (
+    <img src={image.url} alt="" className="profile-hero-picture" />
+  ) : (
+    saved?.urls && <BackgroundPicture urls={saved.urls} className="profile-hero-picture" />
   );
-};
-
-interface PictureFormProps {
-  /** The address of the picture that the player has, or nothing */
-  saved: string;
-  busy: boolean;
-  onSave: (image: File) => void;
-}
-
-const PictureForm = ({ saved, busy, onSave }: PictureFormProps) => {
-  const { t } = useI18n();
-  const [preview, setPreview] = useState(saved);
+  const names = { none: t("None"), image: t("Image"), colour: t("Solid colour") };
   return (
-    <>
-      <div className="image-preview background-preview">
-        {preview ? <PreviewImage url={preview} /> : t("No image selected")}
-      </div>
-      <ImageForm onPreview={setPreview} busy={busy} onSave={onSave} />
-    </>
+    <section className="info-card background-settings">
+      <ProfileHero
+        avatarUrl={player.avatar_urls.large}
+        picture={kind === "image" && picture}
+        colour={kind === "colour" ? colour : undefined}
+      >
+        <div className="profile-identity">
+          <div className="profile-name" style={customProperty("--name-width", nameWidth(player.username))}>
+            {player.username}
+          </div>
+        </div>
+      </ProfileHero>
+      <Form
+        fields={[]}
+        busy={save.isPending}
+        onSubmit={() => {
+          if (!isNew || chosen === undefined) return;
+          save.mutate(chosen, {
+            onSuccess: () => {
+              if (kind === "image" && image) URL.revokeObjectURL(image.url);
+              // Another one can have been chosen since.
+              setImage((current) => (current?.file === chosen ? undefined : current));
+              show("success", t("Your profile background has been saved."));
+            },
+            onError: showFailure,
+          });
+        }}
+      >
+        <div className="background-choices">
+          <div className="choice-group choice-group-inset" role="group" aria-label={t("Background type")}>
+            {kinds.map((choice) => (
+              <button
+                key={choice}
+                type="button"
+                className={`choice${choice === kind ? " active" : ""}`}
+                aria-pressed={choice === kind}
+                onClick={() => {
+                  setKind(choice);
+                }}
+              >
+                {names[choice]}
+              </button>
+            ))}
+          </div>
+          {kind === "image" && <ImageInput onChoose={choose} />}
+          {kind === "colour" && (
+            <label className="background-colour">
+              <input
+                type="color"
+                // Somebody can have chosen one before our scripts were there.
+                ref={(input) => {
+                  if (input) setColour(input.value);
+                }}
+                defaultValue={colour}
+                onChange={({ target }) => {
+                  setColour(target.value);
+                }}
+              />
+              {t("Choose a colour")}
+            </label>
+          )}
+          <SaveButton disabled={!isNew} />
+        </div>
+        {kind === "image" && (
+          <p className="background-hint">{t("PNG, JPEG, GIF or WebP, up to 10 MB. GIFs stay animated.")}</p>
+        )}
+      </Form>
+    </section>
   );
 };

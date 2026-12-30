@@ -63,6 +63,10 @@ const takeNotes = () => {
 
 const picture = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><path d="M0 0h640v360H0z"/></svg>`;
 
+/** A single pixel */
+const picturePng =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
 /** Opens a tab for a new visitor, whose browser reaches nothing but the website and the stand-in for the API. */
 const openTab = async (screen: keyof typeof screens, options: VisitorOptions = {}) => {
   const { cookies } = website.visit(options);
@@ -830,6 +834,77 @@ test("the settings' menu shows the chosen page on a phone", async () => {
     return menu && chosen && chosen.left >= menu.left && chosen.right <= menu.right;
   });
   expect(shown).toBe(true);
+  await close();
+});
+
+test("a profile background is shown before it's saved", async () => {
+  const { tab, close, errors } = await openTab("computer", { player: mika });
+  await tab.goto("/settings/profbackground");
+  await settle(tab);
+  const save = tab.getByRole("button", { name: "Save" });
+  const picture = tab.locator(".profile-hero-picture");
+  const isChosen = (name: string) => tab.getByRole("button", { name }).getAttribute("aria-pressed");
+  expect(await isChosen("Solid colour")).toBe("true");
+  expect(await save.isDisabled()).toBe(true);
+
+  await tab.getByRole("button", { name: "Image" }).click();
+  expect(await save.isDisabled()).toBe(true);
+  const file = { name: "new.png", mimeType: "image/png", buffer: Buffer.from(picturePng, "base64") };
+  await tab.locator("input[type=file]").setInputFiles(file);
+  expect(await picture.getAttribute("src")).toMatch(/^blob:/);
+  // It's still there after looking at something else.
+  await tab.getByRole("button", { name: "None" }).click();
+  expect(await picture.count()).toBe(0);
+  await tab.getByRole("button", { name: "Image" }).click();
+  await save.click();
+  await tab.getByText("Your profile background has been saved.").waitFor();
+  expect(await picture.getAttribute("src")).toMatch(/1200\.webp$/);
+  expect(await save.isDisabled()).toBe(true);
+  expect(await save.evaluate((button) => button === document.activeElement)).toBe(true);
+
+  // Saving something else keeps an image that isn't saved yet.
+  await tab.locator("input[type=file]").setInputFiles(file);
+
+  await tab.getByRole("button", { name: "None" }).click();
+  await save.click();
+  await tab.locator('button[aria-disabled="true"]', { hasText: "Save" }).waitFor();
+  expect(await isChosen("None")).toBe("true");
+  await tab.getByRole("button", { name: "Image" }).click();
+  expect(await picture.getAttribute("src")).toMatch(/^blob:/);
+  expect(errors).toEqual([]);
+  await close();
+});
+
+test("a background colour can be chosen before our scripts are there", async () => {
+  const { tab, close } = await openTab("computer", { player: mika });
+  const { promise: canLoad, resolve: letLoad } = Promise.withResolvers<undefined>();
+  await tab.route(/\.js$/, async (route) => {
+    await canLoad;
+    await route.fallback();
+  });
+  await tab.goto("/settings/profbackground", { waitUntil: "commit" });
+  await tab.locator("input[type=color]").fill("#ff0000");
+  letLoad(undefined);
+  await settle(tab);
+  expect(await tab.locator(".profile-hero").getAttribute("style")).toContain("#ff0000");
+  expect(await tab.getByRole("button", { name: "Save" }).isDisabled()).toBe(false);
+  await close();
+});
+
+test("the choices of a background fit on narrow phones in every language", async () => {
+  const { tab, close } = await openTab("phone", { player: mika });
+  await tab.setViewportSize({ width: 320, height: 700 });
+  await tab.goto("/settings/profbackground");
+  await settle(tab);
+  // The longest texts, which are Ukrainian
+  const outside = await tab.locator(".background-choices").evaluate((choices) => {
+    const texts = ["Немає", "Зображення", "Суцільний колір"];
+    const buttons = [...choices.querySelectorAll(".choice")];
+    for (const [i, button] of buttons.entries()) button.textContent = texts[i] ?? "";
+    const { right } = choices.getBoundingClientRect();
+    return buttons.filter((button) => button.getBoundingClientRect().right > right).length;
+  });
+  expect(outside).toBe(0);
   await close();
 });
 
