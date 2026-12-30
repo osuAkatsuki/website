@@ -852,12 +852,51 @@ test("a profile background is shown before it's saved", async () => {
   await tab.getByText("Your profile background has been saved.").waitFor();
   expect(await picture.getAttribute("src")).toMatch(/1200\.webp$/);
   expect(await save.isDisabled()).toBe(true);
+  expect(await save.evaluate((button) => button === document.activeElement)).toBe(true);
+
+  // Saving something else keeps an image that isn't saved yet.
+  await tab.locator("input[type=file]").setInputFiles(file);
 
   await tab.getByRole("button", { name: "None" }).click();
   await save.click();
-  await tab.locator("button:disabled", { hasText: "Save" }).waitFor();
+  await tab.locator('button[aria-disabled="true"]', { hasText: "Save" }).waitFor();
   expect(await isChosen("None")).toBe("true");
+  await tab.getByRole("button", { name: "Image" }).click();
+  expect(await picture.getAttribute("src")).toMatch(/^blob:/);
   expect(errors).toEqual([]);
+  await close();
+});
+
+test("a background colour can be chosen before our scripts are there", async () => {
+  const { tab, close } = await openTab("computer", { player: mika });
+  const { promise: canLoad, resolve: letLoad } = Promise.withResolvers<undefined>();
+  await tab.route(/\.js$/, async (route) => {
+    await canLoad;
+    await route.fallback();
+  });
+  await tab.goto("/settings/profbackground", { waitUntil: "commit" });
+  await tab.locator("input[type=color]").fill("#ff0000");
+  letLoad(undefined);
+  await settle(tab);
+  expect(await tab.locator(".profile-hero").getAttribute("style")).toContain("#ff0000");
+  expect(await tab.getByRole("button", { name: "Save" }).isDisabled()).toBe(false);
+  await close();
+});
+
+test("the choices of a background fit on narrow phones in every language", async () => {
+  const { tab, close } = await openTab("phone", { player: mika });
+  await tab.setViewportSize({ width: 320, height: 700 });
+  await tab.goto("/settings/profbackground");
+  await settle(tab);
+  // The longest texts, which are Ukrainian
+  const outside = await tab.locator(".background-choices").evaluate((choices) => {
+    const texts = ["Немає", "Зображення", "Суцільний колір"];
+    const buttons = [...choices.querySelectorAll(".choice")];
+    for (const [i, button] of buttons.entries()) button.textContent = texts[i] ?? "";
+    const { right } = choices.getBoundingClientRect();
+    return buttons.filter((button) => button.getBoundingClientRect().right > right).length;
+  });
+  expect(outside).toBe(0);
   await close();
 });
 

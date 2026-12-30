@@ -85,10 +85,11 @@ export const ImageInput = ({ onChoose, required = false, children }: ImageInputP
   );
 };
 
+/** While it's disabled, it keeps the focus. The form has to ignore it then. */
 export const SaveButton = ({ disabled = false }: { disabled?: boolean }) => {
   const { t } = useI18n();
   return (
-    <button type="submit" className="btn-primary btn-small" disabled={disabled}>
+    <button type="submit" className="btn-primary btn-small" aria-disabled={disabled}>
       <i className="fa-solid fa-floppy-disk" aria-hidden="true" />
       {t("Save")}
     </button>

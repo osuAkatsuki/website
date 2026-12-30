@@ -7,6 +7,11 @@
   margin-top: 16px;
 }
 
+/* On narrow phones, some languages need two rows. */
+.background-choices > .choice-group {
+  flex-wrap: wrap;
+}
+
 .background-choices > [type="submit"] {
   margin-left: auto;
 }

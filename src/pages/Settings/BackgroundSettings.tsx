@@ -96,10 +96,12 @@ const BackgroundCard = ({ player, saved }: BackgroundCardProps) => {
         fields={[]}
         busy={save.isPending}
         onSubmit={() => {
-          if (chosen === undefined) return;
+          if (!isNew || chosen === undefined) return;
           save.mutate(chosen, {
             onSuccess: () => {
-              choose(undefined);
+              if (kind === "image" && image) URL.revokeObjectURL(image.url);
+              // Another one can have been chosen since.
+              setImage((current) => (current?.file === chosen ? undefined : current));
               show("success", t("Your profile background has been saved."));
             },
             onError: showFailure,
@@ -127,7 +129,11 @@ const BackgroundCard = ({ player, saved }: BackgroundCardProps) => {
             <label className="background-colour">
               <input
                 type="color"
-                value={colour}
+                // Somebody can have chosen one before our scripts were there.
+                ref={(input) => {
+                  if (input) setColour(input.value);
+                }}
+                defaultValue={colour}
                 onChange={({ target }) => {
                   setColour(target.value);
                 }}
