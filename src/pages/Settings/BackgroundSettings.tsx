@@ -63,7 +63,7 @@ const BackgroundForm = ({ kind, saved }: BackgroundFormProps) => {
   const { show } = useMessages();
   const save = useSaveBackground();
   const showFailure = useFailureMessage<BackgroundRefusal>({
-    ...useImageRefusals(),
+    ...useImageRefusals(imageTypes),
     supporters_only: t("Requires Akatsuki+"),
     // The input only gives colours that are one.
     wrong_colour: undefined,

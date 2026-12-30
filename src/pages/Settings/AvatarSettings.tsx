@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { ImageRefusal } from "#/api/personalisation";
 import { useFailureMessage, useMessages } from "#/components/Messages";
 import { SettingsLayout } from "#/components/SettingsLayout";
-import { imageTypes } from "#/domain/images";
+import { avatarTypes } from "#/domain/images";
 import { useI18n } from "#/i18n/I18n";
 import { useSaveAvatar } from "#/queries/personalisation";
 import { usePlayer } from "#/queries/session";
@@ -16,7 +16,7 @@ export const AvatarSettings = () => {
   const { show } = useMessages();
   const player = usePlayer();
   const save = useSaveAvatar();
-  const showFailure = useFailureMessage<ImageRefusal>(useImageRefusals());
+  const showFailure = useFailureMessage<ImageRefusal>(useImageRefusals(avatarTypes));
   const [preview, setPreview] = useState(player.avatar_urls.large);
   return (
     <SettingsLayout title={t("Avatar")} player={player}>
@@ -25,7 +25,7 @@ export const AvatarSettings = () => {
           <PreviewImage url={preview} side={256} />
         </div>
         <ImageForm
-          types={imageTypes}
+          types={avatarTypes}
           onPreview={setPreview}
           busy={save.isPending}
           onSave={(image) => {

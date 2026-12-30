@@ -19,7 +19,7 @@ interface ImageFormProps {
 export const ImageForm = ({ types, onPreview, onSave, busy }: ImageFormProps) => {
   const { t } = useI18n();
   const { show } = useMessages();
-  const { not_an_image: notAnImage } = useImageRefusals();
+  const { not_an_image: notAnImage } = useImageRefusals(types);
   const id = useId();
   const [image, setImage] = useState<File>();
   return (
@@ -40,7 +40,7 @@ export const ImageForm = ({ types, onPreview, onSave, busy }: ImageFormProps) =>
         onChange={({ target }) => {
           const chosen = target.files?.[0];
           if (!chosen) return;
-          if (canUpload(chosen)) {
+          if (canUpload(chosen, types)) {
             setImage(chosen);
             onPreview(URL.createObjectURL(chosen));
           } else {

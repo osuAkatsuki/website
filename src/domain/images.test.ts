@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { canUpload } from "./images";
+import { avatarTypes, canUpload, imageTypes } from "./images";
 
 const megabyte = 1024 * 1024;
 
@@ -10,5 +10,10 @@ test.each([
   ["image/svg+xml", 1, false],
   ["", 1, false],
 ])("%s with %d bytes: %s", (type, size, expected) => {
-  expect(canUpload({ type, size })).toBe(expected);
+  expect(canUpload({ type, size }, imageTypes)).toBe(expected);
+});
+
+test("only avatars can be WebPs", () => {
+  const file = { type: "image/webp", size: 1 };
+  expect([canUpload(file, avatarTypes), canUpload(file, imageTypes)]).toEqual([true, false]);
 });
