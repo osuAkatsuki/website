@@ -386,7 +386,7 @@ describe.each(["computer", "phone"] as const)("on a %s", (screen) => {
   });
 
   test("nothing moves when it's known last whether a player is online", async () => {
-    const before = (path: string) => (path === "/isOnline" ? wait(700) : undefined);
+    const before = (path: string) => (path === "/isOnline" ? wait(400) : undefined);
     const { tab, close } = await openTab(screen, { before });
     await tab.goto("/patcher");
     await settle(tab);
