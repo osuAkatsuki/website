@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { Form } from "#/components/Form";
 import { useMessages } from "#/components/Messages";
 import { canUpload, imageTypes } from "#/domain/images";
@@ -16,10 +16,6 @@ interface ImageFormProps {
 
 /** Chooses an image on the player's device, and sends it. */
 export const ImageForm = ({ onPreview, onSave, busy }: ImageFormProps) => {
-  const { t } = useI18n();
-  const { show } = useMessages();
-  const { not_an_image: notAnImage } = useImageRefusals();
-  const id = useId();
   const [image, setImage] = useState<File>();
   return (
     <Form
@@ -29,22 +25,51 @@ export const ImageForm = ({ onPreview, onSave, busy }: ImageFormProps) => {
         if (image) onSave(image);
       }}
     >
+      <ImageInput
+        required
+        onChoose={(chosen) => {
+          setImage(chosen);
+          if (chosen) onPreview(URL.createObjectURL(chosen));
+        }}
+      >
+        <SaveButton />
+      </ImageInput>
+    </Form>
+  );
+};
+
+interface ImageInputProps {
+  /** Gets the image, or nothing if the file can't be one */
+  onChoose: (image: File | undefined) => void;
+  /** Whether the browser refuses to submit the form without one */
+  required?: boolean;
+  /** More buttons */
+  children?: ReactNode;
+}
+
+/** The button that opens an image on the player's device. */
+export const ImageInput = ({ onChoose, required = false, children }: ImageInputProps) => {
+  const { t } = useI18n();
+  const { show } = useMessages();
+  const { not_an_image: notAnImage } = useImageRefusals();
+  const id = useId();
+  return (
+    <>
       {/* It has no look of its own, but the keyboard gets to it. */}
       <input
         type="file"
         id={id}
         className="sr-only"
         accept={imageTypes.join(",")}
-        required
+        required={required}
         onChange={({ target }) => {
           const chosen = target.files?.[0];
           if (!chosen) return;
           if (canUpload(chosen)) {
-            setImage(chosen);
-            onPreview(URL.createObjectURL(chosen));
+            onChoose(chosen);
           } else {
             target.value = "";
-            setImage(undefined);
+            onChoose(undefined);
             show("error", notAnImage);
           }
         }}
@@ -54,11 +79,18 @@ export const ImageForm = ({ onPreview, onSave, busy }: ImageFormProps) => {
           <i className="fa-solid fa-file" aria-hidden="true" />
           {t("Open File")}
         </label>
-        <button type="submit" className="btn-primary btn-small">
-          <i className="fa-solid fa-floppy-disk" aria-hidden="true" />
-          {t("Save")}
-        </button>
+        {children}
       </div>
-    </Form>
+    </>
+  );
+};
+
+export const SaveButton = ({ disabled = false }: { disabled?: boolean }) => {
+  const { t } = useI18n();
+  return (
+    <button type="submit" className="btn-primary btn-small" disabled={disabled}>
+      <i className="fa-solid fa-floppy-disk" aria-hidden="true" />
+      {t("Save")}
+    </button>
   );
 };

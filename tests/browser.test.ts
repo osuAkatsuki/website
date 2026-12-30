@@ -63,6 +63,10 @@ const takeNotes = () => {
 
 const picture = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><path d="M0 0h640v360H0z"/></svg>`;
 
+/** A single pixel */
+const picturePng =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
 /** Opens a tab for a new visitor, whose browser reaches nothing but the website and the stand-in for the API. */
 const openTab = async (screen: keyof typeof screens, options: VisitorOptions = {}) => {
   const { cookies } = website.visit(options);
@@ -822,6 +826,38 @@ test("the settings' menu shows the chosen page on a phone", async () => {
     return menu && chosen && chosen.left >= menu.left && chosen.right <= menu.right;
   });
   expect(shown).toBe(true);
+  await close();
+});
+
+test("a profile background is shown before it's saved", async () => {
+  const { tab, close, errors } = await openTab("computer", { player: mika });
+  await tab.goto("/settings/profbackground");
+  await settle(tab);
+  const save = tab.getByRole("button", { name: "Save" });
+  const picture = tab.locator(".profile-hero-picture");
+  const isChosen = (name: string) => tab.getByRole("button", { name }).getAttribute("aria-pressed");
+  expect(await isChosen("Solid colour")).toBe("true");
+  expect(await save.isDisabled()).toBe(true);
+
+  await tab.getByRole("button", { name: "Image" }).click();
+  expect(await save.isDisabled()).toBe(true);
+  const file = { name: "new.png", mimeType: "image/png", buffer: Buffer.from(picturePng, "base64") };
+  await tab.locator("input[type=file]").setInputFiles(file);
+  expect(await picture.getAttribute("src")).toMatch(/^blob:/);
+  // It's still there after looking at something else.
+  await tab.getByRole("button", { name: "None" }).click();
+  expect(await picture.count()).toBe(0);
+  await tab.getByRole("button", { name: "Image" }).click();
+  await save.click();
+  await tab.getByText("Your profile background has been saved.").waitFor();
+  expect(await picture.getAttribute("src")).toMatch(/1200\.webp$/);
+  expect(await save.isDisabled()).toBe(true);
+
+  await tab.getByRole("button", { name: "None" }).click();
+  await save.click();
+  await tab.locator("button:disabled", { hasText: "Save" }).waitFor();
+  expect(await isChosen("None")).toBe("true");
+  expect(errors).toEqual([]);
   await close();
 });
 

@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { type CSSProperties, Suspense } from "react";
-import type { Background, Profile } from "#/api/profile";
+import { Suspense } from "react";
+import type { Profile } from "#/api/profile";
 import { BackgroundPicture } from "#/components/BackgroundPicture";
+import { customProperty } from "#/components/customProperty";
 import { Flag } from "#/components/Flag";
+import { ProfileHero } from "#/components/ProfileHero";
 import { TimeAgo } from "#/components/TimeAgo";
 import { useTimeZone } from "#/components/useTimeZone";
 import { isColour } from "#/domain/colours";
@@ -26,42 +28,34 @@ export const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
   const { id, avatar_urls, background } = profile;
   const shownBackground = background && may(profile, "haveProfileBackground") ? background : undefined;
   const picture = shownBackground?.urls;
-  const colour = shownBackground && colourOf(shownBackground);
+  const colour = shownBackground && isColour(shownBackground.colour) ? shownBackground.colour : undefined;
   return (
-    <section className="profile-hero" style={colour}>
-      {picture && <BackgroundPicture urls={picture} className="profile-hero-picture" />}
-      {!picture && !colour && (
-        <img src={avatar_urls.large} alt="" className="profile-hero-backdrop" aria-hidden="true" />
-      )}
-      <div className="profile-hero-content">
-        <img src={avatar_urls.large} alt="" className="profile-avatar" width="138" height="138" />
-        <div className="profile-identity">
-          <NameAndTitle profile={profile} />
-          <div className="profile-meta">
-            <Country code={profile.country} />
-            {/* Not in a `Loading`, as nobody sees that it's missing. */}
-            <Suspense fallback={<OnlineStatus online={null} lastSeen={profile.latest_activity} />}>
-              <LoadedOnlineStatus playerId={id} lastSeen={profile.latest_activity} />
-            </Suspense>
-            <Joined date={new Date(profile.registered_on)} />
-          </div>
-          <Badges
-            badges={profile.badges ?? []}
-            monthsOfPremium={profile.akatsuki_plus_months ?? 0}
-            customBadge={profile.custom_badge}
-            tournamentBadges={profile.tbadges ?? []}
-          />
+    <ProfileHero
+      avatarUrl={avatar_urls.large}
+      picture={picture && <BackgroundPicture urls={picture} className="profile-hero-picture" />}
+      colour={colour}
+    >
+      <div className="profile-identity">
+        <NameAndTitle profile={profile} />
+        <div className="profile-meta">
+          <Country code={profile.country} />
+          {/* Not in a `Loading`, as nobody sees that it's missing. */}
+          <Suspense fallback={<OnlineStatus online={null} lastSeen={profile.latest_activity} />}>
+            <LoadedOnlineStatus playerId={id} lastSeen={profile.latest_activity} />
+          </Suspense>
+          <Joined date={new Date(profile.registered_on)} />
         </div>
-        <ProfileActions playerId={id} followers={profile.followers} />
+        <Badges
+          badges={profile.badges ?? []}
+          monthsOfPremium={profile.akatsuki_plus_months ?? 0}
+          customBadge={profile.custom_badge}
+          tournamentBadges={profile.tbadges ?? []}
+        />
       </div>
-    </section>
+      <ProfileActions playerId={id} followers={profile.followers} />
+    </ProfileHero>
   );
 };
-
-const colourOf = ({ colour }: Background) =>
-  isColour(colour) ? customProperty("--user-bg", colour) : undefined;
-
-const customProperty = (name: `--${string}`, value: string | number) => ({ [name]: value }) as CSSProperties;
 
 const NameAndTitle = ({ profile: { username, clan, user_title: title } }: { profile: Profile }) => (
   <div className="profile-name-row">

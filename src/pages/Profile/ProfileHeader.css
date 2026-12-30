@@ -1,99 +1,8 @@
-/* The player's background, which is darker towards the bottom, so that what's on it can be read */
-.profile-hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 280px;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--user-bg, linear-gradient(135deg, #2a2050, #4a2a6a 55%, #1d2b55));
-  /* Not below the border, which the darkening doesn't cover */
-  background-clip: padding-box;
-  border: 1px solid var(--home-border);
-  border-radius: 20px;
-}
-
-.profile-hero-picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.profile-hero::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: linear-gradient(
-    180deg,
-    rgb(16 13 26 / 10%) 0%,
-    rgb(16 13 26 / 55%) 55%,
-    rgb(16 13 26 / 95%) 100%
-  );
-}
-
-/* Without a background, the avatar's colours are behind the player, and below the darkening. */
-.profile-hero-backdrop {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(48px) saturate(1.5);
-  opacity: 0.6;
-  /* So that the blur's edges are outside */
-  transform: scale(1.25);
-}
-
-/* The avatar is at the top of the player's details, and what one can do at the bottom. */
-.profile-hero-content {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 24px;
-  padding: 28px;
-}
-
-.profile-avatar {
-  flex-shrink: 0;
-  align-self: flex-start;
-  width: 138px;
-  height: 138px;
-  object-fit: cover;
-  border-radius: 28px;
-  box-shadow:
-    0 0 0 4px rgb(16 13 26 / 55%),
-    0 12px 32px rgb(0 0 0 / 45%);
-}
-
-.profile-identity {
-  display: flex;
-  flex: 999 1 320px;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
 .profile-name-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-}
-
-.profile-name {
-  margin: 0;
-  font-size: 44px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  line-height: 1.1;
-  color: var(--home-text);
-  overflow-wrap: anywhere;
 }
 
 .profile-meta {
@@ -134,34 +43,8 @@
   background: var(--color-green);
 }
 
-/* On phones, everything is below each other, in the middle, and long names get smaller to fit. */
+/* On phones, it's in the middle. */
 @media (max-width: 640px) {
-  .profile-hero {
-    min-height: 0;
-  }
-
-  .profile-hero-content {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    padding: 72px 16px 20px;
-    text-align: center;
-  }
-
-  .profile-avatar {
-    align-self: center;
-    width: 104px;
-    height: 104px;
-    border-radius: 24px;
-  }
-
-  .profile-identity {
-    flex: none;
-    align-items: center;
-    width: 100%;
-    container-type: inline-size;
-  }
-
   .profile-name-row,
   .profile-meta,
   .profile-hero .profile-actions {
@@ -173,11 +56,5 @@
     flex-basis: 100%;
     order: 1;
     justify-content: center;
-  }
-
-  .profile-name {
-    font-size: min(32px, calc(100cqi / var(--name-width)));
-    overflow-wrap: normal;
-    white-space: nowrap;
   }
 }
