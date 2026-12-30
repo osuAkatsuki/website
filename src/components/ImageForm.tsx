@@ -1,14 +1,13 @@
 import { useId, useState } from "react";
 import { Form } from "#/components/Form";
 import { useMessages } from "#/components/Messages";
-import { canUpload, type ImageType } from "#/domain/images";
+import { canUpload, imageTypes } from "#/domain/images";
 import { useI18n } from "#/i18n/I18n";
 import { useImageRefusals } from "./useImageRefusals";
 import "#/styles/buttons.css";
 import "./ImageForm.css";
 
 interface ImageFormProps {
-  types: readonly ImageType[];
   /** Gets the address of an image as soon as somebody has chosen it. It only works until it was loaded once. */
   onPreview: (url: string) => void;
   onSave: (image: File) => void;
@@ -16,10 +15,10 @@ interface ImageFormProps {
 }
 
 /** Chooses an image on the player's device, and sends it. */
-export const ImageForm = ({ types, onPreview, onSave, busy }: ImageFormProps) => {
+export const ImageForm = ({ onPreview, onSave, busy }: ImageFormProps) => {
   const { t } = useI18n();
   const { show } = useMessages();
-  const { not_an_image: notAnImage } = useImageRefusals(types);
+  const { not_an_image: notAnImage } = useImageRefusals();
   const id = useId();
   const [image, setImage] = useState<File>();
   return (
@@ -35,12 +34,12 @@ export const ImageForm = ({ types, onPreview, onSave, busy }: ImageFormProps) =>
         type="file"
         id={id}
         className="sr-only"
-        accept={types.join(",")}
+        accept={imageTypes.join(",")}
         required
         onChange={({ target }) => {
           const chosen = target.files?.[0];
           if (!chosen) return;
-          if (canUpload(chosen, types)) {
+          if (canUpload(chosen)) {
             setImage(chosen);
             onPreview(URL.createObjectURL(chosen));
           } else {

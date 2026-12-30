@@ -38,10 +38,6 @@ const parsed = (address: string, base: URL): URL | undefined => {
 export const guestAvatarUrl =
   "https://media.akatsuki.gg/uploads/b275ef0f-7251-45dc-a32a-c83f47eca18b/256.webp";
 
-/** Returns the address of the picture that a supporter has on top of their profile. */
-export const profileBackgroundUrl = (file: string, changedAt: number): string =>
-  `https://a.akatsuki.gg/profile-backgrounds/${encodeURIComponent(file)}?v=${changedAt}`;
-
 /** Where osu! keeps the pictures of beatmapsets and medals. */
 export const osuAssetsUrl = "https://assets.ppy.sh";
 

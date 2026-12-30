@@ -1,5 +1,10 @@
 // Players, clans and music that don't exist, with the fields that the real ones have in the answers of the API.
 
+interface Urls {
+  small: string;
+  large: string;
+}
+
 export interface Player {
   id: number;
   username: string;
@@ -11,7 +16,7 @@ export interface Player {
   custom_badge: { name: string; icon: string; colour: string; show: boolean };
   /** Staff can take the badge away. */
   may_have_custom_badge: boolean;
-  background: { type: number; value: string; time: number } | null;
+  background: { type: number; value: string; urls: Urls | null } | null;
   accent_colour: string;
   akatsuki_plus_months: number;
   userpage: string;
@@ -25,7 +30,7 @@ export interface Clan {
   icon: string;
   owner: number;
   status: number;
-  background: string;
+  background_urls: Urls | null;
   invite: string;
   members: number[];
 }
@@ -50,6 +55,11 @@ export const countries = ["RU", "US", "PL", "DE", "FR", "GB", "BR", "VN", "ID", 
 
 export const noTitle = { id: "", title: "" };
 export const premiumTitle = { id: "premium", title: "AKATSUKI+" };
+
+export const backgroundUrls = (uploadId: string): Urls => ({
+  small: `https://media.akatsuki.gg/uploads/${uploadId}/1200.webp`,
+  large: `https://media.akatsuki.gg/uploads/${uploadId}/2400.webp`,
+});
 
 export const avatarUrls = (uploadId: string) => ({
   small: `https://media.akatsuki.gg/uploads/${uploadId}/136.webp`,
@@ -80,7 +90,7 @@ export const makePlayers = (): Player[] => [
     // With those of supporters and Akatsuki+
     privileges: 3 | (1 << 2) | (1 << 23),
     user_title: premiumTitle,
-    background: { type: 2, value: "#336699", time: 1_700_000_000 },
+    background: { type: 2, value: "#336699", urls: null },
     accent_colour: "#ff66aa",
     akatsuki_plus_months: 14,
     userpage: "I only play at night",
@@ -99,10 +109,10 @@ export const makeClans = (): Clan[] => [
     name: "Night Owls",
     tag: "OWL",
     description: "We are never awake before noon.",
-    icon: "https://a.akatsuki.gg/owl.png",
+    icon: "https://media.akatsuki.gg/uploads/owl/256.webp",
     owner: mika,
     status: 2,
-    background: "https://a.akatsuki.gg/owls-at-night.png",
+    background_urls: backgroundUrls("owls-at-night"),
     invite: "abcdefgh",
     members: [mika, ren],
   },
@@ -112,10 +122,10 @@ export const makeClans = (): Clan[] => [
     tag: "早起き",
     // The database has a space where nothing was entered.
     description: " ",
-    icon: " ",
+    icon: "",
     owner: longName,
     status: 1,
-    background: "",
+    background_urls: null,
     invite: "ijklmnop",
     members: [longName],
   },

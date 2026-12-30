@@ -1,11 +1,15 @@
 import { useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import type { CreateClanRefusal } from "#/api/clans";
 import { Field } from "#/components/Field";
 import { FormCard } from "#/components/FormCard";
 import { MessageBar, useFailureMessage, useMessages } from "#/components/Messages";
+import { useClanImageRefusals } from "#/components/useClanImageRefusals";
 import { useClanRefusals } from "#/components/useClanRefusals";
+import { canUpload, imageTypes } from "#/domain/images";
+import { Refusal } from "#/domain/refusal";
 import { RichText, useI18n } from "#/i18n/I18n";
-import { useCreateClan } from "#/queries/clans";
+import { useCreateClan, useSaveClanIcon } from "#/queries/clans";
 import { usePlayer } from "#/queries/session";
 import { useWebsite } from "#/queries/website";
 import "#/styles/hero.css";
@@ -32,8 +36,11 @@ const NewClan = () => {
   const player = usePlayer();
   const { clan_creation_open: open } = useWebsite();
   const navigate = useNavigate();
-  const { showAfter } = useMessages();
+  const { show, showAfter } = useMessages();
   const create = useCreateClan();
+  const saveIcon = useSaveClanIcon();
+  const iconRefusals = useClanImageRefusals();
+  const [icon, setIcon] = useState<File>();
   const closed = t("Sorry, it's not possible to create a clan at the moment. Please try again later.");
   const inAClan = t("You're already in a Clan.");
   const showFailure = useFailureMessage<CreateClanRefusal>({
@@ -48,13 +55,33 @@ const NewClan = () => {
 
   return (
     <FormCard
-      fields={["name", "tag", "description", "icon"]}
+      fields={["name", "tag", "description"]}
       busy={create.isPending || create.isSuccess}
       onSubmit={(clan) => {
         create.mutate(clan, {
           onSuccess: (id) => {
-            const toClan = navigate({ to: "/c/$clan", params: { clan: String(id) } });
-            showAfter(toClan, "success", t("Clan created."));
+            const toClan = () => navigate({ to: "/c/$clan", params: { clan: String(id) } });
+            if (!icon) {
+              showAfter(toClan(), "success", t("Clan created."));
+              return;
+            }
+            saveIcon.mutate(icon, {
+              onSuccess: () => {
+                showAfter(toClan(), "success", t("Clan created."));
+              },
+              // The clan is there without an icon, and its owner can upload one in the clan's settings.
+              onError: (error) => {
+                const reasons: Readonly<Record<string, string | undefined>> = iconRefusals;
+                const reason = error instanceof Refusal ? reasons[error.reason] : undefined;
+                showAfter(
+                  toClan(),
+                  "warning",
+                  <>
+                    {t("Your clan was created, but its icon couldn't be saved.")} {reason}
+                  </>,
+                );
+              },
+            });
           },
           onError: showFailure,
         });
@@ -85,12 +112,19 @@ const NewClan = () => {
         maxLength={256}
       />
       <Field
-        label={t("Icon [URL] (optional)")}
+        label={t("Icon (optional)")}
         name="icon"
-        type="url"
-        autoComplete="off"
-        placeholder={t("Icon URL")}
-        maxLength={1024}
+        type="file"
+        accept={imageTypes.join(",")}
+        onChange={({ target }) => {
+          const chosen = target.files?.[0];
+          const usable = chosen && canUpload(chosen) ? chosen : undefined;
+          if (chosen && !usable) {
+            target.value = "";
+            show("error", iconRefusals.not_an_image);
+          }
+          setIcon(usable);
+        }}
       />
     </FormCard>
   );

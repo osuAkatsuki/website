@@ -2,7 +2,9 @@ import { z } from "zod/mini";
 import { parseId } from "#/domain/ids";
 import type { ModeChoice } from "#/domain/modes";
 import { avatarUrls } from "./avatarUrls";
-import { get, send, sendOnly } from "./client";
+import { backgroundUrls } from "./backgroundUrls";
+import { get, send, sendOnly, upload } from "./client";
+import type { ImageRefusal } from "./personalisation";
 
 export interface ClanLeaderboardChoice extends ModeChoice {
   page: number;
@@ -67,9 +69,10 @@ const clan = z.object({
   name: z.string(),
   tag: enteredText,
   description: enteredText,
-  icon: enteredText,
-  /** The address of a picture. It's empty without one, and while the owner doesn't have Akatsuki+. */
-  background: enteredText,
+  /** The address of a picture. It's empty without one. */
+  icon: z.string(),
+  /** Null without one, and while the owner doesn't have Akatsuki+. */
+  background_urls: z.nullable(backgroundUrls),
   owner: z.number(),
   /** One of joinPolicies. */
   status: z.number(),
@@ -183,7 +186,9 @@ const ownClan = z.object({
   name: z.string(),
   tag: enteredText,
   description: enteredText,
-  background: enteredText,
+  /** The address of a picture. It's empty without one. */
+  icon: z.string(),
+  background_urls: z.nullable(backgroundUrls),
   status: z.number(),
   /** Empty if there's none. */
   invite: z.string(),
@@ -201,7 +206,6 @@ export interface NewClan {
   name: string;
   tag: string;
   description: string;
-  icon: string;
 }
 
 /** What can be wrong with a clan's name and tag. */
@@ -220,13 +224,21 @@ export interface ClanChanges {
   tag: string;
   description: string;
   status: number;
-  /** Only for players with Akatsuki+. It's removed if it's empty. */
-  background?: string;
 }
 
 /** Changes the clan that the player owns. */
-export const changeClan = ({ name, tag, description, status, background }: ClanChanges) =>
-  sendOnly("/clans/settings", { name, tag, desc: description, status, bg: background });
+export const changeClan = ({ name, tag, description, status }: ClanChanges) =>
+  sendOnly("/clans/settings", { name, tag, desc: description, status });
+
+export type ClanImageRefusal = ImageRefusal | "not_clan_owner" | "clan_not_found" | "supporters_only";
+
+/** Saves an image as the icon of the clan that the player owns, or removes the icon. */
+export const saveClanIcon = (image: File | null) =>
+  image ? upload("/clans/self/icon", image) : sendOnly("/clans/self/icon/delete", {});
+
+/** Saves an image as the background of the clan that the player owns, or removes the background. */
+export const saveClanBackground = (image: File | null) =>
+  image ? upload("/clans/self/background", image) : sendOnly("/clans/self/background/delete", {});
 
 /** Replaces the invite of the clan that the player owns. */
 export const generateInvite = () => sendOnly("/clans/invite", {});

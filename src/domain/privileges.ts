@@ -23,7 +23,6 @@ const neededPrivileges = {
   renameAnytime: "supporter",
   haveCustomBadge: "supporter",
   haveProfileBackground: "supporter",
-  haveGifBackground: "premium",
   haveClanBackground: "premium",
   haveAccentColour: "premium",
   havePlusMark: "premium",

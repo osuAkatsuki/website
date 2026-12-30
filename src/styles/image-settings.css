@@ -1,4 +1,4 @@
-/* The avatar or the profile background as it would look, and below it the buttons to save it */
+/* An image as it would look, such as an avatar or a clan's icon, and below it the buttons to save it */
 .info-card.image-settings {
   align-items: center;
 }
@@ -17,4 +17,10 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
+}
+
+/* Tall pictures are cut off. */
+.image-preview.background-preview {
+  max-width: 400px;
+  max-height: 700px;
 }

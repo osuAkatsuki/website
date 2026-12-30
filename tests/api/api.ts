@@ -4,6 +4,7 @@
 import {
   achievements,
   avatarUrls,
+  backgroundUrls,
   beatmapset,
   countries,
   follower,
@@ -340,12 +341,12 @@ export const createApi = (loggedInAs?: number): Api => {
       return { clan: { id, name, tag, chosen_mode: statistics(id) } };
     },
     "/clans/members": (query) => {
-      const { id, name, tag, description, icon, background, owner, status, members } = found(
+      const { id, name, tag, description, icon, background_urls, owner, status, members } = found(
         clans.find((clan) => String(clan.id) === query.get("id") || clan.name === query.get("name")),
       );
       return {
         clan: {
-          ...{ id, name, tag, description, icon, background, owner, status },
+          ...{ id, name, tag, description, icon, background_urls, owner, status },
           members: members.map((member) => inShort(playerWith(member))),
         },
       };
@@ -531,9 +532,9 @@ export const createApi = (loggedInAs?: number): Api => {
     "/users/self/data": () => undefined,
     "/users/self/avatar": () => void Object.assign(me(), { avatar_urls: avatarUrls("new") }),
     "/users/self/background": ({ colour: value = "" }) =>
-      void Object.assign(me(), { background: { type: 2, value, time: 1_800_000_000 } }),
+      void Object.assign(me(), { background: { type: 2, value, urls: null } }),
     "/users/self/background/image": () =>
-      void Object.assign(me(), { background: { type: 1, value: "new.png", time: 1_800_000_000 } }),
+      void Object.assign(me(), { background: { type: 1, value: "", urls: backgroundUrls("new") } }),
     "/users/self/userpage": ({ data: userpage }) => void Object.assign(me(), { userpage }),
     "/userpage/preview": ({ text: html }) => ({ html }),
     "/users/self/connections/unlink-discord": () => {
@@ -563,15 +564,20 @@ export const createApi = (loggedInAs?: number): Api => {
       else leaveClan(id);
       return undefined;
     },
-    "/clans/create": ({ name = "", tag = "", description = "", icon = "" }) => {
+    "/clans/create": ({ name = "", tag = "", description = "" }) => {
       const { id: owner } = me();
       const id = clans.length + 1;
-      const rest = { owner, status: 0, background: "", invite: "", members: [owner] };
-      clans.push({ id, name, tag, description, icon, ...rest });
+      const rest = { owner, status: 0, background_urls: null, invite: "", members: [owner] };
+      clans.push({ id, name, tag, description, icon: "", ...rest });
       return { clan_id: id };
     },
-    "/clans/settings": ({ name, tag, desc: description, status, bg: background = "" }) =>
-      void Object.assign(ownClan(), { name, tag, description, status, background }),
+    "/clans/settings": ({ name, tag, desc: description, status }) =>
+      void Object.assign(ownClan(), { name, tag, description, status }),
+    "/clans/self/icon": () =>
+      void Object.assign(ownClan(), { icon: "https://media.akatsuki.gg/uploads/new/256.webp" }),
+    "/clans/self/icon/delete": () => void Object.assign(ownClan(), { icon: "" }),
+    "/clans/self/background": () => void Object.assign(ownClan(), { background_urls: backgroundUrls("new") }),
+    "/clans/self/background/delete": () => void Object.assign(ownClan(), { background_urls: null }),
     "/clans/invite": () => void Object.assign(ownClan(), { invite: "qrstuvwx" }),
     "/clans/kick": ({ user = 0 }) => {
       leaveClan(user);

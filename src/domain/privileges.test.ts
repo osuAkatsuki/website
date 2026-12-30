@@ -16,7 +16,6 @@ const akatsukiPlus: Permission[] = [
   "renameAnytime",
   "haveCustomBadge",
   "haveProfileBackground",
-  "haveGifBackground",
   "haveClanBackground",
   "haveAccentColour",
   "havePlusMark",
