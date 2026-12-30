@@ -1,6 +1,7 @@
 import { z } from "zod/mini";
 import { parseId } from "#/domain/ids";
 import type { ModeChoice } from "#/domain/modes";
+import { avatarUrls } from "./avatarUrls";
 import { get, send, sendOnly } from "./client";
 
 export interface ClanLeaderboardChoice extends ModeChoice {
@@ -56,6 +57,7 @@ const member = z.object({
   id: z.number(),
   username: z.string(),
   country: z.string(),
+  avatar_urls: avatarUrls,
   privileges: z.number(),
   registered_on: z.string(),
 });
@@ -112,6 +114,7 @@ const rankedMember = z.object({
   id: z.number(),
   username: z.string(),
   country: z.string(),
+  avatar_urls: avatarUrls,
   chosen_mode: z.object({
     pp: z.number(),
     accuracy: z.number(),
@@ -137,7 +140,7 @@ const clanPlay = z.object({
   pp: z.number(),
   /** The bits of the mods. */
   mods: z.number(),
-  user: z.object({ id: z.number(), username: z.string() }),
+  user: z.object({ id: z.number(), username: z.string(), avatar_urls: avatarUrls }),
   beatmap: z.object({ beatmap_id: z.number(), beatmapset_id: z.number(), song_name: z.string() }),
 });
 

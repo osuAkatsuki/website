@@ -14,8 +14,13 @@ import {
   saveUserpage,
 } from "#/api/personalisation";
 import { refreshProfiles } from "./profile";
+import { startOver } from "./session";
 
-export const useSaveAvatar = () => useMutation({ mutationFn: saveAvatar });
+export const useSaveAvatar = () => {
+  const queryClient = useQueryClient();
+  // Its address is in almost everything that was loaded.
+  return useMutation({ mutationFn: saveAvatar, onSuccess: () => startOver(queryClient) });
+};
 
 /** Saves an image or a colour as the background of the player's profile. An empty colour removes it. */
 export const useSaveBackground = () => {

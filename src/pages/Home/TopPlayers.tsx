@@ -6,7 +6,6 @@ import { LoadingRows } from "#/components/Loading";
 import { PlusMark } from "#/components/PlusMark";
 import { formatNumber } from "#/domain/format";
 import type { ModeChoice } from "#/domain/modes";
-import { smallAvatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useTopPlayers } from "#/queries/leaderboard";
 import "#/styles/buttons.css";
@@ -58,7 +57,7 @@ interface TopPlayerProps {
 }
 
 const TopPlayer = ({ player, rank, choice }: TopPlayerProps) => {
-  const { id, username, country, chosen_mode } = player;
+  const { id, username, country, avatar_urls, chosen_mode } = player;
   return (
     <li>
       <Link
@@ -69,7 +68,7 @@ const TopPlayer = ({ player, rank, choice }: TopPlayerProps) => {
         data-place={rank <= 3 ? rank : undefined}
       >
         <span className="top-player-rank">{rank}</span>
-        <img src={smallAvatarUrl(id)} className="top-player-avatar" loading="lazy" alt="" />
+        <img src={avatar_urls.small} className="top-player-avatar" loading="lazy" alt="" />
         <span className="top-player-name">
           <span>{username}</span>
           <PlusMark player={player} />

@@ -4,6 +4,7 @@ export interface Player {
   id: number;
   username: string;
   country: string;
+  avatar_urls: { small: string; large: string };
   privileges: number;
   favourite_mode: number;
   user_title: { id: string; title: string };
@@ -50,10 +51,16 @@ export const countries = ["RU", "US", "PL", "DE", "FR", "GB", "BR", "VN", "ID", 
 export const noTitle = { id: "", title: "" };
 export const premiumTitle = { id: "premium", title: "AKATSUKI+" };
 
+export const avatarUrls = (uploadId: string) => ({
+  small: `https://media.akatsuki.gg/uploads/${uploadId}/136.webp`,
+  large: `https://media.akatsuki.gg/uploads/${uploadId}/256.webp`,
+});
+
 const makePlayer = (id: number, username: string, country = "DE"): Player => ({
   id,
   username,
   country,
+  avatar_urls: avatarUrls(`of-${id}`),
   // Those of every account that can be used
   privileges: 3,
   favourite_mode: 0,

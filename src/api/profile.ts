@@ -1,5 +1,6 @@
 import { z } from "zod/mini";
 import { type Mode, type ModeChoice, statsMode, type Variant } from "#/domain/modes";
+import { avatarUrls } from "./avatarUrls";
 import { get, orNull } from "./client";
 
 const statistics = z.object({
@@ -67,6 +68,7 @@ const profile = z.object({
   id: z.number(),
   username: z.string(),
   country: z.string(),
+  avatar_urls: avatarUrls,
   privileges: z.number(),
   registered_on: z.string(),
   latest_activity: z.string(),

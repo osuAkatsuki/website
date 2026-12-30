@@ -6,7 +6,6 @@ import { Flag } from "#/components/Flag";
 import { LoadingRows } from "#/components/Loading";
 import { PlusMark } from "#/components/PlusMark";
 import { formatNumber, formatPercent } from "#/domain/format";
-import { smallAvatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useRankedMembers } from "#/queries/clans";
 import "./Members.css";
@@ -45,7 +44,10 @@ const RankedMembers = ({ clan, choice }: MembersProps) => {
 };
 
 /** Their statistics are missing if they couldn't be loaded. */
-type ShownMember = Pick<Clan["members"][number], "id" | "username" | "country" | "privileges"> &
+type ShownMember = Pick<
+  Clan["members"][number],
+  "id" | "username" | "country" | "avatar_urls" | "privileges"
+> &
   Partial<Pick<RankedMember, "chosen_mode">>;
 
 interface MemberListProps {
@@ -75,7 +77,7 @@ interface MemberProps {
 }
 
 const Member = ({ player, isOwner, choice, mostPp }: MemberProps) => {
-  const { id, username, country, chosen_mode: statistics } = player;
+  const { id, username, country, avatar_urls, chosen_mode: statistics } = player;
   const { t } = useI18n();
   return (
     <li>
@@ -86,7 +88,7 @@ const Member = ({ player, isOwner, choice, mostPp }: MemberProps) => {
         className={`clan-member${statistics?.pp === 0 ? " clan-member-idle" : ""}`}
       >
         <img
-          src={smallAvatarUrl(id)}
+          src={avatar_urls.small}
           className="clan-member-avatar"
           width="44"
           height="44"

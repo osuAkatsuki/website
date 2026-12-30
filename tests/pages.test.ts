@@ -55,8 +55,8 @@ const openAs = async (visitor: Visitor, address: string, onPart?: (html: string)
   expect(/\{\{ \w+ \}\}|\bundefined\b|\bNaN\b|\[object \w+\]/.exec(content)).toBeNull();
 
   expect(
-    content.match(/<img [^>]*src="https:\/\/a\.akatsuki\.gg\/\d+"/g),
-    "avatars are as small as they're shown",
+    content.match(/<img [^>]*src="https:\/\/a\.akatsuki\.gg\/(?:\d+\/)?\d+"/g),
+    "browsers can keep the avatars",
   ).toBeNull();
 
   const aboutUs = content.match(/<title>.*?<\/title>|<meta (?:property|name)="[^"]*" content="[^"]*"/g) ?? [];

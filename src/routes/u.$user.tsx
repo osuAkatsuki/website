@@ -1,6 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
-import { preload } from "react-dom";
 import { z } from "zod/mini";
 import type { PlaysChoice } from "#/api/playerScores";
 import { type Profile as PlayerProfile, statisticsOf } from "#/api/profile";
@@ -9,7 +8,6 @@ import { parseId } from "#/domain/ids";
 import { addressIn, type LanguageCode } from "#/domain/languages";
 import { chooseMode } from "#/domain/modes";
 import { socialTags } from "#/domain/socialTags";
-import { avatarUrl, originalAvatarUrl } from "#/domain/urls";
 import { Profile } from "#/pages/Profile/Profile";
 import { friendshipQuery } from "#/queries/friends";
 import { load, startLoading, startLoadingList } from "#/queries/load";
@@ -47,8 +45,6 @@ const toChoice = (
 const loadProfile = async (queryClient: QueryClient, user: string) => {
   const id = parseId(user);
   if (id) {
-    // It's the biggest picture on the page, and doesn't need anything else to be there.
-    preload(avatarUrl(id), { as: "image" });
     const profile = await load(queryClient, profileQuery(id));
     if (profile) return profile;
   }
@@ -91,13 +87,13 @@ export const Route = createFileRoute("/u/$user")({
       loadProfile(queryClient, params.user),
       load(queryClient, sessionQuery),
     ]);
-    const { id, username, country } = profile;
+    const { id, username, country, avatar_urls } = profile;
     const choice = toChoice(deps, profile);
     // The rest is many requests, and nginx only allows a few at once. So pointing at a link doesn't start them.
     if (!isPreload) startLoadingParts(queryClient, { choice, viewerId: viewer?.id, language: i18n.language });
     const { mode, variant } = choice;
     const { global_leaderboard_rank: rank, pp, accuracy, playcount } = statisticsOf(profile, mode, variant);
-    return { id, username, country, shown: { mode, variant, rank, pp, accuracy, playcount } };
+    return { id, username, country, avatar_urls, shown: { mode, variant, rank, pp, accuracy, playcount } };
   },
   head: ({ match, loaderData }) => {
     const { t, language } = match.context.i18n;
@@ -116,7 +112,7 @@ export const Route = createFileRoute("/u/$user")({
         ...socialTags({
           title,
           description: describePlayer(loaderData, match.context.i18n),
-          image: originalAvatarUrl(loaderData.id),
+          image: loaderData.avatar_urls.large,
           path: addressIn(path, language),
         }),
       ],

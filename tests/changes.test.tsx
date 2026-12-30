@@ -17,7 +17,7 @@ import {
 } from "#/queries/clans";
 import { useUnlink } from "#/queries/connections";
 import { useChangeFriendship } from "#/queries/friends";
-import { useSaveBackground, useSaveUserpage } from "#/queries/personalisation";
+import { useSaveAvatar, useSaveBackground, useSaveUserpage } from "#/queries/personalisation";
 import { useFinishRecovery } from "#/queries/passwordRecovery";
 import { usePinScore } from "#/queries/playerScores";
 import { useRegister } from "#/queries/registration";
@@ -89,6 +89,7 @@ const changes: Record<string, Change[]> = {
   ],
   useRename: [change(useRename, "Mika again")],
   useUnlink: [change(useUnlink, "discord")],
+  useSaveAvatar: [change(useSaveAvatar, new File([], "new.png", { type: "image/png" }))],
   useSaveBackground: [
     change(useSaveBackground, "#ffffff"),
     change(useSaveBackground, new File([], "new.png", { type: "image/png" })),
@@ -120,14 +121,13 @@ const changes: Record<string, Change[]> = {
   useRegister: [change(useRegister, account, { who: null })],
 };
 
-/** Mutations that only ask for something, or change what no page shows. Avatars are pictures with their own address. */
+/** Mutations that only ask for something, or change what no page shows. */
 const withoutEffect = [
   "useExportData",
   "useFindPlayerId",
   "useLoadOlderEvents",
   "useMakeIrcToken",
   "useRequestRecovery",
-  "useSaveAvatar",
 ];
 
 const modules = import.meta.glob<Record<string, unknown>>("../src/queries/*.ts", { eager: true });

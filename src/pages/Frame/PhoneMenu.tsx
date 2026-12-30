@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { type MouseEvent, useState } from "react";
-import { avatarUrl, guestAvatarUrl } from "#/domain/urls";
+import { guestAvatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useSession } from "#/queries/session";
 import { NavigationLinks } from "./NavigationLinks";
@@ -59,7 +59,7 @@ const Panel = ({ onLeave }: { onLeave: () => void }) => {
       <div className="phone-menu-head">
         {user ? (
           <Link to="/u/$user" params={{ user: String(user.id) }} className="phone-menu-player">
-            <img src={avatarUrl(user.id)} alt="" />
+            <img src={user.avatar_urls.large} alt="" />
             {user.username}
           </Link>
         ) : (

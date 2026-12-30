@@ -34,26 +34,13 @@ const parsed = (address: string, base: URL): URL | undefined => {
   }
 };
 
-const avatarsUrl = "https://a.akatsuki.gg";
-
-/** Returns the address of a player's avatar, at most 256 pixels wide. A new one shows up right away. */
-export const avatarUrl = (playerId: number): string => `${avatarsUrl}/256/${playerId}`;
-
-/**
- * Returns the address of a player's avatar for lists, at most 136 pixels wide. Browsers keep it, so a new one shows up
- * after up to 5 minutes.
- */
-export const smallAvatarUrl = (playerId: number): string => `${avatarsUrl}/136/${playerId}`;
-
-/** Returns the address of a player's avatar as it was stored, for other websites, which may not know WebP. */
-export const originalAvatarUrl = (playerId: number): string => `${avatarsUrl}/${playerId}`;
-
-/** Where we keep the account that stands for visitors who aren't logged in. */
-export const guestAvatarUrl = avatarUrl(999);
+/** The picture that stands for visitors who aren't logged in. It's an avatar that Aika, our bot, has had. */
+export const guestAvatarUrl =
+  "https://media.akatsuki.gg/uploads/b275ef0f-7251-45dc-a32a-c83f47eca18b/256.webp";
 
 /** Returns the address of the picture that a supporter has on top of their profile. */
 export const profileBackgroundUrl = (file: string, changedAt: number): string =>
-  `${avatarsUrl}/profile-backgrounds/${encodeURIComponent(file)}?v=${changedAt}`;
+  `https://a.akatsuki.gg/profile-backgrounds/${encodeURIComponent(file)}?v=${changedAt}`;
 
 /** Where osu! keeps the pictures of beatmapsets and medals. */
 export const osuAssetsUrl = "https://assets.ppy.sh";

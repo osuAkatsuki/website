@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Menu } from "#/components/Menu";
-import { avatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useSession } from "#/queries/session";
 import { NavigationLinks } from "./NavigationLinks";
@@ -28,7 +27,7 @@ export const DesktopMenu = () => {
           <Menu
             title={
               <>
-                <img src={avatarUrl(user.id)} alt="" />
+                <img src={user.avatar_urls.large} alt="" />
                 <span>{user.username}</span>
               </>
             }

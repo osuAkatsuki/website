@@ -10,7 +10,6 @@ import {
 } from "react";
 import { useDebouncedValue } from "#/components/useDebouncedValue";
 import { chosenAfterKey, isSearchKey, mostResults } from "#/domain/search";
-import { smallAvatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { usePlayerSearch } from "#/queries/players";
 import "./PlayerSearch.css";
@@ -113,7 +112,7 @@ export const PlayerSearch = () => {
               activeProps={{}}
               onClick={close}
             >
-              <img src={smallAvatarUrl(player.id)} alt="" />
+              <img src={player.avatar_urls.small} alt="" />
               {player.username}
             </Link>
           ))}

@@ -1,7 +1,8 @@
 import { z } from "zod/mini";
+import { avatarUrls } from "./avatarUrls";
 import { get, orNull } from "./client";
 
-const found = z.object({ id: z.number(), username: z.string() });
+const found = z.object({ id: z.number(), username: z.string(), avatar_urls: avatarUrls });
 
 /** Returns players whose names contain a text. */
 export const findPlayers = async (name: string) => {

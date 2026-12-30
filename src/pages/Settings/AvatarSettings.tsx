@@ -3,7 +3,6 @@ import type { ImageRefusal } from "#/api/personalisation";
 import { useFailureMessage, useMessages } from "#/components/Messages";
 import { SettingsLayout } from "#/components/SettingsLayout";
 import { imageTypes } from "#/domain/images";
-import { avatarUrl } from "#/domain/urls";
 import { useI18n } from "#/i18n/I18n";
 import { useSaveAvatar } from "#/queries/personalisation";
 import { usePlayer } from "#/queries/session";
@@ -18,7 +17,7 @@ export const AvatarSettings = () => {
   const player = usePlayer();
   const save = useSaveAvatar();
   const showFailure = useFailureMessage<ImageRefusal>(useImageRefusals());
-  const [preview, setPreview] = useState(avatarUrl(player.id));
+  const [preview, setPreview] = useState(player.avatar_urls.large);
   return (
     <SettingsLayout title={t("Avatar")} player={player}>
       <section className="info-card image-settings">
@@ -32,12 +31,7 @@ export const AvatarSettings = () => {
           onSave={(image) => {
             save.mutate(image, {
               onSuccess: () => {
-                show(
-                  "success",
-                  t(
-                    "Your avatar was successfully changed. It may take some time to properly update. To force a cache refresh, you can use CTRL+F5.",
-                  ),
-                );
+                show("success", t("Your avatar was successfully changed."));
               },
               onError: showFailure,
             });

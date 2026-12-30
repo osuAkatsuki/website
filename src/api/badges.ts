@@ -1,10 +1,12 @@
 import { z } from "zod/mini";
+import { avatarUrls } from "./avatarUrls";
 import { get } from "./client";
 
 const member = z.object({
   id: z.number(),
   username: z.string(),
   country: z.string(),
+  avatar_urls: avatarUrls,
   registered_on: z.string(),
 });
 

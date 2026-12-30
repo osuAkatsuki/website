@@ -3,6 +3,7 @@
 // website has to load again.
 import {
   achievements,
+  avatarUrls,
   beatmapset,
   countries,
   follower,
@@ -84,8 +85,8 @@ export const createApi = (loggedInAs?: number): Api => {
   };
   const ownClan = () => found(clans.find(({ owner }) => owner === me().id));
 
-  const inShort = ({ id, username, country, privileges, user_title }: Player) => ({
-    ...{ id, username, country, privileges, user_title },
+  const inShort = ({ id, username, country, avatar_urls, privileges, user_title }: Player) => ({
+    ...{ id, username, country, avatar_urls, privileges, user_title },
     username_aka: "",
     registered_on: "2021-03-04T05:06:07Z",
     latest_activity: "2026-11-12T13:14:15Z",
@@ -124,10 +125,10 @@ export const createApi = (loggedInAs?: number): Api => {
   const reads: Record<string, (query: URLSearchParams) => object> = {
     "/session": () => {
       if (session === undefined) return { user: null };
-      const { id, username, country, privileges, favourite_mode } = me();
+      const { id, username, country, avatar_urls, privileges, favourite_mode } = me();
       const clan = clanOf(id);
       const user = {
-        ...{ id, username, country, privileges, favourite_mode },
+        ...{ id, username, country, avatar_urls, privileges, favourite_mode },
         clan_id: clan?.id ?? 0,
         owns_clan: clan?.owner === id,
         may_have_userpage: true,
@@ -157,10 +158,20 @@ export const createApi = (loggedInAs?: number): Api => {
     "/homepage/activity": (query) => {
       const autopilot = query.get("rx") === "2";
       const plays = (autopilot ? players.slice(10, 20) : players.slice(0, 10)).map(
-        ({ id, username, country }, index) => {
+        ({ id, username, country, avatar_urls }, index) => {
           const { beatmap, score, time } = makePlay(index);
           const { pp, mods, accuracy } = score;
-          return { userid: id, username, country, ...beatmap, pp: Math.round(pp), mods, accuracy, time };
+          return {
+            userid: id,
+            username,
+            country,
+            avatar_urls,
+            ...beatmap,
+            pp: Math.round(pp),
+            mods,
+            accuracy,
+            time,
+          };
         },
       );
       return {
@@ -343,18 +354,18 @@ export const createApi = (loggedInAs?: number): Api => {
       const { members } = found(clans.find((clan) => String(clan.id) === query.get("id")));
       return {
         members: members.map((member, index) => {
-          const { id, username, country } = playerWith(member);
+          const { id, username, country, avatar_urls } = playerWith(member);
           const chosen_mode = query.get("rx") === "2" ? noStatistics : statistics(7 + 3000 * index);
-          return { id, username, country, chosen_mode };
+          return { id, username, country, avatar_urls, chosen_mode };
         }),
       };
     },
     "/clans/scores/best": (query) => {
       const { members } = found(clans.find((clan) => String(clan.id) === query.get("id")));
       const best = members.flatMap((member, index) => {
-        const { id, username } = playerWith(member);
+        const { id, username, avatar_urls } = playerWith(member);
         const ofMember = new URLSearchParams({ id: String(id), rx: query.get("rx") ?? "" });
-        return scores(ofMember, index, 1).map((score) => ({ ...score, user: { id, username } }));
+        return scores(ofMember, index, 1).map((score) => ({ ...score, user: { id, username, avatar_urls } }));
       });
       return { scores: pageOf(best, query) };
     },
@@ -364,7 +375,9 @@ export const createApi = (loggedInAs?: number): Api => {
     "/users/lookup": (query) => {
       const name = query.get("name")?.toLowerCase() ?? "";
       const users = players.filter(({ username }) => username.toLowerCase().includes(name));
-      return { users: users.slice(0, 25).map(({ id, username }) => ({ id, username })) };
+      return {
+        users: users.slice(0, 25).map(({ id, username, avatar_urls }) => ({ id, username, avatar_urls })),
+      };
     },
     "/users/full": (query) => {
       const player = playerWith(Number(query.get("id")));
@@ -516,7 +529,7 @@ export const createApi = (loggedInAs?: number): Api => {
     "/users/self/username": ({ username }) => void Object.assign(me(), { username }),
     "/users/self/irc-token": () => ({ token: "made-up-token" }),
     "/users/self/data": () => undefined,
-    "/users/self/avatar": () => undefined,
+    "/users/self/avatar": () => void Object.assign(me(), { avatar_urls: avatarUrls("new") }),
     "/users/self/background": ({ colour: value = "" }) =>
       void Object.assign(me(), { background: { type: 2, value, time: 1_800_000_000 } }),
     "/users/self/background/image": () =>
