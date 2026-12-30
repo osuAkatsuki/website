@@ -56,14 +56,14 @@ const pageOf = <T>(items: readonly T[], query: URLSearchParams): T[] | null => {
   return start < items.length ? items.slice(start, start + length) : null;
 };
 
-/** Returns the first page of a list of scores, or the one after a score. The API refuses other page numbers. */
+/** Returns the first page of a list of scores, or the one after a score. The API ignores page numbers. */
 const pageOfScores = <T extends { id: string }>(items: readonly T[], query: URLSearchParams): T[] | null => {
-  if (Number(query.get("p") ?? 1) > 1) throw new Refused(400, "bad_request");
   const after = query.get("after");
-  if (after === null) return pageOf(items, query);
+  const length = Number(query.get("l") ?? 50);
+  if (after === null) return items.length > 0 ? items.slice(0, length) : null;
   const last = items.findIndex(({ id }) => id === after);
   if (last === -1) throw new Refused(400, "bad_request");
-  return pageOf(items.slice(last + 1), query);
+  return last + 1 < items.length ? items.slice(last + 1, last + 1 + length) : null;
 };
 
 /** Returns the id of a player's score. */
