@@ -14,8 +14,6 @@ const settings = z.object({
   may_have_custom_badge: z.optional(z.boolean()),
   /** Only supporters have one. */
   custom_badge: z.object({ name: z.string(), icon: z.string(), show: z.nullable(z.boolean()) }),
-  /** The bits of what the player plays with, as in `playStyles`. */
-  play_style: z.number(),
   vanilla_pp_leaderboards: z.boolean(),
   /** How many scores the game shows. It's null until the player chooses, which means `usualLeaderboardSize`. */
   leaderboard_size: z.nullable(z.number()),
@@ -31,7 +29,6 @@ export const fetchSettings = () => get("/users/self/settings", {}, settings);
 export interface ChangedSettings {
   favourite_mode: number;
   user_title: string;
-  play_style: number;
   vanilla_pp_leaderboards: boolean;
   custom_badge?: Settings["custom_badge"];
   leaderboard_size?: number;

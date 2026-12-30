@@ -61,10 +61,6 @@ const playerIcons = "src/styles/player-icons.css";
 const codesIn = (css: string): Code[] =>
   Array.from(css.matchAll(/content: "\\([0-9a-f]+)"/g), ([, code = ""]) => code);
 
-/** Finds the icons that our styles draw themselves, such as the tick of a checkbox. */
-const findCodesInStyles = () =>
-  globSync("src/**/*.css", { exclude: [`${folder}/**`, playerIcons] }).flatMap((file) => codesIn(read(file)));
-
 /** A file with some of the letters of one of Font Awesome's fonts. */
 interface FontFile {
   /** Its name, without its type. */
@@ -123,7 +119,7 @@ const lettersPerFile = 100;
 export const makeIcons = (): { fonts: FontFile[]; styles: Record<string, string> } => {
   const used = findUsedIcons();
   const usedCodes = (font: Font) => used.filter((icon) => icon.font === font).map(({ code }) => code);
-  const solid = unique([...usedCodes("solid"), ...findCodesInStyles()]);
+  const solid = unique(usedCodes("solid"));
   const all: FontFile[] = [
     { name: "solid", font: "solid", codes: solid },
     { name: "regular", font: "regular", codes: unique(usedCodes("regular")) },

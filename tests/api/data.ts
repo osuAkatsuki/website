@@ -10,7 +10,6 @@ export interface Player {
   custom_badge: { name: string; icon: string; colour: string; show: boolean };
   /** Staff can take the badge away. */
   may_have_custom_badge: boolean;
-  play_style: number;
   background: { type: number; value: string; time: number } | null;
   accent_colour: string;
   akatsuki_plus_months: number;
@@ -61,7 +60,6 @@ const makePlayer = (id: number, username: string, country = "DE"): Player => ({
   user_title: noTitle,
   custom_badge: { name: "", icon: "", colour: "", show: false },
   may_have_custom_badge: true,
-  play_style: 0,
   background: null,
   accent_colour: "",
   akatsuki_plus_months: 0,

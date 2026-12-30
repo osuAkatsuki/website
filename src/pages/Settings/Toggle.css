@@ -1,0 +1,69 @@
+/* The label draws the switch: the real checkbox is on top of it, but can't be seen. */
+.settings-toggle {
+  position: relative;
+  display: inline-block;
+  min-height: 1.5rem;
+  font-size: 1rem;
+  line-height: 17px;
+}
+
+.settings-toggle input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 3.5rem;
+  height: 1.5rem;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.settings-toggle label {
+  position: relative;
+  display: block;
+  min-height: 1.5rem;
+  padding-top: 0.15em;
+  padding-left: 4.5rem;
+  cursor: auto;
+}
+
+.settings-toggle label:hover,
+.settings-toggle input:is(:checked, :focus) ~ label {
+  color: #fff;
+}
+
+.settings-toggle label::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.5rem;
+  height: 1.5rem;
+  content: "";
+  background: #4a4366;
+  border-radius: 999px;
+}
+
+.settings-toggle :is(label:hover, input:focus ~ label)::before {
+  background: #5a5279;
+}
+
+.settings-toggle input:checked ~ label::before {
+  background: var(--home-gradient);
+}
+
+/* A round knob inside of the track */
+.settings-toggle label::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(1.5rem - 6px);
+  height: calc(1.5rem - 6px);
+  content: "";
+  background: #fff;
+  border-radius: 50%;
+  transition: left 0.3s ease;
+}
+
+.settings-toggle input:checked ~ label::after {
+  left: calc(2rem + 3px);
+}
